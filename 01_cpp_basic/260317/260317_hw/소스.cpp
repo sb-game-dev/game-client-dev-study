@@ -6,11 +6,11 @@ int main()
 	float korean=0, math=0, english=0;
 	cin >> korean >> english >> math;
 
-	cout << "±¹¾î ¿µ¾î ¼öÇÐ ÃÑÁ¡ Æò±Õ"<< endl;
+	cout << "±¹¾î\t¿µ¾î\t¼öÇÐ\tÃÑÁ¡\tÆò±Õ"<< endl;
 	
-	cout << " " << korean 
-		<< "    " << english
-		<< "   " << math 
-		<< "   " << (korean + math + english)
-		<< "    " << (korean + math + english) / 3 << endl;
+	cout<< korean 
+		<< "\t" << english
+		<< "\t" << math 
+		<< "\t" << (korean + math + english)
+		<< "\t" << (korean + math + english) / 3.f << endl;
 }
