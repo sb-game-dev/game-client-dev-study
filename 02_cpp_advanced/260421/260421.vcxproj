@@ -123,9 +123,17 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="260421.cpp" />
+    <ClCompile Include="260421.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">false</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="CList.cpp" />
+    <ClCompile Include="CQueue.cpp" />
+    <ClCompile Include="CStack.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="CList.h" />
+    <ClInclude Include="CQueue.h" />
+    <ClInclude Include="CStack.h" />
     <ClInclude Include="pch.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
