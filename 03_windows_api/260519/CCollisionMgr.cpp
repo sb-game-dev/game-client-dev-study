@@ -30,11 +30,12 @@ void CCollisionMgr::CollisionRectEx(list<CObj*> DstList, list<CObj*> SrcList)
 				// 상 하
 				if (fDeltaSizeX > fDeltaSizeY)
 				{
-					// 상
+					// 하
 					if (DstObj->GetInfo().fY < SrcObj->GetInfo().fY)
 					{
 						SrcObj->SetPosY(fDeltaSizeY);
 					}
+					// 상
 					else
 					{
 						SrcObj->SetPosY(-fDeltaSizeY);
