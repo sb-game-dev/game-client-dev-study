@@ -10,6 +10,8 @@ private:
 
 public:
 	bool	SetLine(float fPlayerX, float& fPlayerY,float fPrevX = 0, float fPrevY = 0);
+	bool	CheckRopeLine(float fPlayerX, float fPlayerY);
+
 	bool	SetRopeLine(float& fPlayerX, float fPlayerY);
 
 	bool	CheckDownJumpLine(float fX, float pY, CLine* pLine);

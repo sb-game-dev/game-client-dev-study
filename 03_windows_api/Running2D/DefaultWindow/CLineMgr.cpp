@@ -46,7 +46,7 @@ bool CLineMgr::SetLine(float fPlayerX, float& fPlayerY, float fPrevX, float fPre
 	return false;
 }
 
-bool CLineMgr::SetRopeLine(float& fPlayerX, float fPlayerY)
+bool CLineMgr::CheckRopeLine(float fPlayerX, float fPlayerY)
 {
 	if (m_RopeList.empty())
 		return false;
@@ -58,6 +58,26 @@ bool CLineMgr::SetRopeLine(float& fPlayerX, float fPlayerY)
 		if (fPlayerY >= tline.tLeft.fY -2.f
 			&&fPlayerY <= tline.tRight.fY +2.f
 			&&fabsf(fPlayerX - tline.tLeft.fX)<=20.f)
+		{
+			//fPlayerX = tline.tLeft.fX;
+			return true;
+		}
+	}
+	return false;
+}
+
+bool CLineMgr::SetRopeLine(float& fPlayerX, float fPlayerY)
+{
+	if (m_RopeList.empty())
+		return false;
+
+	for (auto& pLine : m_RopeList)
+	{
+		LINE tline = pLine->GetLine();
+
+		if (fPlayerY >= tline.tLeft.fY - 2.f
+			&& fPlayerY <= tline.tRight.fY + 2.f
+			&& fabsf(fPlayerX - tline.tLeft.fX) <= 20.f)
 		{
 			fPlayerX = tline.tLeft.fX;
 			return true;
@@ -127,6 +147,7 @@ void CLineMgr::Initialize()
 
 
 	m_RopeList.push_back(new CLine(LINEPOINT{ 400.f,300.f }, LINEPOINT{ 400.f,400.f }));
+	m_RopeList.push_back(new CLine(LINEPOINT{ 600.f,100.f }, LINEPOINT{ 600.f,300.f }));
 }
 
 void CLineMgr::Render(HDC hDC)

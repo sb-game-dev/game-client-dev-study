@@ -25,13 +25,14 @@ int CPlayer::Update()
 	m_fPrevY = m_tInfo.fY;
 
 	KeyInput();
-
+	if (m_eMoveState == MOVE_ROPE)
+		m_time = 0;
 	if (m_eMoveState == MOVE_GROUND)
 	{
+		m_time = 0;
 		if (CLineMgr::GetInstance()->SetLine(m_tInfo.fX, m_tInfo.fY,m_fPrevX, m_fPrevY) == false)
 		{
 			m_eMoveState = MOVE_FALL;
-			m_time = 0;
 		}
 		else
 		{
@@ -69,20 +70,29 @@ void CPlayer::Render(HDC hDC)
 		m_tRect.right,
 		m_tRect.bottom);
 
-	//if (m_pCurLine)
-	//{
-	//	TCHAR	szBuff[32] = L"";
-	//	swprintf_s(szBuff, L"m_eMoveState : %.2f", m_pCurLine->GetLine().tLeft.fX);
-	//	TextOut(hDC, 50, 50, szBuff, lstrlen(szBuff));
-	//}
+	if (m_pCurLine)
+	{
+		TCHAR	szBuff[32] = L"";
+		swprintf_s(szBuff, L"m_eMoveState : %.2f", m_pCurLine->GetLine().tLeft.fX);
+		TextOut(hDC, 50, 75, szBuff, lstrlen(szBuff));
+	}
+	else
+	{
+		TCHAR	szBuff[32] = L"";
+		swprintf_s(szBuff, L"m_eMoveState : %.d", 0);
+		TextOut(hDC, 50, 75, szBuff, lstrlen(szBuff));
+	}
 	TCHAR	szBuff[32] = L"";
 	swprintf_s(szBuff, L"m_eMoveState : %d", m_eMoveState);
 	TextOut(hDC, 50, 50, szBuff, lstrlen(szBuff));
 	//CLineMgr::GetInstance()->SetRopeLine(m_tInfo.fX,m_tInfo.fY)
 
 	TCHAR	szBuff2[32] = L"";
-	swprintf_s(szBuff2, L"b_Rope : %d", CLineMgr::GetInstance()->SetRopeLine(m_tInfo.fX, m_tInfo.fY));
+	swprintf_s(szBuff2, L"b_Rope : %d", CLineMgr::GetInstance()->CheckRopeLine(m_tInfo.fX, m_tInfo.fY));
 	TextOut(hDC, 50, 100, szBuff2, lstrlen(szBuff2));
+	TCHAR	szBuff3[32] = L"";
+	swprintf_s(szBuff3, L"m_time : %.f", m_time);
+	TextOut(hDC, 50, 125, szBuff3, lstrlen(szBuff3));
 
 
 }
@@ -93,40 +103,23 @@ void CPlayer::Release()
 
 void CPlayer::KeyInput()
 {
-
 	if (GetAsyncKeyState(VK_RIGHT))
 	{
-		if((m_eMoveState == MOVE_ROPE && CLineMgr::GetInstance()->FindCurrentLine(m_tInfo.fX, m_tInfo.fY) == nullptr) || m_eMoveState != MOVE_ROPE)
+		if(m_eMoveState != MOVE_ROPE)
 			m_tInfo.fX += m_fSpeed;
 		if (m_eMoveState == MOVE_GROUND)
 			CLineMgr::GetInstance()->SetLine(m_tInfo.fX, m_tInfo.fY, m_fPrevX, m_fPrevY);
 	}
 	if (GetAsyncKeyState(VK_LEFT))
 	{
-		if ((m_eMoveState == MOVE_ROPE && CLineMgr::GetInstance()->FindCurrentLine(m_tInfo.fX, m_tInfo.fY) != nullptr) || m_eMoveState != MOVE_ROPE)
+		if (m_eMoveState != MOVE_ROPE)
 			m_tInfo.fX -= m_fSpeed;
 		if (m_eMoveState == MOVE_GROUND)
 			CLineMgr::GetInstance()->SetLine(m_tInfo.fX, m_tInfo.fY, m_fPrevX, m_fPrevY);
 	}
-	if (GetAsyncKeyState(VK_SPACE) && GetAsyncKeyState(VK_DOWN))
+	if (GetAsyncKeyState(VK_DOWN)&& GetAsyncKeyState(VK_SPACE))
 	{
 		if (m_eMoveState == MOVE_GROUND)
-		{
-			m_time = 0.f;
-			m_eMoveState = MOVE_JUMP;
-		}
-	}
-	else if (GetAsyncKeyState(VK_SPACE) && GetAsyncKeyState(VK_RIGHT))
-	{
-		if (m_eMoveState == MOVE_ROPE)
-		{
-			m_time = 0.f;
-			m_eMoveState = MOVE_JUMP;
-		}
-	}
-	else if (GetAsyncKeyState(VK_SPACE) && GetAsyncKeyState(VK_LEFT))
-	{
-		if (m_eMoveState == MOVE_ROPE)
 		{
 			m_time = 0.f;
 			m_eMoveState = MOVE_DOWNJUMP;
@@ -134,22 +127,42 @@ void CPlayer::KeyInput()
 	}
 	else if (GetAsyncKeyState(VK_SPACE))
 	{
+
 		if(m_eMoveState == MOVE_GROUND)
 		{
 			m_time = 0.f;
 			m_eMoveState = MOVE_JUMP;
 		}
+		if (m_eMoveState == MOVE_ROPE && (GetAsyncKeyState(VK_RIGHT) || GetAsyncKeyState(VK_LEFT)))
+		{
+			m_time = 0.f;
+			m_eMoveState = MOVE_JUMP;
+		}
 	}
+	if (CLineMgr::GetInstance()->CheckRopeLine(m_tInfo.fX, m_tInfo.fY))
+	{
+		if (GetAsyncKeyState(VK_UP))
+		{
+			CLineMgr::GetInstance()->SetRopeLine(m_tInfo.fX, m_tInfo.fY);
+			m_tInfo.fY -= m_fSpeed;
+			m_eMoveState = MOVE_ROPE;
 
-	if (GetAsyncKeyState(VK_UP) && CLineMgr::GetInstance()->SetRopeLine(m_tInfo.fX,m_tInfo.fY))
-	{
-		m_tInfo.fY -= m_fSpeed;
-		m_eMoveState = MOVE_ROPE;
-	}
-	if (GetAsyncKeyState(VK_DOWN) && CLineMgr::GetInstance()->SetRopeLine(m_tInfo.fX, m_tInfo.fY))
-	{
-		m_tInfo.fY += m_fSpeed;
-		m_eMoveState = MOVE_ROPE;
+			if (!CLineMgr::GetInstance()->CheckRopeLine(m_tInfo.fX, m_tInfo.fY))
+			{
+				m_eMoveState = MOVE_GROUND;
+			}
+		}
+		if (GetAsyncKeyState(VK_DOWN))
+		{
+			CLineMgr::GetInstance()->SetRopeLine(m_tInfo.fX, m_tInfo.fY);
+			m_tInfo.fY += m_fSpeed;
+			m_eMoveState = MOVE_ROPE;
+
+			if (!CLineMgr::GetInstance()->CheckRopeLine(m_tInfo.fX, m_tInfo.fY))
+			{
+				m_eMoveState = MOVE_FALL;
+			}
+		}
 	}
 }
 
