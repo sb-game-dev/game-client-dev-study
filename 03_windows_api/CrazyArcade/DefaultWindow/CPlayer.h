@@ -30,7 +30,7 @@ private:
     void        ShowShield(HDC hDC);
 public:
     void        SetHit();// { m_eCurMotion = HIT; ChangeMotion(); }
-    void        SetBossHit(){ m_eCurMotion = DEATH; ChangeMotion(); }
+    void        SetBossHit() { m_eCurMotion = DEATH; ChangeMotion(); }
     void        SetReduceBombCnt() { --m_iBombCnt; }
     void        AddGas(float fGas) { m_fRemainGas += fGas; }
     void        SetWin() { m_eCurMotion = WIN; ChangeMotion(); }
@@ -72,5 +72,9 @@ private:
     vector<CObj*>* m_pTileVector;
 
     float       m_fRemainGas;
+
+    PLAYMODE*   m_pPlayMode;
+    float       m_fRespawnTime;
+    CObj*       m_pRespawnPoint;
 };
 

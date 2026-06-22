@@ -11,10 +11,12 @@
 #include "CCollisionMgr.h"
 #include "CSoundMgr.h"
 #include "CInven.h"
+#include "CSceneMgr.h"
+#include "CUI.h"
 CPlayer::CPlayer():m_ePreMotion(MOTION_END), m_eCurMotion(START), m_fWalkSpeed(3.f), m_fBubbleSpeed(0.5f), m_dwFrameCount(GetTickCount64()),
 m_fBlockMoveTime(0.f), m_iBombRange(1), m_iBombMax(1), m_iBombCnt(0), m_bShowItemGainEffect(false), m_eItemFrameKey(ITEMTYPE_END),
 m_dwItemEffectFrameCount(GetTickCount64()),m_iCtrlSlotCnt(0), m_eCtrlSlot(ITEMTYPE_END), m_dwShieldEffectFrameCount(GetTickCount64()), m_pTileVector(nullptr),
-m_bRide(false), m_fKartSpeed(6.f), m_fRemainGas(300.f)
+m_bRide(false), m_fKartSpeed(6.f), m_fRemainGas(300.f), m_pPlayMode(nullptr), m_fRespawnTime(2000), m_pRespawnPoint(nullptr)
 {
 	m_bShowShieldEffect = false;
 	m_iShieldFrame = 0;
@@ -51,13 +53,17 @@ void CPlayer::Initialize()
 	m_tFrame.dwTime = GetTickCount64();
 
 	m_pTileVector = CObjMgr::GetInstance()->GetTilePtr();
+
+	m_pPlayMode = CSceneMgr::GetInstance()->GetPlayModePtr();
+
+	m_pRespawnPoint = CAbstractFactory<CUI*>
 }
 
 int CPlayer::Update()
 {
 	if (m_bDead == DEAD)
 		return DEAD;
-	if (m_eCurMotion != DEATH && m_eCurMotion != START && m_eCurMotion != WIN)
+	if (m_eCurMotion != DEATH && m_eCurMotion != START && m_eCurMotion != WIN && m_eCurMotion != RESPAWN)
 		KeyInput();
 	CheckFrame();
 	MoveFrame();
@@ -87,36 +93,70 @@ void CPlayer::LateUpdate()
 
 void CPlayer::Render(HDC hDC)
 {
-	if (m_bDraw == false)
-		return;
+	if (m_bDraw == true)
+	{
 #ifdef _DEBUG
-	Rectangle(hDC,
-		m_tRect.left,
-		m_tRect.top,
-		m_tRect.right,
-		m_tRect.bottom);
+		Rectangle(hDC,
+			m_tRect.left,
+			m_tRect.top,
+			m_tRect.right,
+			m_tRect.bottom);
 #endif // _DEBUG
 
-	HDC hPlayer = CBmpMgr::GetInstance()->FindImage(m_pFrameKey);
+		HDC hPlayer = CBmpMgr::GetInstance()->FindImage(m_pFrameKey);
 
-	GdiTransparentBlt(hDC,					// 목적지 DC
-		int(m_tInfo.fX - (m_tFrame.iCX / 2)),	// 목적지 LEFT, TOP
-		int(m_tInfo.fY - (m_tFrame.iCY - m_tInfo.fCY * 0.5)),
-		m_tFrame.iCX,			// 목적지 공간의 가로, 세로 사이즈
-		m_tFrame.iCY,
-		hPlayer,						// 원본 이미지 DC
-		m_tFrame.iCX * m_tFrame.iStart,	// 원본 이미지 LEFT, TOP
-		0,
-		m_tFrame.iCX,			// 원본 이미지 가로, 세로 사이즈
-		m_tFrame.iCY,
-		RGB(255, 0, 255));		// 제거할 픽셀 색상
+		GdiTransparentBlt(hDC,					// 목적지 DC
+			int(m_tInfo.fX - (m_tFrame.iCX / 2)),	// 목적지 LEFT, TOP
+			int(m_tInfo.fY - (m_tFrame.iCY - m_tInfo.fCY * 0.5)),
+			m_tFrame.iCX,			// 목적지 공간의 가로, 세로 사이즈
+			m_tFrame.iCY,
+			hPlayer,						// 원본 이미지 DC
+			m_tFrame.iCX * m_tFrame.iStart,	// 원본 이미지 LEFT, TOP
+			0,
+			m_tFrame.iCX,			// 원본 이미지 가로, 세로 사이즈
+			m_tFrame.iCY,
+			RGB(255, 0, 255));		// 제거할 픽셀 색상
+
+		if (*m_pPlayMode == MODE2P)
+		{
+			HDC hArrow = CBmpMgr::GetInstance()->FindImage(L"PlayerArrow2");
+
+			GdiTransparentBlt(hDC,					// 목적지 DC
+				int(m_tInfo.fX - 9),	// 목적지 LEFT, TOP
+				int(m_tInfo.fY - (m_tFrame.iCY - m_tInfo.fCY * 0.5) - 33),
+				18,			// 목적지 공간의 가로, 세로 사이즈
+				30,
+				hArrow,						// 원본 이미지 DC
+				0,	// 원본 이미지 LEFT, TOP
+				0,
+				18,			// 원본 이미지 가로, 세로 사이즈
+				30,
+				RGB(255, 0, 255));		// 제거할 픽셀 색상
+		}
+		else
+		{
+			if (m_iCtrlSlotCnt > 0)
+			{
+				ShowCtrlSlot(hDC);
+			}
+			HDC hArrow = CBmpMgr::GetInstance()->FindImage(L"PlayerArrow2");
+
+			GdiTransparentBlt(hDC,					// 목적지 DC
+				int(m_tInfo.fX - 9),	// 목적지 LEFT, TOP
+				int(m_tInfo.fY - (m_tFrame.iCY - m_tInfo.fCY * 0.5) - 33),
+				18,			// 목적지 공간의 가로, 세로 사이즈
+				30,
+				hArrow,						// 원본 이미지 DC
+				36,	// 원본 이미지 LEFT, TOP
+				0,
+				18,			// 원본 이미지 가로, 세로 사이즈
+				30,
+				RGB(255, 0, 255));		// 제거할 픽셀 색상
+		}
+	}
 	if (m_bShowItemGainEffect == true)
 	{
 		ShowItemGainEffect(hDC);
-	}
-	if (m_iCtrlSlotCnt > 0)
-	{
-		ShowCtrlSlot(hDC);
 	}
 	if (m_bShowShieldEffect == true)
 	{
@@ -235,7 +275,7 @@ void CPlayer::KeyInput()
 	{
 		m_fBlockMoveTime = 0.f;
 		m_fKickBombTime = 0.f;
-		if (m_eCurMotion != HIT && m_eCurMotion != REVIVAL && m_eCurMotion != DISMOUNT)
+		if (m_eCurMotion != HIT && m_eCurMotion != REVIVAL && m_eCurMotion != DISMOUNT && m_eCurMotion != RESPAWN)
 			m_eCurMotion = IDLE;
 		ChangeMotion();
 	}
@@ -458,6 +498,20 @@ void CPlayer::ChangeMotion()
 		return;
 	switch (m_eCurMotion)
 	{
+	case START:
+		m_bDraw = true;
+		m_fSpeed = 0;
+		m_pFrameKey = L"player_start";
+		m_tFrame.iStart = 0;
+		m_tFrame.iEnd = 18;
+		m_tFrame.iMotion = 0;
+		m_tFrame.bLoop = false;
+		m_tFrame.iCX = PLAYER_CX;
+		m_tFrame.iCY = 67;
+		m_tFrame.dwSpeed = 50.f;
+		m_tFrame.dwTime = GetTickCount64();
+		m_dwFrameCount = GetTickCount64();
+		break;
 	case IDLE:
 		if (m_bRide == false)
 		{
@@ -636,6 +690,11 @@ void CPlayer::ChangeMotion()
 		m_tFrame.dwTime = GetTickCount64();
 		m_dwFrameCount = GetTickCount64();
 		break;
+	case RESPAWN:
+		m_fSpeed = 0;
+		m_dwFrameCount = GetTickCount64();
+		m_bDraw = false;
+		break;
 	case REVIVAL:
 		m_fSpeed = 0;
 		m_pFrameKey = L"player_live";
@@ -693,9 +752,31 @@ void CPlayer::CheckFrame()
 	else if (m_eCurMotion == DEATH
 		&& m_dwFrameCount + m_tFrame.dwSpeed * m_tFrame.iEnd <= GetTickCount64())
 	{
-		CSoundMgr::Get_Instance()->StopAll();
-		CSoundMgr::Get_Instance()->PlaySound(L"Loss_8.wav", STAGE_LOSE, 0.1f);
-		m_bDead = DEAD;
+		if (*m_pPlayMode == MODE1P)
+		{
+			CSoundMgr::Get_Instance()->StopAll();
+			CSoundMgr::Get_Instance()->PlaySound(L"Loss_8.wav", STAGE_LOSE, 0.1f);
+			m_bDead = DEAD;
+		}
+		else if (*m_pPlayMode == MODE2P)
+		{
+			m_eCurMotion = RESPAWN;
+			ChangeMotion();
+		}
+	}
+	else if (m_eCurMotion == RESPAWN
+		&& m_dwFrameCount + m_fRespawnTime <= GetTickCount64())
+	{
+		m_eCurMotion = START;
+		ChangeMotion();
+		m_bDraw = true;
+		if (CSceneMgr::GetInstance()->GetCurScene() == SC_STAGE4)
+		{
+			int iPlayer_StartX = 12;
+			int iPlayer_StartY = 9;
+			m_tInfo.fX = (iPlayer_StartX * 40) + 40;
+			m_tInfo.fY = (iPlayer_StartY * 40) + 60;
+		}
 	}
 	else if (m_eCurMotion == REVIVAL
 		&& m_dwFrameCount + m_tFrame.dwSpeed * m_tFrame.iEnd <= GetTickCount64()) //m_tFrame.iStart - 1 >= m_tFrame.iEnd
@@ -804,7 +885,7 @@ void CPlayer::SetHit()
 {
 	if (m_bRide == false)
 	{
-		m_eCurMotion = HIT; 
+		m_eCurMotion = HIT;
 		ChangeMotion();
 	}
 	else if(m_bRide == true)
@@ -931,6 +1012,7 @@ void CPlayer::ShowCtrlSlot(HDC hDC)
 		157,								// 원본 이미지 가로, 세로 사이즈
 		105,
 		RGB(255, 0, 255));					// 제거할 픽셀 색상
+
 }
 
 void CPlayer::ShowShield(HDC hDC)
