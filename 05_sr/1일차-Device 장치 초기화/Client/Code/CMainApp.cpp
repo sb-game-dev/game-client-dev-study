@@ -23,7 +23,7 @@ HRESULT CMainApp::Ready_MainApp()
 	return S_OK;
 }
 
-int CMainApp::Update_MaintApp(const float& fTimeDelta)
+int CMainApp::Update_MainApp(const float& fTimeDelta)
 {
 	return 0;
 }

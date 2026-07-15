@@ -68,7 +68,7 @@ int APIENTRY wWinMain(_In_ HINSTANCE hInstance,
         }
         else
         {
-            pMainApp->Update_MaintApp(0.f);
+            pMainApp->Update_MainApp(0.f);
             pMainApp->LateUpdate_MainApp(0.f);
             pMainApp->Render_MainApp();
         }      

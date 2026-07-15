@@ -11,7 +11,7 @@ private:		// 持失切, 社瑚切
 
 public:
 	HRESULT		Ready_MainApp();
-	int			Update_MaintApp(const float& fTimeDelta);
+	int			Update_MainApp(const float& fTimeDelta);
 	void		LateUpdate_MainApp(const float& fTimeDelta);
 	void		Render_MainApp();
 
