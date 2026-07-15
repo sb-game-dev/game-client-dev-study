@@ -91,11 +91,11 @@ HRESULT		CGraphicDev::Ready_GraphicDev(HWND hWnd, WINMODE eMode,
 void	CGraphicDev::Render_Begin(D3DXCOLOR Color)
 {
 	m_pGraphicDev->Clear(0,		// 렉트의 개수
-		NULL,	// 렉트의 주소
-		D3DCLEAR_STENCIL | D3DCLEAR_TARGET | D3DCLEAR_ZBUFFER,
-		Color,		// 후면 버퍼 텍스처 색상
-		1.f,		// "z버퍼 초기화 값"
-		0);		// 스텐실 버퍼 초기화 값
+						NULL,	// 렉트의 주소
+						D3DCLEAR_STENCIL | D3DCLEAR_TARGET | D3DCLEAR_ZBUFFER,
+						Color,		// 후면 버퍼 텍스처 색상
+						1.f,		// "z버퍼 초기화 값"
+						0);		// 스텐실 버퍼 초기화 값
 
 	m_pGraphicDev->BeginScene();
 }
