@@ -32,6 +32,7 @@ public:
 	static CPlayer* Create(LPDIRECT3DDEVICE9 pGraphicDev);
 
 private:
+	virtual			void		Shoot();
 	virtual			void		Free();
 };
 
