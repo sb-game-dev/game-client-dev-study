@@ -48,7 +48,6 @@ void CBackGround::Render_GameObject()
 	m_pGraphicDev->SetRenderState(D3DRS_CULLMODE, D3DCULL_CCW);
 	m_pGraphicDev->SetRenderState(D3DRS_FILLMODE, D3DFILL_SOLID);
 }
-
 HRESULT CBackGround::Add_Component()
 {
 	Engine::CComponent* pComponent = nullptr;
