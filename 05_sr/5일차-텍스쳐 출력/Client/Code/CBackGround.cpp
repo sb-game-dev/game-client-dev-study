@@ -15,9 +15,7 @@ HRESULT CBackGround::Ready_GameObject()
 {
 	if (FAILED(Add_Component()))
 		return E_FAIL;
-
-
-	//m_pTransformCom->m_vScale = { 60.f, 60.f, 60.f };
+	m_pTransformCom->m_vScale = { 60.f, 60.f, 60.f };
 
 	return S_OK;
 }
@@ -32,8 +30,6 @@ _int CBackGround::Update_GameObject(const _float& fTimeDelta)
 void CBackGround::LateUpdate_GameObject(const _float& fTimeDelta)
 {
 	CGameObject::LateUpdate_GameObject(fTimeDelta);
-
-	//Key_Input(fTimeDelta);
 }
 
 void CBackGround::Render_GameObject()
@@ -52,7 +48,7 @@ HRESULT CBackGround::Add_Component()
 	Engine::CComponent* pComponent = nullptr;
 
 	// 1
-	pComponent = m_pBufferCom = dynamic_cast<CTerainTex*>(CProtoMgr::GetInstance()->Clone_Prototype(L"Proto_TerainTex"));
+	pComponent = m_pBufferCom = dynamic_cast<CCubeTex*>(CProtoMgr::GetInstance()->Clone_Prototype(L"Proto_CubeTex"));
 	if (nullptr == pComponent)
 		return E_FAIL;
 
@@ -67,7 +63,7 @@ HRESULT CBackGround::Add_Component()
 	/////////////////////////////////////////////////////////////////
 
 	// Texture
-	pComponent = m_pTextureCom = dynamic_cast<CTexture*>(CProtoMgr::GetInstance()->Clone_Prototype(L"Proto_TerainTexture"));
+	pComponent = m_pTextureCom = dynamic_cast<CTexture*>(CProtoMgr::GetInstance()->Clone_Prototype(L"Proto_SkyTexture"));
 	if (nullptr == pComponent)
 		return E_FAIL;
 
@@ -75,54 +71,6 @@ HRESULT CBackGround::Add_Component()
 	///////////////////////////////////////////////////////////////////
 
 	return S_OK;
-}
-
-void CBackGround::Key_Input(const _float& fTimeDelta)
-{
-	_vec3	vLook;
-	m_pTransformCom->Get_Info(INFO_UP, &vLook);
-
-
-	if (GetAsyncKeyState(VK_UP))
-	{
-		m_pTransformCom->Move_Pos(D3DXVec3Normalize(&vLook, &vLook), 10.f, fTimeDelta);
-	}
-
-	if (GetAsyncKeyState(VK_DOWN))
-	{
-		m_pTransformCom->Move_Pos(D3DXVec3Normalize(&vLook, &vLook), -10.f, fTimeDelta);
-	}
-
-	if (GetAsyncKeyState('Q'))
-	{
-		m_pTransformCom->Rotation(ROT_X, 180.f * fTimeDelta);
-	}
-
-	if (GetAsyncKeyState('A'))
-	{
-		m_pTransformCom->Rotation(ROT_X, -180.f * fTimeDelta);
-	}
-
-	if (GetAsyncKeyState('W'))
-	{
-		m_pTransformCom->Rotation(ROT_Y, 180.f * fTimeDelta);
-	}
-
-	if (GetAsyncKeyState('S'))
-	{
-		m_pTransformCom->Rotation(ROT_Y, -180.f * fTimeDelta);
-	}
-
-	if (GetAsyncKeyState('E'))
-	{
-		m_pTransformCom->Rotation(ROT_Z, 180.f * fTimeDelta);
-	}
-
-	if (GetAsyncKeyState('D'))
-	{
-		m_pTransformCom->Rotation(ROT_Z, -180.f * fTimeDelta);
-	}
-
 }
 
 CBackGround* CBackGround::Create(LPDIRECT3DDEVICE9 pGraphicDev)

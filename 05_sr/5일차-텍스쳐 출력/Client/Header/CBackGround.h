@@ -25,10 +25,9 @@ public:
 
 private:
 	HRESULT			Add_Component();
-	void			Key_Input(const _float& fTimeDelta);
 
 private:
-	Engine::CTerainTex*		m_pBufferCom;
+	Engine::CCubeTex*		m_pBufferCom;
 	Engine::CTransform*		m_pTransformCom;
 
 	Engine::CTexture*		m_pTextureCom;
