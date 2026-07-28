@@ -1,6 +1,8 @@
 #pragma once
 #include "CScene.h"
-class CLogo :  public CScene
+#include "CLoading.h"
+
+class CLogo : public CScene
 {
 private:
 	explicit CLogo(LPDIRECT3DDEVICE9 pGraphicDev);
@@ -14,11 +16,14 @@ public:
 
 private:
 	HRESULT		Ready_Environment_Layer(const _tchar* pLayerTag);
-	HRESULT		Ready_GameLogic_Layer(const _tchar* pLayerTag)	{ return S_OK; }
-	HRESULT		Ready_UI_Layer(const _tchar* pLayerTag)			{ return S_OK; }
+	HRESULT		Ready_GameLogic_Layer(const _tchar* pLayerTag) { return S_OK; }
+	HRESULT		Ready_UI_Layer(const _tchar* pLayerTag) { return S_OK; }
 
 private:
 	HRESULT		Ready_Prototype();
+
+private:
+	CLoading* m_pLoading;
 
 public:
 	static CLogo* Create(LPDIRECT3DDEVICE9 pGraphicDev);
