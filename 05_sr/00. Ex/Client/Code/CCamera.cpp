@@ -29,13 +29,30 @@ HRESULT		CCamera::Ready_GameObject()
 	m_fRotX = 0.f;
 	m_fRotY = 0.f;
 
-	_matrix matView, matProj;
-	D3DXMatrixLookAtLH(&matView, &m_vEye, &m_vAt, &m_vUp);
-	m_pGraphicDev->SetTransform(D3DTS_VIEW, &matView);
+	_matrix matProj;
+	D3DXMatrixLookAtLH(&m_matView, &m_vEye, &m_vAt, &m_vUp);
+	m_pGraphicDev->SetTransform(D3DTS_VIEW, &m_matView);
 
-	D3DVIEWPORT9 vp;
-	m_pGraphicDev->GetViewport(&vp);
-	D3DXMatrixPerspectiveFovLH(&matProj, D3DXToRadian(m_fFov), (_float)vp.Width / vp.Height, 0.1f, 1000.f);
+	switch (m_eCameraType)
+	{
+	case Engine::PLAYER1:
+		m_tViewPort = { 0,0,WINCX,WINCY };
+		break;
+	case Engine::PLAYER2:
+		m_tViewPort = { WINCX / 2,0,WINCX / 2,WINCY };
+		break;
+	case Engine::MAP:
+		m_tViewPort = { _ulong(WINCX * 0.7) ,0,_ulong(WINCX * 0.3),_ulong(WINCY * 0.3) };
+		//m_tViewPort.MinZ = -1;
+		//m_tViewPort.MaxZ = 0;
+		break;
+	case Engine::CAMERATYPE_END:
+		break;
+	default:
+		break;
+	}
+	D3DXMatrixPerspectiveFovLH(&matProj, D3DXToRadian(m_fFov), (_float)m_tViewPort.Width / m_tViewPort.Height, 0.1f, 1000.f);
+
 	m_pGraphicDev->SetTransform(D3DTS_PROJECTION, &matProj);
 
 	return S_OK;
@@ -47,16 +64,32 @@ _int	CCamera::Update_GameObject(const _float& fTimeDelta)
 	//Direct_Follow(&m_vEye,&m_vAt,&m_vUp);
 	//Smooth_Follow(&m_vEye, &m_vAt, &m_vUp, &m_fFov, fTimeDelta);
 
-	MouseControl(&m_vEye, &m_vAt, &m_vUp, &m_fFov, fTimeDelta);
-	MouseFix();
+	_matrix matView;
+	switch (m_eCameraType)
+	{
+	case Engine::PLAYER1:
+		MouseControl(&m_vEye, &m_vAt, &m_vUp, &m_fFov, fTimeDelta);
+		MouseFix();
+		D3DXMatrixLookAtLH(&m_matView, &m_vEye, &m_vAt, &m_vUp);
+		//m_pGraphicDev->SetTransform(D3DTS_VIEW, &matView);
+		break;
+	case Engine::PLAYER2:
+		break;
+	case Engine::MAP:
+		ViewWolrdMap(&m_vEye, &m_vAt, &m_vUp);
+		D3DXMatrixLookAtLH(&m_matView, &m_vEye, &m_vAt, &m_vUp);
+		//m_pGraphicDev->SetTransform(D3DTS_VIEW, &matView);
+		break;
+	case Engine::CAMERATYPE_END:
+		break;
+	default:
+		break;
+	}
 
-	_matrix matView, matProj;
-	D3DXMatrixLookAtLH(&matView, &m_vEye, &m_vAt, &m_vUp);
-	m_pGraphicDev->SetTransform(D3DTS_VIEW, &matView);
 
 	return iExit;
 }
-void	CCamera::LateUpdate_GameObject(const _float& fTimeDelta)
+void CCamera::LateUpdate_GameObject(const _float& fTimeDelta)
 {
 	CGameObject::LateUpdate_GameObject(fTimeDelta);
 
@@ -190,6 +223,14 @@ void CCamera::MouseControl(_vec3* vEye, _vec3* vAt, _vec3* vUp, float* fFov, con
 	//cout << "cross: " << cross.y << endl;
 }
 
+void CCamera::ViewWolrdMap(_vec3* vEye, _vec3* vAt, _vec3* vUp)
+{
+	cout << "RunWorldMap" << endl;
+	*vEye = { 50,100,-150 };
+	*vAt = { 50,0,-50 };
+	*vUp = { 0,1,0 };
+}
+
 void CCamera::MouseFix()
 {
 	POINT		ptMouse{ WINCX >> 1, WINCY >> 1 };
@@ -198,10 +239,10 @@ void CCamera::MouseFix()
 	SetCursorPos(ptMouse.x, ptMouse.y);
 }
 
-CCamera* CCamera::Create(LPDIRECT3DDEVICE9 pGraphicDev)
+CCamera* CCamera::Create(LPDIRECT3DDEVICE9 pGraphicDev,CAMERATYPE eType)
 {
 	CCamera* pCamera = new CCamera(pGraphicDev);
-
+	pCamera->m_eCameraType = eType;
 	if (FAILED(pCamera->Ready_GameObject()))
 	{
 		MSG_BOX("Camera Create Failed");
