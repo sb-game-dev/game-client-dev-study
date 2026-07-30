@@ -15,7 +15,7 @@ public:
 	virtual _int Update_Component(const _float& fTimeDelta);
 	virtual void LateUpdate_Component();
 
-private:
+public:
 	bool	CheckCollision(CCollider* Dst, CCollider* Src);
 
 };
