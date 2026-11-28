@@ -478,6 +478,23 @@ namespace
 ### 2-3. Register_ModelsInFolder
 
 ```cpp
+namespace
+{
+    // .bin 파일이면 목록에 추가한다.
+    void Collect_ModelFile(const fs::directory_entry& Entry, vector<wstring_t>& FilePaths)
+    {
+        if (false == Entry.is_regular_file())
+            return;
+
+        wstring_t strExt = Entry.path().extension().wstring();
+        for (size_t i = 0; i < strExt.size(); ++i)
+            strExt[i] = static_cast<wchar_t>(towlower(strExt[i]));
+
+        if (L".bin" == strExt)
+            FilePaths.push_back(Entry.path().generic_wstring());
+    }
+}
+
 HRESULT CLoader_MapTool::Register_ModelsInFolder(const wstring_t& strFolder, bool_t bRecursive)
 {
     error_code ec;
@@ -485,28 +502,25 @@ HRESULT CLoader_MapTool::Register_ModelsInFolder(const wstring_t& strFolder, boo
         return S_OK;                                    // 목록에 있는데 폴더가 없으면 건너뜀
 
     vector<wstring_t> FilePaths;
-    auto Collect = [&FilePaths](const fs::directory_entry& Entry)
-    {
-        if (false == Entry.is_regular_file())
-            return;
-        wstring_t strExt = Entry.path().extension().wstring();
-        transform(strExt.begin(), strExt.end(), strExt.begin(), ::towlower);
-        if (L".bin" == strExt)
-            FilePaths.push_back(Entry.path().generic_wstring());
-    };
 
     if (bRecursive)
+    {
         for (const auto& Entry : fs::recursive_directory_iterator(strFolder, ec))
-            Collect(Entry);
+            Collect_ModelFile(Entry, FilePaths);
+    }
     else
+    {
         for (const auto& Entry : fs::directory_iterator(strFolder, ec))
-            Collect(Entry);
+            Collect_ModelFile(Entry, FilePaths);
+    }
 
     return CMapFile::Register_Models(m_pDevice, m_pContext, ETOUI(LEVEL::MAPTOOL), FilePaths);
 }
 ```
 
-- 재귀/비재귀 이터레이터는 **타입이 달라서** 루프를 두 개 쓰고, 처리 부분은 람다로 뺀다.
+- 재귀/비재귀 이터레이터는 **타입이 달라서** 루프를 두 개 쓰고, 처리 부분은 `Collect_ModelFile` 함수로 뺀다.
+- `Collect_ModelFile`은 멤버 변수를 쓰지 않으므로 클래스에 넣지 않고 cpp의 익명 네임스페이스에 둔다. 헤더는 바뀌지 않는다.
+- 확장자 소문자 변환도 `transform` + `::towlower` 대신 `for` 문으로 한 글자씩 바꾼다.
 - `error_code` 오버로드를 써서 권한 문제 같은 경우에 예외가 나지 않게 한다.
 - 폴더에는 `.fbx`, `.png`도 같이 있어서 확장자로 먼저 거르고, 모델인지 여부는 `Register_Models` 안의 헤더 검사가 다시 거른다.
 - 실제 등록은 **클라이언트와 같은 `CMapFile::Register_Models`**를 쓴다.
