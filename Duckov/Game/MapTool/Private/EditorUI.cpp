@@ -239,7 +239,7 @@ bool_t CEditorUI::Open_FileDialog(wstring& strOutPath, bool_t bSave)
     // 대화상자 우측 하단에 파일형식 콤보박스의 내용
     // 문자열 하나에 여러 항목을 \0으로 구분해서 넣는 형식
     // "표시이름\0패턴\0표시이름\0패턴\0" 형식이고 끝은 \0이 두번이어야 한다.
-    ofn.lpstrFilter = L"Scene Data (*.bin)\0*.bin\0All Files (*.*)\0*.*\0";
+    ofn.lpstrFilter = L"Scene Data (*.map)\0*.map\0All Files (*.*)\0*.*\0";
 
     // 처음 선택될 필터(입력/출력)
     ofn.nFilterIndex = 1;
@@ -256,7 +256,7 @@ bool_t CEditorUI::Open_FileDialog(wstring& strOutPath, bool_t bSave)
     ofn.lpstrInitialDir = szInitDir;
 
     // 기본 확장자(입력)
-    ofn.lpstrDefExt = L"bin";
+    ofn.lpstrDefExt = L"map";
 
     // 플래그 - 동작 옵션
     ofn.Flags = OFN_NOCHANGEDIR | OFN_PATHMUSTEXIST; // 현재 작업 디렉터리를 원래대로  | 사용자가 입력한 폴더가 실제로 있어야함

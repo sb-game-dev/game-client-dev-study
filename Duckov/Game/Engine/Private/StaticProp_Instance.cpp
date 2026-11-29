@@ -96,7 +96,7 @@ void CStaticProp_Instance::Cull_Instances()
 			continue;
 		if (false == Is_BoxInFrustum(m_pModelCom->GetBoundingBox(), matWorld))
 			continue;
-		pDst[m_iVisibleCnt++] = WorldMat;
+		pDst[m_iVisibleCnt++] = WorldMat;	//pDst[i]는 *(pDst + i)와 같음
 	}
 	m_pContext->Unmap(m_pInstanceVB.Get(), 0);
 }

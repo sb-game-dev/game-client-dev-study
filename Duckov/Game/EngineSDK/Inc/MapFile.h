@@ -23,7 +23,6 @@ public:
 	static matrix_t Compute_WorldMatrix(const MAPFILE_ENTRY& Entry);
 
 private:
-	static HRESULT Parse_File(FILE* pFile, vector<MAPFILE_ENTRY>& OutEntries);
 	static bool_t Is_NonAnimModelFile(const wstring_t& strModelFilePath);
 
 };

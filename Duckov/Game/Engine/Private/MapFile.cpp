@@ -44,14 +44,38 @@ HRESULT CMapFile::Load_Entries(const wstring_t& strMapFilePath, vector<MAPFILE_E
 		return E_FAIL;
 	}
 
-	HRESULT hr = Parse_File(pFile, OutEntries);
+	char_t   szMagic[4] = {};
+	uint32_t iVersion = {};
+	if (1 != fread(szMagic, sizeof(szMagic), 1, pFile) ||
+		1 != fread(&iVersion, sizeof(uint32_t), 1, pFile))
+		return E_FAIL;
+
+	if (0 != memcmp(szMagic, s_szMapMagic, sizeof(szMagic)) || iVersion > s_iMapVersion)
+		return E_FAIL;
+
+	uint32_t iNumObject = {};
+	if (1 != fread(&iNumObject, sizeof(uint32_t), 1, pFile))
+		return E_FAIL;
+
+	OutEntries.reserve(iNumObject);
+
+	for (uint32_t i = 0; i < iNumObject; ++i)
+	{
+		MAPFILE_ENTRY Entry = {};
+
+		if (false == Read_Transform(pFile, Entry) || false == Read_String(pFile, Entry.strModelPath))
+		{
+			OutEntries.clear();
+			fclose(pFile);
+			return E_FAIL;
+		}
+
+		OutEntries.push_back(move(Entry));
+	}
 
 	fclose(pFile);
 
-	if (FAILED(hr))
-		OutEntries.clear();
-
-	return hr;
+	return S_OK;
 }
 
 HRESULT CMapFile::Save_Entries(const wstring_t& strMapFilePath, const vector<MAPFILE_ENTRY>& Entries)
@@ -129,41 +153,9 @@ HRESULT CMapFile::Register_ModelPrototypes(ComPtr<ID3D11Device> pDevice, ComPtr<
 
 matrix_t CMapFile::Compute_WorldMatrix(const MAPFILE_ENTRY& Entry)
 {
-	// CMapObject::Set_Transform과 같은 결과가 나오도록 쿼터니언을 정규화한다
 	return XMMatrixScaling(Entry.vScale.x, Entry.vScale.y, Entry.vScale.z)
 		* XMMatrixRotationQuaternion(XMQuaternionNormalize(XMLoadFloat4(&Entry.vQuaternion)))
 		* XMMatrixTranslation(Entry.vPosition.x, Entry.vPosition.y, Entry.vPosition.z);
-}
-
-HRESULT CMapFile::Parse_File(FILE* pFile, vector<MAPFILE_ENTRY>& OutEntries)
-{
-	// 헤더 검사 : "DKMP" + 버전
-	char_t   szMagic[4] = {};
-	uint32_t iVersion = {};
-	if (1 != fread(szMagic, sizeof(szMagic), 1, pFile) ||
-		1 != fread(&iVersion, sizeof(uint32_t), 1, pFile))
-		return E_FAIL;
-
-	if (0 != memcmp(szMagic, s_szMapMagic, sizeof(szMagic)) || iVersion > s_iMapVersion)
-		return E_FAIL;
-
-	uint32_t iNumObject = {};
-	if (1 != fread(&iNumObject, sizeof(uint32_t), 1, pFile))
-		return E_FAIL;
-
-	OutEntries.reserve(iNumObject);
-
-	for (uint32_t i = 0; i < iNumObject; ++i)
-	{
-		MAPFILE_ENTRY Entry = {};
-
-		if (false == Read_Transform(pFile, Entry) || false == Read_String(pFile, Entry.strModelPath))
-			return E_FAIL;
-
-		OutEntries.push_back(move(Entry));
-	}
-
-	return S_OK;
 }
 
 bool_t CMapFile::Is_NonAnimModelFile(const wstring_t& strModelFilePath)
