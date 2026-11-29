@@ -18,6 +18,7 @@ public:
 	HRESULT	Render_Instanced(ID3D11Buffer* pInstanceVB, uint32_t iInstanceStride, uint32_t iNumInstances);
 	HRESULT	Bind_BoneMatrix(vector<shared_ptr<class CBone>>& Bones, uint32_t iSlot);
 
+	bool_t	Raycast(fvector_t vLocalOrigin, fvector_t vLocalDir, f32_t& fOutDist)const;
 private:
 	/* 
 	뼈가 없는 메시일 수 있으니(mNumBones = 0), 메시의 이름으로 뼈와 매칭
@@ -38,6 +39,8 @@ private:
 	shared_ptr<class CConstantBuffer>	m_pCB = { nullptr };
 	float4x4_t							m_BoneMatrices[512] = {};
 
+	vector<float3_t>		m_Verticies;
+	vector<uint32_t>		m_Indices;
 
 public:
 	static shared_ptr<CMesh> Create(ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11DeviceContext> pContext, FILE* pFile, fmatrix_t PreTransformMatrix);

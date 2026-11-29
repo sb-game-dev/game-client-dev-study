@@ -105,7 +105,7 @@ namespace Client
 		inline constexpr const wchar_t* Model_FaceMask_GasMask = L"mesh/equipment/facemask/ig_fackmask_gasmask_01.bin";
 		inline constexpr const wchar_t* Model_FaceMask_NightVision = L"mesh/equipment/facemask/ig_fackmask_nightvision.bin";
 
-		inline constexpr const wchar_t* Model_BaseTerrain1 = L"levels/05_base_scenev2/05_base_scenev2.bin";
+		inline constexpr const wchar_t* Model_BaseTerrain1 = L"levels/05_base_scenev2/05_base_scenev2_map.bin";
 		inline constexpr const wchar_t* Model_BaseTerrain2 = L"levels/05_base_scenev2/05_base_scenev2_map.bin";
 
 		// ---------- Collider ----------

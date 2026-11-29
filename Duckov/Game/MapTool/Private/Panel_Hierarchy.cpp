@@ -79,6 +79,8 @@ void CPanel_Hierarchy::Create_Object(const wstring_t& pPrototypeTag)
 {
     if (pPrototypeTag == Proto::Obj_Hill)
         Create_Terrain();
+    else if (pPrototypeTag == Proto::Obj_BaseTerrain1)
+        Create_BaseTerrain();
     else
         Create_StaticProp(pPrototypeTag);
 }
@@ -110,6 +112,23 @@ void CPanel_Hierarchy::Create_Terrain()
         return;
     }
     m_Context.Select(strTag, CGameInstance::Get().Find_GameObject(ETOUI(LEVEL::MAPTOOL), TEXT("Layer_Terrain"), strTag));
+}
+void CPanel_Hierarchy::Create_BaseTerrain()
+{
+    const wstring_t strTag = L"Terrain";                // 피킹이 이 태그로 지형을 찾는다
+
+    if (nullptr != CGameInstance::Get().Find_GameObject(ETOUI(LEVEL::MAPTOOL), TEXT("Layer_Terrain"), strTag))
+    {
+        MSG_BOX("Terrain already exists");
+        return;
+    }
+
+    if (FAILED(CGameInstance::Get().Add_GameObject(ETOUI(LEVEL::MAPTOOL), Proto::Obj_BaseTerrain1,
+        ETOUI(LEVEL::MAPTOOL), TEXT("Layer_Terrain"), strTag)))
+    {
+        MSG_BOX("Create Failed : Base Terrain");
+        return;
+    }
 }
 void CPanel_Hierarchy::Create_StaticProp(const wstring_t& pPrototypeTag)
 {

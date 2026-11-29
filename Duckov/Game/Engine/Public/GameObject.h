@@ -83,6 +83,9 @@ public:
 	virtual	void			CollisionExit(shared_ptr<class CCollider> pOtherCollider) {};
 	virtual	void			CollisionStay(shared_ptr<class CCollider> pOtherCollider) {};
 
+public:
+	virtual bool_t	Raycast(fvector_t vRayOrigin, fvector_t vRayDir, float3_t& vOutHitPos, f32_t& fOutDist)	{ return false; }
+
 protected:
 	shared_ptr<CConstantBuffer>			m_pCB = { nullptr };
 	CB_PER_OBJECT						m_tCBData = {};

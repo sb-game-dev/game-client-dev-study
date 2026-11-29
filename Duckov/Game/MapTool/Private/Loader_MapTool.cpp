@@ -5,6 +5,7 @@
 #include "Hill.h"
 #include "Fog.h"
 #include "MapFile.h"
+#include "Base_Terrain1.h"
 #include <filesystem>
 namespace fs = std::filesystem;
 
@@ -18,8 +19,7 @@ namespace
 
     // 맵툴에서 배치할 모델 폴더. 작업할 것만 넣는다.
     constexpr MODEL_FOLDER s_ModelFolders[] = {
-        { L"../../../Resource/Mesh",                               true  },
-        { L"../../../Resource/MapProps/Base",                      true  },  // 베이스 장식 (Main = 05, Sub_01 = 06)
+        { L"../../../Resource/MapProps/Base/Main", false }
         // { L"../../../Resource/Levels/05_Base_SceneV2/Structures",  false }, // 원본 (MapProps/Base/Main과 같은 모델)
         // { L"../../../Resource/Levels/31_Level_JLab_1/Structures", false }, // JLab 작업할 때
     };
@@ -130,6 +130,11 @@ HRESULT CLoader_MapTool::Loading_For_MapToolLV()
         CVIBuffer_Terrain::Create(m_pDevice, m_pContext, L"../../../Resource/Duckov_Extract/Terrain/Terrain_GroundZero_Crop/height_321x321_16bit.raw"))))
         return E_FAIL;
 
+    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(LEVEL::MAPTOOL), Proto::Model_BaseTerrain1,
+        CModel::Create(m_pDevice, m_pContext, MODEL::NONANIM,
+            "../../../Resource/Levels/05_Base_SceneV2/05_Base_SceneV2_Map.bin"))))
+        return E_FAIL;
+
     if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(LEVEL::MAPTOOL), Proto::VIBuffer_Cube,
         CVIBuffer_Cube::Create(m_pDevice, m_pContext))))
         return E_FAIL;
@@ -170,6 +175,10 @@ HRESULT CLoader_MapTool::Loading_For_MapToolLV()
         return E_FAIL;
 
     lstrcpy(m_szLoadingText, TEXT("객체원형 준비중입니다."));
+
+    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(LEVEL::MAPTOOL), Proto::Obj_BaseTerrain1,
+        CBase_Terrain1::Create(m_pDevice, m_pContext))))
+        return E_FAIL;
 
     if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(LEVEL::MAPTOOL), Proto::Obj_SkyBox,
         CSkyBox::Create(m_pDevice, m_pContext))))

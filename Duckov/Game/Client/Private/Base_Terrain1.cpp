@@ -70,6 +70,11 @@ HRESULT CBase_Terrain1::Render()
 	return S_OK;
 }
 
+bool_t CBase_Terrain1::Raycast(fvector_t vRayOrigin, fvector_t vRayDir, float3_t& vOutHitPos, f32_t& fOutDist)
+{
+    return m_pModelCom->Raycast(vRayOrigin, vRayDir, m_pTransformCom->Get_World(), vOutHitPos, fOutDist);
+}
+
 HRESULT CBase_Terrain1::Ready_Components()
 {
     if (FAILED(__super::Add_Component(ETOUI(m_iLevelIndex), Proto::Model_BaseTerrain1,

@@ -9,6 +9,10 @@ HRESULT CPanel_Inspector::Initialize()
 
     for (auto& ModelTag : ModelTags)
     {
+        // 장식 폴더(MapProps) 모델만 목록에 넣는다 (지형 모델 등은 제외)
+        if (0 != ModelTag.rfind(L"mapprops/", 0))
+            continue;
+
         wchar_t szFileName[MAX_PATH] = {};
         _wsplitpath_s(ModelTag.c_str(), nullptr, 0, nullptr, 0, szFileName, MAX_PATH, nullptr, 0);
         g_Models.push_back({ To_UTF8(szFileName), ModelTag });

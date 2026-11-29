@@ -79,6 +79,33 @@ float4_t CHill::GetPlane(f32_t x, f32_t z)
 {
     return static_pointer_cast<CVIBuffer_Terrain>(__super::Find_Component(L"Com_Buffer"))->GetPlane(x, z);
 }
+bool_t CHill::Raycast(fvector_t vRayOrigin, fvector_t vRayDir, float3_t& vOutHitPos, f32_t& fOutDist)
+{
+    const auto& Vertices = m_pBufferCom->Get_Vertices();
+    const auto& Indices = m_pBufferCom->Get_Indices();
+
+    f32_t  fMinDist = D3D11_FLOAT32_MAX;
+    bool_t bHit = false;
+    for (size_t i = 0; i + 2 < Indices.size(); i += 3)
+    {
+        vector_t p0 = XMLoadFloat3(&Vertices[Indices[i]]);
+        vector_t p1 = XMLoadFloat3(&Vertices[Indices[i + 1]]);
+        vector_t p2 = XMLoadFloat3(&Vertices[Indices[i + 2]]);
+
+        f32_t fDist = {};
+        if (TriangleTests::Intersects(vRayOrigin, vRayDir, p0, p1, p2, fDist) && fDist < fMinDist)
+        {
+            fMinDist = fDist;
+            bHit = true;
+        }
+    }
+    if (false == bHit)
+        return false;
+
+    XMStoreFloat3(&vOutHitPos, vRayOrigin + vRayDir * fMinDist);
+    fOutDist = fMinDist;
+    return true;
+}
 HRESULT CHill::Update_ConstantBuffer(const matrix_t& matWorld)
 {
     XMMATRIX matNoTrans = matWorld;

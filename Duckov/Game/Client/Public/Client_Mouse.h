@@ -33,7 +33,7 @@ public:
 	MOUSESTATE				GetMouseState() { return m_eMouseState; }
 	void					SetMouseState(MOUSESTATE eMouseState) { m_eMouseState = eMouseState; }
 
-	void					Add_AimSpreadRange(f32_t fRange) {if(m_fAimSpreadRange <= 50.f) m_fAimSpreadRange += fRange; }
+	void					Add_AimSpreadRange(f32_t fRange) { m_fAimSpreadRange = min(m_fAimSpreadRange + fRange, 60.f); }
 private:
 	weak_ptr<class CPlayer>			m_pPlayer;
 	weak_ptr<class CInven>			m_pInven;

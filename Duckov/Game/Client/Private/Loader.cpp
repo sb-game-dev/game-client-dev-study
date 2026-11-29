@@ -250,7 +250,7 @@ HRESULT CLoader::Loading_For_BaseLV()
     if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(m_eNextLevelID),
         Proto::Model_BaseTerrain1,
         CModel::Create(m_pDevice, m_pContext, MODEL::NONANIM,
-            "../../../Resource/levels/05_base_scenev2/05_base_scenev2.bin"))))
+            "../../../Resource/levels/05_base_scenev2/05_base_scenev2_map.bin"))))
         return E_FAIL;
 
     if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(m_eNextLevelID),

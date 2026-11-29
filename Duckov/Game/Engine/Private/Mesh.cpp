@@ -24,11 +24,13 @@ HRESULT CMesh::Initialize_Prototype_NonAnimMesh(FILE* pFile, fmatrix_t PreTransf
 
     if (m_iNumVertices != fread(&pVertices[0], sizeof(VTXMESH), m_iNumVertices, pFile))
         return E_FAIL;
-    
+    m_Verticies.resize(m_iNumVertices);
     for (uint32_t i = 0; i < m_iNumVertices; ++i)
     {
         XMStoreFloat3(&pVertices[i].vPosition,
             XMVector3TransformCoord(XMLoadFloat3(&pVertices[i].vPosition), PreTransformMatrix));
+
+        m_Verticies[i] = pVertices[i].vPosition;
 
         XMStoreFloat3(&pVertices[i].vNormal,
             XMVector3TransformNormal(XMLoadFloat3(&pVertices[i].vNormal), PreTransformMatrix));
@@ -80,6 +82,9 @@ HRESULT CMesh::Initialize_Prototype_NonAnimMesh(FILE* pFile, fmatrix_t PreTransf
         MSG_BOX("Failed to Read : Indices");
         return E_FAIL;
     }
+    
+    m_Indices.resize(m_iNumIndices);
+    memcpy(m_Indices.data(), &pIndices[0], sizeof(uint32_t) * m_iNumIndices);
 
     D3D11_SUBRESOURCE_DATA          IndexInitialData{};
     IndexInitialData.pSysMem = pIndices.get();
@@ -209,6 +214,32 @@ HRESULT CMesh::Bind_BoneMatrix(vector<shared_ptr<class CBone>>& Bones, uint32_t 
             XMLoadFloat4x4(Bones[m_BoneIndices[i]]->Get_CombinedTransformMatrix()));
     }
     return m_pCB->Bind_Vertex_ShaderResource(iSlot,m_BoneMatrices);
+}
+
+bool_t CMesh::Raycast(fvector_t vLocalOrigin, fvector_t vLocalDir, f32_t& fOutDist) const
+{
+    f32_t fBoxDist = {};
+    if (false == m_tLocalBox.Intersects(vLocalOrigin, vLocalDir, fBoxDist))
+        return false;
+
+    f32_t fMinDist = D3D11_FLOAT32_MAX;
+    bool_t bHit = false;
+    for (size_t i = 0; i + 2 < m_Indices.size(); i += 3)
+    {
+        vector_t p0 = XMLoadFloat3(&m_Verticies[m_Indices[i]]);
+        vector_t p1 = XMLoadFloat3(&m_Verticies[m_Indices[i + 1]]);
+        vector_t p2 = XMLoadFloat3(&m_Verticies[m_Indices[i + 2]]);
+
+        f32_t fDist = {};
+        if (TriangleTests::Intersects(vLocalOrigin, vLocalDir, p0, p1, p2, fDist) && fDist < fMinDist)
+        {
+            fMinDist = fDist;
+            bHit = true;
+        }
+    }
+    if (bHit)
+        fOutDist = fMinDist;
+    return bHit;
 }
 
 shared_ptr<CMesh> CMesh::Create(ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11DeviceContext> pContext, FILE* pFile, fmatrix_t PreTransformMatrix)

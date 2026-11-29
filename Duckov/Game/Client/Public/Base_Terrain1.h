@@ -16,6 +16,7 @@ public:
 	virtual	void		Update(f32_t fDeltaTime) override;
 	virtual	void		Late_Update(f32_t fDeltaTime) override;
 	virtual HRESULT		Render() override;
+	virtual bool_t		Raycast(fvector_t vRayOrigin, fvector_t vRayDir, float3_t& vOutHitPos, f32_t& fOutDist) override;
 
 private:
 	shared_ptr<CModel>				m_pModelCom = { nullptr };

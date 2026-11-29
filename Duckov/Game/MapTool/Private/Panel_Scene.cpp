@@ -192,30 +192,8 @@ void CPanel_Scene::PickTerrain(vector_t vRayOrigin, vector_t vRayDir)
         ImVec2 vDrag = ImGui::GetMouseDragDelta(ImGuiMouseButton_Right);
         if (vDrag.x * vDrag.x + vDrag.y * vDrag.y < 25.f)    // 5픽셀 미만 이동 = 클릭으로 판단
         {
-            const auto& vVertices = dynamic_pointer_cast<CHill>(pTerrain)->Get_Vertices();
-            const auto& vIndices = dynamic_pointer_cast<CHill>(pTerrain)->Get_Indices();
-
-            f32_t fMinDist = D3D11_FLOAT32_MAX;
-            bool_t bHit = false;
-            for (size_t i = 0; i + 2 < vIndices.size(); i += 3)
-            {
-                vector_t p0 = XMLoadFloat3(&vVertices[vIndices[i]]);
-                vector_t p1 = XMLoadFloat3(&vVertices[vIndices[i + 1]]);
-                vector_t p2 = XMLoadFloat3(&vVertices[vIndices[i + 2]]);
-
-                f32_t fDist = {};
-                if (TriangleTests::Intersects(vRayOrigin, vRayDir, p0, p1, p2, fDist) && fDist < fMinDist)
-                {
-                    fMinDist = fDist;
-                    bHit = true;
-                }
-            }
-            if (bHit)
-            {
-                vector_t vHitPos = vRayOrigin + vRayDir * fMinDist;
-                XMStoreFloat3(&m_vPickPos, vHitPos);
-            }
-            ImGui::OpenPopup("SceneMenu");
+            if (Pick_TerrainPos(vRayOrigin, vRayDir, m_vPickPos))
+                ImGui::OpenPopup("SceneMenu");
         }
     }
     if (ImGui::BeginPopup("SceneMenu"))
@@ -268,34 +246,8 @@ void CPanel_Scene::Brush(vector_t vRayOrigin, vector_t vRayDir)
         CGameInstance::Get().Get_DIMouseState(DIM::WHEEL) &&
         iMouseMoveX * iMouseMoveX + iMouseMoveY * iMouseMoveY > 25.f) // 5픽셀 이상 이동 -> 객체 생성
     {
-        auto pTerrain = CGameInstance::Get().Find_GameObject(ETOUI(LEVEL::MAPTOOL), L"Layer_Terrain", L"Terrain");
-        if (nullptr == pTerrain)
-            return;
-
-        const auto& vVertices = dynamic_pointer_cast<CHill>(pTerrain)->Get_Vertices();
-        const auto& vIndices = dynamic_pointer_cast<CHill>(pTerrain)->Get_Indices();
-
-        f32_t fMinDist = D3D11_FLOAT32_MAX;
-        bool_t bHit = false;
-        for (size_t i = 0; i + 2 < vIndices.size(); i += 3)
-        {
-            vector_t p0 = XMLoadFloat3(&vVertices[vIndices[i]]);
-            vector_t p1 = XMLoadFloat3(&vVertices[vIndices[i + 1]]);
-            vector_t p2 = XMLoadFloat3(&vVertices[vIndices[i + 2]]);
-
-            f32_t fDist = {};
-            if (TriangleTests::Intersects(vRayOrigin, vRayDir, p0, p1, p2, fDist) && fDist < fMinDist)
-            {
-                fMinDist = fDist;
-                bHit = true;
-            }
-        }
-        if (bHit)
-        {
-            vector_t vHitPos = vRayOrigin + vRayDir * fMinDist;
-            XMStoreFloat3(&m_vPickPos, vHitPos);
+        if (Pick_TerrainPos(vRayOrigin, vRayDir, m_vPickPos))
             Create_Object(s_Placeables[0].pPrototypeTag, m_vPickPos, m_Context.strBrushModelTag);
-        }
     }
 }
 
@@ -427,6 +379,16 @@ void CPanel_Scene::Create_Object(const wstring_t& strPrototypeTag, float3_t vPic
 
     // 만든 객체를 바로 선택
     m_Context.Select(strTag, CGameInstance::Get().Find_GameObject(ETOUI(LEVEL::MAPTOOL), TEXT("Layer_Map"), strTag));
+}
+
+bool_t CPanel_Scene::Pick_TerrainPos(vector_t vRayOrigin, vector_t vRayDir, float3_t& vOutPos)
+{
+    auto pTerrain = CGameInstance::Get().Find_GameObject(ETOUI(LEVEL::MAPTOOL), L"Layer_Terrain", L"Terrain");
+    if (nullptr == pTerrain || pTerrain->Is_Dead())
+        return false;
+
+    f32_t fDist = {};
+    return pTerrain->Raycast(vRayOrigin, vRayDir, vOutPos, fDist);
 }
 
 

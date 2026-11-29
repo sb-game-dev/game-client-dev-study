@@ -75,18 +75,18 @@ bool_t CGameObject::Is_InFrustum()
 bool_t CGameObject::Is_BoxInFrustum(const BoundingBox& tLocalBox, const matrix_t& matWorld)
 {
 	auto pCam = CGameInstance::Get().Get_MainCamera();
-	matrix_t matInvView = CGameInstance::Get().Get_Perspective_Transform_Inverse(D3DTS::VIEW);
-	matrix_t matInvWorld = XMMatrixInverse(nullptr, matWorld);
-	matrix_t matToLocal = XMMatrixMultiply(matInvView, matInvWorld);   
+	const matrix_t matInvView = CGameInstance::Get().Get_Perspective_Transform_Inverse(D3DTS::VIEW);
 
-	vector_t vScale, vRotQuat, vTrans;
-	XMMatrixDecompose(&vScale, &vRotQuat, &vTrans, matToLocal);
+	// 절두체: 뷰 공간 -> 월드
+	BoundingFrustum tWorldFrustum;
+	pCam->Get_ViewFrustum().Transform(tWorldFrustum, matInvView);
 
-	BoundingFrustum tLocalFrustum;
-	pCam->Get_ViewFrustum().Transform(tLocalFrustum, XMVectorGetX(vScale), vRotQuat, vTrans);
-	return tLocalBox.Intersects(tLocalFrustum);
+	// 박스: 로컬 → 월드 (꼭짓점 8개를 변환해서 감싸는 AABB. 비균등 스케일도 된다)
+	BoundingBox tWorldBox;
+	tLocalBox.Transform(tWorldBox, matWorld);
+
+	return tWorldBox.Intersects(tWorldFrustum);
 }
-
 shared_ptr<CComponent> CGameObject::Find_Component(const wstring_t& strComponentTag)
 {
 	auto iter = m_Components.find(strComponentTag);

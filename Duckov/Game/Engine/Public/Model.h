@@ -45,6 +45,9 @@ public:
 	f32_t			Get_Duration(bool_t Is_Upper = false);
 	f32_t			Get_CurrentTrackPosition(bool_t Is_Upper = false);
 
+public:
+	bool_t	Raycast(fvector_t vRayOrigin, fvector_t vRayDir, fmatrix_t matWorld, float3_t& vOutHitPos, f32_t& fOutDist) const;
+
 private:
 	MODEL									m_eType = { MODEL::END };
 
