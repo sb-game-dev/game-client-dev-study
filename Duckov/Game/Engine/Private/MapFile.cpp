@@ -3,7 +3,7 @@
 #include "Model.h"
 namespace
 {
-	// 맵 파일 헤더 (v1). 모델 파일("DKMD")과 한 글자 다르게 해서 잘못 넣으면 바로 걸러진다.
+	// 맵 파일 헤더. 모델 파일("DKMD")과 한 글자 다르게 해서 잘못 넣으면 바로 걸러진다.
 	constexpr char_t   s_szMapMagic[4] = { 'D', 'K', 'M', 'P' };
 	constexpr uint32_t s_iMapVersion   = 1;
 	constexpr uint32_t s_iMaxStringLen = 1024;	// 깨진 파일에서 길이를 거대하게 읽어 resize가 터지는 것을 막는다
@@ -137,7 +137,7 @@ matrix_t CMapFile::Compute_WorldMatrix(const MAPFILE_ENTRY& Entry)
 
 HRESULT CMapFile::Parse_File(FILE* pFile, vector<MAPFILE_ENTRY>& OutEntries)
 {
-	// 헤더 검사 : "DKMP" + 버전. 맵 파일이 아니거나 더 새 버전이면 읽지 않는다
+	// 헤더 검사 : "DKMP" + 버전
 	char_t   szMagic[4] = {};
 	uint32_t iVersion = {};
 	if (1 != fread(szMagic, sizeof(szMagic), 1, pFile) ||
