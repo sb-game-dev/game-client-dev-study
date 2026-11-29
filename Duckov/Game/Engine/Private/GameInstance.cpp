@@ -184,6 +184,11 @@ HRESULT CGameInstance::Add_GameObject(uint32_t iPrototypeLevelIndex, const wstri
 	return S_OK;
 }
 
+HRESULT CGameInstance::Add_GameObject(uint32_t iLayerLevelIndex, const wstring_t& strLayerTag, const wstring_t& strGameObjectTag, shared_ptr<CGameObject> pGameObject)
+{
+	return m_pObject_Manager->Add_GameObject(iLayerLevelIndex, strLayerTag, strGameObjectTag, pGameObject);
+}
+
 shared_ptr<CGameObject> CGameInstance::Find_GameObject(uint32_t iLayerLevelIndex, const wstring_t& strLayerTag, const wstring_t& strGameObjectTag)
 {
 	return m_pObject_Manager->Find_GameObject(iLayerLevelIndex,strLayerTag,strGameObjectTag);

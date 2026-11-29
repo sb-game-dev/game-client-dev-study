@@ -4,7 +4,7 @@
 #include "Panel_Scene.h"
 #include "Panel_Inspector.h"
 #include "StaticProp.h"
-
+#include "MapFile.h"
 CEditorUI::~CEditorUI()
 {
 }
@@ -117,69 +117,41 @@ HRESULT CEditorUI::Reset_Scene()
 
 HRESULT CEditorUI::Save_Scene(const wstring& strPath)
 {
-    FILE* pFile;
-    _wfopen_s(&pFile, strPath.c_str(), L"wb");
-
     auto Objects = CGameInstance::Get().Get_GameObjects(ETOUI(LEVEL::MAPTOOL), TEXT("Layer_Map"));
-    uint32_t iNumObject = static_cast<uint32_t>(Objects->size());
-    fwrite(&iNumObject, sizeof(uint32_t), 1, pFile);
-
+    if (nullptr == Objects)
+        return E_FAIL;
+    vector<MAPFILE_ENTRY> Entries;
+    Entries.reserve(Objects->size());
     for (auto& [Tag, pObj] : *Objects)
     {
-        auto pMapObj = dynamic_pointer_cast<CMapObject>(pObj);
-        if (nullptr == pMapObj)
+        auto pProp = dynamic_pointer_cast<CStaticProp>(pObj);
+        if (nullptr == pProp || pProp->Is_Dead())
             continue;
-        const wstring_t& strTag = pMapObj->Get_PrototypeTag();
-        uint32_t iLength = static_cast<uint32_t>(strTag.length());
-
-        fwrite(&iLength, sizeof(uint32_t), 1, pFile);
-        fwrite(strTag.data(), sizeof(wchar_t), iLength, pFile);
-
-        float3_t vPos = pMapObj->Get_Position();
-        fwrite(&vPos, sizeof(float3_t), 1, pFile);
-
-        float4_t vQuatern = pMapObj->Get_Quaternion();
-        fwrite(&vQuatern, sizeof(float4_t), 1, pFile);
-
-        float3_t vScale = pMapObj->Get_Scale();
-        fwrite(&vScale, sizeof(float3_t), 1, pFile);
-
-        wstring_t strModelPath = pMapObj->Get_MeshPath();
-        uint32_t  iModelPathLength = static_cast<uint32_t>(strModelPath.length());
-
-        fwrite(&iModelPathLength, sizeof(uint32_t), 1, pFile);
-        fwrite(strModelPath.data(), sizeof(wchar_t), iModelPathLength, pFile);
+        MAPFILE_ENTRY Entry = {};
+        Entry.vPosition = pProp->Get_Position();
+        Entry.vQuaternion = pProp->Get_Quaternion();
+        Entry.vScale = pProp->Get_Scale();
+        Entry.strModelPath = pProp->Get_ModelPath();
+        Entries.push_back(move(Entry));
     }
-    fclose(pFile);
-    return S_OK;
+    return CMapFile::Save_Entries(strPath, Entries);
 }
 
 HRESULT CEditorUI::Load_Scene(const wstring& strPath)
 {
+    vector<MAPFILE_ENTRY> Entries;
+    if (FAILED(CMapFile::Load_Entries(strPath, Entries)))
+        return E_FAIL;
     Reset_Scene();
-    FILE* pFile;
-    _wfopen_s(&pFile, strPath.c_str(), L"rb");
 
-    uint32_t iNumObject = {};
-    fread(&iNumObject, sizeof(uint32_t), 1, pFile);
-
-    for (uint32_t i = 0; i < iNumObject; ++i)
+    for (const auto& Entry : Entries)
     {
-        uint32_t iLength = {};
-        fread(&iLength, sizeof(uint32_t), 1, pFile);
-
         CStaticProp::STATICPROP_DESC Desc = {};
-        Desc.strPrototypeTag.resize(iLength);
-        fread(Desc.strPrototypeTag.data(), sizeof(wchar_t), iLength, pFile);
-        fread(&Desc.vPosition, sizeof(float3_t), 1, pFile);
-        fread(&Desc.vQuaternion, sizeof(float4_t), 1, pFile);
-        fread(&Desc.vScale, sizeof(float3_t), 1, pFile);
-
-        uint32_t  iModelPathLength = {};
-        fread(&iModelPathLength, sizeof(uint32_t), 1, pFile);
-        Desc.strMeshPath.resize(iModelPathLength);
-        fread(Desc.strMeshPath.data(), sizeof(wchar_t), iModelPathLength, pFile);
-
+        Desc.strPrototypeTag = CStaticProp::s_pPrototypeTag;
+        Desc.vPosition = Entry.vPosition;
+        Desc.vQuaternion = Entry.vQuaternion;
+        Desc.vScale = Entry.vScale;
+        Desc.strModelPath = Entry.strModelPath;
         Desc.iLevelIndex = ETOUI(LEVEL::MAPTOOL);
         Desc.bEditorMode = true;
 
@@ -195,10 +167,51 @@ HRESULT CEditorUI::Load_Scene(const wstring& strPath)
             MSG_BOX("Create Failed");
             return E_FAIL;
         }
-        // 만든 객체를 바로 선택
-        m_Context.Select(strTag, CGameInstance::Get().Find_GameObject(ETOUI(LEVEL::MAPTOOL), TEXT("Layer_Map"), strTag));
     }
-    fclose(pFile);
+    return S_OK;
+
+    //FILE* pFile;
+    //_wfopen_s(&pFile, strPath.c_str(), L"rb");
+    //
+    //uint32_t iNumObject = {};
+    //fread(&iNumObject, sizeof(uint32_t), 1, pFile);
+    //
+    //for (uint32_t i = 0; i < iNumObject; ++i)
+    //{
+    //    uint32_t iLength = {};
+    //    fread(&iLength, sizeof(uint32_t), 1, pFile);
+    //
+    //    CStaticProp::STATICPROP_DESC Desc = {};
+    //    Desc.strPrototypeTag.resize(iLength);
+    //    fread(Desc.strPrototypeTag.data(), sizeof(wchar_t), iLength, pFile);
+    //    fread(&Desc.vPosition, sizeof(float3_t), 1, pFile);
+    //    fread(&Desc.vQuaternion, sizeof(float4_t), 1, pFile);
+    //    fread(&Desc.vScale, sizeof(float3_t), 1, pFile);
+    //
+    //    uint32_t  iModelPathLength = {};
+    //    fread(&iModelPathLength, sizeof(uint32_t), 1, pFile);
+    //    Desc.strModelPath.resize(iModelPathLength);
+    //    fread(Desc.strModelPath.data(), sizeof(wchar_t), iModelPathLength, pFile);
+    //
+    //    Desc.iLevelIndex = ETOUI(LEVEL::MAPTOOL);
+    //    Desc.bEditorMode = true;
+    //
+    //    wstring_t strTag;
+    //    if (m_Context.iNumObject < 10)
+    //        strTag = L"Prop_0" + to_wstring(m_Context.iNumObject++);
+    //    else
+    //        strTag = L"Prop_" + to_wstring(m_Context.iNumObject++);
+    //
+    //    if (FAILED(CGameInstance::Get().Add_GameObject(ETOUI(LEVEL::MAPTOOL), Desc.strPrototypeTag,
+    //        ETOUI(LEVEL::MAPTOOL), TEXT("Layer_Map"), strTag, &Desc)))
+    //    {
+    //        MSG_BOX("Create Failed");
+    //        return E_FAIL;
+    //    }
+    //    // 만든 객체를 바로 선택
+    //    m_Context.Select(strTag, CGameInstance::Get().Find_GameObject(ETOUI(LEVEL::MAPTOOL), TEXT("Layer_Map"), strTag));
+    //}
+    //fclose(pFile);
     return S_OK;
 }
 

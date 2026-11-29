@@ -26,6 +26,17 @@ namespace Client
 
 	enum class DAMAGE_TYPE { BULLET, MELEE, END };
 
+
+	inline const wchar_t* Get_MapFilePath(LEVEL eLevel)
+	{
+		switch (eLevel)
+		{
+		case LEVEL::BASE:     return L"../../../Resource/SceneData/Base.map";
+		case LEVEL::ZEROZONE: return L"../../../Resource/SceneData/exData.bin";
+		default:              return nullptr;
+		}
+	}
+
 };
 
 using namespace std;

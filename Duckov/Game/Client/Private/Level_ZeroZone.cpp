@@ -90,7 +90,7 @@ HRESULT CLevel_ZeroZone::Ready_Layer_GameObject(const tchar_t* pLayerTag)
 {
     CHill::HILL_DESC Hill_Desc{};
     Hill_Desc.iLevelIndex = ETOUI(LEVEL::ZEROZONE);
-    Hill_Desc.strMeshPath = TEXT("Duckov_Extract/Terrain/Terrain_GroundZero_Crop/height_321x321_16bit.raw");  // 지형 버퍼 + 높이맵
+    Hill_Desc.strModelPath = TEXT("Duckov_Extract/Terrain/Terrain_GroundZero_Crop/height_321x321_16bit.raw");  // 지형 버퍼 + 높이맵
     Hill_Desc.strTexturePath = TEXT("Duckov_Extract/Terrain/Terrain_GroundZero_Crop/splat_0.png");            // 혼합맵
     Hill_Desc.strLayerPath = TEXT("Duckov_Extract/Terrain/Terrain_GroundZero_Crop/Layer%d.png");              // 레이어
     if (FAILED(CGameInstance::Get().Add_GameObject(ETOUI(LEVEL::ZEROZONE), Proto::Obj_Hill,

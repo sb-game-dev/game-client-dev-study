@@ -97,7 +97,7 @@ void CPanel_Hierarchy::Create_Terrain()
     // HILL_DESC 채우기
     CHill::HILL_DESC Desc{};
     Desc.iLevelIndex = ETOUI(LEVEL::MAPTOOL);
-    Desc.strMeshPath = L"Duckov_Extract/Terrain/Terrain_GroundZero_Crop/height_321x321_16bit.raw";
+    Desc.strModelPath = L"Duckov_Extract/Terrain/Terrain_GroundZero_Crop/height_321x321_16bit.raw";
     Desc.strTexturePath = L"Duckov_Extract/Terrain/Terrain_GroundZero_Crop/splat_0.png";
     Desc.strLayerPath = L"Duckov_Extract/Terrain/Terrain_GroundZero_Crop/Layer%d.png";
     Desc.bEditorMode = true;
@@ -125,7 +125,7 @@ void CPanel_Hierarchy::Create_StaticProp(const wstring_t& pPrototypeTag)
     
     CStaticProp::STATICPROP_DESC Desc{};
     Desc.iLevelIndex = ETOUI(LEVEL::MAPTOOL);
-    Desc.strMeshPath = g_Models[0].strPrototypeTag;
+    Desc.strModelPath = g_Models[0].strPrototypeTag;
     Desc.strPrototypeTag = pPrototypeTag;
     Desc.bEditorMode = true;
 

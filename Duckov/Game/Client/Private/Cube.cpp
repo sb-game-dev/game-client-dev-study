@@ -130,7 +130,7 @@ HRESULT CCube::Ready_Components()
         TEXT("Com_Texture"), m_pTextureCom)))
         return E_FAIL;
 
-    if (FAILED(__super::Add_Component(ETOUI(LEVEL::STATIC), m_strMeshPath,
+    if (FAILED(__super::Add_Component(ETOUI(LEVEL::STATIC), m_strModelPath,
         TEXT("Com_Buffer"), m_pBufferCom)))
         return E_FAIL;
 

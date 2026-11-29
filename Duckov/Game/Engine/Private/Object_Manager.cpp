@@ -18,7 +18,12 @@ HRESULT CObject_Manager::Add_GameObject(uint32_t iPrototypeLevelIndex, const wst
 {
 	// Prototype_Manager에 접근하여 Loader에서 생성한 원본을 가져다 복제본을 생성함
 	auto pCopyGameObject = dynamic_pointer_cast<CGameObject>(CGameInstance::Get().Clone_Prototype(iPrototypeLevelIndex, strPrototypeTag, pArg));
-	if (nullptr == pCopyGameObject)
+	return Add_GameObject(iLayerLevelIndex, strLayerTag, strGameObjectTag, pCopyGameObject);
+}
+
+HRESULT CObject_Manager::Add_GameObject(uint32_t iLayerLevelIndex, const wstring_t& strLayerTag, const wstring_t& strGameObjectTag, shared_ptr<CGameObject> pGameObject)
+{	
+	if (nullptr == pGameObject)
 		return E_FAIL;
 
 	// 생성한 복제본을 넣을 레이어를 검색
@@ -30,14 +35,14 @@ HRESULT CObject_Manager::Add_GameObject(uint32_t iPrototypeLevelIndex, const wst
 		// 레이어를 생성한다
 		pLayer = CLayer::Create();
 		// 생성한 레이어에 복제본을 추가
-		if (FAILED(pLayer->Add_GameObject(strGameObjectTag, pCopyGameObject)))
+		if (FAILED(pLayer->Add_GameObject(strGameObjectTag, pGameObject)))
 			return E_FAIL;
 		// 생성한 레이어를 Layers에 등록
 		m_pLayers[iLayerLevelIndex].emplace(strLayerTag, pLayer);
 	}
 	// 레이어가 있다면 생성한 복제본을 레이어에 추가
 	else
-		if (FAILED(pLayer->Add_GameObject(strGameObjectTag, pCopyGameObject)))
+		if (FAILED(pLayer->Add_GameObject(strGameObjectTag, pGameObject)))
 			return E_FAIL;
 
 	return S_OK;

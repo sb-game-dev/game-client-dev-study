@@ -4,6 +4,8 @@ NS_BEGIN(Engine)
 class ENGINE_DLL CStaticProp : public CMapObject
 {
 public:
+    static constexpr const wchar_t* s_pPrototypeTag = L"Prototype_GameObject_StaticProp";
+public:
     typedef struct tagStaticPropDesc : public MAPOBJECT_DESC
     {
 
@@ -20,7 +22,7 @@ public:
     virtual	void	Late_Update(f32_t fDeltaTime) override;
     virtual HRESULT	Render() override;
 
-    HRESULT Change_Model(const wstring_t& strMeshPath);
+    HRESULT Change_Model(const wstring_t& strModelPath);
 
 private:
     shared_ptr<CModel>              m_pModelCom;
@@ -30,7 +32,7 @@ private:
 private:
     HRESULT Ready_Components();
     HRESULT Ready_ConstantBuffer();
-    HRESULT Ready_Mesh();
+    HRESULT Ready_Model();
     
     HRESULT Update_ConstantBuffer(const matrix_t& matWorld);
 

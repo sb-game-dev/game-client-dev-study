@@ -3447,7 +3447,7 @@ void ImDrawListSplitter::Merge(ImDrawList* draw_list)
     draw_list->CmdBuffer.resize(draw_list->CmdBuffer.Size + new_cmd_buffer_count);
     draw_list->IdxBuffer.resize(draw_list->IdxBuffer.Size + new_idx_buffer_count);
 
-    // Write commands and indices in order (they are fairly small structures, we don't copy vertices only indices)
+    // Write_File commands and indices in order (they are fairly small structures, we don't copy vertices only indices)
     ImDrawCmd* cmd_write = draw_list->CmdBuffer.Data + draw_list->CmdBuffer.Size - new_cmd_buffer_count;
     ImDrawIdx* idx_write = draw_list->IdxBuffer.Data + draw_list->IdxBuffer.Size - new_idx_buffer_count;
     for (int i = 1; i < _Count; i++)
@@ -5006,7 +5006,7 @@ static void ImFontAtlasBuildUpdateTexDataCorners(ImFontAtlas* atlas)
             IM_ASSERT((x + w) <= (r.x + r.w) && (y + h) <= (r.y + r.h)); // Make sure we're inside the texture bounds
             const int num_lines = InitCornerGeometry(cx, cy, (float)rounding, circle_segment_max_error, line_normals, line_distances);
 
-            // Write each slice
+            // Write_File each slice
             if (add_and_draw && tex->Format == ImTextureFormat_Alpha8)
             {
                 ImU8* write_ptr = (ImU8*)tex->GetPixelsAt(x, y);
@@ -5073,7 +5073,7 @@ static void ImFontAtlasBuildUpdateTexDataLines(ImFontAtlas* atlas)
             const int pad_right = r.w - (pad_left + line_width);
             IM_ASSERT(pad_left + line_width + pad_right == r.w && y < r.h); // Make sure we're inside the texture bounds before we start writing pixels
 
-            // Write each slice
+            // Write_File each slice
             if (add_and_draw && tex->Format == ImTextureFormat_Alpha8)
             {
                 ImU8* write_ptr = (ImU8*)tex->GetPixelsAt(r.x, r.y + y);
@@ -5129,7 +5129,7 @@ static void ImFontAtlasBuildUpdateTexDataLines(ImFontAtlas* atlas)
             const int line_width = 1 + n;
             IM_ASSERT(IM_DRAWLIST_TEX_LINES_SAMPLE_COUNT + line_width + IM_DRAWLIST_TEX_LINES_SAMPLE_COUNT <= r.w && y < r.h); // Make sure we're inside the texture bounds before we start writing pixels
 
-            // Write each slice
+            // Write_File each slice
             if (add_and_draw && tex->Format == ImTextureFormat_Alpha8)
             {
                 ImU8* write_ptr = (ImU8*)tex->GetPixelsAt(r.x, r.y + y);
@@ -5974,7 +5974,7 @@ ImFontAtlasRectId ImFontAtlasPackAddRect(ImFontAtlas* atlas, int w, int h, ImFon
 
     builder->Rects.push_back(r);
     if (overwrite_entry != NULL)
-        return ImFontAtlasPackReuseRectEntry(atlas, overwrite_entry); // Write into an existing entry instead of adding one (used during repack)
+        return ImFontAtlasPackReuseRectEntry(atlas, overwrite_entry); // Write_File into an existing entry instead of adding one (used during repack)
     else
         return ImFontAtlasPackAllocRectEntry(atlas, builder->Rects.Size - 1);
 }

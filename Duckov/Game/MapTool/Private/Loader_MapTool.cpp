@@ -4,6 +4,45 @@
 #include "StaticProp.h"
 #include "Hill.h"
 #include "Fog.h"
+#include "MapFile.h"
+#include <filesystem>
+namespace fs = std::filesystem;
+
+namespace
+{
+    struct MODEL_FOLDER
+    {
+        const wchar_t* pPath;
+        bool_t         bRecursive;   // 하위 폴더까지 볼지
+    };
+
+    // 맵툴에서 배치할 모델 폴더. 작업할 것만 넣는다.
+    constexpr MODEL_FOLDER s_ModelFolders[] = {
+        { L"../../../Resource/Mesh",                               true  },
+        { L"../../../Resource/MapProps/Base",                      true  },  // 베이스 장식 (Main = 05, Sub_01 = 06)
+        // { L"../../../Resource/Levels/05_Base_SceneV2/Structures",  false }, // 원본 (MapProps/Base/Main과 같은 모델)
+        // { L"../../../Resource/Levels/31_Level_JLab_1/Structures", false }, // JLab 작업할 때
+    };
+
+    void Collect_ModelFile(const fs::directory_entry& Entry, vector<wstring_t>& FilePaths)
+    {
+        // Entry-> 폴더를 돌며 만나는 항목 하나
+        // 일반 파일이 아닌 것은 읽지 않는다
+        if (false == Entry.is_regular_file())
+            return;
+
+        // 확장자를 꺼낸다.
+        wstring_t strExt = Entry.path().extension().wstring();
+
+        // 확장자을 소문자로 바꾼다.
+        for (size_t i = 0; i < strExt.size(); ++i)
+            strExt[i] = static_cast<wchar_t>(towlower(strExt[i]));
+
+        // 확장자가 .bin이면 파일 목록에 추가한다.
+        if (L".bin" == strExt)
+            FilePaths.push_back(Entry.path().generic_wstring());
+    }
+}
 
 CLoader_MapTool::CLoader_MapTool(ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11DeviceContext> pContext)
     : m_pDevice{ pDevice }
@@ -95,73 +134,9 @@ HRESULT CLoader_MapTool::Loading_For_MapToolLV()
         CVIBuffer_Cube::Create(m_pDevice, m_pContext))))
         return E_FAIL;
 
-    matrix_t PreTransformMatrix = XMMatrixRotationY(180.f);
-    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(LEVEL::MAPTOOL),
-        Proto::Model_Boss_Wu,
-        CModel::Create(m_pDevice, m_pContext, MODEL::NONANIM,
-            "../../../Resource/Characters/0_CharacterModel_Boss_Wu/0_CharacterModel_Boss_Wu.bin"))))
-        return E_FAIL;
-
-    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(LEVEL::MAPTOOL),
-        Proto::Model_Tree_01,
-        CModel::Create(m_pDevice, m_pContext, MODEL::NONANIM,
-            "../../../Resource/Mesh/Tree/Pfb_Tree_01_1.bin"))))
-        return E_FAIL;
-
-    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(LEVEL::MAPTOOL),
-        Proto::Model_Container_Back,
-        CModel::Create(m_pDevice, m_pContext, MODEL::NONANIM,
-            "../../../Resource/Mesh/SM_Container/SM_Container_Back.bin"))))
-        return E_FAIL;
-
-    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(LEVEL::MAPTOOL),
-        Proto::Model_Container_Ceiling,
-        CModel::Create(m_pDevice, m_pContext, MODEL::NONANIM,
-            "../../../Resource/Mesh/SM_Container/SM_Container_Ceiling.bin"))))
-        return E_FAIL;
-
-    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(LEVEL::MAPTOOL),
-        Proto::Model_Container_Ground,
-        CModel::Create(m_pDevice, m_pContext, MODEL::NONANIM,
-            "../../../Resource/Mesh/SM_Container/SM_Container_Ground.bin"))))
-        return E_FAIL;
-
-    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(LEVEL::MAPTOOL),
-        Proto::Model_Container_L,
-        CModel::Create(m_pDevice, m_pContext, MODEL::NONANIM,
-            "../../../Resource/Mesh/SM_Container/SM_Container_L.bin"))))
-        return E_FAIL;
-
-    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(LEVEL::MAPTOOL),
-        Proto::Model_Container_R,
-        CModel::Create(m_pDevice, m_pContext, MODEL::NONANIM,
-            "../../../Resource/Mesh/SM_Container/SM_Container_R.bin"))))
-        return E_FAIL;
-
-    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(LEVEL::MAPTOOL),
-        Proto::Model_Weapon_AK47,
-        CModel::Create(m_pDevice, m_pContext, MODEL::NONANIM,
-            "../../../Resource/prefabs/weapons/guns/ig_gun_ak47.bin"))))
-        return E_FAIL;
-
-    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(LEVEL::MAPTOOL),
-        Proto::Model_Weapon_M700,
-        CModel::Create(m_pDevice, m_pContext, MODEL::NONANIM,
-            "../../../Resource/prefabs/weapons/guns/ig_gun_m700.bin"))))
-        return E_FAIL;
-
-
-    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(LEVEL::MAPTOOL),
-        Proto::Model_Weapon_PM,
-        CModel::Create(m_pDevice, m_pContext, MODEL::NONANIM,
-            "../../../Resource/prefabs/weapons/guns/ig_gun_pm.bin"))))
-        return E_FAIL;
-
-    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(LEVEL::MAPTOOL),
-        Proto::Model_Weapon_Axe,
-        CModel::Create(m_pDevice, m_pContext, MODEL::NONANIM,
-            "../../../Resource/prefabs/weapons/melee_handheld/MeleeWeaponAgent_Axe.bin"))))
-        return E_FAIL;
+    for (const auto& Folder : s_ModelFolders)
+        if (FAILED(Add_ModelsInFolder(Folder.pPath, Folder.bRecursive)))
+            return E_FAIL;
 
     lstrcpy(m_szLoadingText, TEXT("셰이더를 준비중입니다."));
 
@@ -217,6 +192,29 @@ HRESULT CLoader_MapTool::Loading_For_MapToolLV()
 
     m_isFinished = true;
     return S_OK;
+}
+
+HRESULT CLoader_MapTool::Add_ModelsInFolder(const wstring_t& strFolder, bool_t bRecursive)
+{
+    error_code ec;
+    if (false == fs::is_directory(strFolder, ec))
+        return S_OK;
+
+    vector<wstring_t> FilePaths;
+
+    if (bRecursive)
+    {
+        // 하위 폴더까지 전부 내려가며 순회
+        for (const auto& Entry : fs::recursive_directory_iterator(strFolder, ec))
+            Collect_ModelFile(Entry, FilePaths);
+    }
+    else
+    {
+        // 해당 폴더 바로 아래 항목만 확인
+        for (const auto& Entry : fs::directory_iterator(strFolder, ec))
+            Collect_ModelFile(Entry, FilePaths);
+    }
+    return CMapFile::Register_ModelPrototypes(m_pDevice, m_pContext, ETOUI(LEVEL::MAPTOOL), FilePaths);
 }
 
 shared_ptr<CLoader_MapTool> CLoader_MapTool::Create(ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11DeviceContext> pContext, LEVEL eNextLevelID)

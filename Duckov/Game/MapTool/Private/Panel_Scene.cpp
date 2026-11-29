@@ -221,7 +221,7 @@ void CPanel_Scene::PickTerrain(vector_t vRayOrigin, vector_t vRayDir)
     if (ImGui::BeginPopup("SceneMenu"))
     {
         if (ImGui::MenuItem(s_Placeables[0].pName))
-            Create_Object(s_Placeables[0].pPrototypeTag, m_vPickPos);
+            Create_Object(s_Placeables[0].pPrototypeTag, m_vPickPos, m_Context.strBrushModelTag);
         ImGui::EndPopup();
     }
 }
@@ -413,7 +413,7 @@ void CPanel_Scene::Create_Object(const wstring_t& strPrototypeTag, float3_t vPic
 
     CStaticProp::STATICPROP_DESC Desc{};
     Desc.iLevelIndex = ETOUI(LEVEL::MAPTOOL);
-    Desc.strMeshPath = strModelTag;
+    Desc.strModelPath = strModelTag;
     Desc.bEditorMode = true;
     Desc.strPrototypeTag = strPrototypeTag;
     Desc.vPosition = vPickPos;

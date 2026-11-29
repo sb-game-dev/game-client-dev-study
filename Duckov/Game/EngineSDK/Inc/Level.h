@@ -1,6 +1,7 @@
 #pragma once
 
 #include "Engine_Defines.h"
+#include "MapFile.h"
 NS_BEGIN(Engine)
 class ENGINE_DLL CLevel abstract //객체화 되지 않는다(x) 자식객체를 생성해야만 객체화 된다.(O)
 {
@@ -14,9 +15,12 @@ public:
 	virtual void	Update(f32_t fDeltaTime);
 	virtual HRESULT	Render();
 	virtual HRESULT	Load_Scene(const wstring& strPath, uint32_t iLevelIndex, wstring_t strLayerTag);
+	virtual HRESULT	Load_Scene_Instanced(const wstring& strPath, uint32_t iLevelIndex, wstring_t strLayerTag, uint32_t iMinInstances = 2);
 
 	virtual void	Process_Collision(const vector<shared_ptr<class CGameObject>>& vecObjects);
 	virtual void	Process_Collision(const map<const wstring_t ,shared_ptr<class CGameObject>>& vecDstObjects, const map<const wstring_t, shared_ptr<class CGameObject>>& vecSrcObjects);
+protected:
+	virtual HRESULT	Spawn_StaticProp(const MAPFILE_ENTRY& Entry, uint32_t iLevelIndex, const wstring_t& strLayerTag, const wstring_t& strObjTag);
 
 
 protected:

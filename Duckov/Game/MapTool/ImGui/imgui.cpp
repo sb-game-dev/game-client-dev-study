@@ -9813,7 +9813,7 @@ static void ImGui::UpdateKeyRoutingTable(ImGuiKeyRoutingTable* rt)
             routing_entry->RoutingNextScore = 0;
             if (routing_entry->RoutingCurr == ImGuiKeyOwner_NoOwner)
                 continue;
-            rt->EntriesNext.push_back(*routing_entry); // Write alive ones into new buffer
+            rt->EntriesNext.push_back(*routing_entry); // Write_File alive ones into new buffer
 
             // Apply routing to owner if there's no owner already (RoutingCurr == None at this point)
             // This is the result of previous frame's SetShortcutRouting() call.
@@ -16154,7 +16154,7 @@ static void WindowSettingsHandler_WriteAll(ImGuiContext* ctx, ImGuiSettingsHandl
         settings->LastUsedDate = g.SessionDate;
     }
 
-    // Write to text buffer
+    // Write_File to text buffer
     buf->reserve(buf->size() + g.SettingsWindows.size() * 6); // ballpark reserve
     for (ImGuiWindowSettings* settings = g.SettingsWindows.begin(); settings != NULL; settings = g.SettingsWindows.next_chunk(settings))
     {

@@ -31,7 +31,7 @@ private:
 
 private:
 	HRESULT Loading_For_MapToolLV();
-
+	HRESULT Add_ModelsInFolder(const wstring_t& strFolder, bool_t bRecursive);
 public:
 	static shared_ptr<CLoader_MapTool> Create(ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11DeviceContext> pContext, LEVEL eNextLevelID);
 	void Free();

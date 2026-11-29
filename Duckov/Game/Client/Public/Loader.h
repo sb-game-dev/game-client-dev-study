@@ -34,6 +34,8 @@ private:
 	HRESULT Loading_For_ZeroZoneLV();
 	HRESULT Loading_For_BaseLV();
 
+	HRESULT Loading_MapModelPrototypes();
+
 public:
 	static shared_ptr<CLoader> Create(ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11DeviceContext> pContext, LEVEL eNextLevelID);
 	void Free();

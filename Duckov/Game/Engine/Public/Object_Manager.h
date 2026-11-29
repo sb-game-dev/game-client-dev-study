@@ -17,6 +17,9 @@ public:
 	HRESULT	Add_GameObject(uint32_t iPrototypeLevelIndex, const wstring_t& strPrototypeTag, 
 						   uint32_t iLayerLevelIndex,	  const wstring_t& strLayerTag, const wstring_t& strGameObjectTag, void* pArg = nullptr);
 	
+	// Clone없이 사본 객체를 바로 레이어에 추가하는 함수
+	HRESULT Add_GameObject(uint32_t iLayerLevelIndex, const wstring_t& strLayerTag, const wstring_t& strGameObjectTag, shared_ptr<CGameObject> pGameObject);
+	
 	void		Priority_Update(f32_t fDeltaTime);
 	void		Update(f32_t fDeltaTime);
 	void		Late_Update(f32_t fDeltaTime);

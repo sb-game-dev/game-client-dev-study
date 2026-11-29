@@ -14,7 +14,7 @@ HRESULT CMapObject::Initialize(void* pArg)
     auto pDesc = static_cast<MAPOBJECT_DESC*>(pArg);
     m_vPosition = pDesc->vPosition;
     m_vScale = pDesc->vScale;
-    m_strMeshPath = pDesc->strMeshPath;
+    m_strModelPath = pDesc->strModelPath;
     m_strTexturePath = pDesc->strTexturePath;
     m_strPrototypeTag = pDesc->strPrototypeTag;
     m_bEditorMode = pDesc->bEditorMode;

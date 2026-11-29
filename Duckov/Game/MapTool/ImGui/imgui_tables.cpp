@@ -3212,7 +3212,7 @@ void ImGui::TableSortSpecsBuild(ImGuiTable* table)
         table->IsSortSpecsDirty = false; // Mark as not dirty for us
     }
 
-    // Write output
+    // Write_File output
     // May be able to move all SortSpecs data from table (48 bytes) to ImGuiTableTempData if we decide to write it back on every BeginTable()
     ImGuiTableColumnSortSpecs* sort_specs = (table->SortSpecsCount == 0) ? NULL : (table->SortSpecsCount == 1) ? &table->SortSpecsSingle : table->SortSpecsMulti.Data;
     if (dirty && sort_specs != NULL)

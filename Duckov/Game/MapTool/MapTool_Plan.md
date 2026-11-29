@@ -79,7 +79,7 @@ typedef struct tagMapObjectDesc : public GAMEOBJECT_DESC
 {
 	uint32_t  iLevelIndex = {};             // 컴포넌트를 찾을 레벨 (툴: MAPTOOL, Client: GAMEPLAY)
 	float3_t  vPosition = {}, vRotation = {}, vScale = { 1, 1, 1 };   // 회전은 degree
-	wstring_t strMeshPath;                  // 지금 "builtin/cube", 나중 "model/xxx.fbx" (지형은 높이맵)
+	wstring_t strModelPath;                  // 지금 "builtin/cube", 나중 "model/xxx.fbx" (지형은 높이맵)
 	wstring_t strTexturePath;               // builtin 메시용 (지형은 혼합맵)
 	bool_t    bEditorMode = { false };      // true면 로직을 건너뛰고 렌더만
 }MAPOBJECT_DESC;
@@ -104,7 +104,7 @@ typedef struct tagMapObjectDesc : public GAMEOBJECT_DESC
 **목표**: 클래스 하나로 모든 구조물을 표현한다. 메시/텍스처는 경로 문자열로 고른다.
 
 - [x] `CStaticProp : CMapObject` 생성 (Client)
-  - [x] 메시를 만드는 곳은 `Ready_Mesh()` 한 함수로 (`Change_Mesh` + `Change_Texture`를 부름). `"builtin/"`이 아니면 (지금은) 실패
+  - [x] 메시를 만드는 곳은 `Ready_Model()` 한 함수로 (`Change_Mesh` + `Change_Texture`를 부름). `"builtin/"`이 아니면 (지금은) 실패
   - [ ] `Render()`도 분기: 모델이 있으면 `Render_Model()`(나중), 없으면 버퍼 — 10단계에서
   - [x] `Late_Update`에서 `Add_RenderGroup(NONALPHA)` (처음엔 컬링 끄기)
 - [x] 경로 = 원형 태그
@@ -117,7 +117,7 @@ typedef struct tagMapObjectDesc : public GAMEOBJECT_DESC
 **주의**
 - `Add_Prototype`은 중복이면 `E_FAIL`, 원형이 `nullptr`이어도 그대로 등록 → `Create` 결과 확인
 - 등록과 찾기가 **같은 `Normalize_AssetPath`**를 거쳐야 같은 태그가 나온다
-- 콤보 목록(`g_Meshes` / `g_Textures`)에 넣으면 로더에도 한 줄 (두 곳)
+- 콤보 목록(`g_Models` / `g_Textures`)에 넣으면 로더에도 한 줄 (두 곳)
 - Engine 헤더 수정 후에는 **Engine 먼저 빌드** (EngineSDK로 복사됨)
 
 **완료 기준**: StaticProp 여러 개를 만들고 콤보로 바꿔도 로드는 로딩 레벨에서 한 번만 일어난다.
@@ -170,7 +170,7 @@ Inspector
 
 - [x] `CGameObject::Remove_Component(태그)` 추가
 - [x] `CStaticProp::Change_Mesh(경로)` / `Change_Texture(경로)` — `Has_Prototype` 확인 → 기존 제거 → `Add_Component`
-- [x] `CMapObject`에 `Get_MeshPath()` / `Get_TexturePath()`
+- [x] `CMapObject`에 `Get_ModelPath()` / `Get_TexturePath()`
 - [x] 선택 없음 / `Is_Dead()`면 "No object selected", 이름(태그) 표시
 - [x] `CollapsingHeader("Transform")` : `DragFloat3` × 3 → `Set_Position` 등
 - [x] `CollapsingHeader("Static Prop")` : Mesh / Texture 콤보 (`Render_AssetCombo`)
@@ -371,14 +371,14 @@ if (m_Context.bSceneHovered && ImGui::IsMouseClicked(ImGuiMouseButton_Left))
 
 ## 10단계. 모델(fbx)로 전환 — 모델 로드를 익힌 뒤
 
-**목표**: `strMeshPath`에 fbx 경로를 넣으면 모델이 그려진다. 기존 `builtin/` 맵 파일도 그대로 읽힌다.
+**목표**: `strModelPath`에 fbx 경로를 넣으면 모델이 그려진다. 기존 `builtin/` 맵 파일도 그대로 읽힌다.
 
 - [ ] 엔진의 모델 로딩 확인 (Assimp, `Material.h`)
 - [ ] 모델 원형도 로더에서 `Normalize_AssetPath(경로)` 태그로 등록 (3단계와 같은 방식)
 - [ ] `CStaticProp::Change_Mesh`에서 `builtin/`이 아니면 모델 컴포넌트로 교체
 - [ ] `Render_Model()` 작성 — 모델은 **메시 여러 개 + 메시별 머티리얼**이라 메시 단위로 반복
 - [ ] 모델용 정점 형식(탄젠트 등)에 맞는 셰이더 준비
-- [ ] 툴 메시 목록(`g_Meshes`)에 fbx 추가 (많아지면 폴더 스캔 + `vector`로 전환)
+- [ ] 툴 메시 목록(`g_Models`)에 fbx 추가 (많아지면 폴더 스캔 + `vector`로 전환)
 
 **완료 기준**: 큐브와 모델이 한 맵에 섞여 있어도 저장/불러오기가 된다.
 

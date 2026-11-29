@@ -26,7 +26,7 @@ public:
 	virtual void Late_Update(f32_t fDeltaTime) override;
 	virtual HRESULT Render() override;
 
-	HRESULT	Change_Model(const wstring_t& strMeshPath);
+	HRESULT	Change_Model(const wstring_t& strModelPath);
 	void	Play_FireAnim(const f32_t fDeltaTime);
 
 	void	Update_MeleeAttack();

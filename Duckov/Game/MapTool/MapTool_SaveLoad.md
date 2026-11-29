@@ -18,7 +18,7 @@
 | `vPosition` | O | 위치 |
 | `vQuaternion` | O | 회전의 원본 값 (Transform, 저장 모두 이 값 기준) |
 | `vScale` | O | 크기 |
-| `strMeshPath` | O | 모델 컴포넌트 키 (`Normalize_AssetPath`) |
+| `strModelPath` | O | 모델 컴포넌트 키 (`Normalize_AssetPath`) |
 | `strTexturePath` | O | 텍스처 경로 |
 | `iLevelIndex` | **X** | 로드하는 쪽이 정함 (Client = `GAMEPLAY`, 툴 = `MAPTOOL`) |
 | `bEditorMode` | **X** | 로드하는 쪽이 정함 (Client = `false`, 툴 = `true`) |
@@ -109,7 +109,7 @@ inline constexpr const wchar_t* Prop    = L"Layer_Prop";
 해야 할 일
 1. `CStaticProp::Create(...)`를 `Proto::Obj_StaticProp`으로 `LEVEL::GAMEPLAY`에 등록
 2. 모델 프로토타입을 **맵툴과 똑같은 키**(`Normalize_AssetPath(경로)`)로 등록
-   - `CStaticProp`은 저장된 `strMeshPath`를 정규화해서 컴포넌트 키로 쓴다 → 키가 다르면 Client에서 `Add_Component` 실패
+   - `CStaticProp`은 저장된 `strModelPath`를 정규화해서 컴포넌트 키로 쓴다 → 키가 다르면 Client에서 `Add_Component` 실패
 
 ### 모델 목록을 표 하나로 공유
 

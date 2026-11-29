@@ -107,15 +107,15 @@ HRESULT CBackPack::Render()
     return S_OK;
 }
 
-HRESULT CBackPack::Change_Model(const wstring_t& strMeshPath)
+HRESULT CBackPack::Change_Model(const wstring_t& strModelPath)
 {
-    const wstring_t strMeshTag = Normalize_AssetPath(strMeshPath);
+    const wstring_t strModelTag = Normalize_AssetPath(strModelPath);
 
-    if (false == CGameInstance::Get().Has_Prototype(m_iLevelIndex, strMeshTag))
+    if (false == CGameInstance::Get().Has_Prototype(m_iLevelIndex, strModelTag))
         return E_FAIL;
 
     Remove_Component(TEXT("Com_Model"));
-    if (FAILED(__super::Add_Component(m_iLevelIndex, strMeshTag, TEXT("Com_Model"), m_pModelCom)))
+    if (FAILED(__super::Add_Component(m_iLevelIndex, strModelTag, TEXT("Com_Model"), m_pModelCom)))
         return E_FAIL;
 
     return S_OK;

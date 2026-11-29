@@ -2136,7 +2136,7 @@ public:
         float3_t  vPosition = {};
         float3_t  vRotation = {};                  // degree
         float3_t  vScale = { 1.f, 1.f, 1.f };
-        wstring_t strMeshPath;                     // "builtin/cube", 나중 "model/xxx.fbx"
+        wstring_t strModelPath;                     // "builtin/cube", 나중 "model/xxx.fbx"
         wstring_t strTexturePath;                  // Resource 기준 상대 경로
         bool_t    bEditorMode = { false };         // true면 로직 건너뛰고 렌더만
     }MAPOBJECT_DESC;
@@ -2158,7 +2158,7 @@ public:
     virtual void Save_Extra(ofstream& Out) const {}                        // 저장 단계용 (클래스별 추가 값)
     virtual void Load_Extra(ifstream& In, MAPOBJECT_DESC& Desc) {}
 
-    const wstring_t& Get_MeshPath() const    { return m_strMeshPath; }
+    const wstring_t& Get_ModelPath() const    { return m_strModelPath; }
     const wstring_t& Get_TexturePath() const { return m_strTexturePath; }
 protected:
     void Apply_Transform();
@@ -2167,7 +2167,7 @@ protected:
     float3_t  m_vPosition = {};
     float3_t  m_vRotation = {};
     float3_t  m_vScale = { 1.f, 1.f, 1.f };
-    wstring_t m_strMeshPath;
+    wstring_t m_strModelPath;
     wstring_t m_strTexturePath;
     bool_t    m_bEditorMode = { false };
 };
@@ -2195,7 +2195,7 @@ HRESULT CMapObject::Initialize(void* pArg)
     m_vPosition      = pDesc->vPosition;
     m_vRotation      = pDesc->vRotation;
     m_vScale         = pDesc->vScale;
-    m_strMeshPath    = pDesc->strMeshPath;
+    m_strModelPath    = pDesc->strModelPath;
     m_strTexturePath = pDesc->strTexturePath;
     m_bEditorMode    = pDesc->bEditorMode;
 
@@ -2362,7 +2362,7 @@ public:
     virtual HRESULT	Render() override;
 
     HRESULT Change_Texture(const wstring_t& strTexturePath);
-    HRESULT Change_Mesh(const wstring_t& strMeshPath);
+    HRESULT Change_Mesh(const wstring_t& strModelPath);
 private:
     shared_ptr<CTexture>            m_pTextureCom;
     shared_ptr<CVIBuffer>           m_pBufferCom;
@@ -2373,7 +2373,7 @@ private:
 private:
     HRESULT Ready_Components();
     HRESULT Ready_ConstantBuffer();
-    HRESULT Ready_Mesh();
+    HRESULT Ready_Model();
     HRESULT Update_ConstantBuffer(const matrix_t& matWorld);
     HRESULT Bind_Shader(shared_ptr<CVertexShader> pVS, shared_ptr<CPixelShader> pPS);
     HRESULT Bind_ShaderResources(const matrix_t& matWorld);
@@ -2434,7 +2434,7 @@ HRESULT CStaticProp::Initialize(void* pArg)
 
 HRESULT CStaticProp::Ready_Components()
 {
-    if (FAILED(Ready_Mesh()))
+    if (FAILED(Ready_Model()))
         return E_FAIL;
     if (FAILED(__super::Add_Component(m_iLevelIndex, Proto::VS_VTXTEX, TEXT("Com_VS"), m_pVS)))
         return E_FAIL;
@@ -2444,9 +2444,9 @@ HRESULT CStaticProp::Ready_Components()
 }
 
 // 생성과 교체가 같은 코드를 쓴다
-HRESULT CStaticProp::Ready_Mesh()
+HRESULT CStaticProp::Ready_Model()
 {
-    if (FAILED(Change_Mesh(m_strMeshPath)))       return E_FAIL;
+    if (FAILED(Change_Mesh(m_strModelPath)))       return E_FAIL;
     if (FAILED(Change_Texture(m_strTexturePath))) return E_FAIL;
     return S_OK;
 }
@@ -2481,23 +2481,23 @@ HRESULT CStaticProp::Change_Texture(const wstring_t& strTexturePath)
     return S_OK;
 }
 
-HRESULT CStaticProp::Change_Mesh(const wstring_t& strMeshPath)
+HRESULT CStaticProp::Change_Mesh(const wstring_t& strModelPath)
 {
-    const wstring_t strMeshTag = Normalize_AssetPath(strMeshPath);
+    const wstring_t strModelTag = Normalize_AssetPath(strModelPath);
 
-    if (0 != strMeshTag.rfind(g_strBuiltinPrefix, 0))
+    if (0 != strModelTag.rfind(g_strBuiltinPrefix, 0))
         return E_FAIL;                              // 모델은 계획서 10단계에서
 
-    if (false == CGameInstance::Get().Has_Prototype(m_iLevelIndex, strMeshTag))
+    if (false == CGameInstance::Get().Has_Prototype(m_iLevelIndex, strModelTag))
         return E_FAIL;                              // 등록 안 된 경로 → 기존 메시 유지
 
     shared_ptr<CVIBuffer> pNew;
     Remove_Component(TEXT("Com_Buffer"));
-    if (FAILED(__super::Add_Component(m_iLevelIndex, strMeshTag, TEXT("Com_Buffer"), pNew)))
+    if (FAILED(__super::Add_Component(m_iLevelIndex, strModelTag, TEXT("Com_Buffer"), pNew)))
         return E_FAIL;
 
     m_pBufferCom = pNew;
-    m_strMeshPath = strMeshTag;
+    m_strModelPath = strModelTag;
     return S_OK;
 }
 ```
@@ -2698,7 +2698,7 @@ struct ASSET_ITEM
 	const wchar_t*	pPath;		// DESC에 넣을 경로 (텍스처는 Resource 기준 상대 경로)
 };
 
-inline constexpr ASSET_ITEM g_Meshes[] = {
+inline constexpr ASSET_ITEM g_Models[] = {
 	{ "Cube", L"builtin/cube" },
 	{ "Rect", L"builtin/rect" },
 };
@@ -2710,7 +2710,7 @@ inline constexpr ASSET_ITEM g_Textures[] = {
 ```
 
 - `inline constexpr` 배열: 헤더에 두어도 여러 cpp에서 중복 정의 에러가 안 남 (C++17)
-- 지금 프로젝트의 `g_Meshes`에는 세 번째 항목 `{ "ZeroZonTerrain", L"builtin/ZeroZoneterrain" }`이 더 있다. 지형을 StaticProp 메시로 띄워 보던 흔적이고, 11단계에서 지형을 `CHill`로 옮기면서 로더 등록은 빠졌다 (11-1, 13 알려진 문제)
+- 지금 프로젝트의 `g_Models`에는 세 번째 항목 `{ "ZeroZonTerrain", L"builtin/ZeroZoneterrain" }`이 더 있다. 지형을 StaticProp 메시로 띄워 보던 흔적이고, 11단계에서 지형을 `CHill`로 옮기면서 로더 등록은 빠졌다 (11-1, 13 알려진 문제)
 
 ### 6-9. CLoader_MapTool — 서브 스레드에서 원형 등록
 
@@ -2919,7 +2919,7 @@ HRESULT CLoader_MapTool::Loading_For_MapToolLV()
 ```
 
 - **콤보 메시/텍스처만 태그가 `Proto::` 상수가 아니라 `Normalize_AssetPath(경로)`** — `Change_Mesh` / `Change_Texture`(6-5)가 객체의 경로를 정규화한 문자열로 원형을 찾기 때문 (6-3). 경로는 콤보 목록(6-8)의 `pPath`와 같은 문자열을 쓴다
-- 콤보에 항목을 추가하면 `g_Meshes` / `g_Textures`(6-8)와 이 함수 **두 곳에 한 줄씩**
+- 콤보에 항목을 추가하면 `g_Models` / `g_Textures`(6-8)와 이 함수 **두 곳에 한 줄씩**
 - 셰이더 파일은 현재 `Model_VertexShader.hlsl` / `Model_PixelShader.hlsl` (Client Loader와 같은 파일)
 
 Create / Free — `Free`는 스레드가 끝날 때까지 기다린 뒤 핸들과 임계 영역을 정리한다
@@ -3354,7 +3354,7 @@ void CPanel_Hierarchy::Create_Object(const wstring_t& pPrototypeTag)
 {
     CStaticProp::STATICPROP_DESC Desc{};
     Desc.iLevelIndex    = ETOUI(LEVEL::MAPTOOL);
-    Desc.strMeshPath    = g_Meshes[0].pPath;       // 기본: cube
+    Desc.strModelPath    = g_Models[0].pPath;       // 기본: cube
     Desc.strTexturePath = g_Textures[0].pPath;     // 기본: 첫 텍스처
     Desc.bEditorMode    = true;
 
@@ -3998,11 +3998,11 @@ unique_ptr<CPanel_Inspector> CPanel_Inspector::Create(EDITOR_CONTEXT& Context)
 
 ### 10-1. EditorUI_Utils.h — 콤보 함수 추가
 
-`ASSET_ITEM`(`{ pDisplayName, pPath }`) 배열(`g_Meshes`, `g_Textures`)을 콤보로 그린다. 고른 결과는 **반환값**으로 돌려주고, 바꾸는 처리는 호출하는 쪽(Inspector)이 한다. `inline` 함수라 헤더에 둔다.
+`ASSET_ITEM`(`{ pDisplayName, pPath }`) 배열(`g_Models`, `g_Textures`)을 콤보로 그린다. 고른 결과는 **반환값**으로 돌려주고, 바꾸는 처리는 호출하는 쪽(Inspector)이 한다. `inline` 함수라 헤더에 둔다.
 
 ```cpp
 // { pDisplayName, pPath } 목록을 콤보로 그린다.
-// pItems / iCount : 콤보에 보일 목록 (g_Meshes, _countof(g_Meshes))
+// pItems / iCount : 콤보에 보일 목록 (g_Models, _countof(g_Models))
 // strCurrentPath  : 객체가 지금 가진 경로 (정규화된 태그, 소문자)
 // 반환            : 다른 항목을 고른 프레임에만 그 항목의 원본 경로, 아니면 nullptr
 inline const wchar_t* Render_AssetCombo(const char* pLabel, const ASSET_ITEM* pItems, size_t iCount, const wstring_t& strCurrentPath)
@@ -4045,7 +4045,7 @@ inline const wchar_t* Render_AssetCombo(const char* pLabel, const ASSET_ITEM* pI
 ```
 
 - 처음에는 템플릿(`ITEM(&Items)[N]`) + 콜백 람다(`OnChange`)로 만들었지만, 목록이 `ASSET_ITEM` 하나뿐이라 **포인터 + 개수**를 받고 **고른 경로를 반환**하는 일반 함수로 바꿨다
-- 배열 개수는 호출하는 쪽에서 `_countof(g_Meshes)`로 넘긴다
+- 배열 개수는 호출하는 쪽에서 `_countof(g_Models)`로 넘긴다
 
 **처음 나오는 ImGui 함수**
 
@@ -4077,7 +4077,7 @@ include 추가
                 if (ImGui::CollapsingHeader("Static Prop", ImGuiTreeNodeFlags_DefaultOpen))
                 {
                     // 다른 항목을 고른 프레임에만 경로가 나옴 → 그때만 교체
-                    if (auto pPath = Render_AssetCombo("Mesh", g_Meshes, _countof(g_Meshes), pProp->Get_MeshPath()))
+                    if (auto pPath = Render_AssetCombo("Mesh", g_Models, _countof(g_Models), pProp->Get_ModelPath()))
                     {
                         if (FAILED(pProp->Change_Mesh(pPath)))
                             MSG_BOX("Mesh Change Failed");
@@ -4138,7 +4138,7 @@ void CPanel_Inspector::Render(const PANEL_RECT& tRect)
             {
                 if (ImGui::CollapsingHeader("Static Prop", ImGuiTreeNodeFlags_DefaultOpen))
                 {
-                    if (auto pPath = Render_AssetCombo("Mesh", g_Meshes, _countof(g_Meshes), pProp->Get_MeshPath()))
+                    if (auto pPath = Render_AssetCombo("Mesh", g_Models, _countof(g_Models), pProp->Get_ModelPath()))
                     {
                         if (FAILED(pProp->Change_Mesh(pPath)))
                             MSG_BOX("Mesh Change Failed");
@@ -4170,7 +4170,7 @@ unique_ptr<CPanel_Inspector> CPanel_Inspector::Create(EDITOR_CONTEXT& Context)
 
 **주의**
 - `DragFloat3`에 `&vPos.x`를 넘기는 건 `float3_t`(XMFLOAT3)가 float 3개가 연속이라 가능
-- 목록을 늘리려면 두 곳에 한 줄씩: `EditorUI_Defines.h`의 `g_Meshes` / `g_Textures` (콤보에 보이게) + `CLoader_MapTool::Loading_For_MapToolLV` (원형 등록, 태그는 `Normalize_AssetPath(같은 경로)`)
+- 목록을 늘리려면 두 곳에 한 줄씩: `EditorUI_Defines.h`의 `g_Models` / `g_Textures` (콤보에 보이게) + `CLoader_MapTool::Loading_For_MapToolLV` (원형 등록, 태그는 `Normalize_AssetPath(같은 경로)`)
 
 여기까지가 "구조물 하나를 놓고, 고르고, 지우고, 고치는" 기본 흐름이다. 다음 단계에서는 이 흐름 위에 **게임에서 쓰던 지형**을 올린다. 새 클래스를 만들지 않고, Client의 `CHill`을 `CMapObject` 자식으로 바꿔서 6~10단계에서 만든 Hierarchy / Inspector / 경로 = 태그 규칙을 그대로 쓰게 한다.
 
@@ -4196,7 +4196,7 @@ unique_ptr<CPanel_Inspector> CPanel_Inspector::Create(EDITOR_CONTEXT& Context)
 - 그리는 코드는 `CHill`이 원래 갖고 있던 지형 렌더링을 쓴다
 - 원형은 6-3처럼 **경로 = 태그**로 찾는다. 그래서 같은 클래스를 맵툴(MAPTOOL 레벨)과 게임(GAMEPLAY 레벨)이 같이 쓴다
 
-`g_Meshes`의 `ZeroZonTerrain` 항목(6-8)은 이때 남은 것이다. 로더에서 `builtin/ZeroZoneterrain` 등록을 지웠기 때문에 콤보에서 고르면 `Mesh Change Failed`가 뜬다 (13 알려진 문제).
+`g_Models`의 `ZeroZonTerrain` 항목(6-8)은 이때 남은 것이다. 로더에서 `builtin/ZeroZoneterrain` 등록을 지웠기 때문에 콤보에서 고르면 `Mesh Change Failed`가 뜬다 (13 알려진 문제).
 
 ### 11-2. Engine — GAMEOBJECT_DESC에 iLevelIndex
 
@@ -4310,13 +4310,13 @@ NS_END
 
 | 칸 | 지형에서의 의미 | 예 |
 |---|---|---|
-| `strMeshPath` | 높이맵 raw 경로 | `Duckov_Extract/Terrain/Terrain_GroundZero_Crop/height_321x321_16bit.raw` |
+| `strModelPath` | 높이맵 raw 경로 | `Duckov_Extract/Terrain/Terrain_GroundZero_Crop/height_321x321_16bit.raw` |
 | `strTexturePath` | 혼합맵 경로 | `.../splat_0.png` |
 | `strLayerPath` (추가) | 레이어 텍스처 경로 (`%d` 패턴) | `.../Layer%d.png` → Layer0~2 |
 
 - 경로는 6-3처럼 **Resource 기준 상대 경로**로 넣는다. 원형을 찾을 때 `Normalize_AssetPath`를 거치므로 대소문자나 `../../../Resource/`가 붙어 있어도 같은 태그가 된다
 - 레이어는 `CTexture::Create(..., L"...Layer%d.png", 3)`처럼 **패턴 하나 + 장 수**로 만들기 때문에 경로 3개를 따로 둘 필요가 없다. 장 수(3)는 지금 로더에 고정
-- `strMeshPath` / `strTexturePath`는 `CMapObject`가 이미 들고 있어서 공통 저장 루프에서 같이 저장된다. 지형만의 추가 값(`strLayerPath`)은 `Save_Extra`가 맡는다
+- `strModelPath` / `strTexturePath`는 `CMapObject`가 이미 들고 있어서 공통 저장 루프에서 같이 저장된다. 지형만의 추가 값(`strLayerPath`)은 `Save_Extra`가 맡는다
 - `Save_Extra` / `Read_Extra`는 선언과 빈 본문만 있다. `Read_Extra`가 `static`인 이유는 13 남은 작업의 "저장 / 불러오기"에서 설명
 
 ### 11-4. Hill.cpp
@@ -4377,7 +4377,7 @@ HRESULT CHill::Initialize(void* pArg)
 HRESULT CHill::Ready_Components()
 {
     // 경로로 만든 원형 (6-3 규칙: 등록과 찾기 모두 Normalize_AssetPath)
-    if (FAILED(__super::Add_Component(m_iLevelIndex, Normalize_AssetPath(m_strMeshPath),
+    if (FAILED(__super::Add_Component(m_iLevelIndex, Normalize_AssetPath(m_strModelPath),
         TEXT("Com_Buffer"), m_pBufferCom)))
         return E_FAIL;
 
@@ -4573,7 +4573,7 @@ shared_ptr<CPrototype> CHill::Clone(void* pArg)
 **모델** — `builtin/cube`, `builtin/rect` 다음에. 태그는 `Normalize_AssetPath(경로)` (6-3)
 
 ```cpp
-    // 지형 높이맵 — CHill의 strMeshPath와 같은 태그
+    // 지형 높이맵 — CHill의 strModelPath와 같은 태그
     if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(LEVEL::MAPTOOL), Normalize_AssetPath(TEXT("../../../Resource/Duckov_Extract/Terrain/Terrain_GroundZero_Crop/height_321x321_16bit.raw")),
         CVIBuffer_Terrain::Create(m_pDevice, m_pContext, L"../../../Resource/Duckov_Extract/Terrain/Terrain_GroundZero_Crop/height_321x321_16bit.raw"))))
         return E_FAIL;
@@ -4667,7 +4667,7 @@ void CPanel_Hierarchy::Create_Terrain()
     // HILL_DESC 채우기 — 경로 3개는 로더(11-5)가 등록한 것과 같은 파일
     CHill::HILL_DESC Desc{};
     Desc.iLevelIndex    = ETOUI(LEVEL::MAPTOOL);
-    Desc.strMeshPath    = L"Duckov_Extract/Terrain/Terrain_GroundZero_Crop/height_321x321_16bit.raw";
+    Desc.strModelPath    = L"Duckov_Extract/Terrain/Terrain_GroundZero_Crop/height_321x321_16bit.raw";
     Desc.strTexturePath = L"Duckov_Extract/Terrain/Terrain_GroundZero_Crop/splat_0.png";
     Desc.strLayerPath   = L"Duckov_Extract/Terrain/Terrain_GroundZero_Crop/Layer%d.png";
     Desc.bEditorMode    = true;
@@ -4715,7 +4715,7 @@ void CPanel_Hierarchy::Create_Terrain()
 ```cpp
     CHill::HILL_DESC Hill_Desc{};
     Hill_Desc.iLevelIndex    = ETOUI(LEVEL::GAMEPLAY);
-    Hill_Desc.strMeshPath    = TEXT("Duckov_Extract/Terrain/Terrain_GroundZero_Crop/height_321x321_16bit.raw");  // 높이맵
+    Hill_Desc.strModelPath    = TEXT("Duckov_Extract/Terrain/Terrain_GroundZero_Crop/height_321x321_16bit.raw");  // 높이맵
     Hill_Desc.strTexturePath = TEXT("Duckov_Extract/Terrain/Terrain_GroundZero_Crop/splat_0.png");               // 혼합맵
     Hill_Desc.strLayerPath   = TEXT("Duckov_Extract/Terrain/Terrain_GroundZero_Crop/Layer%d.png");               // 레이어
     if (FAILED(CGameInstance::Get().Add_GameObject(ETOUI(LEVEL::GAMEPLAY), Proto::Obj_Hill,
@@ -4895,7 +4895,7 @@ HRESULT CLevel_MapTool::Ready_Layer_BackGround(const tchar_t* pLayerTag)
    - (권장) 지금은 매 프레임 호버를 검사해서 회전 중 커서가 씬 밖으로 나가면 멈춤 → 우클릭을 **시작한 순간** 씬 위였으면 놓을 때까지 계속 조작, 피치 제한
 2. **Inspector — Terrain 섹션**
    - `dynamic_pointer_cast<CHill>`이 성공하면 Rotation `DragFloat3`를 그리지 않는다 (회전하면 `GetHeight`가 어긋남, 11-4)
-   - Static Prop 섹션처럼 `"Terrain"` 헤더를 만들어 `Get_MeshPath()`(높이맵), `Get_TexturePath()`(혼합맵), `Get_LayerPath()`(레이어)를 `TextUnformatted`로 보여 준다
+   - Static Prop 섹션처럼 `"Terrain"` 헤더를 만들어 `Get_ModelPath()`(높이맵), `Get_TexturePath()`(혼합맵), `Get_LayerPath()`(레이어)를 `TextUnformatted`로 보여 준다
 3. **저장 / 불러오기** (계획서 6단계)
    - 파일 형식: 헤더 `"DKMP"` + 버전 → 개수 → [프로토 태그, 메시 경로, 텍스처 경로, 위치/회전/크기 float×9, 추가 데이터 크기, 추가 데이터]
    - **프로토 태그를 맨 앞에 쓰는 이유**: 파일만 읽어서는 그 항목이 StaticProp인지 Hill인지 모른다. 태그로 `switch`해서 DESC 종류(`STATICPROP_DESC` / `HILL_DESC`)를 고른다
@@ -4915,7 +4915,7 @@ HRESULT CLevel_MapTool::Ready_Layer_BackGround(const tchar_t* pLayerTag)
 
 ### 정리할 것
 - `CMapObject`의 `MAPOBJECT_DESC::iLevelIndex` / `m_iLevelIndex` 삭제 + `CMapObject::Initialize`의 대입 한 줄 삭제 → `CGameObject`의 것 하나로 (11-2)
-- `g_Meshes`의 `ZeroZonTerrain` 항목 삭제 (로더 등록은 이미 없음, 11-1)
+- `g_Models`의 `ZeroZonTerrain` 항목 삭제 (로더 등록은 이미 없음, 11-1)
 - `CHill::GetPlane`도 `GetHeight`처럼 월드 ↔ 로컬 변환
 - `CStaticProp::Change_Mesh`에 `builtin/` 검사가 두 번 들어 있음 (Has_Prototype 앞뒤) → 앞의 것 하나만
 - 엔진의 `CAsset_Manager`(`Get_Or_Load_Texture` / `Get_or_Load_Mesh`)는 지금 아무도 쓰지 않는다. `CStaticProp`이 잠깐 썼다가 6-5의 `Has_Prototype` 방식으로 돌아왔다
@@ -4923,10 +4923,10 @@ HRESULT CLevel_MapTool::Ready_Layer_BackGround(const tchar_t* pLayerTag)
 ### 알려진 작은 문제
 - `Change_Mesh/Change_Texture`: `Has_Prototype` 확인 후 `Remove_Component` → `Add_Component`가 실패하면 기존 컴포넌트가 이미 지워진 상태가 됨 (원형이 있는 걸 확인했으므로 Clone 실패는 드묾. 안전하게 하려면 Add 실패 시 기존 것을 다시 넣기)
 - 등록되지 않은 경로로 교체하면 `E_FAIL`만 반환 → 호출부(Inspector)에서 `MSG_BOX`로 알림. 생성 시 실패는 `"Create Failed"`
-- 콤보 목록(`g_Meshes` / `g_Textures`)에만 추가하고 로더에 등록을 빠뜨리면 콤보에는 보이지만 고르면 `"... Change Failed"` (원형이 없음)
+- 콤보 목록(`g_Models` / `g_Textures`)에만 추가하고 로더에 등록을 빠뜨리면 콤보에는 보이지만 고르면 `"... Change Failed"` (원형이 없음)
 - 로더 `Loading()`이 실패하면 로딩 레벨에서 넘어가지 않음 (Client `CLoader`와 같은 동작 — 실패 시 `m_isFinished`가 켜지지 않고 임계 영역도 남음)
 - 에디터 UI가 레벨 `Update`(= `Update_Engine` 맨 끝)에서 돌기 때문에, Hierarchy에서 만든 객체는 다음 프레임부터 그려지고 카메라는 1프레임 늦은 Scene 포커스 값을 쓴다 (눈으로는 차이 없음, 6-10)
-- `g_Meshes`의 `ZeroZonTerrain`을 콤보에서 고르면 `Mesh Change Failed` (원형 없음, 11-1)
+- `g_Models`의 `ZeroZonTerrain`을 콤보에서 고르면 `Mesh Change Failed` (원형 없음, 11-1)
 - 지형 Rotation을 바꾸면 화면은 회전하지만 `GetHeight`가 어긋난다 (Inspector에서 아직 막지 않음)
 - 지형을 Delete한 그 프레임에 바로 `Add Terrain`을 누르면 `Terrain already exists` (Dead 객체가 다음 프레임 맨 앞에 지워짐, 11-6)
 

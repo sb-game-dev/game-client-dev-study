@@ -41,14 +41,14 @@
 
 ```
 맵툴 Loader_MapTool
- └ s_ModelFolders 폴더 탐색 → CMapFile::Register_Models → 콤보 자동 (Get_ModelTags)
+ └ s_ModelFolders 폴더 탐색 → CMapFile::Register_ModelPrototypes → 콤보 자동 (Get_ModelTags)
 
 맵툴 Save_Scene / Load_Scene
- └ CMapFile::Write / Read   (장식 전용 형식 v1)
+ └ CMapFile::Save_Entries / Load_Entries   (장식 전용 형식 v1)
 
 클라 CLoader::Loading (서브 스레드)
  ├ 레벨별 수동 등록 (지형, 캐릭터 등 코드가 직접 쓰는 것)
- └ Get_MapFilePath(레벨) → CMapFile::Read → Collect_MeshPaths → Register_Models   ← 자동
+ └ Get_MapFilePath(레벨) → CMapFile::Load_Entries → Collect_UniqueModelPaths → Register_ModelPrototypes   ← 자동
 
 클라 CLevel_XXX::Initialize
  └ Load_Scene_Instanced(같은 맵 파일)
@@ -97,18 +97,13 @@ uint32  개수
 - 파일을 열 때는 `L"../../../Resource/" + 메시 경로`로 되돌린다. Windows는 대소문자를 구분하지 않아서 소문자 경로로도 열린다.
 - **매직 + 버전**을 두는 이유: 나중에 형식을 또 바꿔도(예: 항목에 색상, 레이어 번호 추가) 버전을 보고 읽는 방법을 나눌 수 있다. 모델 파일(`"DKMD"`)과 비슷한 이름을 쓰되 한 글자를 다르게 해서, 모델 파일과 맵 파일을 잘못 넣어도 바로 걸러지게 한다.
 
-### 예전 형식 (v0) 읽기
+### 예전 형식 (v0)은 읽지 않는다
 
-이미 저장한 맵 파일과 유니티에서 뽑은 `_Scene.bin`은 헤더가 없고 항목마다 태그가 들어 있다.
+예전 맵 파일과 유니티에서 뽑은 `_Scene.bin`은 헤더가 없고 항목마다 프로토타입 태그가 들어 있다. 장식 전용 형식에서는 태그가 필요 없으므로 **v0 읽기는 지원하지 않는다.**
 
-```
-uint32 개수
-반복 { uint32 길이 + wchar_t[길이] 프로토타입 태그, float3, float4, float3, uint32 길이 + wchar_t[길이] 메시 경로 }
-```
-
-- `CMapFile::Read`가 첫 4바이트를 보고 `"DKMP"`가 아니면 **v0으로 읽고 태그는 버린다.** 그래서 예전 파일도 그대로 열린다.
-- v0의 첫 4바이트는 객체 개수다. `"DKMP"`를 `uint32`로 읽으면 약 13억이라 실제 개수와 겹칠 일이 없다.
-- 맵툴에서 v0 파일을 열고 다시 저장하면 v1으로 바뀐다. 다 바꾸고 나면 v0 읽기 코드를 지워도 된다.
+- `CMapFile::Load_Entries`는 첫 4바이트가 `"DKMP"`가 아니면 `E_FAIL`을 돌려준다.
+- 클라이언트가 쓰던 `Resource/SceneData/exData.bin`은 v1으로 변환해 두었다 (태그를 빼고 같은 항목 122개).
+- 유니티 추출 `_Scene.bin`을 맵으로 쓰고 싶으면, 한 번만 v1으로 변환하는 스크립트를 따로 돌린다.
 
 ---
 
@@ -140,7 +135,7 @@ typedef struct tagMapFileEntry
     float3_t  vPosition = {};
     float4_t  vQuaternion = { 0.f, 0.f, 0.f, 1.f };
     float3_t  vScale = { 1.f, 1.f, 1.f };
-    wstring_t strMeshPath = {};
+    wstring_t strModelPath = {};
 }MAPFILE_ENTRY;
 
 class ENGINE_DLL CMapFile final
@@ -150,23 +145,22 @@ public:
     static constexpr uint32_t s_iVersion = 1;
 
 public:
-    static HRESULT  Read(const wstring_t& strPath, vector<MAPFILE_ENTRY>& OutEntries);
-    static HRESULT  Write(const wstring_t& strPath, const vector<MAPFILE_ENTRY>& Entries);
+    static HRESULT  Load_Entries(const wstring_t& strMapFilePath, vector<MAPFILE_ENTRY>& OutEntries);
+    static HRESULT  Save_Entries(const wstring_t& strMapFilePath, const vector<MAPFILE_ENTRY>& Entries);
 
     // 중복 없는 메시 경로 목록 (정규화된 경로)
-    static vector<wstring_t> Collect_MeshPaths(const vector<MAPFILE_ENTRY>& Entries);
+    static vector<wstring_t> Collect_UniqueModelPaths(const vector<MAPFILE_ENTRY>& Entries);
 
     // 경로마다 정적 모델 원형을 등록. 이미 있으면 건너뜀. 하나 실패해도 계속
-    static HRESULT  Register_Models(ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11DeviceContext> pContext,
-                                    uint32_t iLevelIndex, const vector<wstring_t>& MeshPaths);
+    static HRESULT  Register_ModelPrototypes(ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11DeviceContext> pContext,
+                                    uint32_t iPrototypeLevelIndex, const vector<wstring_t>& ModelPaths);
 
     // CMapObject::Apply_Transform과 같은 순서 (S * R * T)
-    static matrix_t Make_WorldMatrix(const MAPFILE_ENTRY& Entry);
+    static matrix_t Compute_WorldMatrix(const MAPFILE_ENTRY& Entry);
 
 private:
-    static HRESULT  Read_V1(FILE* pFile, vector<MAPFILE_ENTRY>& OutEntries);
-    static HRESULT  Read_V0(FILE* pFile, vector<MAPFILE_ENTRY>& OutEntries);   // 예전 형식 (태그 포함)
-    static bool_t   Is_StaticModel(const wstring_t& strFilePath);
+    static HRESULT  Parse_File(FILE* pFile, vector<MAPFILE_ENTRY>& OutEntries);  // 헤더 검사 + 항목 읽기
+    static bool_t   Is_NonAnimModelFile(const wstring_t& strModelFilePath);
 };
 
 NS_END
@@ -174,9 +168,9 @@ NS_END
 
 - 객체를 만들 필요가 없는 기능이라 **static 함수만** 둔다.
 - `MAPFILE_ENTRY`에 프로토타입 태그가 없다. 항목은 무조건 `CStaticProp`(또는 묶이면 `CStaticProp_Instance`)이다.
-- `Make_WorldMatrix`를 여기 두는 이유: 인스턴싱(8단계)이 월드 행렬을 직접 만들 때 `CMapObject`와 **곱하는 순서가 조금이라도 다르면** 인스턴싱한 장식만 위치나 회전이 어긋난다. 한 함수를 같이 쓴다.
+- `Compute_WorldMatrix`를 여기 두는 이유: 인스턴싱(8단계)이 월드 행렬을 직접 만들 때 `CMapObject`와 **곱하는 순서가 조금이라도 다르면** 인스턴싱한 장식만 위치나 회전이 어긋난다. 한 함수를 같이 쓴다.
 
-### 1-2. Read / Write
+### 1-2. Load_Entries / Save_Entries
 
 ```cpp
 #include "MapFile.h"
@@ -209,27 +203,15 @@ namespace
     }
 }
 
-HRESULT CMapFile::Read(const wstring_t& strPath, vector<MAPFILE_ENTRY>& OutEntries)
+HRESULT CMapFile::Load_Entries(const wstring_t& strMapFilePath, vector<MAPFILE_ENTRY>& OutEntries)
 {
     OutEntries.clear();
 
     FILE* pFile = { nullptr };
-    if (0 != _wfopen_s(&pFile, strPath.c_str(), L"rb") || nullptr == pFile)
+    if (0 != _wfopen_s(&pFile, strMapFilePath.c_str(), L"rb") || nullptr == pFile)
         return E_FAIL;
 
-    // 첫 4바이트로 형식 구분: "DKMP"면 v1 이상, 아니면 예전 형식(v0)
-    char_t szMagic[4] = {};
-    HRESULT hr = E_FAIL;
-    if (1 == fread(szMagic, sizeof(szMagic), 1, pFile))
-    {
-        if (0 == memcmp(szMagic, s_szMagic, 4))
-            hr = Read_V1(pFile, OutEntries);
-        else
-        {
-            fseek(pFile, 0, SEEK_SET);                  // v0은 처음부터 다시 (첫 4바이트 = 개수)
-            hr = Read_V0(pFile, OutEntries);
-        }
-    }
+    HRESULT hr = Parse_File(pFile, OutEntries);
 
     fclose(pFile);
     if (FAILED(hr))
@@ -237,28 +219,17 @@ HRESULT CMapFile::Read(const wstring_t& strPath, vector<MAPFILE_ENTRY>& OutEntri
     return hr;
 }
 
-HRESULT CMapFile::Read_V1(FILE* pFile, vector<MAPFILE_ENTRY>& OutEntries)
+HRESULT CMapFile::Parse_File(FILE* pFile, vector<MAPFILE_ENTRY>& OutEntries)
 {
-    uint32_t iVersion = {}, iNumObject = {};
-    if (1 != fread(&iVersion, sizeof(uint32_t), 1, pFile) ||
-        1 != fread(&iNumObject, sizeof(uint32_t), 1, pFile))
+    // 헤더 검사 : "DKMP" + 버전. 맵 파일이 아니거나 더 새 버전이면 읽지 않는다
+    char_t   szMagic[4] = {};
+    uint32_t iVersion = {};
+    if (1 != fread(szMagic, sizeof(szMagic), 1, pFile) ||
+        1 != fread(&iVersion, sizeof(uint32_t), 1, pFile))
         return E_FAIL;
-    if (iVersion > s_iVersion)
-        return E_FAIL;                                  // 더 새 버전의 툴로 저장한 파일
+    if (0 != memcmp(szMagic, s_szMagic, 4) || iVersion > s_iVersion)
+        return E_FAIL;
 
-    OutEntries.reserve(iNumObject);
-    for (uint32_t i = 0; i < iNumObject; ++i)
-    {
-        MAPFILE_ENTRY Entry = {};
-        if (false == Read_Transform(pFile, Entry) || false == Read_String(pFile, Entry.strMeshPath))
-            return E_FAIL;
-        OutEntries.push_back(move(Entry));
-    }
-    return S_OK;
-}
-
-HRESULT CMapFile::Read_V0(FILE* pFile, vector<MAPFILE_ENTRY>& OutEntries)
-{
     uint32_t iNumObject = {};
     if (1 != fread(&iNumObject, sizeof(uint32_t), 1, pFile))
         return E_FAIL;
@@ -267,20 +238,17 @@ HRESULT CMapFile::Read_V0(FILE* pFile, vector<MAPFILE_ENTRY>& OutEntries)
     for (uint32_t i = 0; i < iNumObject; ++i)
     {
         MAPFILE_ENTRY Entry = {};
-        wstring_t     strIgnoredTag;                    // 예전 형식의 프로토타입 태그. 읽고 버린다
-        if (false == Read_String(pFile, strIgnoredTag) ||
-            false == Read_Transform(pFile, Entry) ||
-            false == Read_String(pFile, Entry.strMeshPath))
+        if (false == Read_Transform(pFile, Entry) || false == Read_String(pFile, Entry.strModelPath))
             return E_FAIL;
         OutEntries.push_back(move(Entry));
     }
     return S_OK;
 }
 
-HRESULT CMapFile::Write(const wstring_t& strPath, const vector<MAPFILE_ENTRY>& Entries)
+HRESULT CMapFile::Save_Entries(const wstring_t& strMapFilePath, const vector<MAPFILE_ENTRY>& Entries)
 {
     FILE* pFile = { nullptr };
-    if (0 != _wfopen_s(&pFile, strPath.c_str(), L"wb") || nullptr == pFile)
+    if (0 != _wfopen_s(&pFile, strMapFilePath.c_str(), L"wb") || nullptr == pFile)
         return E_FAIL;
 
     fwrite(s_szMagic, sizeof(s_szMagic), 1, pFile);
@@ -294,7 +262,7 @@ HRESULT CMapFile::Write(const wstring_t& strPath, const vector<MAPFILE_ENTRY>& E
         fwrite(&Entry.vPosition, sizeof(float3_t), 1, pFile);
         fwrite(&Entry.vQuaternion, sizeof(float4_t), 1, pFile);
         fwrite(&Entry.vScale, sizeof(float3_t), 1, pFile);
-        Write_String(pFile, Entry.strMeshPath);
+        Write_String(pFile, Entry.strModelPath);
     }
 
     fclose(pFile);
@@ -302,40 +270,40 @@ HRESULT CMapFile::Write(const wstring_t& strPath, const vector<MAPFILE_ENTRY>& E
 }
 ```
 
-- **쓰기는 항상 v1**, 읽기는 v1과 v0 둘 다 된다.
-- `Read`는 실패하면 `E_FAIL`을 돌려주고 목록을 비운다. 지금 `Load_Scene`은 파일이 없을 때 `pFile == nullptr`로 `fread`를 불러서 터진다.
+- **쓰기와 읽기 모두 v1만** 다룬다. 헤더가 없는 예전 파일(v0)은 `E_FAIL`.
+- `Load_Entries`는 실패하면 `E_FAIL`을 돌려주고 목록을 비운다. 지금 `Load_Scene`은 파일이 없을 때 `pFile == nullptr`로 `fread`를 불러서 터진다.
 - `iVersion > s_iVersion`이면 읽지 않는다. 툴을 고쳐서 v2로 저장한 파일을 예전 클라이언트가 v1로 잘못 해석하는 것을 막는다.
 - `iLength > MAX_PATH` 검사: 다른 형식의 파일을 잘못 넣었을 때 엄청 큰 값으로 `resize`해서 터지는 것을 막는다.
-- `Write`는 **넘겨받은 개수 = 쓰는 개수**다. 지금 `Save_Scene`은 개수를 `Objects->size()`로 쓰고 `CMapObject`가 아니면 `continue`해서, 개수와 실제 객체 수가 달라질 수 있다 → 3단계에서 해결된다.
+- `Save_Entries`는 **넘겨받은 개수 = 쓰는 개수**다. 지금 `Save_Scene`은 개수를 `Objects->size()`로 쓰고 `CMapObject`가 아니면 `continue`해서, 개수와 실제 객체 수가 달라질 수 있다 → 3단계에서 해결된다.
 - 한 항목 크기: 태그(`Prototype_GameObject_StaticProp` 31글자 = 4 + 62바이트)가 빠져서 **항목마다 66바이트**가 줄어든다. 05 추출 씬(339개) 기준으로 약 22KB 줄어든다.
 
-### 1-3. Collect_MeshPaths
+### 1-3. Collect_UniqueModelPaths
 
 ```cpp
-vector<wstring_t> CMapFile::Collect_MeshPaths(const vector<MAPFILE_ENTRY>& Entries)
+vector<wstring_t> CMapFile::Collect_UniqueModelPaths(const vector<MAPFILE_ENTRY>& Entries)
 {
-    vector<wstring_t> MeshPaths;
-    MeshPaths.reserve(Entries.size());
+    vector<wstring_t> ModelPaths;
+    ModelPaths.reserve(Entries.size());
     for (const auto& Entry : Entries)
-        if (false == Entry.strMeshPath.empty())
-            MeshPaths.push_back(Normalize_AssetPath(Entry.strMeshPath));
+        if (false == Entry.strModelPath.empty())
+            ModelPaths.push_back(Normalize_AssetPath(Entry.strModelPath));
 
-    sort(MeshPaths.begin(), MeshPaths.end());
-    MeshPaths.erase(unique(MeshPaths.begin(), MeshPaths.end()), MeshPaths.end());
-    return MeshPaths;
+    sort(ModelPaths.begin(), ModelPaths.end());
+    ModelPaths.erase(unique(ModelPaths.begin(), ModelPaths.end()), ModelPaths.end());
+    return ModelPaths;
 }
 ```
 
 - 배치가 339개여도 모델은 **종류 수만큼만** 남는다 (05 레벨 추출 씬 기준 123종).
 - 저장된 경로는 이미 정규화돼 있지만, 손으로 만든 파일이 섞여도 되도록 한 번 더 `Normalize_AssetPath`를 거친다.
 
-### 1-4. Register_Models / Is_StaticModel
+### 1-4. Register_ModelPrototypes / Is_NonAnimModelFile
 
 ```cpp
-bool_t CMapFile::Is_StaticModel(const wstring_t& strFilePath)
+bool_t CMapFile::Is_NonAnimModelFile(const wstring_t& strModelFilePath)
 {
     FILE* pFile = { nullptr };
-    if (0 != _wfopen_s(&pFile, strFilePath.c_str(), L"rb") || nullptr == pFile)
+    if (0 != _wfopen_s(&pFile, strModelFilePath.c_str(), L"rb") || nullptr == pFile)
         return false;
 
     char_t   szMagic[4] = {};
@@ -352,19 +320,19 @@ bool_t CMapFile::Is_StaticModel(const wstring_t& strFilePath)
     return iType == ETOUI(MODEL::NONANIM);              // 장식은 정적 모델만
 }
 
-HRESULT CMapFile::Register_Models(ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11DeviceContext> pContext,
-                                  uint32_t iLevelIndex, const vector<wstring_t>& MeshPaths)
+HRESULT CMapFile::Register_ModelPrototypes(ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11DeviceContext> pContext,
+                                  uint32_t iPrototypeLevelIndex, const vector<wstring_t>& ModelPaths)
 {
     uint32_t iNumLoaded = {}, iNumSkipped = {};
 
-    for (const auto& strPath : MeshPaths)
+    for (const auto& strModelPath : ModelPaths)
     {
-        const wstring_t strTag = Normalize_AssetPath(strPath);
-        if (CGameInstance::Get().Has_Prototype(iLevelIndex, strTag))
+        const wstring_t strTag = Normalize_AssetPath(strModelPath);
+        if (CGameInstance::Get().Has_Prototype(iPrototypeLevelIndex, strTag))
             continue;                                   // 이미 등록됨 (수동 등록 / 다른 맵과 겹침)
 
-        const wstring_t strFilePath = L"../../../Resource/" + strTag;
-        if (false == Is_StaticModel(strFilePath))
+        const wstring_t strModelFilePath = L"../../../Resource/" + strTag;
+        if (false == Is_NonAnimModelFile(strModelFilePath))
         {
             ++iNumSkipped;
             continue;
@@ -372,7 +340,7 @@ HRESULT CMapFile::Register_Models(ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11Dev
 
         // CModel::Create는 char 경로를 받는다 (내부에서 CP_ACP로 다시 wide 변환)
         char_t szPath[MAX_PATH] = {};
-        WideCharToMultiByte(CP_ACP, 0, strFilePath.c_str(), -1, szPath, MAX_PATH, nullptr, nullptr);
+        WideCharToMultiByte(CP_ACP, 0, strModelFilePath.c_str(), -1, szPath, MAX_PATH, nullptr, nullptr);
 
         auto pModel = CModel::Create(pDevice, pContext, MODEL::NONANIM, szPath);
         if (nullptr == pModel)
@@ -381,7 +349,7 @@ HRESULT CMapFile::Register_Models(ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11Dev
             continue;                                   // 하나 깨져도 로딩은 계속
         }
 
-        if (FAILED(CGameInstance::Get().Add_Prototype(iLevelIndex, strTag, pModel)))
+        if (FAILED(CGameInstance::Get().Add_Prototype(iPrototypeLevelIndex, strTag, pModel)))
             return E_FAIL;
         ++iNumLoaded;
     }
@@ -401,10 +369,10 @@ HRESULT CMapFile::Register_Models(ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11Dev
 - `Has_Prototype` 덕분에 같은 모델이 두 번 들어와도 `Add_Prototype`이 `E_FAIL`로 로딩 전체를 멈추지 않는다.
 - 텍스처는 `CMaterial::Initialize`가 **모델 파일과 같은 폴더**에서 찾는다 (`_splitpath_s`로 드라이브+폴더를 떼서 파일 이름을 붙인다). 그래서 모델 경로만 있으면 텍스처도 따라온다.
 
-### 1-5. Make_WorldMatrix
+### 1-5. Compute_WorldMatrix
 
 ```cpp
-matrix_t CMapFile::Make_WorldMatrix(const MAPFILE_ENTRY& Entry)
+matrix_t CMapFile::Compute_WorldMatrix(const MAPFILE_ENTRY& Entry)
 {
     return XMMatrixScaling(Entry.vScale.x, Entry.vScale.y, Entry.vScale.z)
          * XMMatrixRotationQuaternion(XMLoadFloat4(&Entry.vQuaternion))
@@ -436,7 +404,7 @@ matrix_t CMapFile::Make_WorldMatrix(const MAPFILE_ENTRY& Entry)
 
 | 파일 | 내용 |
 |---|---|
-| `MapTool/Public/Loader_MapTool.h` | `Register_ModelsInFolder` 추가 |
+| `MapTool/Public/Loader_MapTool.h` | `Add_ModelsInFolder` 추가 |
 | `MapTool/Private/Loader_MapTool.cpp` | 폴더 목록, 함수 구현, 모델 블록 교체 |
 | `MapTool/Private/Panel_Inspector.cpp` | (선택) 콤보 표시 이름 |
 
@@ -445,7 +413,7 @@ matrix_t CMapFile::Make_WorldMatrix(const MAPFILE_ENTRY& Entry)
 ```cpp
 private:
 	HRESULT Loading_For_MapToolLV();
-	HRESULT Register_ModelsInFolder(const wstring_t& strFolder, bool_t bRecursive);
+	HRESULT Add_ModelsInFolder(const wstring_t& strFolder, bool_t bRecursive);
 ```
 
 ### 2-2. 폴더 목록 (Loader_MapTool.cpp 위쪽)
@@ -475,7 +443,7 @@ namespace
 
 - 레벨을 바꿀 때는 **이 표만** 고친다.
 
-### 2-3. Register_ModelsInFolder
+### 2-3. Add_ModelsInFolder
 
 ```cpp
 namespace
@@ -495,7 +463,7 @@ namespace
     }
 }
 
-HRESULT CLoader_MapTool::Register_ModelsInFolder(const wstring_t& strFolder, bool_t bRecursive)
+HRESULT CLoader_MapTool::Add_ModelsInFolder(const wstring_t& strFolder, bool_t bRecursive)
 {
     error_code ec;
     if (false == fs::is_directory(strFolder, ec))
@@ -514,7 +482,7 @@ HRESULT CLoader_MapTool::Register_ModelsInFolder(const wstring_t& strFolder, boo
             Collect_ModelFile(Entry, FilePaths);
     }
 
-    return CMapFile::Register_Models(m_pDevice, m_pContext, ETOUI(LEVEL::MAPTOOL), FilePaths);
+    return CMapFile::Register_ModelPrototypes(m_pDevice, m_pContext, ETOUI(LEVEL::MAPTOOL), FilePaths);
 }
 ```
 
@@ -522,8 +490,8 @@ HRESULT CLoader_MapTool::Register_ModelsInFolder(const wstring_t& strFolder, boo
 - `Collect_ModelFile`은 멤버 변수를 쓰지 않으므로 클래스에 넣지 않고 cpp의 익명 네임스페이스에 둔다. 헤더는 바뀌지 않는다.
 - 확장자 소문자 변환도 `transform` + `::towlower` 대신 `for` 문으로 한 글자씩 바꾼다.
 - `error_code` 오버로드를 써서 권한 문제 같은 경우에 예외가 나지 않게 한다.
-- 폴더에는 `.fbx`, `.png`도 같이 있어서 확장자로 먼저 거르고, 모델인지 여부는 `Register_Models` 안의 헤더 검사가 다시 거른다.
-- 실제 등록은 **클라이언트와 같은 `CMapFile::Register_Models`**를 쓴다.
+- 폴더에는 `.fbx`, `.png`도 같이 있어서 확장자로 먼저 거르고, 모델인지 여부는 `Register_ModelPrototypes` 안의 헤더 검사가 다시 거른다.
+- 실제 등록은 **클라이언트와 같은 `CMapFile::Register_ModelPrototypes`**를 쓴다.
 
 ### 2-4. Loading_For_MapToolLV — 모델 부분 교체
 
@@ -535,7 +503,7 @@ HRESULT CLoader_MapTool::Register_ModelsInFolder(const wstring_t& strFolder, boo
     // ... 지형 VIBuffer, VIBuffer_Cube 등록 (그대로) ...
 
     for (const auto& Folder : s_ModelFolders)
-        if (FAILED(Register_ModelsInFolder(Folder.pPath, Folder.bRecursive)))
+        if (FAILED(Add_ModelsInFolder(Folder.pPath, Folder.bRecursive)))
             return E_FAIL;
 
     lstrcpy(m_szLoadingText, TEXT("셰이더를 준비중입니다."));
@@ -609,10 +577,10 @@ HRESULT CEditorUI::Save_Scene(const wstring& strPath)
         Entry.vPosition   = pProp->Get_Position();
         Entry.vQuaternion = pProp->Get_Quaternion();
         Entry.vScale      = pProp->Get_Scale();
-        Entry.strMeshPath = pProp->Get_MeshPath();
+        Entry.strModelPath = pProp->Get_ModelPath();
         Entries.push_back(move(Entry));
     }
-    return CMapFile::Write(strPath, Entries);
+    return CMapFile::Save_Entries(strPath, Entries);
 }
 ```
 
@@ -627,7 +595,7 @@ HRESULT CEditorUI::Save_Scene(const wstring& strPath)
 HRESULT CEditorUI::Load_Scene(const wstring& strPath)
 {
     vector<MAPFILE_ENTRY> Entries;
-    if (FAILED(CMapFile::Read(strPath, Entries)))
+    if (FAILED(CMapFile::Load_Entries(strPath, Entries)))
         return E_FAIL;                                  // 파일 없음 / 형식 깨짐 → 지금 씬 유지
 
     Reset_Scene();
@@ -639,7 +607,7 @@ HRESULT CEditorUI::Load_Scene(const wstring& strPath)
         Desc.vPosition       = Entry.vPosition;
         Desc.vQuaternion     = Entry.vQuaternion;
         Desc.vScale          = Entry.vScale;
-        Desc.strMeshPath     = Entry.strMeshPath;
+        Desc.strModelPath     = Entry.strModelPath;
         Desc.iLevelIndex     = ETOUI(LEVEL::MAPTOOL);
         Desc.bEditorMode     = true;
 
@@ -652,8 +620,7 @@ HRESULT CEditorUI::Load_Scene(const wstring& strPath)
 - 파일에서 태그를 읽지 않고 **항상 `CStaticProp` 원형**으로 만든다.
 - `Desc.strPrototypeTag`는 `CMapObject`가 들고 있는 값이라 채워 둔다 (Hierarchy 표시 등에서 쓰면 그대로 동작한다).
 - **파일을 다 읽은 다음에 `Reset_Scene`**을 부른다. 지금은 먼저 지우고 읽어서, 파일이 없으면 작업하던 씬만 날아간다.
-- v0 파일(예전 저장 파일, 유니티 추출 `_Scene.bin`)도 열린다. 열고 저장하면 v1이 된다.
-- 탐색 폴더에 없는 모델을 쓰는 맵을 열면 그 객체는 `Change_Model`에서 실패한다. 필요하면 `Reset_Scene` 앞에 `CMapFile::Register_Models(..., MAPTOOL, CMapFile::Collect_MeshPaths(Entries))`를 넣어 **맵이 쓰는 모델을 그 자리에서 등록**할 수 있다 (메인 스레드에서 잠깐 멈추지만 툴이라 괜찮다). 이때 디바이스는 `CLevel_MapTool`이 가진 것을 `CEditorUI`에 넘겨 둔다.
+- 탐색 폴더에 없는 모델을 쓰는 맵을 열면 그 객체는 `Change_Model`에서 실패한다. 필요하면 `Reset_Scene` 앞에 `CMapFile::Register_ModelPrototypes(..., MAPTOOL, CMapFile::Collect_UniqueModelPaths(Entries))`를 넣어 **맵이 쓰는 모델을 그 자리에서 등록**할 수 있다 (메인 스레드에서 잠깐 멈추지만 툴이라 괜찮다). 이때 디바이스는 `CLevel_MapTool`이 가진 것을 `CEditorUI`에 넘겨 둔다.
 
 ### 3-3. StaticProp 프로토타입 태그를 한 곳에
 
@@ -680,7 +647,7 @@ inline constexpr const wchar_t* Obj_StaticProp = CStaticProp::s_pPrototypeTag;
 
 1. 배치 → Save → 툴 재시작 → Open → 같은 위치, 같은 모델로 나온다.
 2. 저장한 파일을 헥스 뷰어로 열면 맨 앞이 `DKMP`, 그다음 `01 00 00 00`(버전)이다.
-3. 예전 맵 파일이나 `05_Base_SceneV2_Scene.bin`을 Open → 열린다 (v0 읽기).
+3. 헤더 없는 예전 파일(`05_Base_SceneV2_Scene.bin` 등)을 Open → 실패하고 지금 씬은 그대로 남는다.
 4. 없는 경로로 Open → 실패하고 지금 씬은 그대로 남는다.
 
 ---
@@ -763,11 +730,11 @@ HRESULT CLoader::Loading_MapModels()
     lstrcpy(m_szLoadingText, TEXT("맵 장식을 준비중입니다."));
 
     vector<MAPFILE_ENTRY> Entries;
-    if (FAILED(CMapFile::Read(pMapPath, Entries)))
+    if (FAILED(CMapFile::Load_Entries(pMapPath, Entries)))
         return E_FAIL;
 
-    return CMapFile::Register_Models(m_pDevice, m_pContext, ETOUI(m_eNextLevelID),
-                                     CMapFile::Collect_MeshPaths(Entries));
+    return CMapFile::Register_ModelPrototypes(m_pDevice, m_pContext, ETOUI(m_eNextLevelID),
+                                     CMapFile::Collect_UniqueModelPaths(Entries));
 }
 ```
 
@@ -779,7 +746,7 @@ HRESULT CLoader::Loading_MapModels()
 ### 5-2. 로딩 시간
 
 - 늘어나는 것은 맵 파일을 한 번 더 읽는 것뿐이다. 맵 파일은 05 추출 씬이 약 72KB(v1으로 저장하면 약 50KB), 가장 큰 JLab_1도 약 1.4MB라서 수 ms 수준이다.
-- 시간은 대부분 **모델과 텍스처를 읽는 데** 든다. 이건 손으로 등록할 때와 같고, `Collect_MeshPaths`가 중복을 지워서 종류 수만큼만 읽는다.
+- 시간은 대부분 **모델과 텍스처를 읽는 데** 든다. 이건 손으로 등록할 때와 같고, `Collect_UniqueModelPaths`가 중복을 지워서 종류 수만큼만 읽는다.
 
 ### 확인
 
@@ -790,7 +757,7 @@ HRESULT CLoader::Loading_MapModels()
 
 ## 6단계. 클라이언트 — CLevel::Load_Scene 정리
 
-**목표**: `CLevel::Load_Scene`도 `CMapFile::Read`를 쓰게 해서 형식 해석을 한 곳으로 모은다. 레벨은 4단계 표로 경로를 받는다.
+**목표**: `CLevel::Load_Scene`도 `CMapFile::Load_Entries`를 쓰게 해서 형식 해석을 한 곳으로 모은다. 레벨은 4단계 표로 경로를 받는다.
 
 ### 6-1. Engine/Private/Level.cpp
 
@@ -800,7 +767,7 @@ HRESULT CLoader::Loading_MapModels()
 HRESULT CLevel::Load_Scene(const wstring& strPath, uint32_t iLevelIndex, wstring_t strLayerTag)
 {
     vector<MAPFILE_ENTRY> Entries;
-    if (FAILED(CMapFile::Read(strPath, Entries)))
+    if (FAILED(CMapFile::Load_Entries(strPath, Entries)))
         return E_FAIL;
 
     for (uint32_t i = 0; i < static_cast<uint32_t>(Entries.size()); ++i)
@@ -819,7 +786,7 @@ HRESULT CLevel::Spawn_StaticProp(const MAPFILE_ENTRY& Entry, uint32_t iLevelInde
     Desc.vPosition       = Entry.vPosition;
     Desc.vQuaternion     = Entry.vQuaternion;
     Desc.vScale          = Entry.vScale;
-    Desc.strMeshPath     = Entry.strMeshPath;
+    Desc.strModelPath     = Entry.strModelPath;
     Desc.iLevelIndex     = iLevelIndex;
     Desc.bEditorMode     = false;
 
@@ -933,7 +900,7 @@ public:
     typedef struct tagStaticPropInstanceDesc : public GAMEOBJECT_DESC
     {
         uint32_t           iLevelIndex = {};   // 모델 원형을 찾을 레벨
-        wstring_t          strMeshPath = {};   // 정규화된 경로 = 모델 원형 태그
+        wstring_t          strModelPath = {};   // 정규화된 경로 = 모델 원형 태그
         vector<float4x4_t> WorldMats;          // 인스턴스마다 월드 행렬
     }STATICPROP_INSTANCE_DESC;
 
@@ -951,7 +918,7 @@ public:
     uint32_t        Get_NumInstances() const { return static_cast<uint32_t>(m_WorldMats.size()); }
 
 private:
-    HRESULT Ready_Components(uint32_t iLevelIndex, const wstring_t& strMeshPath);
+    HRESULT Ready_Components(uint32_t iLevelIndex, const wstring_t& strModelPath);
     HRESULT Ready_InstanceBuffer();
     void    Cull_Instances();
 
@@ -1017,7 +984,7 @@ HRESULT CStaticProp_Instance::Initialize(void* pArg)
     if (m_WorldMats.empty())
         return E_FAIL;
 
-    if (FAILED(Ready_Components(pDesc->iLevelIndex, pDesc->strMeshPath)))
+    if (FAILED(Ready_Components(pDesc->iLevelIndex, pDesc->strModelPath)))
         return E_FAIL;
     if (FAILED(Ready_InstanceBuffer()))
         return E_FAIL;
@@ -1031,9 +998,9 @@ HRESULT CStaticProp_Instance::Initialize(void* pArg)
 ### 7-4. Ready_Components
 
 ```cpp
-HRESULT CStaticProp_Instance::Ready_Components(uint32_t iLevelIndex, const wstring_t& strMeshPath)
+HRESULT CStaticProp_Instance::Ready_Components(uint32_t iLevelIndex, const wstring_t& strModelPath)
 {
-    if (FAILED(__super::Add_Component(iLevelIndex, Normalize_AssetPath(strMeshPath),
+    if (FAILED(__super::Add_Component(iLevelIndex, Normalize_AssetPath(strModelPath),
         TEXT("Com_Model"), m_pModelCom)))
         return E_FAIL;
 
@@ -1161,17 +1128,17 @@ HRESULT CLevel::Load_Scene_Instanced(const wstring& strPath, uint32_t iLevelInde
                                      const wstring_t& strLayerTag, uint32_t iMinInstances)
 {
     vector<MAPFILE_ENTRY> Entries;
-    if (FAILED(CMapFile::Read(strPath, Entries)))
+    if (FAILED(CMapFile::Load_Entries(strPath, Entries)))
         return E_FAIL;
 
     // 1) 메시 경로로 묶는다. 맵 파일은 장식 전용이라 항목 종류를 따로 볼 필요가 없다
     map<wstring_t, vector<const MAPFILE_ENTRY*>> Groups;
     for (const auto& Entry : Entries)
-        Groups[Normalize_AssetPath(Entry.strMeshPath)].push_back(&Entry);
+        Groups[Normalize_AssetPath(Entry.strModelPath)].push_back(&Entry);
 
     // 2) 묶음마다 인스턴싱 객체 하나, 또는 하나씩
     uint32_t iPropIndex = {}, iGroupIndex = {};
-    for (const auto& [strMeshPath, Group] : Groups)
+    for (const auto& [strModelPath, Group] : Groups)
     {
         if (Group.size() < iMinInstances)
         {
@@ -1183,12 +1150,12 @@ HRESULT CLevel::Load_Scene_Instanced(const wstring& strPath, uint32_t iLevelInde
 
         CStaticProp_Instance::STATICPROP_INSTANCE_DESC Desc = {};
         Desc.iLevelIndex = iLevelIndex;
-        Desc.strMeshPath = strMeshPath;
+        Desc.strModelPath = strModelPath;
         Desc.WorldMats.reserve(Group.size());
         for (const auto pEntry : Group)
         {
             float4x4_t WorldMat = {};
-            XMStoreFloat4x4(&WorldMat, CMapFile::Make_WorldMatrix(*pEntry));
+            XMStoreFloat4x4(&WorldMat, CMapFile::Compute_WorldMatrix(*pEntry));
             Desc.WorldMats.push_back(WorldMat);
         }
 
@@ -1204,7 +1171,7 @@ HRESULT CLevel::Load_Scene_Instanced(const wstring& strPath, uint32_t iLevelInde
 
 - 항목에 태그가 없으므로 **모든 항목이 묶음 대상**이다. "StaticProp인지" 확인하던 분기가 없어졌다.
 - 묶는 키는 `Normalize_AssetPath(메시 경로)` = 모델 원형 태그다. 대소문자나 구분자가 달라도 같은 모델이면 같은 묶음이 된다.
-- 월드 행렬은 `CMapFile::Make_WorldMatrix`로 만든다. `CStaticProp`이 쓰는 `CMapObject::Apply_Transform`과 같은 식이라 **인스턴싱해도 위치가 바뀌지 않는다.**
+- 월드 행렬은 `CMapFile::Compute_WorldMatrix`로 만든다. `CStaticProp`이 쓰는 `CMapObject::Apply_Transform`과 같은 식이라 **인스턴싱해도 위치가 바뀌지 않는다.**
 - `CLevel`은 `m_pDevice`, `m_pContext`를 이미 가지고 있어서 `Create`에 바로 넘길 수 있다.
 - `Create`가 실패하면 `nullptr`이 오고, 7-1 오버로드가 `nullptr`을 `E_FAIL`로 돌려준다.
 - 객체 이름 `PropInst_N`은 레이어 안에서 고유하기만 하면 된다. 파일에 기록되지 않는다.
@@ -1234,8 +1201,7 @@ if (FAILED(Load_Scene_Instanced(Get_MapFilePath(LEVEL::BASE), ETOUI(LEVEL::BASE)
 
 ### 맵 파일 형식
 
-- **v0 읽기는 옮겨 가는 동안만**: 예전 맵 파일을 전부 맵툴에서 열고 다시 저장하면 v1이 된다. 다 바꾸고 나면 `Read_V0`를 지워도 된다. 유니티 추출 `_Scene.bin`을 계속 쓸 거라면 남겨 둔다.
-- **형식을 바꿀 때**: 항목에 값을 추가하면 `s_iVersion`을 올리고 `Read_V2`를 만든다. 예전 버전 읽기 함수는 그대로 두면 이전 파일도 계속 열린다.
+- **형식을 바꿀 때**: 항목에 값을 추가하면 `s_iVersion`을 올리고 `Parse_File`에서 버전별로 읽는 부분을 나눈다.
 - **장식이 아닌 배치가 필요해지면**: 스폰 위치, 상호작용 오브젝트 등은 이 파일에 태그를 다시 넣기보다 **종류별로 파일(또는 파일 안의 구역)을 나눈다.** 장식 파일은 지금처럼 장식만 담는다.
 
 ### 인스턴싱 쪽
@@ -1260,7 +1226,7 @@ if (FAILED(Load_Scene_Instanced(Get_MapFilePath(LEVEL::BASE), ETOUI(LEVEL::BASE)
 
 | 순서 | 단계 | 끝나면 되는 것 |
 |---|---|---|
-| 1 | 1단계 `CMapFile` | 공용 함수 준비, v1 형식 + v0 읽기 (Engine 빌드) |
+| 1 | 1단계 `CMapFile` | 공용 함수 준비, v1 형식 읽기/쓰기 (Engine 빌드) |
 | 2 | 2단계 맵툴 폴더 탐색 | 폴더에 모델을 넣으면 콤보에 나온다 |
 | 3 | 3단계 맵툴 Save/Load | 태그 없는 v1으로 저장, 저장 개수 문제·파일 없음 문제 해결 |
 | 4 | 4~6단계 클라이언트 | **맵툴에서 배치한 것이 클라이언트 코드 수정 없이 나온다** |

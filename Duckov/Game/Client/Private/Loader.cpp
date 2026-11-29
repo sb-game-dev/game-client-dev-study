@@ -14,6 +14,7 @@
 #include "Helmet_TargetDummy.h"
 #include "Armor_TargetDummy.h"
 #include "Base_Terrain1.h"
+#include "MapFile.h"
 
 
 CLoader::CLoader(ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11DeviceContext> pContext)
@@ -64,18 +65,15 @@ HRESULT CLoader::Loading()
     HRESULT hr = {};
     switch (m_eNextLevelID)
     {
-    case Client::LEVEL::MAIN_MENU:
-        hr = Loading_For_LogoLV();
-        break;
-    case Client::LEVEL::BASE:
-        hr = Loading_For_BaseLV();
-        break;
-    case Client::LEVEL::ZEROZONE:
-        hr = Loading_For_ZeroZoneLV();
-        break;
+    case Client::LEVEL::MAIN_MENU:  hr = Loading_For_LogoLV();      break;
+    case Client::LEVEL::BASE:       hr = Loading_For_BaseLV();      break;
+    case Client::LEVEL::ZEROZONE:   hr = Loading_For_ZeroZoneLV();  break;
     }
-    if (FAILED(hr))
-        return E_FAIL;
+    if (SUCCEEDED(hr))
+        hr = Loading_MapModelPrototypes();
+    // 맵 장식 모델까지 등록한 뒤에 로딩 완료 (메인 스레드가 레벨을 만들기 전에)
+    if (SUCCEEDED(hr))
+        m_isFinished = true;
     // 현재 스레드에서 COM 라이브러리를 사용할 수 있도록 초기화 해체
     CoUninitialize();
     //메모리를 공유하는 임계영역을 떠남
@@ -114,7 +112,6 @@ HRESULT CLoader::Loading_For_LogoLV()
 
     lstrcpy(m_szLoadingText, TEXT("로딩이 완료되었습니다."));
 
-    m_isFinished = true;
     return S_OK;
 }
 
@@ -239,7 +236,6 @@ HRESULT CLoader::Loading_For_ZeroZoneLV()
 
     lstrcpy(m_szLoadingText, TEXT("로딩이 완료되었습니다."));
 
-    m_isFinished = true;
     return S_OK;
 }
 
@@ -302,8 +298,20 @@ HRESULT CLoader::Loading_For_BaseLV()
 
     lstrcpy(m_szLoadingText, TEXT("로딩이 완료되었습니다."));
 
-    m_isFinished = true;
     return S_OK;
+}
+HRESULT CLoader::Loading_MapModelPrototypes()
+{
+    const wchar_t* pMapPath = Get_MapFilePath(m_eNextLevelID);
+    if (nullptr == pMapPath)
+        return S_OK;
+    lstrcpy(m_szLoadingText, TEXT("맵 장식을 준비중입니다."));
+
+    vector<MAPFILE_ENTRY> Entries;
+    if(FAILED(CMapFile::Load_Entries(pMapPath, Entries)))
+        return E_FAIL;
+
+    return CMapFile::Register_ModelPrototypes(m_pDevice,m_pContext,ETOUI(m_eNextLevelID),CMapFile::Collect_UniqueModelPaths(Entries));
 }
 shared_ptr<CLoader> CLoader::Create(ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11DeviceContext> pContext, LEVEL eNextLevelID)
 {

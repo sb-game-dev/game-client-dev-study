@@ -1803,7 +1803,7 @@ public:
         float3_t  vPosition = {};
         float4_t  vQuaternion = { 0.f, 0.f, 0.f, 1.f };     // 단위 쿼터니언 (회전 없음)
         float3_t  vScale = { 1.f, 1.f, 1.f };
-        wstring_t strMeshPath;
+        wstring_t strModelPath;
         wstring_t strTexturePath;
         bool_t    bEditorMode = { false };
     }MAPOBJECT_DESC;
@@ -1833,7 +1833,7 @@ public:
 
     virtual void Save_Extra(ofstream& Out) const {}
     virtual void Load_Extra(ifstream& In, MAPOBJECT_DESC& Desc) {}
-    const wstring_t& Get_MeshPath() const { return m_strMeshPath; }
+    const wstring_t& Get_ModelPath() const { return m_strModelPath; }
 protected:
     void Apply_Transform();
 
@@ -1841,7 +1841,7 @@ protected:
     uint32_t  m_iLevelIndex = {};
     float3_t  m_vPosition = {};
     float3_t  m_vScale = { 1.f, 1.f, 1.f };
-    wstring_t m_strMeshPath;
+    wstring_t m_strModelPath;
     wstring_t m_strTexturePath;
     float4_t  m_vQuaternion = { 0.f, 0.f, 0.f, 1.f };   // 원본 값: Transform, 저장 모두 이 값 기준
     float3_t  m_vEulerHint = {};                        // 표시용: Inspector에 보여 줄 각도(degree)
@@ -1875,7 +1875,7 @@ HRESULT CMapObject::Initialize(void* pArg)
     m_iLevelIndex = pDesc->iLevelIndex;
     m_vPosition = pDesc->vPosition;
     m_vScale = pDesc->vScale;
-    m_strMeshPath = pDesc->strMeshPath;
+    m_strModelPath = pDesc->strModelPath;
     m_strTexturePath = pDesc->strTexturePath;
     m_bEditorMode = pDesc->bEditorMode;
     m_vQuaternion = pDesc->vQuaternion;
@@ -1952,7 +1952,7 @@ public:
     virtual	void	Update(f32_t fDeltaTime) override;
     virtual	void	Late_Update(f32_t fDeltaTime) override;
     virtual HRESULT	Render() override;
-    HRESULT Change_Mesh(const wstring_t& strMeshPath);
+    HRESULT Change_Mesh(const wstring_t& strModelPath);
 
 private:
     shared_ptr<CModel>              m_pModelCom;
@@ -1964,7 +1964,7 @@ private:
 private:
     HRESULT Ready_Components();
     HRESULT Ready_ConstantBuffer();
-    HRESULT Ready_Mesh();
+    HRESULT Ready_Model();
     HRESULT Update_ConstantBuffer(const matrix_t& matWorld);
     HRESULT Bind_Shader(shared_ptr<CVertexShader> pVS, shared_ptr<CPixelShader> pPS);
     HRESULT Bind_ShaderResources(const matrix_t& matWorld);
@@ -1978,7 +1978,7 @@ NS_END
 ```
 
 - **텍스처 멤버가 없다**: FBX 모델이 머티리얼(디퓨즈 텍스처)을 들고 있어서 `Bind_Material`로 바인딩한다.
-- **Change_Mesh**: 모델 경로만 바꾸면 `Com_Model` 컴포넌트를 갈아 끼운다. 처음 만들 때(`Ready_Mesh`)도 이 함수를 쓴다.
+- **Change_Mesh**: 모델 경로만 바꾸면 `Com_Model` 컴포넌트를 갈아 끼운다. 처음 만들 때(`Ready_Model`)도 이 함수를 쓴다.
 
 ```cpp
 // StaticProp.cpp
@@ -2049,32 +2049,32 @@ HRESULT CStaticProp::Render()
 - `Render_Mesh`가 월드/래스터라이저/PS를 인자로 받는 이유: 같은 메시를 그림자나 다른 PS로 한 번 더 그릴 때 재사용하려고.
 
 ```cpp
-HRESULT CStaticProp::Change_Mesh(const wstring_t& strMeshPath)
+HRESULT CStaticProp::Change_Mesh(const wstring_t& strModelPath)
 {
-    const wstring_t strMeshTag = Normalize_AssetPath(strMeshPath);
+    const wstring_t strModelTag = Normalize_AssetPath(strModelPath);
 
-    if (false == CGameInstance::Get().Has_Prototype(m_iLevelIndex, strMeshTag))
+    if (false == CGameInstance::Get().Has_Prototype(m_iLevelIndex, strModelTag))
         return E_FAIL;                              // 등록 안 된 경로 -> 기존 메시 유지
 
     shared_ptr<CModel> pNew;
     Remove_Component(TEXT("Com_Model"));
-    if (FAILED(__super::Add_Component(m_iLevelIndex, strMeshTag, TEXT("Com_Model"), pNew)))
+    if (FAILED(__super::Add_Component(m_iLevelIndex, strModelTag, TEXT("Com_Model"), pNew)))
         return E_FAIL;
 
     m_pModelCom = pNew;
-    m_strMeshPath = strMeshTag;
+    m_strModelPath = strModelTag;
     return S_OK;
 }
 ```
 
 - **정규화 → 존재 확인 → 교체**: 경로를 원형 태그 형식으로 바꾸고, 없는 원형이면 아무것도 지우지 않고 실패만 돌려준다.
 - **Remove_Component 먼저**: 같은 슬롯 이름(`Com_Model`)으로 다시 넣으려면 기존 것을 빼야 한다. 12단계 피킹이 `Find_Component(L"Com_Model")`로 이 슬롯을 찾는다.
-- **m_strMeshPath에 정규화된 태그 저장**: 10단계 콤보가 "지금 어떤 모델인지"를 이 값으로 비교한다.
+- **m_strModelPath에 정규화된 태그 저장**: 10단계 콤보가 "지금 어떤 모델인지"를 이 값으로 비교한다.
 
 ```cpp
 HRESULT CStaticProp::Ready_Components()
 {
-    if (FAILED(Ready_Mesh()))
+    if (FAILED(Ready_Model()))
         return E_FAIL;
     if (FAILED(__super::Add_Component(m_iLevelIndex, Proto::VS_MODEL, TEXT("Com_VS"), m_pVS)))
         return E_FAIL;
@@ -2091,9 +2091,9 @@ HRESULT CStaticProp::Ready_ConstantBuffer()
     return S_OK;
 }
 
-HRESULT CStaticProp::Ready_Mesh()
+HRESULT CStaticProp::Ready_Model()
 {
-    if (FAILED(Change_Mesh(m_strMeshPath)))       return E_FAIL;
+    if (FAILED(Change_Mesh(m_strModelPath)))       return E_FAIL;
     return S_OK;
 }
 
@@ -2223,7 +2223,7 @@ shared_ptr<CPrototype> CStaticProp::Clone(void* pArg)
         return E_FAIL;
 ```
 
-- **모델 태그 = 정규화된 상대 경로** (`characters/0_charactermodel_boss_wu/...fbx`): 원형 맵에 이 태그로 들어가고, Inspector 콤보 목록(`Get_ModelTags`)도 이 태그를 그대로 꺼낸다. 객체가 가진 `m_strMeshPath`와 같은 형식이라 바로 비교된다.
+- **모델 태그 = 정규화된 상대 경로** (`characters/0_charactermodel_boss_wu/...fbx`): 원형 맵에 이 태그로 들어가고, Inspector 콤보 목록(`Get_ModelTags`)도 이 태그를 그대로 꺼낸다. 객체가 가진 `m_strModelPath`와 같은 형식이라 바로 비교된다.
 - `CModel::Create`에 넘기는 실제 파일 경로는 `char*`(assimp용)라 따로 적는다.
 - 현재 로더에 `matrix_t PreTransformMatrix = XMMatrixRotationY(180.f);`가 있지만 아무 데도 넘기지 않는다. 따라 적을 필요 없다.
 - **Fog 원형**은 조명과 함께 지금 넣는다 (6-6).
@@ -2394,7 +2394,7 @@ void CPanel_Hierarchy::Create_StaticProp(const wstring_t& pPrototypeTag)
 {
     CStaticProp::STATICPROP_DESC Desc{};
     Desc.iLevelIndex = ETOUI(LEVEL::MAPTOOL);
-    Desc.strMeshPath = g_Models[0].strPath;           // 기본: 목록 첫 모델
+    Desc.strModelPath = g_Models[0].strPath;           // 기본: 목록 첫 모델
     Desc.bEditorMode = true;
 
     wstring_t strTag;
@@ -2710,7 +2710,7 @@ include에 `#include "StaticProp.h"`, Transform 블록 다음에:
             {
                 if (ImGui::CollapsingHeader("Components", ImGuiTreeNodeFlags_DefaultOpen))
                 {
-                    if (auto pPath = Render_AssetCombo("Model", g_Models, pProp->Get_MeshPath()))
+                    if (auto pPath = Render_AssetCombo("Model", g_Models, pProp->Get_ModelPath()))
                     {
                         if (FAILED(pProp->Change_Mesh(pPath)))
                             MSG_BOX("Mesh Change Failed");
@@ -2804,7 +2804,7 @@ public:
 NS_END
 ```
 
-- **경로 3종**: `strMeshPath` = 높이맵 raw, `strTexturePath` = 혼합맵, `strLayerPath` = 레이어 3장(`%d`). 앞의 둘은 부모 DESC, 레이어만 자식 DESC.
+- **경로 3종**: `strModelPath` = 높이맵 raw, `strTexturePath` = 혼합맵, `strLayerPath` = 레이어 3장(`%d`). 앞의 둘은 부모 DESC, 레이어만 자식 DESC.
 - **GetHeight**: 13단계 SnapToTerrain이 쓴다. **Get_Vertices/Get_Indices**: 14단계 지형 피킹이 쓴다. 지금 함께 만들어 둔다 (엔진에 이미 있는 함수를 넘겨 주기만 함).
 - `Save_Extra`/`Read_Extra`: 저장 기능용 자리 (비어 있음).
 
@@ -2921,7 +2921,7 @@ void CHill::Read_Extra(ifstream& In, HILL_DESC& Desc)
 
 HRESULT CHill::Ready_Components()
 {
-    if (FAILED(__super::Add_Component(m_iLevelIndex, Normalize_AssetPath(m_strMeshPath),
+    if (FAILED(__super::Add_Component(m_iLevelIndex, Normalize_AssetPath(m_strModelPath),
         TEXT("Com_Buffer"), m_pBufferCom)))
         return E_FAIL;
     if (FAILED(__super::Add_Component(m_iLevelIndex, Normalize_AssetPath(m_strTexturePath),
@@ -3083,7 +3083,7 @@ void CPanel_Hierarchy::Create_Terrain()
 
     CHill::HILL_DESC Desc{};
     Desc.iLevelIndex = ETOUI(LEVEL::MAPTOOL);
-    Desc.strMeshPath = L"Duckov_Extract/Terrain/Terrain_GroundZero_Crop/height_321x321_16bit.raw";
+    Desc.strModelPath = L"Duckov_Extract/Terrain/Terrain_GroundZero_Crop/height_321x321_16bit.raw";
     Desc.strTexturePath = L"Duckov_Extract/Terrain/Terrain_GroundZero_Crop/splat_0.png";
     Desc.strLayerPath = L"Duckov_Extract/Terrain/Terrain_GroundZero_Crop/Layer%d.png";
     Desc.bEditorMode = true;
@@ -3364,7 +3364,7 @@ void CEditorUI::Create_StaticProp(const float3_t& vPosition)
 {
     CStaticProp::STATICPROP_DESC Desc{};
     Desc.iLevelIndex = ETOUI(LEVEL::MAPTOOL);
-    Desc.strMeshPath = g_Models[0].strPath;
+    Desc.strModelPath = g_Models[0].strPath;
     Desc.bEditorMode = true;
     Desc.vPosition   = vPosition;
 

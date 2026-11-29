@@ -35,6 +35,8 @@ HRESULT CLevel_Base::Initialize()
         return E_FAIL;
     if (FAILED(Ready_Layer_Camera(TEXT("Layer_Camera"))))
         return E_FAIL;
+    if (FAILED(Load_Scene_Instanced(Get_MapFilePath(LEVEL::BASE), ETOUI(LEVEL::BASE), TEXT("Layer_GameObject"))))
+        return E_FAIL;
     //if (FAILED(Load_Scene(TEXT("../../../Resource/SceneData/exData.bin"), ETOUI(LEVEL::BASE), TEXT("Layer_GameObject"))))
     //    return E_FAIL;
 

@@ -94,7 +94,7 @@ HRESULT CHill::Update_ConstantBuffer(const matrix_t& matWorld)
 
 HRESULT CHill::Ready_Components()
 {
-    if (FAILED(__super::Add_Component(m_iLevelIndex, Normalize_AssetPath(m_strMeshPath),
+    if (FAILED(__super::Add_Component(m_iLevelIndex, Normalize_AssetPath(m_strModelPath),
         TEXT("Com_Buffer"), m_pBufferCom)))
         return E_FAIL;
 

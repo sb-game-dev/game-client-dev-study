@@ -180,6 +180,7 @@
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="..\..\Client\Private\Armor.cpp" />
+    <ClCompile Include="..\..\Client\Private\Armor_TargetDummy.cpp" />
     <ClCompile Include="..\..\Client\Private\BackGround.cpp" />
     <ClCompile Include="..\..\Client\Private\BackPack.cpp" />
     <ClCompile Include="..\..\Client\Private\Base_Terrain1.cpp" />
@@ -195,6 +196,7 @@
     <ClCompile Include="..\..\Client\Private\Free_Cam.cpp" />
     <ClCompile Include="..\..\Client\Private\Headset.cpp" />
     <ClCompile Include="..\..\Client\Private\Helmet.cpp" />
+    <ClCompile Include="..\..\Client\Private\Helmet_TargetDummy.cpp" />
     <ClCompile Include="..\..\Client\Private\Hill.cpp" />
     <ClCompile Include="..\..\Client\Private\HUD.cpp" />
     <ClCompile Include="..\..\Client\Private\Inven.cpp" />

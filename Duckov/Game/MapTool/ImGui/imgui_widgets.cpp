@@ -5477,7 +5477,7 @@ bool ImGui::InputTextEx(const char* label, const char* hint, char* buf, int buf_
             }
         }
 
-        // Write back result string if modified.
+        // Write_File back result string if modified.
         // FIXME-OPT: Could mark dirty state from the stb_textedit callbacks
         if (!is_readonly)
         {
@@ -5517,7 +5517,7 @@ bool ImGui::InputTextEx(const char* label, const char* hint, char* buf, int buf_
         g.InputTextDeactivatedState.ID = 0;
     }
 
-    // Write back result to user buffer. This can currently only happen when (g.ActiveId == id) or when just deactivated.
+    // Write_File back result to user buffer. This can currently only happen when (g.ActiveId == id) or when just deactivated.
     // - As soon as the InputText() is active, our stored in-widget value gets priority over any underlying modification of the user buffer.
     // - Make sure we always reapply the live buffer back to the input/user buffer before clearing ActiveId, even thought strictly speaking
     //   it was not modified on this frame. This allows the user to use InputText() without maintaining any user-side storage.

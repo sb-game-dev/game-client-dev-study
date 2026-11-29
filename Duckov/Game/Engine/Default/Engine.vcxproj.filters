@@ -184,6 +184,12 @@
     <Filter Include="13. RenderState\Manager">
       <UniqueIdentifier>{0c5a2d8c-f169-48a6-9d61-ef48b988831f}</UniqueIdentifier>
     </Filter>
+    <Filter Include="14. MapFile">
+      <UniqueIdentifier>{a47d705d-ab3b-4794-b8de-bb977d0181c6}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="05. GameObject\04. StaticProp\StaticProp_Instance">
+      <UniqueIdentifier>{8ed3fd9f-5e44-4b49-a6ae-5ed410a22264}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\Public\Engine_Defines.h">
@@ -369,6 +375,12 @@
     <ClInclude Include="..\public\RenderState_Manager.h">
       <Filter>13. RenderState\Manager</Filter>
     </ClInclude>
+    <ClInclude Include="..\public\MapFile.h">
+      <Filter>14. MapFile</Filter>
+    </ClInclude>
+    <ClInclude Include="..\public\StaticProp_Instance.h">
+      <Filter>05. GameObject\04. StaticProp\StaticProp_Instance</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="..\Private\Timer.cpp">
@@ -529,6 +541,12 @@
     </ClCompile>
     <ClCompile Include="..\private\RenderState_Manager.cpp">
       <Filter>13. RenderState\Manager</Filter>
+    </ClCompile>
+    <ClCompile Include="..\private\MapFile.cpp">
+      <Filter>14. MapFile</Filter>
+    </ClCompile>
+    <ClCompile Include="..\private\StaticProp_Instance.cpp">
+      <Filter>05. GameObject\04. StaticProp\StaticProp_Instance</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

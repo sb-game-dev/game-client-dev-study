@@ -11,7 +11,7 @@ public:
         float3_t  vPosition = {};
         float4_t  vQuaternion = { 0.f, 0.f, 0.f, 1.f };     // 단위 쿼터니언 (회전 없음)
         float3_t  vScale = { 1.f, 1.f, 1.f };
-        wstring_t strMeshPath = {};
+        wstring_t strModelPath = {};
         wstring_t strTexturePath={};
         wstring_t strPrototypeTag={};
         bool_t    bEditorMode = { false };
@@ -36,7 +36,7 @@ public:
     void Set_RotationEuler(const float3_t& vDeg);
     void Set_Transform(const float3_t& vPos, const float4_t& vQuat, const float3_t& vScale); 
 
-    const wstring_t& Get_MeshPath() const { return m_strMeshPath; }
+    const wstring_t& Get_ModelPath() const { return m_strModelPath; }
     const wstring_t& Get_PrototypeTag() const { return m_strPrototypeTag; }
 protected:
     void Apply_Transform();
@@ -45,7 +45,7 @@ protected:
 
     float3_t  m_vPosition = {};
     float3_t  m_vScale = { 1.f, 1.f, 1.f };
-    wstring_t m_strMeshPath;
+    wstring_t m_strModelPath;
     wstring_t m_strTexturePath;
     wstring_t m_strPrototypeTag;
     float4_t  m_vQuaternion = { 0.f, 0.f, 0.f, 1.f };   // 원본 값: Transform, 저장 모두 이 값 기준
