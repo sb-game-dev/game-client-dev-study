@@ -58,6 +58,10 @@ HRESULT CGameInstance::Initialize_Engine(const ENGINE_DESC& EngineDesc, _Out_ Co
 	m_pRenderState_Manager = CRenderState_Manager::Create(pDevice, pContext);
 	if (nullptr == m_pRenderState_Manager)
 		return E_FAIL;
+
+	m_pFont_Manager = CFontManager::Create(pDevice, pContext);
+	if (nullptr == m_pFont_Manager)
+		return E_FAIL;
 	
 	m_vViewportSize = m_pGraphic_Device->Compute_ViewportSize();
 	return S_OK;
@@ -408,12 +412,21 @@ HRESULT CGameInstance::Bind_BlendState(const wstring_t& strBlendTag, f32_t* pBle
 {
 	return m_pRenderState_Manager->Bind_BlendState(strBlendTag, pBlendFactor, SampleMask);
 }
+HRESULT CGameInstance::Add_Font(const wstring_t& strFontTag, const tchar_t* pFontFilePath)
+{
+	return m_pFont_Manager->Add_Font(strFontTag,pFontFilePath);
+}
+void CGameInstance::Draw_Font(const wstring_t& strFontTag, const tchar_t* pText, fvector_t vPosition, fvector_t vColor)
+{
+	m_pFont_Manager->Draw_Font(strFontTag, pText, vPosition, vColor);
+}
 #pragma endregion
 
 
 
 void CGameInstance::Release_Engine()
 {
+	m_pFont_Manager.reset();
 	m_pRenderState_Manager.reset();
 	m_pCollision_Manager.reset();
 	m_pSampler_Manager.reset();

@@ -22,6 +22,7 @@ private:
 	ComPtr<ID3D11DeviceContext>			m_pContext = { nullptr };	
 
 private:
+	HRESULT		Ready_DefaultSetting();
 	HRESULT		Start_Level(LEVEL eStartLevelID);
 	HRESULT		Ready_Prototype_For_StaticLV();
 	HRESULT		Ready_Static_Layer();

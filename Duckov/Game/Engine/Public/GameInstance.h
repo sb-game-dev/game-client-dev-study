@@ -37,6 +37,9 @@
 #include "Cube_Collider.h"
 #include "Collision_Manager.h"
 
+// FontManager
+#include "FontManager.h"
+
 /*
 1. 엔진의 기능을 클라이언트에 보여주는 객체.
 2. 엔진에 정의되어있는 다양한 기능을 하는 객체를 모아서 보관한다.
@@ -161,7 +164,7 @@ public:
 	void Collision(shared_ptr<class CCollider> pDstCollider, shared_ptr<class CCollider> pSrcCollider);
 #pragma endregion
 
-#pragma region COLLISION_MANAGER
+#pragma region RENDERSTATE_MANAGER
 	HRESULT Add_RasterizerState(const wstring_t& strRSTag, const D3D11_RASTERIZER_DESC& RSDesc);
 	HRESULT Bind_RasterizerState(const wstring_t& strRSTag);
 
@@ -170,6 +173,11 @@ public:
 
 	HRESULT	Add_BlendState(const wstring_t& strBlendTag, const D3D11_BLEND_DESC& BlendDesc);
 	HRESULT Bind_BlendState(const wstring_t& strBlendTag, f32_t* pBlendFactor = nullptr, uint32_t SampleMask = 0xffffffff);
+#pragma endregion
+
+#pragma region FONT_MANAGER
+	HRESULT	Add_Font(const wstring_t& strFontTag, const tchar_t* pFontFilePath);
+	void Draw_Font(const wstring_t& strFontTag, const tchar_t* pText, fvector_t vPosition, fvector_t vColor);
 #pragma endregion
 
 
@@ -187,7 +195,8 @@ private:
 	unique_ptr<CSampler_Manager>		m_pSampler_Manager = { nullptr };
 	unique_ptr<CCollision_Manager>		m_pCollision_Manager = { nullptr };
 	unique_ptr<CRenderState_Manager>	m_pRenderState_Manager = { nullptr };
-	HWND							m_hWND = { nullptr };
+	unique_ptr<CFontManager>			m_pFont_Manager = { nullptr };
+	HWND								m_hWND = { nullptr };
 
 private:
 	float2_t						m_vViewportSize = {};

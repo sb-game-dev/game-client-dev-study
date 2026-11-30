@@ -92,7 +92,13 @@ HRESULT CBase_Terrain1::Ready_Components()
 
 HRESULT CBase_Terrain1::Ready_ConstantBuffer()
 {
-    XMStoreFloat4x4(&m_tCBData.mat_World, m_pTransformCom->Get_World());
+    XMMATRIX matNoTrans = m_pTransformCom->Get_World();
+    matNoTrans.r[3] = XMVectorSet(0.f, 0.f, 0.f, 1.f);
+    XMMATRIX matWorldInvTranspos = XMMatrixTranspose(XMMatrixInverse(nullptr, matNoTrans));
+
+    XMStoreFloat4x4(&m_tCBData.mat_World, (matNoTrans));
+    XMStoreFloat4x4(&m_tCBData.mat_WorldInvTranspose, (matWorldInvTranspos));
+
     m_pCB = CConstantBuffer::Create(m_pDevice, m_pContext, &m_tCBData, sizeof(m_tCBData));
     if (nullptr == m_pCB)
         return E_FAIL;

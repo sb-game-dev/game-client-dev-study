@@ -1,0 +1,32 @@
+#include "CustomFont.h"
+
+CCustomFont::CCustomFont(ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11DeviceContext> pContext)
+    : m_pDevice{ pDevice }
+    , m_pContext{ pContext }
+{
+}
+
+HRESULT CCustomFont::Initialize(const tchar_t* pFontFilePath)
+{
+    m_pFont = make_shared<SpriteFont>(m_pDevice.Get(), pFontFilePath);
+    m_pBatch = make_shared<SpriteBatch>(m_pContext.Get());
+    return S_OK;
+}
+
+void CCustomFont::Render(const tchar_t* pText, fvector_t vPosition, fvector_t vColor)
+{
+    m_pBatch->Begin();
+    m_pFont->DrawString(m_pBatch.get(), pText, vPosition, vColor, 0.f, XMVectorSet(0.f, 0.f, 0.f, 1.f), 1.f);
+    m_pBatch->End();
+}
+
+shared_ptr<CCustomFont> CCustomFont::Create(ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11DeviceContext> pContext, const tchar_t* pFontFilePath)
+{
+    auto pInstance = shared_ptr<CCustomFont>(new CCustomFont(pDevice, pContext));
+    if (FAILED(pInstance->Initialize(pFontFilePath)))
+    {
+        MSG_BOX("Failed to Create : CCustomFont");
+        pInstance.reset();
+    }
+    return pInstance;
+}

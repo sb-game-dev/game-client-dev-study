@@ -55,11 +55,15 @@ HRESULT CMainApp::Initialize()
     EngineDesc.iNumLevels = ETOUI(LEVEL::END);
     EngineDesc.hInstance = hInst;
 
-    if (FAILED(CGameInstance::Get().Initialize_Engine(EngineDesc,m_pDevice,m_pContext)))
+    if (FAILED(CGameInstance::Get().Initialize_Engine(EngineDesc, m_pDevice, m_pContext)))
+        return E_FAIL;
+
+    if (FAILED(Ready_DefaultSetting()))
         return E_FAIL;
 
     if (FAILED(Ready_Prototype_For_StaticLV()))
         return E_FAIL;
+
     if (FAILED(Ready_Static_Layer()))
         return E_FAIL;
     
@@ -95,6 +99,23 @@ HRESULT CMainApp::Render()
     return S_OK;
 }
 
+
+HRESULT CMainApp::Ready_DefaultSetting()
+{
+    /*
+    MakeSpriteFont "Jua ∫∏≈Î" /FontSize:20 /FastPack /CharacterRegion:0x0020-0x00FF /CharacterRegion:0x3131-0x3163 /CharacterRegion:0xAC00-0xD800 /DefaultCharacter:0xAC00 165ex.spritefont
+    */
+    if (FAILED(CGameInstance::Get().Add_Font(TEXT("Font_12"), TEXT("../../../Resources/Fonts/Jua_12px.spritefont"))))
+        return E_FAIL;
+    if (FAILED(CGameInstance::Get().Add_Font(TEXT("Font_18"), TEXT("../../../Resources/Fonts/Jua_18px.spritefont"))))
+        return E_FAIL;
+    if (FAILED(CGameInstance::Get().Add_Font(TEXT("Font_30"), TEXT("../../../Resources/Fonts/Jua_30px.spritefont"))))
+        return E_FAIL;
+    if (FAILED(CGameInstance::Get().Add_Font(TEXT("Font_44"), TEXT("../../../Resources/Fonts/Jua_44px.spritefont"))))
+        return E_FAIL;
+
+    return S_OK;
+}
 
 HRESULT CMainApp::Start_Level(LEVEL eStartLevelID)
 {

@@ -190,6 +190,12 @@
     <Filter Include="05. GameObject\04. StaticProp\StaticProp_Instance">
       <UniqueIdentifier>{8ed3fd9f-5e44-4b49-a6ae-5ed410a22264}</UniqueIdentifier>
     </Filter>
+    <Filter Include="15. Fonts">
+      <UniqueIdentifier>{39dd29d3-0794-44fe-b26a-9f8d14d5ac7c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="15. Fonts\Manager">
+      <UniqueIdentifier>{6c81321a-7a6d-443f-adee-9be8c4474e3b}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\Public\Engine_Defines.h">
@@ -381,6 +387,12 @@
     <ClInclude Include="..\public\StaticProp_Instance.h">
       <Filter>05. GameObject\04. StaticProp\StaticProp_Instance</Filter>
     </ClInclude>
+    <ClInclude Include="..\public\CustomFont.h">
+      <Filter>15. Fonts</Filter>
+    </ClInclude>
+    <ClInclude Include="..\public\FontManager.h">
+      <Filter>15. Fonts\Manager</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="..\Private\Timer.cpp">
@@ -547,6 +559,12 @@
     </ClCompile>
     <ClCompile Include="..\private\StaticProp_Instance.cpp">
       <Filter>05. GameObject\04. StaticProp\StaticProp_Instance</Filter>
+    </ClCompile>
+    <ClCompile Include="..\private\CustomFont.cpp">
+      <Filter>15. Fonts</Filter>
+    </ClCompile>
+    <ClCompile Include="..\private\FontManager.cpp">
+      <Filter>15. Fonts\Manager</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
