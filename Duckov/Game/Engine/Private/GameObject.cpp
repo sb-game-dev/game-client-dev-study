@@ -1,5 +1,6 @@
 #include "GameInstance.h"
 #include "Camera.h"
+#include "GameObject.h"
 
 
 CGameObject::CGameObject(ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11DeviceContext> pContext)
@@ -81,6 +82,15 @@ bool_t CGameObject::Is_BoxInFrustum(const BoundingBox& tLocalBox, const matrix_t
 	BoundingFrustum tWorldFrustum;
 	pCam->Get_ViewFrustum().Transform(tWorldFrustum, matInvView);
 
+	// 박스: 로컬 → 월드 (꼭짓점 8개를 변환해서 감싸는 AABB. 비균등 스케일도 된다)
+	BoundingBox tWorldBox;
+	tLocalBox.Transform(tWorldBox, matWorld);
+
+	return tWorldBox.Intersects(tWorldFrustum);
+}
+
+bool_t CGameObject::Is_BoxInFrustum(const BoundingBox& tLocalBox, const matrix_t& matWorld, const BoundingFrustum& tWorldFrustum)
+{
 	// 박스: 로컬 → 월드 (꼭짓점 8개를 변환해서 감싸는 AABB. 비균등 스케일도 된다)
 	BoundingBox tWorldBox;
 	tLocalBox.Transform(tWorldBox, matWorld);

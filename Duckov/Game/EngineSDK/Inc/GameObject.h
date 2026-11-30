@@ -104,6 +104,7 @@ protected:
 protected:
 	virtual		bool_t		Is_InFrustum();
 	virtual		bool_t		Is_BoxInFrustum(const BoundingBox& tLocalBox, const matrix_t& matWorld);
+	virtual		bool_t      Is_BoxInFrustum(const BoundingBox& tLocalBox, const matrix_t& matWorld, const BoundingFrustum& tWorldFrustum);
 
 	virtual		HRESULT		Bind_Shader() { return S_OK; }
 	virtual		HRESULT		Bind_ShaderResources() { return S_OK; }

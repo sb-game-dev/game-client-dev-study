@@ -153,6 +153,8 @@ public:
 	HRESULT Bind_PipeLine_Vertex_ShaderResource(uint32_t iSlot);
 	HRESULT Bind_PipeLine_Pixel_ShaderResource(uint32_t iSlot);
 	HRESULT Bind_PipeLine_Geometry_ShaderResource(uint32_t iSlot);
+
+	BoundingFrustum Get_CamFrustum();
 #pragma endregion
 
 #pragma region SAMPLER_MANAGER

@@ -164,6 +164,15 @@ HRESULT CHUD::Render()
 		return E_FAIL;
 
 	m_pContext->DrawIndexedInstanced(m_iIndexCnt, iCount, 0, 0, 0);
+
+
+	//---------------- 폰트 ----------------//
+	const tchar_t* szLabels[] = { TEXT("1"), TEXT("2"), TEXT("V"), TEXT("3"), TEXT("4"), TEXT("5"), TEXT("6"), TEXT("7"), TEXT("8") };
+	const f32_t    fLabelX[] = { 509.f, 582.f, 643.f, 698.f, 758.f, 818.f, 878.f, 938.f, 998.f };
+
+	for (int32_t i = 0; i < 9; ++i)
+		CGameInstance::Get().Draw_Font(TEXT("Font_12"), szLabels[i], XMVectorSet(fLabelX[i], 701.f, 0.f, 0.f), XMVectorSet(0.f, 0.f, 0.f, 1.f));
+	
 	return S_OK;
 }
 
@@ -206,6 +215,13 @@ void CHUD::Build_Instances()
 	for (int32_t i = 0; i < 6; ++i)
 		Push_Slot({ HUD_AREA::SLOT, i });
 	
+	// 라벨 배경 박스 (1, 2, V, 3 ~ 8)
+	Push_Rect(-134.5f, -339.f, 14.f, 14.f, float4_t{ 1.f,1.f,1.f,1.f }, 3.f);   // 1
+	Push_Rect(-60.5f, -339.f, 14.f, 14.f, float4_t{ 1.f,1.f,1.f,1.f }, 3.f);   // 2
+	Push_Rect(1.5f, -339.f, 14.f, 14.f, float4_t{ 1.f,1.f,1.f,1.f }, 3.f);   // V
+	for (int32_t i = 0; i < 6; ++i)
+		Push_Rect(55.5f + i * 60.f, -339.f, 14.f, 14.f, float4_t{ 1.f,1.f,1.f,1.f }, 3.f);
+
 	// 플레이어 상태 띄우기
 	auto pPlayer = m_pPlayer.lock();
 	if (pPlayer)

@@ -105,13 +105,13 @@ HRESULT CMainApp::Ready_DefaultSetting()
     /*
     MakeSpriteFont "Jua ∫∏≈Î" /FontSize:20 /FastPack /CharacterRegion:0x0020-0x00FF /CharacterRegion:0x3131-0x3163 /CharacterRegion:0xAC00-0xD800 /DefaultCharacter:0xAC00 165ex.spritefont
     */
-    if (FAILED(CGameInstance::Get().Add_Font(TEXT("Font_12"), TEXT("../../../Resources/Fonts/Jua_12px.spritefont"))))
+    if (FAILED(CGameInstance::Get().Add_Font(TEXT("Font_12"), TEXT("../../../Resource/Fonts/Jua_12px.spritefont"))))
         return E_FAIL;
-    if (FAILED(CGameInstance::Get().Add_Font(TEXT("Font_18"), TEXT("../../../Resources/Fonts/Jua_18px.spritefont"))))
+    if (FAILED(CGameInstance::Get().Add_Font(TEXT("Font_18"), TEXT("../../../Resource/Fonts/Jua_18px.spritefont"))))
         return E_FAIL;
-    if (FAILED(CGameInstance::Get().Add_Font(TEXT("Font_30"), TEXT("../../../Resources/Fonts/Jua_30px.spritefont"))))
+    if (FAILED(CGameInstance::Get().Add_Font(TEXT("Font_30"), TEXT("../../../Resource/Fonts/Jua_30px.spritefont"))))
         return E_FAIL;
-    if (FAILED(CGameInstance::Get().Add_Font(TEXT("Font_44"), TEXT("../../../Resources/Fonts/Jua_44px.spritefont"))))
+    if (FAILED(CGameInstance::Get().Add_Font(TEXT("Font_44"), TEXT("../../../Resource/Fonts/Jua_44px.spritefont"))))
         return E_FAIL;
 
     return S_OK;

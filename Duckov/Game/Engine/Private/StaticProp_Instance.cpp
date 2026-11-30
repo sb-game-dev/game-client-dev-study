@@ -88,13 +88,17 @@ void CStaticProp_Instance::Cull_Instances()
 
 	m_iVisibleCnt = 0;
 
+	const BoundingFrustum tWorldFrustum = CGameInstance::Get().Get_CamFrustum();      // 카메라 절두체 가져오기
+
+	const BoundingBox     tLocalBox = m_pModelCom->GetBoundingBox();
+	
 	auto pDst = reinterpret_cast<float4x4_t*>(tMapped.pData);
 	for (const auto& WorldMat : m_WorldMats)
 	{
 		const matrix_t matWorld = XMLoadFloat4x4(&WorldMat);
 		if (XMVectorGetX(XMVector3LengthSq(matWorld.r[3] - vCamPos)) > 100.f * 100.f)
 			continue;
-		if (false == Is_BoxInFrustum(m_pModelCom->GetBoundingBox(), matWorld))
+		if (false == Is_BoxInFrustum(tLocalBox, matWorld, tWorldFrustum))
 			continue;
 		pDst[m_iVisibleCnt++] = WorldMat;	//pDst[i]는 *(pDst + i)와 같음
 	}

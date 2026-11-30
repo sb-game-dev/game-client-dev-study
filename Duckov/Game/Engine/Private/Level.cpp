@@ -29,6 +29,7 @@ HRESULT CLevel::Load_Scene(const wstring& strPath, uint32_t iLevelIndex, wstring
     vector<MAPFILE_ENTRY> Entries;
     if (FAILED(CMapFile::Load_Entries(strPath, Entries)))
         return E_FAIL;
+
     for (uint32_t i = 0; i < static_cast<uint32_t>(Entries.size()); ++i)
     {
         if (FAILED(Spawn_StaticProp(Entries[i], iLevelIndex, strLayerTag, L"Prop_" + to_wstring(i))))

@@ -169,6 +169,9 @@
     <Filter Include="02. GameObjects\02. Enemy\00. TargetDummy\02. Armor_TargetDummy">
       <UniqueIdentifier>{4dd3d7a4-9e42-44e2-a1bc-0d1dbd2285d8}</UniqueIdentifier>
     </Filter>
+    <Filter Include="02. GameObjects\11. LevelTrigger">
+      <UniqueIdentifier>{31e2037b-4991-435f-afb3-5599b8ffcae6}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Client.h">
@@ -315,6 +318,9 @@
     <ClInclude Include="..\public\Armor_TargetDummy.h">
       <Filter>02. GameObjects\02. Enemy\00. TargetDummy\02. Armor_TargetDummy</Filter>
     </ClInclude>
+    <ClInclude Include="..\public\LevelTrigger.h">
+      <Filter>02. GameObjects\11. LevelTrigger</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Image Include="Client.ico">
@@ -452,6 +458,9 @@
     </ClCompile>
     <ClCompile Include="..\private\Armor_TargetDummy.cpp">
       <Filter>02. GameObjects\02. Enemy\00. TargetDummy\02. Armor_TargetDummy</Filter>
+    </ClCompile>
+    <ClCompile Include="..\private\LevelTrigger.cpp">
+      <Filter>02. GameObjects\11. LevelTrigger</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

@@ -1,5 +1,5 @@
 #include "GameInstance.h"
-
+#include "Camera.h"
 CGameInstance::CGameInstance()
 {
 }
@@ -364,6 +364,17 @@ HRESULT CGameInstance::Bind_PipeLine_Pixel_ShaderResource(uint32_t iSlot)
 HRESULT CGameInstance::Bind_PipeLine_Geometry_ShaderResource(uint32_t iSlot)
 {
 	return m_pPipeLine->Bind_Geometry_ShaderResource(iSlot);
+}
+
+BoundingFrustum CGameInstance::Get_CamFrustum()
+{
+	auto pCam = CGameInstance::Get().Get_MainCamera();
+	const matrix_t matInvView = CGameInstance::Get().Get_Perspective_Transform_Inverse(D3DTS::VIEW);
+
+	// 절두체: 뷰 공간 -> 월드
+	BoundingFrustum tWorldFrustum;
+	pCam->Get_ViewFrustum().Transform(tWorldFrustum, matInvView);
+	return tWorldFrustum;
 }
 
 #pragma endregion
