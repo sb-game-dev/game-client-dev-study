@@ -24,13 +24,12 @@ public:
 
 public:
 	virtual void	TriggerEnter(shared_ptr<class CCollider> pOtherCollider)override;
-private:
-	void	Change_Level();
 
 private:
-	shared_ptr<CCube_Collider>		m_pCube_Collider = { nullptr };
+	shared_ptr<CCube_Collider>		m_pCubeCollider = { nullptr };
 	LEVEL							m_eNextLevelID = { LEVEL::END };
-
+private:
+	HRESULT		Ready_Components();
 public:
 	static shared_ptr<CLevelTrigger>Create(ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11DeviceContext> pContext);
 	shared_ptr<CPrototype> Clone(void* pArg) override;

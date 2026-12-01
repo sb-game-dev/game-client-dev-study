@@ -118,6 +118,7 @@ namespace Client
 		inline constexpr const wchar_t* Obj_TargetDummy = L"Prototype_GameObject_TargetDummy";
 		inline constexpr const wchar_t* Obj_Body_Player = L"Prototype_GameObject_Player_Body";
 		inline constexpr const wchar_t* Obj_Body_TargetDummy = L"Prototype_GameObject_Body_TargetDummy";
+		inline constexpr const wchar_t* Obj_LevelTrigger = L"Prototype_GameObject_LevelTrigger";
 		inline constexpr const wchar_t* Obj_Helmet_TargetDummy = L"Prototype_GameObject_HelmetTargetDummy";
 		inline constexpr const wchar_t* Obj_Armor_TargetDummy = L"Prototype_GameObject_ArmorTargetDummy";
 		inline constexpr const wchar_t* Obj_Weapon = L"Prototype_GameObject_Weapon";
@@ -161,6 +162,7 @@ namespace Client
 		inline constexpr const wchar_t* Player = L"GameObject_Player";
 		inline constexpr const wchar_t* Bullet_Manager = L"GameObject_BulletManager";
 		inline constexpr const wchar_t* TargetDummy = L"GameObject_TargetDummy";
+		inline constexpr const wchar_t* LevelTrigger = L"GameObject_LevelTrigger";
 		inline constexpr const wchar_t* Cube = L"GameObject_Cube";          // 뒤에 번호 붙여서 사용
 		inline constexpr const wchar_t* Cube_Instance = L"GameObject_Cube_Instance";
 		inline constexpr const wchar_t* SkyBox = L"GameObject_SkyBox";

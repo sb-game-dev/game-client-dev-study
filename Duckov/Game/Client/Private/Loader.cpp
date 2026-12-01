@@ -15,6 +15,7 @@
 #include "Armor_TargetDummy.h"
 #include "Base_Terrain1.h"
 #include "MapFile.h"
+#include "LevelTrigger.h"
 
 
 CLoader::CLoader(ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11DeviceContext> pContext)
@@ -294,6 +295,11 @@ HRESULT CLoader::Loading_For_BaseLV()
 
     if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(m_eNextLevelID), Proto::Obj_BaseTerrain1,
         CBase_Terrain1::Create(m_pDevice, m_pContext))))
+        return E_FAIL;
+
+
+    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(m_eNextLevelID), Proto::Obj_LevelTrigger,
+        CLevelTrigger::Create(m_pDevice, m_pContext))))
         return E_FAIL;
 
     lstrcpy(m_szLoadingText, TEXT("로딩이 완료되었습니다."));

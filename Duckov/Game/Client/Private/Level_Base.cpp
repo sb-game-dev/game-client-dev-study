@@ -12,6 +12,7 @@
 #include "Weapon.h"
 #include "TargetDummy.h"
 #include "Bullet_Manager.h"
+#include "LevelTrigger.h"
 
 CLevel_Base::CLevel_Base(ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11DeviceContext> pContext)
     :CLevel{ pDevice,pContext }
@@ -108,6 +109,15 @@ HRESULT CLevel_Base::Ready_Layer_GameObject(const tchar_t* pLayerTag)
 
     if (FAILED(CGameInstance::Get().Add_GameObject(ETOUI(LEVEL::BASE), Proto::Obj_Fog,
         ETOUI(LEVEL::BASE), pLayerTag, GO::Fog)))
+        return E_FAIL;
+    CLevelTrigger::LEVELTRIGGER_DESC LevelTrigger_Desc = {};
+
+    LevelTrigger_Desc.eNextLevel = LEVEL::ZEROZONE;
+    LevelTrigger_Desc.fPosX = { -4.89 };
+    LevelTrigger_Desc.fPosZ = { -40.220 };
+
+    if (FAILED(CGameInstance::Get().Add_GameObject(ETOUI(LEVEL::BASE), Proto::Obj_LevelTrigger,
+        ETOUI(LEVEL::BASE), pLayerTag, GO::LevelTrigger, &LevelTrigger_Desc)))
         return E_FAIL;
 
     auto pPlayer = CGameInstance::Get().Find_GameObject(ETOUI(LEVEL::STATIC), L"Layer_Static", GO::Player);

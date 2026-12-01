@@ -200,6 +200,7 @@
     <ClCompile Include="..\..\Client\Private\Hill.cpp" />
     <ClCompile Include="..\..\Client\Private\HUD.cpp" />
     <ClCompile Include="..\..\Client\Private\Inven.cpp" />
+    <ClCompile Include="..\..\Client\Private\LevelTrigger.cpp" />
     <ClCompile Include="..\..\Client\Private\Level_Base.cpp" />
     <ClCompile Include="..\..\Client\Private\Level_Loading.cpp" />
     <ClCompile Include="..\..\Client\Private\Level_Logo.cpp" />

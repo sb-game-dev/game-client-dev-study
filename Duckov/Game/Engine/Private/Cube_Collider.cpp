@@ -8,6 +8,7 @@ CCube_Collider::CCube_Collider(ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11Device
 HRESULT CCube_Collider::Initialize_Prototype()
 {
 	m_eColliderType = COLLIDER_TYPE::CUBE;
+	m_BoundingBox.Extents = { 1.f,1.f,1.f };
 	return S_OK;
 }
 

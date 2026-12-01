@@ -6,6 +6,7 @@
 #include "Cube.h"
 #include "Body_Player.h"
 #include "Client_Mouse.h"
+#include "LevelTrigger.h"
 
 CWeapon::CWeapon(ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11DeviceContext> pContext)
     : CPartObject{ pDevice, pContext }
@@ -214,6 +215,9 @@ void CWeapon::TriggerEnter(shared_ptr<class CCollider> pOtherCollider)
     if (false == m_pCubeCollider->Get_Active())
         return;
     auto pOtherObject = pOtherCollider->Get_Owner().lock();
+    
+    if (dynamic_pointer_cast<CLevelTrigger>(pOtherObject))
+        m_pCubeCollider->Set_Active(false);
 
     for (auto pHit_Target : m_Hit_Targets)
     {

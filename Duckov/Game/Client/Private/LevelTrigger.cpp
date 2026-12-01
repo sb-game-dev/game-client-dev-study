@@ -1,5 +1,12 @@
 #include "LevelTrigger.h"
 #include "Level_Loading.h"
+#include "Player.h"
+#include "Weapon.h"
+
+CLevelTrigger::CLevelTrigger(ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11DeviceContext> pContext)
+	:CGameObject{ pDevice, pContext }
+{
+}
 
 HRESULT CLevelTrigger::Initialize_Prototype()
 {
@@ -12,7 +19,14 @@ HRESULT CLevelTrigger::Initialize(void* pArg)
 {
 	if (FAILED(__super::Initialize(pArg)))
 		return E_FAIL;
+	if (nullptr != pArg)
+	{
+		auto Desc = static_cast<LEVELTRIGGER_DESC*>(pArg);
+		m_eNextLevelID = Desc->eNextLevel;
+	}
 
+	if (FAILED(Ready_Components()))
+		return E_FAIL;
 	return S_OK;
 }
 
@@ -38,14 +52,28 @@ HRESULT CLevelTrigger::Render()
 
 void CLevelTrigger::TriggerEnter(shared_ptr<class CCollider> pOtherCollider)
 {
+	auto pOtherGameObject = pOtherCollider->Get_Owner().lock();
+	if (dynamic_pointer_cast<CPlayer>(pOtherGameObject))
+	{
+		if (FAILED(CGameInstance::Get().Change_Level(static_cast<int>(LEVEL::LOADING), CLevel_Loading::Create(m_pDevice, m_pContext, m_eNextLevelID))))
+			return;
+	}
+	if (dynamic_pointer_cast<CWeapon>(pOtherGameObject))
+	{
+		if (FAILED(CGameInstance::Get().Change_Level(static_cast<int>(LEVEL::LOADING), CLevel_Loading::Create(m_pDevice, m_pContext, m_eNextLevelID))))
+			return;
+	}
+	return;
 }
 
-void CLevelTrigger::Change_Level()
-{
-	if (FAILED(CGameInstance::Get().Change_Level(static_cast<int>(LEVEL::LOADING),
-		CLevel_Loading::Create(m_pDevice, m_pContext, m_eNextLevelID))))
-	return;
 
+HRESULT CLevelTrigger::Ready_Components()
+{
+	if (FAILED(__super::Add_Component(ETOUI(LEVEL::STATIC), Proto::Cube_Collider,
+		TEXT("Com_Cube_Collider"), m_pCubeCollider)))
+		return E_FAIL;
+	m_pCubeCollider->Set_Extents(float3_t{ 1.f,1.f,1.f });
+	return S_OK;
 }
 
 shared_ptr<CLevelTrigger> CLevelTrigger::Create(ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11DeviceContext> pContext)
