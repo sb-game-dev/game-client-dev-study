@@ -22,17 +22,19 @@ namespace
     // - 폴더 하나에 수백 개라 다 켜면 맵툴 로딩이 길어지고 콤보 목록도 길어진다
     // - MapProps 밖의 폴더를 넣으면 Panel_Inspector의 "mapprops/" 필터도 같이 고친다
     constexpr MODEL_FOLDER s_ModelFolders[] = {
-        // 베이스1 (05_Base_SceneV2)        122종  맵 파일 : SceneData/Base.map
+        // 베이스1 (05_Base_SceneV2)       
         { L"../../../Resource/MapProps/Base/Main",   false },
 
-        // 베이스2 (06_Base_SceneV2_Sub_01)  24종  벙커 옆 구역
+        // 베이스2 (06_Base_SceneV2_Sub_01)
         // { L"../../../Resource/MapProps/Base/Sub_01", false },
 
-        // 제로존 (14_Level_GroundZero_1)   354종  Terrain_GroundZero_Crop 범위 안의 소품
-        //   좌표 : 엔진 = 유니티 월드 - (400.088, 0, 320.005)  (CHill 지형과 같은 기준)
-         { L"../../../Resource/MapProps/ZeroZone",    false },
+        // 제로존 (14_Level_GroundZero_1)  
+        //{ L"../../../Resource/MapProps/ZeroZone",    false },
 
-        // 연구실2 (32_Level_JLab_2)        484종
+        // 연구실1 (31_Level_JLab_1)
+        // { L"../../../Resource/MapProps/Lab/Lab1",    false },
+
+        // 연구실2 (32_Level_JLab_2)
         // { L"../../../Resource/MapProps/Lab/Lab2",    false },
     };
 

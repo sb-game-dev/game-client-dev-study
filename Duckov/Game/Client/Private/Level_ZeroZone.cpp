@@ -18,15 +18,19 @@ CLevel_ZeroZone::CLevel_ZeroZone(ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11Devi
 {
 }
 
-HRESULT CLevel_ZeroZone::Initialize()
+HRESULT CLevel_ZeroZone::Initialize(void* pArg)
 {
     if (FAILED(__super::Initialize()))
         return E_FAIL;
 
     CGameInstance::Get().Set_LayerActive(ETOUI(LEVEL::STATIC), L"Layer_Static", true);
-
-    //auto pPlayer = CGameInstance::Get().Find_GameObject(ETOUI(LEVEL::STATIC), L"Layer_Static", GO::Player);
-    //pPlayer->Get_Transform()->Set_State(STATE::POSITION, XMVectorSet(-4.96f, 0.038f, -87.38f, 1.f));
+    if (nullptr != pArg)
+    {
+        auto pDesc = static_cast<LEVELZEROZONE_DESC*>(pArg);
+        auto pPlayer = CGameInstance::Get().Find_GameObject(ETOUI(LEVEL::STATIC), L"Layer_Static", GO::Player);
+        pPlayer->Get_Transform()->Set_State(STATE::POSITION, XMVectorSet(pDesc->vPlayerStartPos.x, 0.f, pDesc->vPlayerStartPos.z, 1.f));
+    }
+    
 
     SetWindowText(g_hWnd, L"GamePlay_Level");
     if(FAILED(Ready_Layer_BackGround(TEXT("Layer_BackGround"))))
@@ -35,10 +39,10 @@ HRESULT CLevel_ZeroZone::Initialize()
         return E_FAIL;
     if (FAILED(Ready_Layer_Camera(TEXT("Layer_Camera"))))
         return E_FAIL;
-    if(FAILED(Load_Scene(TEXT("../../../Resource/SceneData/exData.bin"),ETOUI(LEVEL::ZEROZONE),TEXT("Layer_GameObject"))))
-        return E_FAIL;
-
-
+    //if(FAILED(Load_Scene_Instanced(TEXT("../../../Resource/SceneData/ZeroZone.map"),ETOUI(LEVEL::ZEROZONE),TEXT("Layer_GameObject"))))
+    //    return E_FAIL;
+    //if(FAILED(Load_Scene_Instanced(TEXT("../../../Resource/SceneData/ZeroZone_Trees.map"),ETOUI(LEVEL::ZEROZONE),TEXT("Layer_GameObject"))))
+    //    return E_FAIL;
 
     return S_OK;
 }
@@ -97,36 +101,23 @@ HRESULT CLevel_ZeroZone::Ready_Layer_GameObject(const tchar_t* pLayerTag)
         ETOUI(LEVEL::ZEROZONE), pLayerTag, GO::Hill, &Hill_Desc)))
         return E_FAIL;
 
-    for (int i = 0; i < 16; ++i)
-    {
-        CTargetDummy::TARGETDUMMY_DESC TargetDummy_Desc{};
-        f32_t fPosX = 38.2f + 10 * sinf(XM_2PI / 16 * i);
-        f32_t fPosZ = -207.2f + 10 * cosf(XM_2PI / 16 * i);
-    
-        TargetDummy_Desc.vPosition = { fPosX ,0.f,fPosZ };
-        TargetDummy_Desc.iLevelIndex = ETOUI(LEVEL::ZEROZONE);
-        if (FAILED(CGameInstance::Get().Add_GameObject(ETOUI(LEVEL::ZEROZONE), Proto::Obj_TargetDummy,
-            ETOUI(LEVEL::ZEROZONE), pLayerTag, GO::TargetDummy + to_wstring(i), &TargetDummy_Desc)))
-            return E_FAIL;
-    }
-
     if (FAILED(CGameInstance::Get().Add_GameObject(ETOUI(LEVEL::ZEROZONE), Proto::Obj_Fog,
         ETOUI(LEVEL::ZEROZONE), pLayerTag, GO::Fog)))
         return E_FAIL;
 
-    CMirror::MIRROR_DESC Mirror_Desc{};
-    Mirror_Desc.fPosX = 50.2f;
-    Mirror_Desc.fPosY = 0.f;
-    Mirror_Desc.fPosZ = -180.2f;
-
-    if (FAILED(CGameInstance::Get().Add_GameObject(ETOUI(LEVEL::ZEROZONE), Proto::Obj_Mirror,
-        ETOUI(LEVEL::ZEROZONE), pLayerTag, GO::Mirror, &Mirror_Desc)))
-        return E_FAIL;
+    //CMirror::MIRROR_DESC Mirror_Desc{};
+    //Mirror_Desc.fPosX = 50.2f;
+    //Mirror_Desc.fPosY = 0.f;
+    //Mirror_Desc.fPosZ = -180.2f;
+    //
+    //if (FAILED(CGameInstance::Get().Add_GameObject(ETOUI(LEVEL::ZEROZONE), Proto::Obj_Mirror,
+    //    ETOUI(LEVEL::ZEROZONE), pLayerTag, GO::Mirror, &Mirror_Desc)))
+    //    return E_FAIL;
+    //
+    //auto pMirror = CGameInstance::Get().Find_GameObject(ETOUI(LEVEL::ZEROZONE), pLayerTag, GO::Mirror);
+    //CGameInstance::Get().Set_Mirror(pMirror);    
 
     auto pPlayer = CGameInstance::Get().Find_GameObject(ETOUI(LEVEL::STATIC), L"Layer_Static", GO::Player);
-    auto pMirror = CGameInstance::Get().Find_GameObject(ETOUI(LEVEL::ZEROZONE), pLayerTag, GO::Mirror);
-    CGameInstance::Get().Set_Mirror(pMirror);    
-
     auto pPlayer_PointLight = CPlayer_PointLight::Create(m_pDevice, m_pContext);
     pPlayer_PointLight->SetPlayer(pPlayer);
     CGameInstance::Get().AddLight(L"Player_PointLight", pPlayer_PointLight);
@@ -162,10 +153,10 @@ HRESULT CLevel_ZeroZone::Ready_Layer_Camera(const tchar_t* pLayerTag)
     return S_OK;
 }
 
-shared_ptr<CLevel_ZeroZone> CLevel_ZeroZone::Create(ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11DeviceContext> pContext)
+shared_ptr<CLevel_ZeroZone> CLevel_ZeroZone::Create(ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11DeviceContext> pContext, void* pArg)
 {
     auto pInstance = shared_ptr<CLevel_ZeroZone>(new CLevel_ZeroZone(pDevice, pContext));
-    if (FAILED(pInstance->Initialize()))
+    if (FAILED(pInstance->Initialize(pArg)))
         pInstance.reset();
 
     return pInstance;

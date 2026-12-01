@@ -31,9 +31,11 @@ namespace Client
 	{
 		switch (eLevel)
 		{
-		case LEVEL::BASE:     return L"../../../Resource/SceneData/Base.map";
-		case LEVEL::ZEROZONE: return L"../../../Resource/SceneData/exData.bin";
-		default:              return nullptr;
+		case LEVEL::BASE:		return L"../../../Resource/SceneData/Base.map";
+		case LEVEL::ZEROZONE:	return L"../../../Resource/SceneData/ZeroZone.map";
+		case LEVEL::LAB_1:		return L"../../../Resource/SceneData/Lab1.map";
+		case LEVEL::LAB_2:		return L"../../../Resource/SceneData/Lab2.map";
+		default:				return nullptr;
 		}
 	}
 

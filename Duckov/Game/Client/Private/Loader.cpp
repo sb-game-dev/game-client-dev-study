@@ -151,52 +151,11 @@ HRESULT CLoader::Loading_For_ZeroZoneLV()
         return E_FAIL;
 
     matrix_t PreTransformMatrix = XMMatrixRotationY(180.f);
-    
-    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(m_eNextLevelID),
-        Proto::Model_TargetDummy,
-        CModel::Create(m_pDevice, m_pContext, MODEL::NONANIM,
-            "../../../Resource/Characters/CharacterModel_Dummy_1/CharacterModel_Dummy_1.bin"))))
-        return E_FAIL;
 
     if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(m_eNextLevelID),
         Proto::Model_Tree_01,
         CModel::Create(m_pDevice, m_pContext,MODEL::NONANIM,
             "../../../Resource/Mesh/Tree/Pfb_Tree_01_1.bin"))))
-        return E_FAIL;
-    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(m_eNextLevelID),
-        Proto::Model_Boss_Wu,
-        CModel::Create(m_pDevice, m_pContext, MODEL::NONANIM,
-            "../../../Resource/Characters/0_CharacterModel_Boss_Wu/0_CharacterModel_Boss_Wu.bin"))))
-        return E_FAIL;
-
-    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(m_eNextLevelID),
-        Proto::Model_Container_Back,
-        CModel::Create(m_pDevice, m_pContext, MODEL::NONANIM,
-            "../../../Resource/Mesh/SM_Container/SM_Container_Back.bin"))))
-        return E_FAIL;
-
-    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(m_eNextLevelID),
-        Proto::Model_Container_Ceiling,
-        CModel::Create(m_pDevice, m_pContext, MODEL::NONANIM,
-            "../../../Resource/Mesh/SM_Container/SM_Container_Ceiling.bin"))))
-        return E_FAIL;
-
-    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(m_eNextLevelID),
-        Proto::Model_Container_Ground,
-        CModel::Create(m_pDevice, m_pContext, MODEL::NONANIM,
-            "../../../Resource/Mesh/SM_Container/SM_Container_Ground.bin"))))
-        return E_FAIL;
-
-    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(m_eNextLevelID),
-        Proto::Model_Container_L,
-        CModel::Create(m_pDevice, m_pContext, MODEL::NONANIM,
-            "../../../Resource/Mesh/SM_Container/SM_Container_L.bin"))))
-        return E_FAIL;
-
-    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(m_eNextLevelID),
-        Proto::Model_Container_R,
-        CModel::Create(m_pDevice, m_pContext, MODEL::NONANIM,
-            "../../../Resource/Mesh/SM_Container/SM_Container_R.bin"))))
         return E_FAIL;
 
     lstrcpy(m_szLoadingText, TEXT("셰이더를 준비중입니다."));
@@ -316,6 +275,13 @@ HRESULT CLoader::Loading_MapModelPrototypes()
     vector<MAPFILE_ENTRY> Entries;
     if(FAILED(CMapFile::Load_Entries(pMapPath, Entries)))
         return E_FAIL;
+    if (m_eNextLevelID == LEVEL::ZEROZONE)
+    {
+        vector<MAPFILE_ENTRY> TreeEntries;
+        if (FAILED(CMapFile::Load_Entries(L"../../../Resource/SceneData/ZeroZone_Trees.map", TreeEntries)))
+            return E_FAIL;
+        CMapFile::Register_ModelPrototypes(m_pDevice, m_pContext, ETOUI(m_eNextLevelID), CMapFile::Collect_UniqueModelPaths(TreeEntries));
+    }
 
     return CMapFile::Register_ModelPrototypes(m_pDevice,m_pContext,ETOUI(m_eNextLevelID),CMapFile::Collect_UniqueModelPaths(Entries));
 }

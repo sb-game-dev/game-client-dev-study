@@ -2,6 +2,7 @@
 #include "Panel_Inspector.h"
 #include "StaticProp.h"
 #include "Hill.h"
+#include "Base_Terrain1.h"
 
 HRESULT CPanel_Inspector::Initialize()
 {
@@ -38,10 +39,15 @@ void CPanel_Inspector::Render(const PANEL_RECT& tRect)
             ImGui::Separator();
             if (ImGui::Button("SnapToTerrain"))
             {
-                if (auto pTerrain = dynamic_pointer_cast<CHill>(CGameInstance::Get().Find_GameObject(ETOUI(LEVEL::MAPTOOL), L"Layer_Terrain", L"Terrain")))
+                auto pTerrain = CGameInstance::Get().Find_GameObject(ETOUI(LEVEL::MAPTOOL), L"Layer_Terrain", L"Terrain");
+                if (auto ZeroZone_Terrain = dynamic_pointer_cast<CHill>(pTerrain))
                 {
-                    f32_t fY = pTerrain->GetHeight(pSelected->Get_Position().x, pSelected->Get_Position().z);
+                    f32_t fY = ZeroZone_Terrain->GetHeight(pSelected->Get_Position().x, pSelected->Get_Position().z);
                     pSelected->Set_Position(float3_t(pSelected->Get_Position().x, fY, pSelected->Get_Position().z));
+                }
+                else if (dynamic_pointer_cast<CBase_Terrain1>(pTerrain))
+                {
+                    pSelected->Set_Position(float3_t(pSelected->Get_Position().x, 0.f, pSelected->Get_Position().z));
                 }
             }
 

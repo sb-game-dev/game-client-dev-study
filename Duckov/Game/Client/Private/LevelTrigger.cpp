@@ -23,6 +23,7 @@ HRESULT CLevelTrigger::Initialize(void* pArg)
 	{
 		auto Desc = static_cast<LEVELTRIGGER_DESC*>(pArg);
 		m_eNextLevelID = Desc->eNextLevel;
+		m_vNextPlayer_Pos = Desc->vNextPlayerPos;
 	}
 
 	if (FAILED(Ready_Components()))
@@ -53,14 +54,17 @@ HRESULT CLevelTrigger::Render()
 void CLevelTrigger::TriggerEnter(shared_ptr<class CCollider> pOtherCollider)
 {
 	auto pOtherGameObject = pOtherCollider->Get_Owner().lock();
+	CLevel_Loading::LEVELLOADING_DESC pDesc = {};
 	if (dynamic_pointer_cast<CPlayer>(pOtherGameObject))
 	{
-		if (FAILED(CGameInstance::Get().Change_Level(static_cast<int>(LEVEL::LOADING), CLevel_Loading::Create(m_pDevice, m_pContext, m_eNextLevelID))))
+		pDesc.vPlayerStartPos = m_vNextPlayer_Pos;
+		if (FAILED(CGameInstance::Get().Change_Level(static_cast<int>(LEVEL::LOADING), CLevel_Loading::Create(m_pDevice, m_pContext, m_eNextLevelID, &pDesc))))
 			return;
 	}
 	if (dynamic_pointer_cast<CWeapon>(pOtherGameObject))
 	{
-		if (FAILED(CGameInstance::Get().Change_Level(static_cast<int>(LEVEL::LOADING), CLevel_Loading::Create(m_pDevice, m_pContext, m_eNextLevelID))))
+		pDesc.vPlayerStartPos = m_vNextPlayer_Pos;
+		if (FAILED(CGameInstance::Get().Change_Level(static_cast<int>(LEVEL::LOADING), CLevel_Loading::Create(m_pDevice, m_pContext, m_eNextLevelID, &pDesc))))
 			return;
 	}
 	return;

@@ -22,6 +22,9 @@ public:
 protected:
 	virtual HRESULT	Spawn_StaticProp(const MAPFILE_ENTRY& Entry, uint32_t iLevelIndex, const wstring_t& strLayerTag, const wstring_t& strObjTag);
 
+protected:
+	uint32_t m_iPropIndex = {};
+	uint32_t m_iGroupIndex = {};
 
 protected:
 	ComPtr<ID3D11Device>		m_pDevice = { nullptr };

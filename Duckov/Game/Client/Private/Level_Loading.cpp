@@ -12,12 +12,16 @@ CLevel_Loading::CLevel_Loading(ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11Device
 }
 
 
-HRESULT CLevel_Loading::Initialize(LEVEL eNextLevel)
+HRESULT CLevel_Loading::Initialize(LEVEL eNextLevel, void* pArg)
 {
     if (FAILED(__super::Initialize()))
         return E_FAIL;
     m_eNextLevelID = eNextLevel;
-
+    if (nullptr != pArg)
+    {
+        auto pDesc = static_cast<LEVELLOADING_DESC*> (pArg);
+        m_vStartPlayerPos = pDesc->vPlayerStartPos;
+    }
     CGameInstance::Get().Set_LayerActive(ETOUI(LEVEL::STATIC), L"Layer_Static", false);
     auto pMouse = CGameInstance::Get().Find_GameObject(ETOUI(LEVEL::STATIC), L"Layer_Static", GO::Client_Mouse);
     if (nullptr != pMouse) pMouse->Set_Active(true);
@@ -43,17 +47,20 @@ void CLevel_Loading::Update(f32_t fDeltaTime)
     if (true == m_pLoader->isFinished())
     {
         shared_ptr<CLevel> pNewLevel = { nullptr };
-        switch (m_eNextLevelID)
+
+        if (LEVEL::MAIN_MENU == m_eNextLevelID)
         {
-        case Client::LEVEL::MAIN_MENU:
-            pNewLevel = CLevel_Logo::Create(m_pDevice,m_pContext);
-            break;
-        case Client::LEVEL::BASE:
-            pNewLevel = CLevel_Base::Create(m_pDevice,m_pContext);
-            break;
-        case Client::LEVEL::ZEROZONE:
-            pNewLevel = CLevel_ZeroZone::Create(m_pDevice, m_pContext);
-            break;
+            pNewLevel = CLevel_Logo::Create(m_pDevice, m_pContext);
+        }
+        else if (LEVEL::BASE == m_eNextLevelID)
+        {
+            pNewLevel = CLevel_Base::Create(m_pDevice, m_pContext);
+        }
+        else if (LEVEL::ZEROZONE == m_eNextLevelID)
+        {
+            CLevel_ZeroZone::LEVELZEROZONE_DESC pDesc = {};
+            pDesc.vPlayerStartPos = m_vStartPlayerPos;
+            pNewLevel = CLevel_ZeroZone::Create(m_pDevice, m_pContext, &pDesc);
         }
 
         if (FAILED(CGameInstance::Get().Change_Level(ETOI(m_eNextLevelID), pNewLevel)))
@@ -99,11 +106,11 @@ HRESULT CLevel_Loading::Ready_Layer_UI()
     return S_OK;
 }
 
-shared_ptr<CLevel_Loading> CLevel_Loading::Create(ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11DeviceContext> pContext, LEVEL eNextLevel)
+shared_ptr<CLevel_Loading> CLevel_Loading::Create(ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11DeviceContext> pContext, LEVEL eNextLevel, void* pArg)
 {
     auto pInstance = shared_ptr<CLevel_Loading>(new CLevel_Loading(pDevice, pContext));
 
-    if (FAILED(pInstance->Initialize(eNextLevel)))
+    if (FAILED(pInstance->Initialize(eNextLevel, pArg)))
     {
         MSG_BOX("Failed to Created : CLevel_Loading");
         pInstance.reset();

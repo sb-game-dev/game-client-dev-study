@@ -19,7 +19,7 @@ CLevel_Base::CLevel_Base(ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11DeviceContex
 {
 }
 
-HRESULT CLevel_Base::Initialize()
+HRESULT CLevel_Base::Initialize(void* pArg)
 {
     if (FAILED(__super::Initialize()))
         return E_FAIL;
@@ -36,9 +36,7 @@ HRESULT CLevel_Base::Initialize()
         return E_FAIL;
     if (FAILED(Ready_Layer_Camera(TEXT("Layer_Camera"))))
         return E_FAIL;
-    if (FAILED(Load_Scene_Instanced(Get_MapFilePath(LEVEL::BASE), ETOUI(LEVEL::BASE), TEXT("Layer_GameObject"))))
-        return E_FAIL;
-    //if (FAILED(Load_Scene(TEXT("../../../Resource/SceneData/exData.bin"), ETOUI(LEVEL::BASE), TEXT("Layer_GameObject"))))
+    //if (FAILED(Load_Scene_Instanced(Get_MapFilePath(LEVEL::BASE), ETOUI(LEVEL::BASE), TEXT("Layer_GameObject"))))
     //    return E_FAIL;
 
     return S_OK;
@@ -113,9 +111,9 @@ HRESULT CLevel_Base::Ready_Layer_GameObject(const tchar_t* pLayerTag)
     CLevelTrigger::LEVELTRIGGER_DESC LevelTrigger_Desc = {};
 
     LevelTrigger_Desc.eNextLevel = LEVEL::ZEROZONE;
+    LevelTrigger_Desc.vNextPlayerPos = { 56.f,0.f,-216.f };
     LevelTrigger_Desc.fPosX = { -4.89 };
     LevelTrigger_Desc.fPosZ = { -40.220 };
-
     if (FAILED(CGameInstance::Get().Add_GameObject(ETOUI(LEVEL::BASE), Proto::Obj_LevelTrigger,
         ETOUI(LEVEL::BASE), pLayerTag, GO::LevelTrigger, &LevelTrigger_Desc)))
         return E_FAIL;
@@ -157,10 +155,10 @@ HRESULT CLevel_Base::Ready_Layer_Camera(const tchar_t* pLayerTag)
     return S_OK;
 }
 
-shared_ptr<CLevel_Base> CLevel_Base::Create(ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11DeviceContext> pContext)
+shared_ptr<CLevel_Base> CLevel_Base::Create(ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11DeviceContext> pContext, void* pArg)
 {
     auto pInstance = shared_ptr<CLevel_Base>(new CLevel_Base(pDevice, pContext));
-    if (FAILED(pInstance->Initialize()))
+    if (FAILED(pInstance->Initialize(pArg)))
         pInstance.reset();
 
     return pInstance;

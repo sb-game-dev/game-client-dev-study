@@ -1,0 +1,2 @@
+name,heightmap_resolution,cell_x,cell_z,size_x,size_y,size_z,world_x,world_y,world_z,crop_offset_x,crop_offset_z,engine_offset_x,engine_offset_z,height_min,height_max,tree_count
+Terrain_GroundZero_Crop,321,2.0,2.0,640.0,600.0,640.0,80.08799999952316,-30.0,0.004999999888241291,80.0,0.0,400.088,320.005,21.991,60.957,9955

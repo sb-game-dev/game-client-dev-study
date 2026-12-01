@@ -7,7 +7,8 @@ class CLevelTrigger : public CGameObject
 public:
 	typedef struct tagLevelTriggerDesc : public CGameObject::GAMEOBJECT_DESC
 	{
-		LEVEL  eNextLevel;
+		LEVEL		eNextLevel = { LEVEL::END };
+		float3_t	vNextPlayerPos = {};
 	}LEVELTRIGGER_DESC;
 private:
 	CLevelTrigger(ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11DeviceContext> pContext);
@@ -28,6 +29,7 @@ public:
 private:
 	shared_ptr<CCube_Collider>		m_pCubeCollider = { nullptr };
 	LEVEL							m_eNextLevelID = { LEVEL::END };
+	float3_t						m_vNextPlayer_Pos = {};
 private:
 	HRESULT		Ready_Components();
 public:

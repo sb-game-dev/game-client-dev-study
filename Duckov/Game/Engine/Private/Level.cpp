@@ -52,14 +52,13 @@ HRESULT CLevel::Load_Scene_Instanced(const wstring& strPath, uint32_t iLevelInde
         Groups[Normalize_AssetPath(Entry.strModelPath)].push_back(&Entry);
 
     // 그룹 순회
-    uint32_t iPropIndex = {}, iGroupIndex = {};
     for (const auto& [strModelPath, Group] : Groups)
     {
         // 그룹의 크기가 최소 인스턴스 개수보다 작으면 인스턴스로 생성하지 않고 일반 객체로 생성
         if (Group.size() < iMinInstances)
         {
             for (const auto pEntry : Group)
-                if (FAILED(Spawn_StaticProp(*pEntry, iLevelIndex, strLayerTag, L"Prop_" + to_wstring(iPropIndex++))))
+                if (FAILED(Spawn_StaticProp(*pEntry, iLevelIndex, strLayerTag, L"Prop_" + to_wstring(m_iPropIndex++))))
                     return E_FAIL;
             continue;
         }
@@ -79,7 +78,7 @@ HRESULT CLevel::Load_Scene_Instanced(const wstring& strPath, uint32_t iLevelInde
         auto pInstance = CStaticProp_Instance::Create(m_pDevice, m_pContext, Desc);
 
         if (FAILED(CGameInstance::Get().Add_GameObject(iLevelIndex, strLayerTag,
-            L"PropInst_" + to_wstring(iGroupIndex++), pInstance)))
+            L"PropInst_" + to_wstring(m_iGroupIndex++), pInstance)))
             return E_FAIL;
     }
     return S_OK;

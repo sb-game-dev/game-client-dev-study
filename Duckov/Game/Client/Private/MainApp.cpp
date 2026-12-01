@@ -96,6 +96,20 @@ HRESULT CMainApp::Render()
     CGameInstance::Get().Draw();
 
     CGameInstance::Get().Present();
+#ifdef _DEBUG
+    m_iFPS++;
+
+    if (m_dwTime + 1000 < GetTickCount64())
+    {
+        swprintf_s(m_szFPS, L"FPS : %d", m_iFPS);
+
+        m_iFPS = 0;
+
+        m_dwTime = GetTickCount64();
+
+        SetWindowText(g_hWnd, m_szFPS);
+    }
+#endif // _DEBUG
     return S_OK;
 }
 
@@ -464,8 +478,6 @@ HRESULT CMainApp::Ready_Static_Layer()
     Player_Desc.fDegreeRotPerSec = { 180.f };
     Player_Desc.fPosX = { -4.96f };
     Player_Desc.fPosZ = { -87.38f };
-    //Player_Desc.fPosX = { 38.2f };
-    //Player_Desc.fPosZ = { -207.2f };
 
     if (FAILED(CGameInstance::Get().Add_GameObject(ETOUI(LEVEL::STATIC), Proto::Obj_Player,
         ETOUI(LEVEL::STATIC), pLayerTag, GO::Player, &Player_Desc)))

@@ -21,6 +21,13 @@ private:
 	ComPtr<ID3D11Device>				m_pDevice = { nullptr };
 	ComPtr<ID3D11DeviceContext>			m_pContext = { nullptr };	
 
+#ifdef _DEBUG
+private:
+	ULONGLONG		m_dwTime = {};
+	int				m_iFPS = {};
+	TCHAR			m_szFPS[32] = {};
+#endif // _DEBUG
+
 private:
 	HRESULT		Ready_DefaultSetting();
 	HRESULT		Start_Level(LEVEL eStartLevelID);

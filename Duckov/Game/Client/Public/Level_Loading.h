@@ -9,25 +9,31 @@
 NS_BEGIN(Client)
 class CLevel_Loading final : public CLevel
 {
+public:
+	typedef struct tagLevelLoading_Desc
+	{
+		float3_t vPlayerStartPos = {};
+	}LEVELLOADING_DESC;
 private:
 	CLevel_Loading(ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11DeviceContext> pContext);
 public:
 	~CLevel_Loading() = default;
 
 public:
-	virtual HRESULT	Initialize(LEVEL eNextLevel);
+	virtual HRESULT	Initialize(LEVEL eNextLevel, void* pArg);
 	virtual void	Update(f32_t fDeltaTime) override;
 	virtual HRESULT	Render() override;
 
 private:
 	LEVEL							m_eNextLevelID = { LEVEL::END };
 	shared_ptr<class CLoader>		m_pLoader = { nullptr };
+	float3_t						m_vStartPlayerPos = {};
 
 private:
 	HRESULT	Ready_Layer_BackGround();
 	HRESULT	Ready_Layer_UI();
 public:
-	static shared_ptr<CLevel_Loading> Create(ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11DeviceContext> pContext, LEVEL eNextLevel);
+	static shared_ptr<CLevel_Loading> Create(ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11DeviceContext> pContext, LEVEL eNextLevel, void* pArg = nullptr);
 };
 
 NS_END
