@@ -37,13 +37,13 @@ private:
 	float4x4_t						m_ArmorSocketmatrix = {};
 	
 private:
-	shared_ptr<class CUI_HpBar>			m_pHpBar = { nullptr };
+	shared_ptr<class CUI_HpBar>				m_pHpBar = { nullptr };
 
 
-	shared_ptr<CCube_Collider>			m_pCube_Collider = { nullptr };
-	shared_ptr<class CBody_TargetDummy> m_pBodyTargetDummy = { nullptr };
-	shared_ptr<class CHelmet_TargetDummy> m_pHelmetTargetDummy = { nullptr };
-	shared_ptr<class CArmor_TargetDummy> m_pArmorTargetDummy = { nullptr };
+	shared_ptr<CCube_Collider>				m_pCube_Collider = { nullptr };
+	shared_ptr<class CBody_TargetDummy>		m_pBodyTargetDummy = { nullptr };
+	shared_ptr<class CHelmet_TargetDummy>	m_pHelmetTargetDummy = { nullptr };
+	shared_ptr<class CArmor_TargetDummy>	m_pArmorTargetDummy = { nullptr };
 
 	const wchar_t* m_pHelmetTag = { nullptr };
 	const wchar_t* m_pArmorTag = { nullptr };

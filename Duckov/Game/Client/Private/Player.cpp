@@ -11,6 +11,7 @@
 #include "Client_Mouse.h"
 #include "UI_StaminaRing.h"
 #include "UI_HpBar.h"
+#include "LevelTrigger.h"
 
 namespace {
     vector_t	g_vY_Plus = XMVector4Normalize({ 0.f,+1.f,0.f,0.f });
@@ -33,9 +34,9 @@ HRESULT CPlayer::Initialize(void* pArg)
 {
     if (FAILED(__super::Initialize(pArg)))
         return E_FAIL;
-    if (FAILED(Ready_Components()))
-        return E_FAIL;
     if (FAILED(Ready_PartObjects()))
+        return E_FAIL;
+    if (FAILED(Ready_Components()))
         return E_FAIL;
 
     return S_OK;
@@ -108,6 +109,12 @@ HRESULT CPlayer::Render()
 
 HRESULT CPlayer::Ready_Components()
 {
+    if (FAILED(__super::Add_Component(ETOUI(LEVEL::STATIC), Proto::Cube_Collider, TEXT("Com_Cube_Collider"), m_pCube_Collider)))
+        return E_FAIL;
+
+    const BoundingBox& AABB = m_pBodyPlayer->Get_AABB();
+    m_pCube_Collider->Set_OBBSize(AABB);
+    m_pCube_Collider->Set_Offset({ 0.f, AABB.Center.y, 0.f });
     return S_OK;
 }
 
@@ -200,6 +207,17 @@ void CPlayer::AdjustPosY()
     m_pTransformCom->Set_State(STATE::POSITION, vPos);
     m_vGroundPlane = pHill->GetPlane(x, z);
 }
+
+void CPlayer::TriggerEnter(shared_ptr<class CCollider> pOtherCollider)
+{
+    if (false == m_pCube_Collider->Get_Active())
+        return;
+    auto pOtherObject = pOtherCollider->Get_Owner().lock();
+
+    if (dynamic_pointer_cast<CLevelTrigger>(pOtherObject))
+        m_pCube_Collider->Set_Active(false);
+}
+
 void CPlayer::Key_Input()
 {
     m_tInput = {};

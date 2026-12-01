@@ -61,12 +61,12 @@ void CLevelTrigger::TriggerEnter(shared_ptr<class CCollider> pOtherCollider)
 		if (FAILED(CGameInstance::Get().Change_Level(static_cast<int>(LEVEL::LOADING), CLevel_Loading::Create(m_pDevice, m_pContext, m_eNextLevelID, &pDesc))))
 			return;
 	}
-	if (dynamic_pointer_cast<CWeapon>(pOtherGameObject))
-	{
-		pDesc.vPlayerStartPos = m_vNextPlayer_Pos;
-		if (FAILED(CGameInstance::Get().Change_Level(static_cast<int>(LEVEL::LOADING), CLevel_Loading::Create(m_pDevice, m_pContext, m_eNextLevelID, &pDesc))))
-			return;
-	}
+	//if (dynamic_pointer_cast<CWeapon>(pOtherGameObject))
+	//{
+	//	pDesc.vPlayerStartPos = m_vNextPlayer_Pos;
+	//	if (FAILED(CGameInstance::Get().Change_Level(static_cast<int>(LEVEL::LOADING), CLevel_Loading::Create(m_pDevice, m_pContext, m_eNextLevelID, &pDesc))))
+	//		return;
+	//}
 	return;
 }
 
@@ -74,9 +74,9 @@ void CLevelTrigger::TriggerEnter(shared_ptr<class CCollider> pOtherCollider)
 HRESULT CLevelTrigger::Ready_Components()
 {
 	if (FAILED(__super::Add_Component(ETOUI(LEVEL::STATIC), Proto::Cube_Collider,
-		TEXT("Com_Cube_Collider"), m_pCubeCollider)))
+		TEXT("Com_Cube_Collider"), m_pCube_Collider)))
 		return E_FAIL;
-	m_pCubeCollider->Set_Extents(float3_t{ 1.f,1.f,1.f });
+	m_pCube_Collider->Set_Extents(float3_t{ 1.f,1.f,1.f });
 	return S_OK;
 }
 

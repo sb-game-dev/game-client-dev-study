@@ -239,16 +239,28 @@ void CPanel_Scene::Change_BrushMode()
 
 void CPanel_Scene::Brush(vector_t vRayOrigin, vector_t vRayDir)
 {
-    int32_t iMouseMoveX = CGameInstance::Get().Get_DIMouseMove(DIMM::X);
-    int32_t iMouseMoveY = CGameInstance::Get().Get_DIMouseMove(DIMM::Y);
 
-    if (m_Context.bSceneHovered &&
-        CGameInstance::Get().Get_DIMouseState(DIM::WHEEL) &&
-        iMouseMoveX * iMouseMoveX + iMouseMoveY * iMouseMoveY > 25.f) // 5픽셀 이상 이동 -> 객체 생성
+    if (m_Context.bSceneHovered && CGameInstance::Get().Get_DIMouseState(DIM::WHEEL))
     {
-        if (Pick_TerrainPos(vRayOrigin, vRayDir, m_vPickPos))
-            Create_Object(s_Placeables[0].pPrototypeTag, m_vPickPos, m_Context.strBrushModelTag);
+        m_bBrushing = false;
+        return;
     }
+
+    float3_t vMouseWorldPos = {};
+    if (false == Pick_TerrainPos(vRayOrigin, vRayDir, vMouseWorldPos))
+        return;
+
+    if (m_bBrushing)
+    {
+        const f32_t fDX = vMouseWorldPos.x - m_vLastBrushPos.x;
+        const f32_t fDZ = vMouseWorldPos.z - m_vLastBrushPos.z;
+        if (fDX * fDX + fDZ * fDZ < m_fBrushSpacing * m_fBrushSpacing)
+            return;
+    }
+
+    Create_Object(s_Placeables[0].pPrototypeTag, vMouseWorldPos, m_Context.strBrushModelTag);
+    m_vLastBrushPos = vMouseWorldPos;
+    m_bBrushing = true;
 }
 
 void CPanel_Scene::Erase(vector_t vRayOrigin, vector_t vRayDir)

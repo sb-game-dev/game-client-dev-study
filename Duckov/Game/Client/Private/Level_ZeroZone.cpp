@@ -71,6 +71,7 @@ void CLevel_ZeroZone::Update(f32_t fDeltaTime)
     pBulletManager->Check_Collision(Objects);
 
     Objects.push_back(Weapon);
+    Objects.push_back(Player);
     Process_Collision(Objects);
 
     //Process_Collision(*StaticObjects,*GamePlayLevelObjects);

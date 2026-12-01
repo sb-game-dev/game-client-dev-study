@@ -155,9 +155,9 @@ HRESULT CWeapon::Change_Model(const wstring_t& strModelPath)
     if (FAILED(__super::Add_Component(m_iLevelIndex, strModelTag, TEXT("Com_Model"), m_pModelCom)))
         return E_FAIL;
     if (EQUIP_SLOT::MELEE == m_pInven.lock()->Get_ActiveSlot())
-        m_pCubeCollider->Set_OBBSize(m_pModelCom->GetBoundingBox());
+        m_pCube_Collider->Set_OBBSize(m_pModelCom->GetBoundingBox());
     else
-        m_pCubeCollider->Set_Active(false);
+        m_pCube_Collider->Set_Active(false);
 
 
     return S_OK;
@@ -198,26 +198,25 @@ void CWeapon::Update_MeleeAttack()
     auto pBody = static_pointer_cast<CPlayer>(m_pParent.lock())->Get_Body();
     if (PLAYER_ANIM::ATTACK_L2R != pBody->Get_UpperAnimState())
     {
-        m_pCubeCollider->Set_Active(false);
+        m_pCube_Collider->Set_Active(false);
         return;
     }
     f32_t fRatio = pBody->Get_CurrentTrackPosition(true) / pBody->Get_Duration(true);
     if (fRatio > 0.5f && fRatio < 0.8f)
     {
-        m_pCubeCollider->Set_Active(true);
+        m_pCube_Collider->Set_Active(true);
     }
     else
-        m_pCubeCollider->Set_Active(false);
+    {
+        m_pCube_Collider->Set_Active(false);
+    }
 }
 
 void CWeapon::TriggerEnter(shared_ptr<class CCollider> pOtherCollider)
 {
-    if (false == m_pCubeCollider->Get_Active())
+    if (false == m_pCube_Collider->Get_Active())
         return;
     auto pOtherObject = pOtherCollider->Get_Owner().lock();
-    
-    if (dynamic_pointer_cast<CLevelTrigger>(pOtherObject))
-        m_pCubeCollider->Set_Active(false);
 
     for (auto pHit_Target : m_Hit_Targets)
     {
@@ -248,10 +247,10 @@ HRESULT CWeapon::Ready_Components()
         return E_FAIL;
 
     if (FAILED(__super::Add_Component(ETOUI(LEVEL::STATIC), Proto::Cube_Collider,
-        TEXT("Com_Cube_Collider"), m_pCubeCollider)))
+        TEXT("Com_Cube_Collider"), m_pCube_Collider)))
         return E_FAIL;
-    m_pCubeCollider->Set_OBBSize(m_pModelCom->GetBoundingBox()); 
-    m_pCubeCollider->Set_Active(false);
+    m_pCube_Collider->Set_OBBSize(m_pModelCom->GetBoundingBox()); 
+    m_pCube_Collider->Set_Active(false);
     return S_OK;
 }
 

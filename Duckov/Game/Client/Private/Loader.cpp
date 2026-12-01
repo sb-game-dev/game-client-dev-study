@@ -75,6 +75,8 @@ HRESULT CLoader::Loading()
     // 맵 장식 모델까지 등록한 뒤에 로딩 완료 (메인 스레드가 레벨을 만들기 전에)
     if (SUCCEEDED(hr))
         m_isFinished = true;
+    else
+        m_isFinished = true;
     // 현재 스레드에서 COM 라이브러리를 사용할 수 있도록 초기화 해체
     CoUninitialize();
     //메모리를 공유하는 임계영역을 떠남

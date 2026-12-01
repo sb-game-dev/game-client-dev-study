@@ -5,6 +5,11 @@
 NS_BEGIN(Client)
 class CLevel_Base final : public CLevel
 {
+public:
+	typedef struct tagLevelBase_Desc
+	{
+		float3_t vPlayerStartPos = {};
+	}LEVELBASE_DESC;
 private:
 	CLevel_Base(ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11DeviceContext> pContext);
 public:

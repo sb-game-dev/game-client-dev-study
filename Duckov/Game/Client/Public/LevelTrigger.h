@@ -27,7 +27,7 @@ public:
 	virtual void	TriggerEnter(shared_ptr<class CCollider> pOtherCollider)override;
 
 private:
-	shared_ptr<CCube_Collider>		m_pCubeCollider = { nullptr };
+	shared_ptr<CCube_Collider>		m_pCube_Collider = { nullptr };
 	LEVEL							m_eNextLevelID = { LEVEL::END };
 	float3_t						m_vNextPlayer_Pos = {};
 private:

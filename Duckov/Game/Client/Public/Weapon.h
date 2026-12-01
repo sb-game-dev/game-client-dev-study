@@ -38,7 +38,7 @@ private:
 	shared_ptr<CVertexShader>				m_pVSCom = { nullptr };
 	shared_ptr<CPixelShader>				m_pPSCom = { nullptr };
 	shared_ptr<CModel>						m_pModelCom = { nullptr };
-	shared_ptr<CCube_Collider>				m_pCubeCollider = { nullptr };
+	shared_ptr<CCube_Collider>				m_pCube_Collider = { nullptr };
 
 	weak_ptr<class CInven>					m_pInven;
 	weak_ptr<class CClient_Mouse>			m_pClient_Mouse;

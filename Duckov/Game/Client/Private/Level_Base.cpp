@@ -24,10 +24,17 @@ HRESULT CLevel_Base::Initialize(void* pArg)
     if (FAILED(__super::Initialize()))
         return E_FAIL;
 
+    if (nullptr != pArg)
+    {
+        auto pDesc = static_cast<LEVELBASE_DESC*>(pArg);
+        auto pPlayer = CGameInstance::Get().Find_GameObject(ETOUI(LEVEL::STATIC), L"Layer_Static", GO::Player);
+        pPlayer->Get_Transform()->Set_State(STATE::POSITION, XMVectorSet(pDesc->vPlayerStartPos.x, 0.f, pDesc->vPlayerStartPos.z, 1.f));
+    }
+
     CGameInstance::Get().Set_LayerActive(ETOUI(LEVEL::STATIC), L"Layer_Static", true);
 
-    auto pPlayer = CGameInstance::Get().Find_GameObject(ETOUI(LEVEL::STATIC), L"Layer_Static", GO::Player);
-    pPlayer->Get_Transform()->Set_State(STATE::POSITION, XMVectorSet(-4.96f, 0.038f, -87.38f, 1.f));
+    //auto pPlayer = CGameInstance::Get().Find_GameObject(ETOUI(LEVEL::STATIC), L"Layer_Static", GO::Player);
+    //pPlayer->Get_Transform()->Set_State(STATE::POSITION, XMVectorSet(-4.96f, 0.038f, -87.38f, 1.f));
 
     SetWindowText(g_hWnd, L"GamePlay_Level");
     if (FAILED(Ready_Layer_BackGround(TEXT("Layer_BackGround"))))
@@ -36,8 +43,8 @@ HRESULT CLevel_Base::Initialize(void* pArg)
         return E_FAIL;
     if (FAILED(Ready_Layer_Camera(TEXT("Layer_Camera"))))
         return E_FAIL;
-    //if (FAILED(Load_Scene_Instanced(Get_MapFilePath(LEVEL::BASE), ETOUI(LEVEL::BASE), TEXT("Layer_GameObject"))))
-    //    return E_FAIL;
+    if (FAILED(Load_Scene_Instanced(Get_MapFilePath(LEVEL::BASE), ETOUI(LEVEL::BASE), TEXT("Layer_GameObject"))))
+        return E_FAIL;
 
     return S_OK;
 }
@@ -66,6 +73,7 @@ void CLevel_Base::Update(f32_t fDeltaTime)
     pBulletManager->Check_Collision(Objects);
 
     Objects.push_back(Weapon);
+    Objects.push_back(Player);
     Process_Collision(Objects);
 
     //Process_Collision(*StaticObjects,*BaseLevelObjects);

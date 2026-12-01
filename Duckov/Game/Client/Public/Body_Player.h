@@ -41,6 +41,8 @@ public:
 	PLAYER_ANIM		Get_UpperAnimState() { return m_eUpperAnimState; }
 	PLAYER_ANIM		Get_LowerAnimState() { return m_eLowerAnimState; }
 
+	BoundingBox		Get_AABB() { return m_pModelCom->GetBoundingBox(); }
+
 private:
 	float4_t*						m_pGroundPlane = { nullptr };
 
