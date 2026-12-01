@@ -1,4 +1,5 @@
 #include "LevelTrigger.h"
+#include "Level_Loading.h"
 
 HRESULT CLevelTrigger::Initialize_Prototype()
 {
@@ -33,4 +34,38 @@ void CLevelTrigger::Late_Update(f32_t fDeltaTime)
 HRESULT CLevelTrigger::Render()
 {
 	return S_OK;
+}
+
+void CLevelTrigger::TriggerEnter(shared_ptr<class CCollider> pOtherCollider)
+{
+}
+
+void CLevelTrigger::Change_Level()
+{
+	if (FAILED(CGameInstance::Get().Change_Level(static_cast<int>(LEVEL::LOADING),
+		CLevel_Loading::Create(m_pDevice, m_pContext, m_eNextLevelID))))
+	return;
+
+}
+
+shared_ptr<CLevelTrigger> CLevelTrigger::Create(ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11DeviceContext> pContext)
+{
+	auto pInstance = shared_ptr<CLevelTrigger>(new CLevelTrigger(pDevice, pContext));
+	if (FAILED(pInstance->Initialize_Prototype()))
+	{
+		MSG_BOX("Failed to Create : CLevelTrigger");
+		pInstance.reset();
+	}
+	return pInstance;
+}
+
+shared_ptr<CPrototype> CLevelTrigger::Clone(void* pArg)
+{
+	auto pInstance = shared_ptr<CLevelTrigger>(new CLevelTrigger(*this));
+	if (FAILED(pInstance->Initialize(pArg)))
+	{
+		MSG_BOX("Failed to Clone : CLevelTrigger");
+		pInstance.reset();
+	}
+	return pInstance;
 }

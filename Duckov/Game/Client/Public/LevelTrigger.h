@@ -29,9 +29,11 @@ private:
 
 private:
 	shared_ptr<CCube_Collider>		m_pCube_Collider = { nullptr };
+	LEVEL							m_eNextLevelID = { LEVEL::END };
 
 public:
 	static shared_ptr<CLevelTrigger>Create(ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11DeviceContext> pContext);
+	shared_ptr<CPrototype> Clone(void* pArg) override;
 };
 
 NS_END
