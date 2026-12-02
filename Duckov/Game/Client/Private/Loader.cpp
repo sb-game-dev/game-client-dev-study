@@ -16,6 +16,7 @@
 #include "Base_Terrain1.h"
 #include "MapFile.h"
 #include "LevelTrigger.h"
+#include "SandBag.h"
 
 
 CLoader::CLoader(ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11DeviceContext> pContext)
@@ -169,6 +170,10 @@ HRESULT CLoader::Loading_For_ZeroZoneLV()
         CNavigation::Create(m_pDevice, m_pContext, L"../../../Resource/SceneData/ZeroZone_NavMesh.data"))))
         return E_FAIL;
 
+    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(m_eNextLevelID), Proto::Obj_SandBag,
+        CSandBag::Create(m_pDevice, m_pContext))))
+        return E_FAIL;
+
     if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(m_eNextLevelID), Proto::Obj_QuaterViewCam,
         CQuarterView_Cam::Create(m_pDevice, m_pContext))))
         return E_FAIL;
@@ -236,6 +241,10 @@ HRESULT CLoader::Loading_For_BaseLV()
 
     if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(m_eNextLevelID), Proto::Obj_QuaterViewCam,
         CQuarterView_Cam::Create(m_pDevice, m_pContext))))
+        return E_FAIL;
+
+    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(m_eNextLevelID), Proto::Obj_SandBag,
+        CSandBag::Create(m_pDevice, m_pContext))))
         return E_FAIL;
 
     if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(m_eNextLevelID), Proto::Obj_Fog,

@@ -30,10 +30,10 @@ private:
     shared_ptr<CPixelShader>        m_pPS;
 
 private:
-    HRESULT Ready_Components();
-    HRESULT Ready_ConstantBuffer();
     HRESULT Ready_Model();
+    HRESULT Ready_Components();
     
+    HRESULT Ready_ConstantBuffer();
     HRESULT Update_ConstantBuffer(const matrix_t& matWorld);
 
     HRESULT Bind_Shader(shared_ptr<CVertexShader> pVS, shared_ptr<CPixelShader> pPS);

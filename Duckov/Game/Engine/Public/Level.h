@@ -21,6 +21,7 @@ public:
 	virtual void	Process_Collision(const map<const wstring_t ,shared_ptr<class CGameObject>>& vecDstObjects, const map<const wstring_t, shared_ptr<class CGameObject>>& vecSrcObjects);
 protected:
 	virtual HRESULT	Spawn_StaticProp(const MAPFILE_ENTRY& Entry, uint32_t iLevelIndex, const wstring_t& strLayerTag, const wstring_t& strObjTag);
+	virtual bool_t	Spawn_Special(const MAPFILE_ENTRY& Entry, uint32_t iLevelIndex, const wstring_t& strLayerTag) { return false; }
 
 protected:
 	uint32_t m_iPropIndex = {};

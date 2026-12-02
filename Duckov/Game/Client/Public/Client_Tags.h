@@ -71,6 +71,7 @@ namespace Client
 		// StaticProp::Change_Model / 맵툴 콤보(Get_ModelTags) / 씬 파일이 이 경로로 원형을 찾기 때문.
 		inline constexpr const wchar_t* Model_Duck = L"characters/s12_duckv2_2/s12_duckv2_2.bin";
 		inline constexpr const wchar_t* Model_TargetDummy = L"characters/charactermodel_dummy_1/charactermodel_dummy_1.bin";
+		inline constexpr const wchar_t* Model_SandBag = L"mapprops/base/main/prop_sandbagwall.bin";
 		inline constexpr const wchar_t* Model_Boss_Wu = L"characters/0_charactermodel_boss_wu/0_charactermodel_boss_wu.bin";
 		inline constexpr const wchar_t* Model_Tree_01 = L"mesh/tree/pfb_tree_01_1.bin";
 		inline constexpr const wchar_t* Model_Container_Back = L"mesh/sm_container/sm_container_back.bin";
@@ -149,6 +150,7 @@ namespace Client
 		inline constexpr const wchar_t* Obj_UI_HpBar = L"Prototype_GameObject_UI_HpBar";
 		inline constexpr const wchar_t* Obj_UI_StaminaRing = L"Prototype_GameObject_UI_StaminaRing";
 		inline constexpr const wchar_t* Obj_QuaterViewCam = L"Prototype_GameObject_QuaterViewCam";
+		inline constexpr const wchar_t* Obj_SandBag = L"Prototype_GameObject_SandBag";
 		inline constexpr const wchar_t* Obj_FreeCam = L"Prototype_GameObject_FreeCam";
 		inline constexpr const wchar_t* Obj_MapToolCam = L"Prototype_GameObject_MapToolCam";
 		inline constexpr const wchar_t* Obj_StaticProp = L"Prototype_GameObject_StaticProp";
@@ -189,6 +191,7 @@ namespace Client
 		inline constexpr const wchar_t* Tree_Instance = L"GameObject_Tree_Instance";
 		inline constexpr const wchar_t* Weapon = L"GameObject_Weapon";
 		inline constexpr const wchar_t* BaseTerrain1 = L"GameObject_BaseTerrain1";
+		inline constexpr const wchar_t* SandBag = L"GameObject_SandBag";
 	}
 
 	/* =========================================================

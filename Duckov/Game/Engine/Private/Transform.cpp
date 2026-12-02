@@ -26,6 +26,11 @@ HRESULT CTransform::Initialize(void* pArg)
 	return S_OK;
 }
 
+void CTransform::Set_WorldMatrix(matrix_t WorldMatrix)
+{
+	XMStoreFloat4x4(&m_WorldMatrix, WorldMatrix);
+}
+
 void CTransform::Move_Position(fvector_t vDir, f32_t fDeltaTime)
 {
 	vector_t	vPosition = Get_State(STATE::POSITION);

@@ -13,6 +13,7 @@
 #include "TargetDummy.h"
 #include "Bullet_Manager.h"
 #include "LevelTrigger.h"
+#include "SandBag.h"
 
 CLevel_Base::CLevel_Base(ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11DeviceContext> pContext)
     :CLevel{ pDevice,pContext }
@@ -84,6 +85,25 @@ HRESULT CLevel_Base::Render()
     if (FAILED(__super::Render()))
         return E_FAIL;
     return S_OK;
+}
+bool_t CLevel_Base::Spawn_Special(const MAPFILE_ENTRY& Entry, uint32_t iLevelIndex, const wstring_t& strLayerTag)
+{
+    const wstring_t strPath = Entry.strModelPath;
+    if (wstring_t::npos != strPath.find(L"prop_sandbagwall.bin"))
+    {
+        uint32_t iNumObject = {};
+        while (CGameInstance::Get().Find_GameObject(ETOUI(LEVEL::BASE), strLayerTag, GO::SandBag + to_wstring(iNumObject)))
+        {
+            ++iNumObject;
+        }
+        auto pCloneObject = dynamic_pointer_cast<CGameObject>(CGameInstance::Get().Clone_Prototype(ETOUI(LEVEL::BASE), Proto::Obj_SandBag));
+        pCloneObject->Get_Transform()->Set_WorldMatrix(CMapFile::Compute_WorldMatrix(Entry));
+        if (FAILED(CGameInstance::Get().Add_GameObject(ETOUI(LEVEL::BASE),strLayerTag, GO::SandBag + to_wstring(iNumObject), pCloneObject)))
+            return false;
+        else
+            return true;
+    }
+    return false;
 }
 HRESULT CLevel_Base::Ready_Layer_BackGround(const tchar_t* pLayerTag)
 {

@@ -44,6 +44,7 @@ void CBody_TargetDummy::Update(f32_t fDeltaTime)
 void CBody_TargetDummy::Late_Update(f32_t fDeltaTime)
 {
     __super::Late_Update(fDeltaTime);
+    
     CGameInstance::Get().Add_RenderGroup(RENDERID::NONALPHA, dynamic_pointer_cast<CGameObject>(shared_from_this()));
     CGameInstance::Get().Add_RenderGroup(RENDERID::SHADOW, dynamic_pointer_cast<CGameObject>(shared_from_this()));
 }

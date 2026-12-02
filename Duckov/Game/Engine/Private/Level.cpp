@@ -49,7 +49,11 @@ HRESULT CLevel::Load_Scene_Instanced(const wstring& strPath, uint32_t iLevelInde
     // 값 : 그 모델을 쓰는 객체들의 포인터
     map<wstring_t, vector<const MAPFILE_ENTRY*>> Groups;
     for (const auto& Entry : Entries)
+    {
+        if (Spawn_Special(Entry, iLevelIndex, strLayerTag))
+            continue;
         Groups[Normalize_AssetPath(Entry.strModelPath)].push_back(&Entry);
+    }
 
     // 그룹 순회
     for (const auto& [strModelPath, Group] : Groups)

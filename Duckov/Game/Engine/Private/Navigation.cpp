@@ -23,7 +23,7 @@ HRESULT CNavigation::Initialize_Prototype(const tchar_t* pNavigationDataFilePath
 		float3_t	vPoints[3] = {};
 		for (uint32_t i = 0; i < iNumPoints / 3; ++i)
 		{
-			fread(&vPoints, sizeof(float3_t), 3, pFile);
+			fread(vPoints, sizeof(float3_t), 3, pFile);
 			auto pCell = CCell::Create(m_pDevice, m_pContext, vPoints, ETOUI(m_Cells.size()));
 			if (nullptr == pCell)
 				return E_FAIL;

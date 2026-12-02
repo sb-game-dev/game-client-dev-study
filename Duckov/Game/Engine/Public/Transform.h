@@ -37,6 +37,7 @@ public:
 			XMVectorGetX(XMVector3Length(Get_State(STATE::LOOK)))
 		);
 	}
+	void				Set_WorldMatrix(matrix_t WorldMatrix);
 
 	matrix_t			Get_World() { return XMLoadFloat4x4(&m_WorldMatrix); }
 	const float4x4_t*	Get_WorldMatrixPtr() const { return &m_WorldMatrix; }
