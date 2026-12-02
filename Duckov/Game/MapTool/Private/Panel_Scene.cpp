@@ -27,7 +27,7 @@ namespace
     static constexpr BRUSH_ITEM g_BrushOps[] =
     {
         { "Paint",  CPanel_Scene::BRUSH_MODE::PAINT },
-        { "Erase",  CPanel_Scene::BRUSH_MODE::ERASE},
+        { "Erase",  CPanel_Scene::BRUSH_MODE::ERASE },
     };
 }
 
@@ -240,7 +240,7 @@ void CPanel_Scene::Change_BrushMode()
 void CPanel_Scene::Brush(vector_t vRayOrigin, vector_t vRayDir)
 {
 
-    if (m_Context.bSceneHovered && CGameInstance::Get().Get_DIMouseState(DIM::WHEEL))
+    if (!m_Context.bSceneHovered || !CGameInstance::Get().Get_DIMouseState(DIM::WHEEL))
     {
         m_bBrushing = false;
         return;
