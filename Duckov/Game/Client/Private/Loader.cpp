@@ -165,6 +165,10 @@ HRESULT CLoader::Loading_For_ZeroZoneLV()
 
     lstrcpy(m_szLoadingText, TEXT("객체원형 준비중입니다."));
 
+    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(m_eNextLevelID), Proto::ZeroZone_Navigation,
+        CNavigation::Create(m_pDevice, m_pContext, L"../../../Resource/SceneData/ZeroZone_NavMesh.data"))))
+        return E_FAIL;
+
     if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(m_eNextLevelID), Proto::Obj_QuaterViewCam,
         CQuarterView_Cam::Create(m_pDevice, m_pContext))))
         return E_FAIL;
@@ -225,6 +229,10 @@ HRESULT CLoader::Loading_For_BaseLV()
 
 
     lstrcpy(m_szLoadingText, TEXT("객체원형 준비중입니다."));
+
+    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(m_eNextLevelID), Proto::Base1_Navigation,
+        CNavigation::Create(m_pDevice, m_pContext, L"../../../Resource/SceneData/Base_NavMesh.data"))))
+        return E_FAIL;
 
     if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(m_eNextLevelID), Proto::Obj_QuaterViewCam,
         CQuarterView_Cam::Create(m_pDevice, m_pContext))))

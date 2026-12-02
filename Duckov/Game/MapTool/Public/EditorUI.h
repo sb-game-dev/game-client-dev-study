@@ -11,7 +11,7 @@ class CPanel_Inspector;
 class CEditorUI final
 {
 private:
-	CEditorUI() = default;
+	CEditorUI(ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11DeviceContext> pContext);
 public:
 	~CEditorUI();
 
@@ -20,6 +20,10 @@ public:
 	void		Update(const f32_t& fDeltaTime);
 	bool_t		GetSceneCliked() { return m_Context.bSceneFocused; }
 	bool_t		GetSceneHovered() { return m_Context.bSceneHovered; }
+
+private:
+	ComPtr<ID3D11Device>		m_pDevice = { nullptr };
+	ComPtr<ID3D11DeviceContext> m_pContext = { nullptr };
 
 private:
 	f32_t		m_fMenuBarHeight = {};
@@ -42,13 +46,15 @@ private:
 	void		Render_MenuBar();
 	HRESULT		Reset_Scene();
 	HRESULT		Save_Scene(const wstring& strPath);
+	HRESULT		Save_NavMesh(const wstring& strPath);
 	HRESULT		Load_Scene(const wstring& strPath);
 
 	bool_t		Open_FileDialog(wstring& strOutPath, bool_t bSave);
-	void		Save_As();
+	void		Save_Scene_As();
+	void		Save_NavMesh_As();
 
 public:
-	static unique_ptr<CEditorUI> Create();
+	static unique_ptr<CEditorUI> Create(ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11DeviceContext> pContext);
 };
 
 NS_END

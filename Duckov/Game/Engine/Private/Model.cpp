@@ -238,9 +238,6 @@ f32_t CModel::Get_CurrentTrackPosition(bool_t Is_Upper)
 
 bool_t CModel::Raycast(fvector_t vRayOrigin, fvector_t vRayDir, fmatrix_t matWorld, float3_t& vOutHitPos, f32_t& fOutDist) const
 {
-    if (MODEL::NONANIM != m_eType)
-        return false;
-
     const matrix_t matInvWorld = XMMatrixInverse(nullptr, matWorld);
     const vector_t vLocalOrigin = XMVector3TransformCoord(vRayOrigin, matInvWorld);
     const vector_t vLocalDir = XMVector3Normalize(XMVector3TransformNormal(vRayDir, matInvWorld));
@@ -263,7 +260,6 @@ bool_t CModel::Raycast(fvector_t vRayOrigin, fvector_t vRayDir, fmatrix_t matWor
     XMStoreFloat3(&vOutHitPos, vWorldHit);
     fOutDist = XMVectorGetX(XMVector3Length(vWorldHit - vRayOrigin));
     return true;
-
 }
 
 HRESULT CModel::Load_Binary(const char_t* pModelFilePath, fmatrix_t PreTransformMatrix)

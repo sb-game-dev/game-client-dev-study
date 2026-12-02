@@ -56,7 +56,9 @@ HRESULT CHill::Render()
 
     if (FAILED(m_pBufferCom->Render()))
         return E_FAIL;
-
+#ifdef _DEBUG
+    m_pNavigationCom->Render();
+#endif
     return S_OK;
 }
 
@@ -131,6 +133,10 @@ HRESULT CHill::Ready_Components()
 
     if (FAILED(__super::Add_Component(m_iLevelIndex, Normalize_AssetPath(m_strLayerPath),
         TEXT("Com_Layer"), m_pLayerCom)))
+        return E_FAIL;
+
+    if (FAILED(__super::Add_Component(ETOUI(m_iLevelIndex), Proto::ZeroZone_Navigation,
+        TEXT("Com_Navigation"), m_pNavigationCom)))
         return E_FAIL;
 
     if (FAILED(__super::Add_Component(ETOUI(LEVEL::STATIC), Proto::VS_TERRAIN, TEXT("Com_VS"), m_pVS)))

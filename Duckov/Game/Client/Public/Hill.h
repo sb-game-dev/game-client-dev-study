@@ -26,10 +26,11 @@ public:
 	virtual f32_t		GetHeight(f32_t x, f32_t z);
 	virtual float4_t	GetPlane(f32_t x, f32_t z);
 
-	virtual const vector<float3_t>& Get_Vertices() { return m_pBufferCom->Get_Vertices(); }
-	virtual const vector<uint32_t>& Get_Indices() { return m_pBufferCom->Get_Indices(); }
+	virtual bool_t		Raycast(fvector_t vRayOrigin, fvector_t vRayDir, float3_t& vOutHitPos, f32_t& fOutDist) override;
 
-	virtual bool_t	Raycast(fvector_t vRayOrigin, fvector_t vRayDir, float3_t& vOutHitPos, f32_t& fOutDist) override;
+#ifdef _DEBUG
+	void				Add_Cell(float3_t* vPoints) { m_pNavigationCom->Add_Cell(vPoints); }
+#endif
 
 public:
 	const wstring_t& Get_LayerPath() const { return m_strLayerPath; }
@@ -43,6 +44,7 @@ private:
 	shared_ptr<CVIBuffer_Terrain>	m_pBufferCom = { nullptr };
 	shared_ptr<CVertexShader>		m_pVS = { nullptr };
 	shared_ptr<CPixelShader>		m_pPS = { nullptr };
+	shared_ptr<CNavigation>			m_pNavigationCom = { nullptr };
 
 
 	

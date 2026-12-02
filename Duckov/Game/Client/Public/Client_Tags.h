@@ -111,6 +111,13 @@ namespace Client
 		// ---------- Collider ----------
 		inline constexpr const wchar_t* Cube_Collider = L"Prototype_Component_Cube_Collider";
 
+		// ---------- Navigation ----------
+		inline constexpr const wchar_t* Base1_Navigation = L"Prototype_Component_Base1Navigation";
+		inline constexpr const wchar_t* Base2_Navigation = L"Prototype_Component_Base2Navigation";
+		inline constexpr const wchar_t* ZeroZone_Navigation = L"Prototype_Component_ZeroZone1Navigation";
+		inline constexpr const wchar_t* Lab1_Navigation = L"Prototype_Component_Lab1Navigation";
+		inline constexpr const wchar_t* Lab2_Navigation = L"Prototype_Component_Lab2Navigation";
+
 
 		// ---------- GameObject ¿øÇü ----------
 		inline constexpr const wchar_t* Obj_BackGround = L"Prototype_GameObject_BackGround";

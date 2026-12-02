@@ -29,7 +29,7 @@ namespace
         // { L"../../../Resource/MapProps/Base/Sub_01", false },
 
         // 제로존 (14_Level_GroundZero_1)  
-        //{ L"../../../Resource/MapProps/ZeroZone",    false },
+        { L"../../../Resource/MapProps/ZeroZone",    false },
 
         // 연구실1 (31_Level_JLab_1)
         // { L"../../../Resource/MapProps/Lab/Lab1",    false },
@@ -189,6 +189,15 @@ HRESULT CLoader_MapTool::Loading_For_MapToolLV()
         return E_FAIL;
 
     lstrcpy(m_szLoadingText, TEXT("객체원형 준비중입니다."));
+
+    // Navigation
+    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(LEVEL::MAPTOOL), Proto::ZeroZone_Navigation,
+        CNavigation::Create(m_pDevice, m_pContext, L"../../../Resource/SceneData/ZeroZone_NavMesh.data"))))
+        return E_FAIL;
+
+    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(LEVEL::MAPTOOL), Proto::Base1_Navigation,
+        CNavigation::Create(m_pDevice, m_pContext, L"../../../Resource/SceneData/Base_NavMesh.data"))))
+        return E_FAIL;
 
     if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(LEVEL::MAPTOOL), Proto::Obj_BaseTerrain1,
         CBase_Terrain1::Create(m_pDevice, m_pContext))))

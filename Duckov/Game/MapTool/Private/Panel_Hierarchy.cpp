@@ -104,18 +104,23 @@ void CPanel_Hierarchy::Create_Terrain()
     Desc.strLayerPath = L"Duckov_Extract/Terrain/Terrain_GroundZero_Crop/Layer%d.png";
     Desc.bEditorMode = true;
 
-    // 생성 + 선택
     if (FAILED(CGameInstance::Get().Add_GameObject(ETOUI(LEVEL::MAPTOOL), Proto::Obj_Hill,
         ETOUI(LEVEL::MAPTOOL), TEXT("Layer_Terrain"), strTag, &Desc)))
     {
         MSG_BOX("Create Failed");
         return;
     }
-    m_Context.Select(strTag, CGameInstance::Get().Find_GameObject(ETOUI(LEVEL::MAPTOOL), TEXT("Layer_Terrain"), strTag));
+    FILE* pFile = { nullptr };
+    _wfopen_s(&pFile, L"../../../Resource/SceneData/ZeroZone_NavMesh.data", L"rb");
+    uint32_t iNumPoints = {};
+    fread(&iNumPoints, sizeof(uint32_t), 1, pFile);
+    m_Context.m_Points.resize(iNumPoints);
+    fread(m_Context.m_Points.data(), sizeof(float3_t), iNumPoints, pFile);
+    fclose(pFile);
 }
 void CPanel_Hierarchy::Create_BaseTerrain()
 {
-    const wstring_t strTag = L"Terrain";                // 피킹이 이 태그로 지형을 찾는다
+    const wstring_t strTag = L"Terrain";
 
     if (nullptr != CGameInstance::Get().Find_GameObject(ETOUI(LEVEL::MAPTOOL), TEXT("Layer_Terrain"), strTag))
     {
@@ -129,6 +134,14 @@ void CPanel_Hierarchy::Create_BaseTerrain()
         MSG_BOX("Create Failed : Base Terrain");
         return;
     }
+
+    FILE* pFile = { nullptr };
+    _wfopen_s(&pFile, L"../../../Resource/SceneData/Base_NavMesh.data", L"rb");
+    uint32_t iNumPoints = {};
+    fread(&iNumPoints, sizeof(uint32_t), 1, pFile);
+    m_Context.m_Points.resize(iNumPoints);
+    fread(m_Context.m_Points.data(), sizeof(float3_t), iNumPoints, pFile);
+    fclose(pFile);
 }
 void CPanel_Hierarchy::Create_StaticProp(const wstring_t& pPrototypeTag)
 {

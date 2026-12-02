@@ -14,6 +14,7 @@
 #include "Pipeline.h"
 #include "Sampler_Manager.h"
 #include "RenderState_Manager.h"
+#include "Navigation.h"
 
 // ¹öÆÛ
 #include "VIBuffer_Rect.h"

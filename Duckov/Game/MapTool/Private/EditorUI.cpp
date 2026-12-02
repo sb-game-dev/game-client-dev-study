@@ -5,6 +5,11 @@
 #include "Panel_Inspector.h"
 #include "StaticProp.h"
 #include "MapFile.h"
+CEditorUI::CEditorUI(ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11DeviceContext> pContext)
+    :m_pDevice{ pDevice }
+    ,m_pContext{ pContext }
+{
+}
 CEditorUI::~CEditorUI()
 {
 }
@@ -75,7 +80,7 @@ void CEditorUI::Render_MenuBar()
             m_strCurrentPath.clear();
         }
 
-        if (ImGui::MenuItem("Open Scene", "Ctrl + O", false, true))
+        if (ImGui::MenuItem("Open Scene", nullptr, false, true))
         {
             wstring strPath;
             if (Open_FileDialog(strPath, false))
@@ -86,16 +91,20 @@ void CEditorUI::Render_MenuBar()
             }
         }
 
-        if (ImGui::MenuItem("Save", "Ctrl + S", false, true))
+        if (ImGui::MenuItem("Save Scene", nullptr, false, true))
         {
             if (m_strCurrentPath.empty())
-                Save_As();
+                Save_Scene_As();
             else
                 Save_Scene(m_strCurrentPath);   
         }
 
-        if (ImGui::MenuItem("Save As", nullptr, false, true))
-            Save_As();
+        if (ImGui::MenuItem("Save Scene As", nullptr, false, true))
+            Save_Scene_As();
+
+        if (ImGui::MenuItem("Save NavMesh As", nullptr, false, true))
+            Save_NavMesh_As();
+
         ImGui::EndMenu();
     }
     
@@ -137,6 +146,20 @@ HRESULT CEditorUI::Save_Scene(const wstring& strPath)
     return CMapFile::Save_Entries(strPath, Entries);
 }
 
+HRESULT CEditorUI::Save_NavMesh(const wstring& strPath)
+{
+    FILE* pFile = { nullptr };
+    _wfopen_s(&pFile, strPath.c_str(), L"wb");
+
+    uint32_t iNumPoints = ETOUI(m_Context.m_Points.size()) - ETOUI(m_Context.m_Points.size()) % 3;
+    fwrite(&iNumPoints, sizeof(uint32_t), 1, pFile);
+
+    fwrite(m_Context.m_Points.data(), sizeof(float3_t), iNumPoints, pFile);
+
+    fclose(pFile);
+    return S_OK;
+}
+
 HRESULT CEditorUI::Load_Scene(const wstring& strPath)
 {
     vector<MAPFILE_ENTRY> Entries;
@@ -168,50 +191,6 @@ HRESULT CEditorUI::Load_Scene(const wstring& strPath)
             return E_FAIL;
         }
     }
-    return S_OK;
-
-    //FILE* pFile;
-    //_wfopen_s(&pFile, strPath.c_str(), L"rb");
-    //
-    //uint32_t iNumObject = {};
-    //fread(&iNumObject, sizeof(uint32_t), 1, pFile);
-    //
-    //for (uint32_t i = 0; i < iNumObject; ++i)
-    //{
-    //    uint32_t iLength = {};
-    //    fread(&iLength, sizeof(uint32_t), 1, pFile);
-    //
-    //    CStaticProp::STATICPROP_DESC Desc = {};
-    //    Desc.strPrototypeTag.resize(iLength);
-    //    fread(Desc.strPrototypeTag.data(), sizeof(wchar_t), iLength, pFile);
-    //    fread(&Desc.vPosition, sizeof(float3_t), 1, pFile);
-    //    fread(&Desc.vQuaternion, sizeof(float4_t), 1, pFile);
-    //    fread(&Desc.vScale, sizeof(float3_t), 1, pFile);
-    //
-    //    uint32_t  iModelPathLength = {};
-    //    fread(&iModelPathLength, sizeof(uint32_t), 1, pFile);
-    //    Desc.strModelPath.resize(iModelPathLength);
-    //    fread(Desc.strModelPath.data(), sizeof(wchar_t), iModelPathLength, pFile);
-    //
-    //    Desc.iLevelIndex = ETOUI(LEVEL::MAPTOOL);
-    //    Desc.bEditorMode = true;
-    //
-    //    wstring_t strTag;
-    //    if (m_Context.iNumObject < 10)
-    //        strTag = L"Prop_0" + to_wstring(m_Context.iNumObject++);
-    //    else
-    //        strTag = L"Prop_" + to_wstring(m_Context.iNumObject++);
-    //
-    //    if (FAILED(CGameInstance::Get().Add_GameObject(ETOUI(LEVEL::MAPTOOL), Desc.strPrototypeTag,
-    //        ETOUI(LEVEL::MAPTOOL), TEXT("Layer_Map"), strTag, &Desc)))
-    //    {
-    //        MSG_BOX("Create Failed");
-    //        return E_FAIL;
-    //    }
-    //    // 만든 객체를 바로 선택
-    //    m_Context.Select(strTag, CGameInstance::Get().Find_GameObject(ETOUI(LEVEL::MAPTOOL), TEXT("Layer_Map"), strTag));
-    //}
-    //fclose(pFile);
     return S_OK;
 }
 
@@ -275,7 +254,7 @@ bool_t CEditorUI::Open_FileDialog(wstring& strOutPath, bool_t bSave)
     return true;
 }
 
-void CEditorUI::Save_As()
+void CEditorUI::Save_Scene_As()
 {
     wstring_t   strPath;
     if (!Open_FileDialog(strPath, true))
@@ -285,9 +264,18 @@ void CEditorUI::Save_As()
     m_strCurrentPath = strPath;
 }
 
-unique_ptr<CEditorUI> CEditorUI::Create()
+void CEditorUI::Save_NavMesh_As()
 {
-    auto pInstance = unique_ptr<CEditorUI>(new CEditorUI());
+    wstring_t   strPath;
+    if (!Open_FileDialog(strPath, true))
+        return;
+    if (FAILED(Save_NavMesh(strPath)))
+        return;
+}
+
+unique_ptr<CEditorUI> CEditorUI::Create(ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11DeviceContext> pContext)
+{
+    auto pInstance = unique_ptr<CEditorUI>(new CEditorUI(pDevice,pContext));
     if (FAILED(pInstance->Initialize()))
     {
         MSG_BOX("Failed to Created : CEditorUI");

@@ -18,7 +18,7 @@ private:
 
 public:
 	static shared_ptr<CPixelShader> Create(ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11DeviceContext> pContext,
-											const tchar_t* pShaderFilePath,const char_t* pEntryPoint = "main", const char_t* pTarget = "ps_5_0");
+											const tchar_t* pShaderFilePath,const char_t* pEntryPoint = "PS_MAIN", const char_t* pTarget = "ps_5_0");
 	virtual shared_ptr<CPrototype> Clone(void* pArg) override;
 
 };

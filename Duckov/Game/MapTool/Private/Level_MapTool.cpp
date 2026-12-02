@@ -36,7 +36,7 @@ HRESULT CLevel_MapTool::Initialize()
         return E_FAIL;
     if (FAILED(Begin_ImGui()))
         return E_FAIL;
-    m_pEditorUI = CEditorUI::Create();
+    m_pEditorUI = CEditorUI::Create(m_pDevice, m_pContext);
     if (nullptr == m_pEditorUI)
         return E_FAIL;
 

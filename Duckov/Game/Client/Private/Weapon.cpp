@@ -249,7 +249,7 @@ HRESULT CWeapon::Ready_Components()
     if (FAILED(__super::Add_Component(ETOUI(LEVEL::STATIC), Proto::Cube_Collider,
         TEXT("Com_Cube_Collider"), m_pCube_Collider)))
         return E_FAIL;
-    m_pCube_Collider->Set_OBBSize(m_pModelCom->GetBoundingBox()); 
+    m_pCube_Collider->Set_OBBSize(m_pModelCom->GetBoundingBox());
     m_pCube_Collider->Set_Active(false);
     return S_OK;
 }
@@ -285,16 +285,20 @@ void CWeapon::Update_GunAttack(const f32_t& fDeltaTime)
         float3_t vPos = { m_CombinedWorldMatrix._41,m_CombinedWorldMatrix._42,m_CombinedWorldMatrix._43 };
         float3_t vDir = { m_CombinedWorldMatrix._31,m_CombinedWorldMatrix._32,m_CombinedWorldMatrix._33 };
         f32_t fSpeed = { 100.f };
+        
+        f32_t fSpread = min(m_iFireCnt / 3.f, 5.f);
 
         // ÃÑ¾Ë È®»ê
         XMStoreFloat3(&vDir,
-            XMVector3TransformNormal(XMLoadFloat3(&vDir), XMMatrixRotationY(XMConvertToRadians(CGameInstance::Get().Random(-5, 5)))));
-        Fire(vPos,vDir,fSpeed);   //ÃÑ¾Ë ¹ß»ç
+            XMVector3TransformNormal(XMLoadFloat3(&vDir), XMMatrixRotationY(XMConvertToRadians(CGameInstance::Get().Random(-fSpread / 2.f, fSpread / 2.f)))));
+        Fire(vPos, vDir, fSpeed);   //ÃÑ¾Ë ¹ß»ç
         m_fFireTimer += m_fFireinterval;
-
+        ++m_iFireCnt;
         auto pClient_Mouse = m_pClient_Mouse.lock();
-        pClient_Mouse->Add_AimSpreadRange(12.f);
+        pClient_Mouse->Add_AimSpreadRange(fSpread + 7.4f);
     }
+    else
+        m_iFireCnt = 0;
 }
 
 void CWeapon::Fire(const float3_t vPos, const float3_t& vDir, f32_t fSpeed)

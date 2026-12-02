@@ -29,6 +29,16 @@ namespace Engine
 
 	}VTXCOL;
 
+	typedef struct tagVtxPOS
+	{
+		float3_t	vPosition;
+		static constexpr uint32_t iNumElements = 1;
+		static constexpr D3D11_INPUT_ELEMENT_DESC Elements[iNumElements] =
+		{
+			{ "POSITION", 0, DXGI_FORMAT_R32G32B32_FLOAT,0,  0, D3D11_INPUT_PER_VERTEX_DATA, 0 },
+		};
+	}VTXPOS;
+
 	typedef struct tagVtxNorm
 	{
 		float3_t	vPosition;

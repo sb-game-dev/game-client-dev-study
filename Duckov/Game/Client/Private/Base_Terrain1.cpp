@@ -43,8 +43,6 @@ HRESULT CBase_Terrain1::Render()
 {
     if (FAILED(__super::Render()))
         return E_FAIL;
-    //if (FAILED(CGameInstance::Get().Bind_RasterizerState(g_strRS_Cull_Front)))
-    //    return E_FAIL;
 
     if (FAILED(Bind_Shader()))
         return E_FAIL;
@@ -65,8 +63,9 @@ HRESULT CBase_Terrain1::Render()
         if (FAILED(m_pModelCom->Render(i)))
             return E_FAIL;
     }
-    //if (FAILED(CGameInstance::Get().Bind_RasterizerState(g_strRS_Default)))
-    //    return E_FAIL;
+#ifdef _DEBUG
+    m_pNavigationCom->Render();
+#endif
 	return S_OK;
 }
 
@@ -81,9 +80,14 @@ HRESULT CBase_Terrain1::Ready_Components()
         TEXT("Com_Model"), m_pModelCom)))
         return E_FAIL;
 
+    if (FAILED(__super::Add_Component(ETOUI(m_iLevelIndex), Proto::Base1_Navigation,
+        TEXT("Com_Navigation"), m_pNavigationCom)))
+        return E_FAIL;
+
     if (FAILED(__super::Add_Component(ETOUI(LEVEL::STATIC), Proto::VS_MODEL,
         TEXT("Com_VS"), m_pVSCom)))
         return E_FAIL;
+
     if (FAILED(__super::Add_Component(ETOUI(LEVEL::STATIC), Proto::PS_MODEL,
         TEXT("Com_PS"), m_pPSCom)))
         return E_FAIL;

@@ -48,9 +48,9 @@ private:
 	const float4x4_t* m_pSocketMatrix = { nullptr };
 
 private:
-	f32_t m_fFireTimer = { 0.f };
-	f32_t m_fFireinterval = { 0.1f };
-
+	f32_t		m_fFireTimer = { 0.f };
+	f32_t		m_fFireinterval = { 0.1f };
+	uint32_t	m_iFireCnt = {};
 private:
 	f32_t m_fRecoilOffset = { 0.f };
 	f32_t m_fRecoilSpeed = { 2.f };

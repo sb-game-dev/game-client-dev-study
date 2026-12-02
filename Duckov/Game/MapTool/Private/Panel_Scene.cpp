@@ -2,6 +2,7 @@
 #include "Panel_Scene.h"
 #include "Camera.h"
 #include "Hill.h"
+#include "Base_Terrain1.h"
 #include "StaticProp.h"
 
 namespace
@@ -18,6 +19,30 @@ namespace
         { "Rotate", ImGuizmo::ROTATE    },
         { "Scale",  ImGuizmo::SCALE     },
     };
+    struct EDIT_ITEM
+    {
+        const char* pLabel;         // 글자
+        CPanel_Scene::EDIT_MODE eEditMode;
+    };
+
+    static constexpr EDIT_ITEM g_EditOps[] =
+    {
+        { "Object",  CPanel_Scene::EDIT_MODE::OBJECT },
+        { "NavMesh",  CPanel_Scene::EDIT_MODE::NAVMESH },
+    };
+    struct NAV_ITEM
+    {
+        const char* pLabel;         // 글자
+        CPanel_Scene::NAV_MODE eNavMode;
+    };
+
+    static constexpr NAV_ITEM g_NavOps[] =
+    {
+        { "Add_Point",  CPanel_Scene::NAV_MODE::ADD_POINT},
+        { "Select_Cell",  CPanel_Scene::NAV_MODE::SELECT_CELL },
+        { "Erase_PreCell",  CPanel_Scene::NAV_MODE::ERASE_CELL },
+    };
+
     struct BRUSH_ITEM
     {
         const char* pLabel;         // 글자
@@ -89,30 +114,40 @@ void CPanel_Scene::Render(const PANEL_RECT& tRect)
     m_Context.bSceneFocused = ImGui::IsWindowFocused();     // 마지막으로 클릭된 창일 때 true 카메라 조작 허용
                                                             // (Begin과 End 사이에서 불려야 이 창에 대한 값이 나옴)
 
-    // 기즈모
-    Render_Guizmo(vCursor);
 
     // 피킹 준비(레이 만들기)
     vector_t vRayOrigin, vRayDir;
     Ready_Ray(vRayOrigin, vRayDir, vpSize);
     
-    // 오브젝트 피킹
-    PickObject(vRayOrigin, vRayDir);
-    
     // 지형 피킹
-    PickTerrain(vRayOrigin, vRayDir);
+    ImGui::SetCursorPos({ 0,tRect.fY });
+    // 에디터 모드 변경
+    Change_EditMode();
+
+    // 네비메시 모드 변경
+    Change_NaviMode();
 
     // 브러시 모드 변경
     Change_BrushMode();
-    
-    // Paint
-    if(m_eBrushMode == BRUSH_MODE::PAINT)
-        Brush(vRayOrigin, vRayDir);
 
-    // Erase
-    else
-        Erase(vRayOrigin, vRayDir);
-    
+    switch (m_eEditMode)
+    {
+    case EDIT_MODE::OBJECT:
+        PickTerrain_EditMode(vRayOrigin, vRayDir);
+        Render_Guizmo();
+        PickObject(vRayOrigin, vRayDir);
+
+        if (m_eBrushMode == BRUSH_MODE::PAINT)
+            Brush(vRayOrigin, vRayDir);
+        else
+            Erase(vRayOrigin, vRayDir);
+        break;
+    case EDIT_MODE::NAVMESH:
+        m_Context.Clear_Selection();
+        PickTerrain_NavMode(vRayOrigin, vRayDir);
+        break;
+    }
+
     ImGui::End();
 }
 
@@ -159,8 +194,6 @@ void CPanel_Scene::PickObject(vector_t vRayOrigin, vector_t vRayDir)
         {
             if (nullptr == pObject || pObject->Is_Dead())
                 continue;
-            if (nullptr != dynamic_pointer_cast<CHill>(pObject))          // 지형 제외 (박스가 맵 전체)
-                continue;
             auto pModel = dynamic_pointer_cast<CModel>(pObject->Find_Component(L"Com_Model"));
             if (nullptr == pModel)
                 continue;
@@ -182,7 +215,7 @@ void CPanel_Scene::PickObject(vector_t vRayOrigin, vector_t vRayDir)
     }
 }
 
-void CPanel_Scene::PickTerrain(vector_t vRayOrigin, vector_t vRayDir)
+void CPanel_Scene::PickTerrain_EditMode(vector_t vRayOrigin, vector_t vRayDir)
 {
     if (m_Context.bSceneHovered && ImGui::IsMouseReleased(ImGuiMouseButton_Right))
     {
@@ -204,14 +237,79 @@ void CPanel_Scene::PickTerrain(vector_t vRayOrigin, vector_t vRayDir)
     }
 }
 
-void CPanel_Scene::Change_BrushMode()
+void CPanel_Scene::PickTerrain_NavMode(vector_t vRayOrigin, vector_t vRayDir)
+{
+    if (m_Context.bSceneHovered && ImGui::IsMouseReleased(ImGuiMouseButton_Left))
+    {
+        auto pTerrain = CGameInstance::Get().Find_GameObject(ETOUI(LEVEL::MAPTOOL), L"Layer_Terrain", L"Terrain");
+        if (nullptr == pTerrain)
+            return;
+        ImVec2 vDrag = ImGui::GetMouseDragDelta(ImGuiMouseButton_Left);
+        if (vDrag.x * vDrag.x + vDrag.y * vDrag.y < 25.f)    // 5픽셀 미만 이동 = 클릭으로 판단
+        {
+            if (Pick_TerrainPos(vRayOrigin, vRayDir, m_vPickPos))   
+                Add_NavPoint(m_vPickPos);
+        }
+    }
+
+}
+
+void CPanel_Scene::Change_EditMode()
 {
     ImGui::BeginGroup();
     for (size_t i = 0; i < 2; ++i)
     {
         if (0 != i)
             ImGui::SameLine();
-        // 현재 그려야 하는 버튼이 선택된 기즈모 방식인지 확인 -> 스타일 변경 후 그리기
+
+        const bool_t bActive = (m_eEditMode == g_EditOps[i].eEditMode);
+        if (bActive)
+            ImGui::PushStyleColor(ImGuiCol_Button, ImGui::GetStyleColorVec4(ImGuiCol_ButtonActive));
+
+        // 버튼 그리기
+        if (ImGui::Button(g_EditOps[i].pLabel))
+            m_eEditMode = g_EditOps[i].eEditMode;
+        // 스타일 복구
+        if (bActive)
+            ImGui::PopStyleColor();
+    }
+    ImGui::EndGroup();
+}
+
+void CPanel_Scene::Change_NaviMode()
+{
+    if (m_eEditMode != EDIT_MODE::NAVMESH)
+        return;
+    ImGui::BeginGroup();
+    for (size_t i = 0; i < 3; ++i)
+    {
+        if (0 != i)
+            ImGui::SameLine();
+
+        const bool_t bActive = (m_eNavMode == g_NavOps[i].eNavMode);
+        if (bActive)
+            ImGui::PushStyleColor(ImGuiCol_Button, ImGui::GetStyleColorVec4(ImGuiCol_ButtonActive));
+
+        // 버튼 그리기
+        if (ImGui::Button(g_NavOps[i].pLabel))
+            m_eNavMode = g_NavOps[i].eNavMode;
+        // 스타일 복구
+        if (bActive)
+            ImGui::PopStyleColor();
+    }
+    ImGui::EndGroup();
+}
+
+void CPanel_Scene::Change_BrushMode()
+{
+    if (m_eEditMode != EDIT_MODE::OBJECT)
+        return;
+    ImGui::BeginGroup();
+    for (size_t i = 0; i < 2; ++i)
+    {
+        if (0 != i)
+            ImGui::SameLine();
+
         const bool_t bActive = (m_eBrushMode == g_BrushOps[i].eBrushMode);
         if (bActive)
             ImGui::PushStyleColor(ImGuiCol_Button, ImGui::GetStyleColorVec4(ImGuiCol_ButtonActive));
@@ -305,7 +403,7 @@ void CPanel_Scene::Erase(vector_t vRayOrigin, vector_t vRayDir)
     }
 }
 
-void CPanel_Scene::Render_Guizmo(const ImVec2& vCursor)
+void CPanel_Scene::Render_Guizmo()
 {    
     // 카메라 -> 원근투영
     ImGuizmo::SetOrthographic(false);
@@ -317,7 +415,6 @@ void CPanel_Scene::Render_Guizmo(const ImVec2& vCursor)
     ImGuizmo::SetRect(m_Context.vImageMin.x, m_Context.vImageMin.y,
         m_Context.vImageSize.x, m_Context.vImageSize.y);
 
-    ImGui::SetCursorPos(vCursor);
     ImGui::BeginGroup();
     for (size_t i = 0; i < 3; ++i)
     {
@@ -362,6 +459,33 @@ void CPanel_Scene::Render_Guizmo(const ImVec2& vCursor)
         }
     }
 
+}
+
+void CPanel_Scene::Add_NavPoint(float3_t vPosition)
+{
+    float3_t vClosetPosition = vPosition;
+    for (const auto& pPoint : m_Context.m_Points)
+    {
+        if (XMVectorGetX(XMVector3LengthSq(XMLoadFloat3(&pPoint) - XMLoadFloat3(&vClosetPosition))) <= 0.3f * 0.3f)
+        {
+            vClosetPosition = pPoint;
+            break;
+        }
+    }
+    m_Context.m_Points.push_back(vClosetPosition);
+
+    if (m_Context.m_Points.size() % 3 == 0)
+    {
+        auto pTerrain = CGameInstance::Get().Find_GameObject(ETOUI(LEVEL::MAPTOOL), L"Layer_Terrain", L"Terrain");
+        if (nullptr == pTerrain || pTerrain->Is_Dead())
+            return;
+        if (auto BaseTerrain = dynamic_pointer_cast<CBase_Terrain1>(pTerrain))  BaseTerrain->Add_Cell(m_Context.m_Points.data() + m_Context.m_Points.size() - 3);
+        else if (auto ZeroZoneTerrain = dynamic_pointer_cast<CHill>(pTerrain))  ZeroZoneTerrain->Add_Cell(m_Context.m_Points.data() + m_Context.m_Points.size() - 3);
+    }
+}
+
+void CPanel_Scene::Erase_Cell()
+{
 }
 
 void CPanel_Scene::Create_Object(const wstring_t& strPrototypeTag, float3_t vPickPos, const wstring_t& strModelTag)

@@ -196,6 +196,18 @@
     <Filter Include="15. Fonts\Manager">
       <UniqueIdentifier>{6c81321a-7a6d-443f-adee-9be8c4474e3b}</UniqueIdentifier>
     </Filter>
+    <Filter Include="06. Component\06. Navigation">
+      <UniqueIdentifier>{8a74432f-2408-4cd2-9652-4714cae7ce21}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="06. Component\06. Navigation\Cell">
+      <UniqueIdentifier>{81f1fd2e-d954-4e61-89b9-1a11c271d79f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="06. Component\02. VIBuffer\05. Cell">
+      <UniqueIdentifier>{91275e0a-14a8-4df0-b84f-979ea413b15f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="99. Defines\Shader_Files\Helper">
+      <UniqueIdentifier>{12287ab2-a9da-4723-b160-c9453e118836}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\Public\Engine_Defines.h">
@@ -393,6 +405,15 @@
     <ClInclude Include="..\public\FontManager.h">
       <Filter>15. Fonts\Manager</Filter>
     </ClInclude>
+    <ClInclude Include="..\public\Navigation.h">
+      <Filter>06. Component\06. Navigation</Filter>
+    </ClInclude>
+    <ClInclude Include="..\public\Cell.h">
+      <Filter>06. Component\06. Navigation\Cell</Filter>
+    </ClInclude>
+    <ClInclude Include="..\public\VIBuffer_Cell.h">
+      <Filter>06. Component\02. VIBuffer\05. Cell</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="..\Private\Timer.cpp">
@@ -566,13 +587,30 @@
     <ClCompile Include="..\private\FontManager.cpp">
       <Filter>15. Fonts\Manager</Filter>
     </ClCompile>
+    <ClCompile Include="..\private\Navigation.cpp">
+      <Filter>06. Component\06. Navigation</Filter>
+    </ClCompile>
+    <ClCompile Include="..\private\Cell.cpp">
+      <Filter>06. Component\06. Navigation\Cell</Filter>
+    </ClCompile>
+    <ClCompile Include="..\private\VIBuffer_Cell.cpp">
+      <Filter>06. Component\02. VIBuffer\05. Cell</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <None Include="..\Bin\ShaderFiles\Engine_Pixel_Shader_Defines.hlsli">
-      <Filter>99. Defines\Shader_Files</Filter>
+      <Filter>99. Defines\Shader_Files\Helper</Filter>
     </None>
     <None Include="..\Bin\ShaderFiles\Engine_Vertex_Shader_Defines.hlsli">
-      <Filter>99. Defines\Shader_Files</Filter>
+      <Filter>99. Defines\Shader_Files\Helper</Filter>
     </None>
+  </ItemGroup>
+  <ItemGroup>
+    <FxCompile Include="..\Bin\ShaderFiles\Cell_VertexShader.hlsl">
+      <Filter>99. Defines\Shader_Files</Filter>
+    </FxCompile>
+    <FxCompile Include="..\Bin\ShaderFiles\Cell_PixelShader.hlsl">
+      <Filter>99. Defines\Shader_Files</Filter>
+    </FxCompile>
   </ItemGroup>
 </Project>

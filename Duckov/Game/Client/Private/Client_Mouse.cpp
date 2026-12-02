@@ -155,9 +155,13 @@ void CClient_Mouse::Update(f32_t fDeltaTime)
 
     // 직선의 방정식 => (x - x`)/a = (y - y`)/b = (z - z`)/c
 
-    f32_t x = (vPlayerPos.y - vecOrigin.y) / vecRayDir.y * vecRayDir.x + vecOrigin.x;
-    f32_t z = (vPlayerPos.y - vecOrigin.y) / vecRayDir.y * vecRayDir.z + vecOrigin.z;
-    m_pTransformCom->Set_State(STATE::POSITION,{ x, vPlayerPos.y, z, 1.f });
+    const f32_t fGunHeight = vPlayerPos.y + 0.36f;
+    f32_t x = (fGunHeight - vecOrigin.y) / vecRayDir.y * vecRayDir.x + vecOrigin.x;
+    f32_t z = (fGunHeight - vecOrigin.y) / vecRayDir.y * vecRayDir.z + vecOrigin.z;
+
+    vector_t vRight = XMVector3Normalize(pPlayer->Get_Transform()->Get_State(STATE::RIGHT));
+    vector_t vMouseWorldPos = XMVectorSet(x, vPlayerPos.y, z, 1.f) - vRight * 0.265f;  // 왼쪽으로
+    m_pTransformCom->Set_State(STATE::POSITION, vMouseWorldPos);
 
     if (pPlayer->Is_Firing() && pInven->Get_ActiveSlot() != EQUIP_SLOT::MELEE)
         static_pointer_cast<CQuarterView_Cam>(CGameInstance::Get().Get_MainCamera())->AddShakeTime(fDeltaTime);

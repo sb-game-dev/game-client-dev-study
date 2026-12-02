@@ -172,6 +172,12 @@
     <Filter Include="02. GameObjects\11. LevelTrigger">
       <UniqueIdentifier>{31e2037b-4991-435f-afb3-5599b8ffcae6}</UniqueIdentifier>
     </Filter>
+    <Filter Include="97. ShaderFiles\Helper">
+      <UniqueIdentifier>{ab8bb955-4cb8-46f8-bedc-5de170a5471e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02. GameObjects\02. Enemy\02. SandBag">
+      <UniqueIdentifier>{50a180fc-4223-4825-b5a5-33266626ad66}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Client.h">
@@ -321,6 +327,9 @@
     <ClInclude Include="..\public\LevelTrigger.h">
       <Filter>02. GameObjects\11. LevelTrigger</Filter>
     </ClInclude>
+    <ClInclude Include="..\public\SandBag.h">
+      <Filter>02. GameObjects\02. Enemy\02. SandBag</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Image Include="Client.ico">
@@ -462,6 +471,9 @@
     <ClCompile Include="..\private\LevelTrigger.cpp">
       <Filter>02. GameObjects\11. LevelTrigger</Filter>
     </ClCompile>
+    <ClCompile Include="..\private\SandBag.cpp">
+      <Filter>02. GameObjects\02. Enemy\02. SandBag</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <FxCompile Include="..\Bin\Shader\Shader_Blur.hlsl">
@@ -497,7 +509,7 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="..\Bin\Shader\LightHelper.hlsli">
-      <Filter>97. ShaderFiles</Filter>
+      <Filter>97. ShaderFiles\Helper</Filter>
     </None>
   </ItemGroup>
 </Project>

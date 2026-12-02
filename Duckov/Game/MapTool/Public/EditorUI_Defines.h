@@ -1,7 +1,6 @@
 ﻿#pragma once
 #include "MapTool_Defines.h"
 #include "MapObject.h"
-
 NS_BEGIN(MapTool)
 
 inline constexpr ImGuiWindowFlags g_FixedPanelFlags =
@@ -20,18 +19,18 @@ struct PANEL_RECT
 // CEditorUI가 소유하고, 각 패널은 참조로 받는다.
 struct EDITOR_CONTEXT
 {
-	// 선택
-	// Hierarchy가 바꾸고 Inspector가 읽는다. (나중에 Scene 피킹도 여기에 쓴다)
-	weak_ptr<CMapObject>	pSelected;			// weak_ptr: 지워지면 자동으로 만료
-	wstring_t				strSelectedTag;		// 선택된 객체의 이름 ("Prop_01")
-	uint32_t				iNumObject = {};		// "Prop_N"의 N
-	wstring_t				strBrushModelTag = {};	// 브러쉬에 사용할 현재 모델의 태그
-
 	// Scene 창
 	float2_t	vImageMin = {};					// 화면 기준 씬 이미지 좌상단 (피킹용)
 	float2_t	vImageSize = {};				// 씬 이미지 크기 (피킹에서 NDC로 바꿀 때 나누는 값)
 	bool_t		bSceneHovered = {};				// 씬 이미지 위에 마우스가 있는지
 	bool_t		bSceneFocused = {};				// Scene 창이 포커스인지 -> 카메라 조작 허용
+	
+	// 오브젝트 선택
+	// Hierarchy가 바꾸고 Inspector가 읽는다. (나중에 Scene 피킹도 여기에 쓴다)
+	weak_ptr<CMapObject>	pSelected;			// weak_ptr: 지워지면 자동으로 만료
+	wstring_t				strSelectedTag;		// 선택된 객체의 이름 ("Prop_01")
+	uint32_t				iNumObject = {};		// "Prop_N"의 N
+	wstring_t				strBrushModelTag = {};	// 브러쉬에 사용할 현재 모델의 태그
 
 	void Select(const wstring_t& strTag, shared_ptr<CGameObject> pObject)
 	{
@@ -43,7 +42,7 @@ struct EDITOR_CONTEXT
 		pSelected.reset();
 		strSelectedTag.clear();
 	}
-
+	
 	// 선택한 객체가 지워졌으면 선택 해제
 	void Validate_Selection()
 	{
@@ -55,6 +54,8 @@ struct EDITOR_CONTEXT
 	{
 		strBrushModelTag = strModelTag;
 	}
+
+	vector<float3_t> m_Points;
 };
 
 // 빈 곳 우클릭 메뉴에 보일 배치 가능한 목록
@@ -66,8 +67,8 @@ struct PLACEABLE
 
 static constexpr PLACEABLE s_Placeables[] = {
 	{ "Add Static_Prop", Proto::Obj_StaticProp },
-	{ "Add Terrain", Proto::Obj_Hill },
-	{ "Add Base Terrain",  Proto::Obj_BaseTerrain1 },
+	{ "Add Base_Terrain",  Proto::Obj_BaseTerrain1 },
+	{ "Add ZeroZone_Terrain", Proto::Obj_Hill },
 };
 
 // { 표시 이름, 경로 } 목록 (Inspector 콤보, Hierarchy 생성 기본값)
