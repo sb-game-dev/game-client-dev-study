@@ -212,6 +212,7 @@
     <ClCompile Include="..\..\Client\Private\Player_PointLight.cpp" />
     <ClCompile Include="..\..\Client\Private\Player_SpotLight.cpp" />
     <ClCompile Include="..\..\Client\Private\QuarterView_Cam.cpp" />
+    <ClCompile Include="..\..\Client\Private\SandBag.cpp" />
     <ClCompile Include="..\..\Client\Private\Scope.cpp" />
     <ClCompile Include="..\..\Client\Private\SkyBox.cpp" />
     <ClCompile Include="..\..\Client\Private\SunLight.cpp" />
