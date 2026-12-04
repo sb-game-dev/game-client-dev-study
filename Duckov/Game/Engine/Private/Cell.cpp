@@ -48,6 +48,22 @@ HRESULT CCell::Render()
 	return S_OK;
 }
 #endif
+vector_t CCell::Get_SlideDir(fvector_t vResultPos, fvector_t vDir)
+{
+	for (uint32_t i = 0; i < 3; ++i)
+	{
+		vector_t vResult = vResultPos - XMLoadFloat3(&m_vPoints[i]);
+		if (0 < XMVectorGetX(XMVector3Dot(vResult, XMLoadFloat3(&m_vNormals[i]))))
+		{
+			vector_t vNormDir = XMVector3Normalize(vDir);
+			vector_t vNormNormal = XMVector3Normalize(XMLoadFloat3(&m_vNormals[i]));
+			
+			f32_t fDot = XMVectorGetX(XMVector3Dot(vNormNormal, vNormDir));
+
+			return vNormDir + vNormNormal * -fDot;
+		}
+	}
+}
 bool_t CCell::isIn(fvector_t vResultPos, int32_t* pNeighborIndex)
 {
 	for (uint32_t i = 0; i < ETOUI(LINE::END); ++i)

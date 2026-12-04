@@ -23,12 +23,11 @@ public:
 	void	Add_Cell(shared_ptr<class CCell> pCell) { m_Cells.push_back(pCell); }
 	void	Delete_PreCell() { m_Cells.pop_back(); }
 	const vector<shared_ptr<class CCell>>& Get_Cells() { return m_Cells; }
-
+	const shared_ptr<class CCell>& Get_CurCell() { return m_Cells[m_iCurrentCellIndex]; }
 	HRESULT Render();
 #endif
 
 public:
-	HRESULT		SetUp_Neighbors();
 	bool_t		Can_Move(fvector_t vResultPos);
 
 private:

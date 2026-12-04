@@ -40,6 +40,8 @@ public:
 		m_iNeighborIndices[ETOUI(eLine)] = iNeighborIndex;
 	}
 
+	vector_t Get_SlideDir(fvector_t vResultPos, fvector_t vDir);
+
 	// 셀 안에 vResultPos가 있는지 확인 -> 만약 셀 밖에 있다면 라인과 닿아있는 이웃 인덱스로 pNeighborIndex를 갱신해준다.
 	bool_t isIn(fvector_t vResultPos, int32_t* pNeighborIndex);
 

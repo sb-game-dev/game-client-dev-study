@@ -38,8 +38,15 @@ void CTransform::Move_Position(fvector_t vDir, f32_t fDeltaTime, shared_ptr<CNav
 
 	vPosition += vDir * m_fSpeedPerSec * fDeltaTime;
 
-	if(nullptr == pNavigation || pNavigation->Can_Move(vPosition))
+	if (nullptr == pNavigation || pNavigation->Can_Move(vPosition))
 		Set_State(STATE::POSITION, vPosition);
+	else
+	{
+		vector_t vSlidePos = Get_State(STATE::POSITION);
+		vSlidePos += pNavigation->Get_CurCell()->Get_SlideDir(vPosition, vDir) * m_fSpeedPerSec * fDeltaTime;
+		if(pNavigation->Can_Move(vSlidePos))
+			Set_State(STATE::POSITION, vSlidePos);
+	}
 }
 
 void CTransform::Move_To(fvector_t vGoal, f32_t fDeltaTime, f32_t fLimitDistance, shared_ptr<CNavigation> pNavigation)
@@ -55,6 +62,13 @@ void CTransform::Move_To(fvector_t vGoal, f32_t fDeltaTime, f32_t fLimitDistance
 
 	if (nullptr == pNavigation || pNavigation->Can_Move(vPos))
 		Set_State(STATE::POSITION, vPos);
+	else
+	{
+		vector_t vSlidePos = Get_State(STATE::POSITION);
+		vSlidePos += pNavigation->Get_CurCell()->Get_SlideDir(vPos, vDir) * m_fSpeedPerSec * fDeltaTime;
+		if (pNavigation->Can_Move(vSlidePos))
+			Set_State(STATE::POSITION, vSlidePos);
+	}
 }
 
 void CTransform::Go_Straight(f32_t fDeltaTime, shared_ptr<CNavigation> pNavigation)
@@ -65,6 +79,13 @@ void CTransform::Go_Straight(f32_t fDeltaTime, shared_ptr<CNavigation> pNavigati
 
 	if (nullptr == pNavigation || pNavigation->Can_Move(vPosition))
 		Set_State(STATE::POSITION, vPosition);
+	else
+	{
+		vector_t vSlidePos = Get_State(STATE::POSITION);
+		vSlidePos += pNavigation->Get_CurCell()->Get_SlideDir(vPosition, vLook) * m_fSpeedPerSec * fDeltaTime;
+		if (pNavigation->Can_Move(vSlidePos))
+			Set_State(STATE::POSITION, vSlidePos);
+	}
 }
 
 void CTransform::Go_Backward(f32_t fDeltaTime, shared_ptr<CNavigation> pNavigation)
@@ -75,6 +96,13 @@ void CTransform::Go_Backward(f32_t fDeltaTime, shared_ptr<CNavigation> pNavigati
 
 	if (nullptr == pNavigation || pNavigation->Can_Move(vPosition))
 		Set_State(STATE::POSITION, vPosition);
+	else
+	{
+		vector_t vSlidePos = Get_State(STATE::POSITION);
+		vSlidePos += pNavigation->Get_CurCell()->Get_SlideDir(vPosition, -vLook) * m_fSpeedPerSec * fDeltaTime;
+		if (pNavigation->Can_Move(vSlidePos))
+			Set_State(STATE::POSITION, vSlidePos);
+	}
 }
 
 void CTransform::Go_Left(f32_t fDeltaTime, shared_ptr<CNavigation> pNavigation)
@@ -85,6 +113,13 @@ void CTransform::Go_Left(f32_t fDeltaTime, shared_ptr<CNavigation> pNavigation)
 
 	if (nullptr == pNavigation || pNavigation->Can_Move(vPosition))
 		Set_State(STATE::POSITION, vPosition);
+	else
+	{
+		vector_t vSlidePos = Get_State(STATE::POSITION);
+		vSlidePos += pNavigation->Get_CurCell()->Get_SlideDir(vPosition, -vRight) * m_fSpeedPerSec * fDeltaTime;
+		if (pNavigation->Can_Move(vSlidePos))
+			Set_State(STATE::POSITION, vSlidePos);
+	}
 }
 
 void CTransform::Go_Right(f32_t fDeltaTime, shared_ptr<CNavigation> pNavigation)
@@ -95,6 +130,13 @@ void CTransform::Go_Right(f32_t fDeltaTime, shared_ptr<CNavigation> pNavigation)
 
 	if (nullptr == pNavigation || pNavigation->Can_Move(vPosition))
 		Set_State(STATE::POSITION, vPosition);
+	else
+	{
+		vector_t vSlidePos = Get_State(STATE::POSITION);
+		vSlidePos += pNavigation->Get_CurCell()->Get_SlideDir(vPosition, vRight) * m_fSpeedPerSec * fDeltaTime;
+		if (pNavigation->Can_Move(vSlidePos))
+			Set_State(STATE::POSITION, vSlidePos);
+	}
 }
 
 void CTransform::Turn(fvector_t vAxis, f32_t fDeltaTime)
