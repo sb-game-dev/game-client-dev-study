@@ -28,6 +28,8 @@ public:
 private:
 	BoundingOrientedBox		m_BoundingBox = {};
 
+	float3_t				m_vScale = { 1.f,1.f,1.f };
+
 
 public:
 	static shared_ptr<CCube_Collider> Create(ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11DeviceContext> pContext);

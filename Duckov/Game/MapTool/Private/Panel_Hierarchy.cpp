@@ -3,6 +3,7 @@
 #include "StaticProp.h"
 #include "Hill.h"
 #include "MapTool_Cam.h"
+#include "Base_Terrain1.h"
 
 void CPanel_Hierarchy::Render(const PANEL_RECT& tRect)
 {
@@ -110,13 +111,19 @@ void CPanel_Hierarchy::Create_Terrain()
         MSG_BOX("Create Failed");
         return;
     }
-    FILE* pFile = { nullptr };
-    _wfopen_s(&pFile, L"../../../Resource/SceneData/ZeroZone_NavMesh.data", L"rb");
-    uint32_t iNumPoints = {};
-    fread(&iNumPoints, sizeof(uint32_t), 1, pFile);
-    m_Context.m_Points.resize(iNumPoints);
-    fread(m_Context.m_Points.data(), sizeof(float3_t), iNumPoints, pFile);
-    fclose(pFile);
+    auto pZeroZoneTerrain = static_pointer_cast<CHill>(CGameInstance::Get().Find_GameObject(ETOUI(LEVEL::MAPTOOL), TEXT("Layer_Terrain"), strTag));
+    m_Context.m_pNavigation = static_pointer_cast<CNavigation>(pZeroZoneTerrain->Find_Component(TEXT("Com_Navigation")));
+    m_Context.m_Cells = m_Context.m_pNavigation.lock()->Get_Cells();
+
+    m_Context.m_Points.clear();
+    for (const auto& pCell : m_Context.m_Cells)
+        for (uint32_t i = 0; i < 3; ++i)
+        {
+            float3_t vPoint{};
+            XMStoreFloat3(&vPoint, pCell->Get_Point(CCell::POINT(i)));
+            m_Context.m_Points.push_back(vPoint);
+        }
+
 }
 void CPanel_Hierarchy::Create_BaseTerrain()
 {
@@ -134,14 +141,17 @@ void CPanel_Hierarchy::Create_BaseTerrain()
         MSG_BOX("Create Failed : Base Terrain");
         return;
     }
-
-    FILE* pFile = { nullptr };
-    _wfopen_s(&pFile, L"../../../Resource/SceneData/Base_NavMesh.data", L"rb");
-    uint32_t iNumPoints = {};
-    fread(&iNumPoints, sizeof(uint32_t), 1, pFile);
-    m_Context.m_Points.resize(iNumPoints);
-    fread(m_Context.m_Points.data(), sizeof(float3_t), iNumPoints, pFile);
-    fclose(pFile);
+    auto pBaseTerrain = static_pointer_cast<CBase_Terrain1>(CGameInstance::Get().Find_GameObject(ETOUI(LEVEL::MAPTOOL), TEXT("Layer_Terrain"), strTag));
+    m_Context.m_pNavigation = static_pointer_cast<CNavigation>(pBaseTerrain->Find_Component(TEXT("Com_Navigation")));
+    m_Context.m_Cells = m_Context.m_pNavigation.lock()->Get_Cells();
+    m_Context.m_Points.clear();
+    for (const auto& pCell : m_Context.m_Cells)
+        for (uint32_t i = 0; i < 3; ++i)
+        {
+            float3_t vPoint{};
+            XMStoreFloat3(&vPoint, pCell->Get_Point(CCell::POINT(i)));
+            m_Context.m_Points.push_back(vPoint);
+        }
 }
 void CPanel_Hierarchy::Create_StaticProp(const wstring_t& pPrototypeTag)
 {

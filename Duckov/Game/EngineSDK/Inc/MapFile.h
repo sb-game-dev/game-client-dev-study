@@ -24,6 +24,7 @@ public:
 
 private:
 	static bool_t Is_NonAnimModelFile(const wstring_t& strModelFilePath);
+	static bool_t Read_ModelType(const wstring_t& strModelFilePath, MODEL& eOutType);
 
 };
 

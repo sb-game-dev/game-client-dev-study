@@ -82,7 +82,7 @@ HRESULT CBullet::Render()
     return S_OK;
 }
 
-void CBullet::Bullet_Active(const float3_t vPos, const float3_t& vDir, f32_t fSpeed)
+void CBullet::Bullet_Active(const float3_t vPos, const float3_t& vDir, f32_t fSpeed, shared_ptr<CGameObject> pOwner, f32_t fDamage)
 {
     vector_t vPosition = XMVectorSetW(XMLoadFloat3(&vPos), 1.f);
 
@@ -97,6 +97,10 @@ void CBullet::Bullet_Active(const float3_t vPos, const float3_t& vDir, f32_t fSp
     Clear_Hit_Targets();
 
     m_fMoveDistance = { 0.f };
+
+    m_pOwner = pOwner;
+    m_tDamageDesc.pAttackObject = pOwner;
+    m_tDamageDesc.fDamage = fDamage;
 
     m_bActive = true;
 }

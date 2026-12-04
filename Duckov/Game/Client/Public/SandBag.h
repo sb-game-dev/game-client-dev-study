@@ -27,12 +27,16 @@ public:
 	virtual void	TriggerEnter(shared_ptr<class CCollider> pOtherCollider)override;
 	virtual void	Take_Damage(const DAMAGE_DESC& Desc)override;
 
-
+	bool_t			Get_Touched() { return m_bTouched; }
 private:
 	shared_ptr<CCube_Collider>		m_pCube_Collider = { nullptr };
 	shared_ptr<CModel>				m_pModelCom = { nullptr };
 	shared_ptr<CVertexShader>		m_pVSCom = { nullptr };
 	shared_ptr<CPixelShader>		m_pPSCom = { nullptr };
+
+private:
+	bool_t			m_bBreak = { false };
+	bool_t			m_bTouched = { false };
 
 private:
 	HRESULT			Ready_Components();

@@ -63,6 +63,10 @@ nrm_tex = add_img("T_Bags_01_N.png", True)
 nmap = nt.nodes.new("ShaderNodeNormalMap")
 nt.links.new(nrm_tex.outputs["Color"], nmap.inputs["Color"])
 nt.links.new(nmap.outputs["Normal"], bsdf.inputs["Normal"])
+# MMOR -> FBX 스페큘러 슬롯 (원본 벽 모델과 같은 타입 2로 기록되도록)
+mmor = add_img("T_Bags_01_MMOR.png", True)
+spec_input = bsdf.inputs.get("Specular IOR Level") or bsdf.inputs.get("Specular")
+nt.links.new(mmor.outputs["Color"], spec_input)
 me.materials.append(mat)
 
 mesh_obj = bpy.data.objects.new("SandbagWall", me)
@@ -192,7 +196,8 @@ bpy.ops.export_scene.fbx(
     bake_anim_force_startend_keying=True,
     bake_anim_step=1.0,
     bake_anim_simplify_factor=0.0,
-    path_mode='STRIP',
+    path_mode="STRIP",
+    bake_space_transform=True,
     mesh_smooth_type='OFF',
 )
 bpy.ops.wm.save_as_mainfile(filepath=out_fbx.replace(".fbx", ".blend"))

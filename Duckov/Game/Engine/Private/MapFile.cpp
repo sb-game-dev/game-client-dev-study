@@ -125,7 +125,8 @@ HRESULT CMapFile::Register_ModelPrototypes(ComPtr<ID3D11Device> pDevice, ComPtr<
 		if (CGameInstance::Get().Has_Prototype(iPrototypeLevelIndex, strTag))
 			continue;
 		const wstring_t strModelFilePath = L"../../../Resource/" + strTag;
-		if (false == Is_NonAnimModelFile(strModelFilePath))
+		MODEL eType = {};
+		if(false == Read_ModelType(strModelFilePath,eType))
 		{
 			++iNumSkipped;
 			continue;
@@ -133,7 +134,7 @@ HRESULT CMapFile::Register_ModelPrototypes(ComPtr<ID3D11Device> pDevice, ComPtr<
 		char_t szPath[MAX_PATH] = {};
 		WideCharToMultiByte(CP_ACP, 0, strModelFilePath.c_str(), -1, szPath, MAX_PATH, nullptr, nullptr);
 
-		auto pModel = CModel::Create(pDevice, pContext, MODEL::NONANIM, szPath);
+		auto pModel = CModel::Create(pDevice, pContext, eType, szPath);
 		if (nullptr == pModel)
 		{
 			++iNumSkipped;
@@ -175,4 +176,24 @@ bool_t CMapFile::Is_NonAnimModelFile(const wstring_t& strModelFilePath)
 	fclose(pFile);
 
 	return bRead && iType == ETOUI(MODEL::NONANIM); // 애니메이션 없는 모델인지 확인
+}
+
+bool_t CMapFile::Read_ModelType(const wstring_t& strModelFilePath, MODEL& eOutType)
+{
+	FILE* pFile = { nullptr };
+	if (0 != _wfopen_s(&pFile, strModelFilePath.c_str(), L"rb") || nullptr == pFile)
+		return false;
+
+	char_t   szMagic[4] = {};
+	uint32_t iVersion = {};
+	uint32_t iType = {};
+
+	const bool_t bRead = 1 == fread(szMagic, sizeof(szMagic), 1, pFile)
+		&& 1 == fread(&iVersion, sizeof(uint32_t), 1, pFile)
+		&& 1 == fread(&iType, sizeof(uint32_t), 1, pFile);
+
+	fclose(pFile);
+	eOutType = static_cast<MODEL>(iType);
+
+	return bRead;
 }

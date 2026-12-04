@@ -54,7 +54,9 @@ void CLevel_Loading::Update(f32_t fDeltaTime)
         }
         else if (LEVEL::BASE == m_eNextLevelID)
         {
-            pNewLevel = CLevel_Base::Create(m_pDevice, m_pContext);
+            CLevel_Base::LEVELBASE_DESC pDesc = {};
+            pDesc.vPlayerStartPos = m_vStartPlayerPos;
+            pNewLevel = CLevel_Base::Create(m_pDevice, m_pContext, &pDesc);
         }
         else if (LEVEL::ZEROZONE == m_eNextLevelID)
         {

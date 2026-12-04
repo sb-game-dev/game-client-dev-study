@@ -1,5 +1,8 @@
 #include "Bullet_Manager.h"
 #include "Bullet.h"
+#include "SandBag.h"
+#include "Player.h"
+
 CBullet_Manager::CBullet_Manager(ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11DeviceContext> pContext)
     : CGameObject{ pDevice,pContext }
 {
@@ -57,13 +60,13 @@ HRESULT CBullet_Manager::Render()
     return S_OK;
 }
 
-void CBullet_Manager::Bullet_Active(const float3_t vPos, const float3_t& vDir, f32_t fSpeed)
+void CBullet_Manager::Bullet_Active(const float3_t vPos, const float3_t& vDir, f32_t fSpeed, shared_ptr<CGameObject> pOwner, f32_t fDamage)
 {
     for (auto& pBullet : m_Bullets)
     {
         if (!pBullet->Is_Active())
         {
-            pBullet->Bullet_Active(vPos, vDir, fSpeed);
+            pBullet->Bullet_Active(vPos, vDir, fSpeed, pOwner, fDamage);
             return;
         }
     }
@@ -106,7 +109,16 @@ void CBullet_Manager::Check_Collision(const vector<shared_ptr<CGameObject>>& vec
             }
         }
         if (nullptr != pHitObject)
+        {
+            if (auto pSandBag = dynamic_pointer_cast<CSandBag>(pHitObject))
+            {
+                if (dynamic_pointer_cast<CPlayer>(pBullet->Get_DamageDesc().pAttackObject.lock()) && pSandBag->Get_Touched())
+                {
+                    return;
+                }
+            }
             pBullet->On_Hit(pHitObject);
+        }
     }
 }
 

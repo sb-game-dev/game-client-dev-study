@@ -115,6 +115,7 @@ HRESULT CPlayer::Ready_Components()
     const BoundingBox& AABB = m_pBodyPlayer->Get_AABB();
     m_pCube_Collider->Set_OBBSize(AABB);
     m_pCube_Collider->Set_Offset({ 0.f, AABB.Center.y, 0.f });
+    m_pCube_Collider->Set_IsTrigger(false);
     return S_OK;
 }
 
@@ -217,6 +218,26 @@ void CPlayer::TriggerEnter(shared_ptr<class CCollider> pOtherCollider)
     if (dynamic_pointer_cast<CLevelTrigger>(pOtherObject))
         m_pCube_Collider->Set_Active(false);
 }
+
+HRESULT CPlayer::Change_Navigation(LEVEL eLevel, const wstring_t& strPrototypeNavigationTag)
+{
+    const wstring_t strNavigationTag = (strPrototypeNavigationTag);
+
+    if (false == CGameInstance::Get().Has_Prototype(ETOUI(eLevel), strNavigationTag))
+        return E_FAIL;                              // 원본이 없다면 기존 메시 유지
+
+    Remove_Component(TEXT("Com_Navigation"));
+
+    CNavigation::NAVIGATION_DESC Desc = {
+        .pParentTransform = m_pTransformCom
+    };
+
+    if (FAILED(__super::Add_Component(ETOUI(eLevel), strNavigationTag, TEXT("Com_Navigation"), m_pNavigationCom, &Desc)))
+        return E_FAIL;
+
+    return S_OK;
+}
+
 
 void CPlayer::Key_Input()
 {
@@ -322,7 +343,7 @@ void CPlayer::Update_State_Walk(f32_t fDeltaTime)
     else                             { Change_Animation(PLAYER_ANIM::WALK_LEFT); }
 
     LookAtMouse(fDeltaTime);
-    m_pTransformCom->Move_Position(Calc_MoveDir(), fDeltaTime);
+    m_pTransformCom->Move_Position(Calc_MoveDir(), fDeltaTime, m_pNavigationCom);
 }
 
 void CPlayer::Update_State_Sprint(f32_t fDeltaTime)
@@ -332,7 +353,7 @@ void CPlayer::Update_State_Sprint(f32_t fDeltaTime)
     if (!m_tInput.bSprint || m_bStaminaLock || !Has_MoveInput())    { Initialize_State(Has_MoveInput() ? PLAYER_STATE::WALK : PLAYER_STATE::IDLE); return; }
 
     vector_t vMoveDir = Calc_MoveDir();
-    m_pTransformCom->Move_Position(vMoveDir, fDeltaTime);
+    m_pTransformCom->Move_Position(vMoveDir, fDeltaTime, m_pNavigationCom);
     Turn_Toward(vMoveDir, fDeltaTime);
 }
 
@@ -352,7 +373,7 @@ void CPlayer::Update_State_Roll(f32_t fDeltaTime)
     // 구르기 속도 설정
     m_pTransformCom->Set_Speed(m_pTransformCom->Get_Speed() * 0.95f);
     // 구르기 이동
-    m_pTransformCom->Move_Position(XMLoadFloat4(&m_vRollStartMoveDir), fDeltaTime);
+    m_pTransformCom->Move_Position(XMLoadFloat4(&m_vRollStartMoveDir), fDeltaTime, m_pNavigationCom);
 
     // 구르기가 끝났다면 IDLE상태
     if (m_pBodyPlayer->Is_Animation_Finished())
@@ -372,7 +393,7 @@ void CPlayer::Update_State_Attack(f32_t fDeltaTime)
     if (Has_MoveInput())
     {
         Change_Animation(PLAYER_ANIM::WALK_FORWARD);
-        m_pTransformCom->Move_Position(Calc_MoveDir(), fDeltaTime);
+        m_pTransformCom->Move_Position(Calc_MoveDir(), fDeltaTime, m_pNavigationCom);
     }
     else
     {

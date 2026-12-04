@@ -44,6 +44,7 @@ HRESULT	CGameObject::Render()
 	return S_OK;
 }
 
+
 void CGameObject::Compute_ViewZ()
 {
 	matrix_t matView = CGameInstance::Get().Get_Perspective_Transform(D3DTS::VIEW);

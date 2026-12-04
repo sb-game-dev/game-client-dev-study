@@ -24,16 +24,19 @@ public:
 	virtual HRESULT Render() override;
 
 public:
-	void	Bullet_Active(const float3_t vPos, const float3_t& vDir, f32_t fSpeed);
+	void	Bullet_Active(const float3_t vPos, const float3_t& vDir, f32_t fSpeed,shared_ptr<CGameObject> pOwner, f32_t fDamage);
 
 	vector_t	Get_PrevPos() const { return XMLoadFloat3(&m_vPrePos); }
 	vector_t	Get_CurrPos() const	{ return m_pTransformCom->Get_State(STATE::POSITION); }
+
+	DAMAGE_DESC Get_DamageDesc() const{ return m_tDamageDesc; }
 
 	void	On_Hit(shared_ptr<CGameObject> pTarget);
 
 public:
 	void	TriggerEnter(shared_ptr<class CCollider> pOtherCollider)override;
 	void	Clear_Hit_Targets();
+
 private:
 	shared_ptr<CVertexShader>				m_pVSCom = { nullptr };
 	shared_ptr<CPixelShader>				m_pPSCom = { nullptr };
@@ -46,9 +49,11 @@ private:
 
 private:
 	vector<weak_ptr<CGameObject>>		m_Hit_Targets;
+	weak_ptr<CGameObject>				m_pOwner;
 	DAMAGE_DESC							m_tDamageDesc = {};
 
 	float3_t							m_vPrePos = {};
+
 
 private:
 	HRESULT Ready_Components();

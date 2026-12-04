@@ -71,7 +71,7 @@ namespace Client
 		// StaticProp::Change_Model / 맵툴 콤보(Get_ModelTags) / 씬 파일이 이 경로로 원형을 찾기 때문.
 		inline constexpr const wchar_t* Model_Duck = L"characters/s12_duckv2_2/s12_duckv2_2.bin";
 		inline constexpr const wchar_t* Model_TargetDummy = L"characters/charactermodel_dummy_1/charactermodel_dummy_1.bin";
-		inline constexpr const wchar_t* Model_SandBag = L"mapprops/base/main/prop_sandbagwall.bin";
+		inline constexpr const wchar_t* Model_SandBag = L"mapprops/base/main/prop_sandbagwall_break.bin";
 		inline constexpr const wchar_t* Model_Boss_Wu = L"characters/0_charactermodel_boss_wu/0_charactermodel_boss_wu.bin";
 		inline constexpr const wchar_t* Model_Tree_01 = L"mesh/tree/pfb_tree_01_1.bin";
 		inline constexpr const wchar_t* Model_Container_Back = L"mesh/sm_container/sm_container_back.bin";

@@ -3,6 +3,11 @@
 NS_BEGIN(Engine)
 class ENGINE_DLL CNavigation : public CComponent
 {
+public:
+	typedef struct tagNavigationDesc
+	{
+		shared_ptr<class CTransform>	pParentTransform = { nullptr };
+	}NAVIGATION_DESC;
 private:
 	CNavigation(ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11DeviceContext> pContext);
 public:
@@ -15,9 +20,19 @@ public:
 #ifdef _DEBUG
 public:
 	void	Add_Cell(float3_t* vPoints);
+	void	Add_Cell(shared_ptr<class CCell> pCell) { m_Cells.push_back(pCell); }
+	void	Delete_PreCell() { m_Cells.pop_back(); }
+	const vector<shared_ptr<class CCell>>& Get_Cells() { return m_Cells; }
+
 	HRESULT Render();
 #endif
+
+public:
+	HRESULT		SetUp_Neighbors();
+	bool_t		Can_Move(fvector_t vResultPos);
+
 private:
+	int32_t								m_iCurrentCellIndex = { -1 };
 	vector<shared_ptr<class CCell>>		m_Cells;
 
 #ifdef _DEBUG

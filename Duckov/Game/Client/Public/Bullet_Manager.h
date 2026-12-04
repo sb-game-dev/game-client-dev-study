@@ -18,13 +18,13 @@ public:
 	virtual HRESULT Render() override;
 
 public:
-	void	Bullet_Active(const float3_t vPos, const float3_t& vDir, f32_t fSpeed);
+	void	Bullet_Active(const float3_t vPos, const float3_t& vDir, f32_t fSpeed, shared_ptr<CGameObject> pOwner, f32_t fDamage);
 	void	Check_Collision(const vector<shared_ptr<class CGameObject>>& vecObjects);
 	vector<shared_ptr<class CBullet>>& Get_Bullets() { return m_Bullets; }
 
 private:
 	vector<shared_ptr<class CBullet>>	m_Bullets;
-	uint32_t							m_iNumBullet = { 32 };
+	uint32_t							m_iNumBullet = { 64 };
 
 private:
 	HRESULT Ready_Bullets();

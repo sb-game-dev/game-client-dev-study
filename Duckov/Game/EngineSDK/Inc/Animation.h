@@ -40,7 +40,7 @@ private:
 	vector<uint32_t>					m_LeftKeyFrameIndices;
 
 	bool_t		m_bLoop = { false };
-	bool_t		m_isFinished = { true };
+	bool_t		m_isFinished = { false };
 
 public:
 	static shared_ptr<CAnimation> Create(FILE* pFile);

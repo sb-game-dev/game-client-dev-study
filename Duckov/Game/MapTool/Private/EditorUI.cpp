@@ -17,7 +17,7 @@ CEditorUI::~CEditorUI()
 HRESULT CEditorUI::Initialize()
 {
     m_pHierarchy = CPanel_Hierarchy::Create(m_Context);
-    m_pScene     = CPanel_Scene::Create(m_Context);
+    m_pScene     = CPanel_Scene::Create(m_Context,m_pDevice,m_pContext);
     m_pInspector = CPanel_Inspector::Create(m_Context);
 
     if (nullptr == m_pHierarchy || nullptr == m_pScene || nullptr == m_pInspector)
@@ -151,10 +151,30 @@ HRESULT CEditorUI::Save_NavMesh(const wstring& strPath)
     FILE* pFile = { nullptr };
     _wfopen_s(&pFile, strPath.c_str(), L"wb");
 
-    uint32_t iNumPoints = ETOUI(m_Context.m_Points.size()) - ETOUI(m_Context.m_Points.size()) % 3;
-    fwrite(&iNumPoints, sizeof(uint32_t), 1, pFile);
+    uint32_t iNumCell = ETOUI(m_Context.m_Cells.size());
+    fwrite(&iNumCell, sizeof(uint32_t), 1, pFile);
+    for (const auto& pCell : m_Context.m_Cells)
+    {
+        // Point 3개 파일 쓰기
+        float3_t vPoint = {};
+        for (uint32_t i = 0; i < 3; ++i)
+        {
+            XMStoreFloat3(&vPoint,pCell->Get_Point(CCell::POINT(i)));
+            fwrite(&vPoint, sizeof(float3_t), 1, pFile);
+        }
+        // NeighborIndex 3개 쓰기
+        int32_t iNeighborIndex = { -1 };
+        for (uint32_t i = 0; i < 3; ++i)
+        {
+            iNeighborIndex = pCell->Get_NeighborIndex(i);
+            fwrite(&iNeighborIndex, sizeof(int32_t), 1, pFile);
+        }
+    }
 
-    fwrite(m_Context.m_Points.data(), sizeof(float3_t), iNumPoints, pFile);
+    //uint32_t iNumPoints = ETOUI(m_Context.m_Points.size()) - ETOUI(m_Context.m_Points.size()) % 3;
+    //fwrite(&iNumPoints, sizeof(uint32_t), 1, pFile);
+    //
+    //fwrite(m_Context.m_Points.data(), sizeof(float3_t), iNumPoints, pFile);
 
     fclose(pFile);
     return S_OK;

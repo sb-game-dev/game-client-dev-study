@@ -145,6 +145,7 @@ void CPanel_Scene::Render(const PANEL_RECT& tRect)
     case EDIT_MODE::NAVMESH:
         m_Context.Clear_Selection();
         PickTerrain_NavMode(vRayOrigin, vRayDir);
+        Erase_PreCell();
         break;
     }
 
@@ -474,18 +475,76 @@ void CPanel_Scene::Add_NavPoint(float3_t vPosition)
     }
     m_Context.m_Points.push_back(vClosetPosition);
 
+    // 삼각형 3개가 만들어졌다면
     if (m_Context.m_Points.size() % 3 == 0)
     {
+        auto pNewCell = CCell::Create(m_pDevice, m_pContext, m_Context.m_Points.data() + m_Context.m_Points.size() - 3, ETOUI(m_Context.m_Cells.size()));
+        if (nullptr == pNewCell)
+            return;
+
+        vector_t vNewA = pNewCell->Get_Point(CCell::POINT::A);
+        vector_t vNewB = pNewCell->Get_Point(CCell::POINT::B);
+        vector_t vNewC = pNewCell->Get_Point(CCell::POINT::C);
+
+        for (auto& pSourCell : m_Context.m_Cells)
+        {
+            vector_t vSrcA = pSourCell->Get_Point(CCell::POINT::A);
+            vector_t vSrcB = pSourCell->Get_Point(CCell::POINT::B);
+            vector_t vSrcC = pSourCell->Get_Point(CCell::POINT::C);
+
+            if (true == pNewCell->Compare_Points(vSrcA, vSrcB))
+            {
+                pSourCell->Set_NeighborIndex(CCell::LINE::AB, pNewCell->Get_Index());
+
+                if(pSourCell->Compare_Points(vNewA, vNewB)) pNewCell->Set_NeighborIndex(CCell::LINE::AB, pSourCell->Get_Index());
+                if(pSourCell->Compare_Points(vNewB, vNewC)) pNewCell->Set_NeighborIndex(CCell::LINE::BC, pSourCell->Get_Index());
+                if(pSourCell->Compare_Points(vNewC, vNewA)) pNewCell->Set_NeighborIndex(CCell::LINE::CA, pSourCell->Get_Index());
+            }
+
+            if (true == pNewCell->Compare_Points(vSrcB, vSrcC))
+            {
+                pSourCell->Set_NeighborIndex(CCell::LINE::BC, pNewCell->Get_Index());
+
+                if (pSourCell->Compare_Points(vNewA, vNewB)) pNewCell->Set_NeighborIndex(CCell::LINE::AB, pSourCell->Get_Index());
+                if (pSourCell->Compare_Points(vNewB, vNewC)) pNewCell->Set_NeighborIndex(CCell::LINE::BC, pSourCell->Get_Index());
+                if (pSourCell->Compare_Points(vNewC, vNewA)) pNewCell->Set_NeighborIndex(CCell::LINE::CA, pSourCell->Get_Index());
+            }
+
+            if (true == pNewCell->Compare_Points(vSrcC, vSrcA))
+            {
+                pSourCell->Set_NeighborIndex(CCell::LINE::CA, pNewCell->Get_Index());
+
+                if (pSourCell->Compare_Points(vNewA, vNewB)) pNewCell->Set_NeighborIndex(CCell::LINE::AB, pSourCell->Get_Index());
+                if (pSourCell->Compare_Points(vNewB, vNewC)) pNewCell->Set_NeighborIndex(CCell::LINE::BC, pSourCell->Get_Index());
+                if (pSourCell->Compare_Points(vNewC, vNewA)) pNewCell->Set_NeighborIndex(CCell::LINE::CA, pSourCell->Get_Index());
+            }
+        }
+        m_Context.Add_Cell(pNewCell);
+
         auto pTerrain = CGameInstance::Get().Find_GameObject(ETOUI(LEVEL::MAPTOOL), L"Layer_Terrain", L"Terrain");
         if (nullptr == pTerrain || pTerrain->Is_Dead())
             return;
-        if (auto BaseTerrain = dynamic_pointer_cast<CBase_Terrain1>(pTerrain))  BaseTerrain->Add_Cell(m_Context.m_Points.data() + m_Context.m_Points.size() - 3);
-        else if (auto ZeroZoneTerrain = dynamic_pointer_cast<CHill>(pTerrain))  ZeroZoneTerrain->Add_Cell(m_Context.m_Points.data() + m_Context.m_Points.size() - 3);
+
+        if (auto BaseTerrain = dynamic_pointer_cast<CBase_Terrain1>(pTerrain))  
+            static_pointer_cast<CNavigation>(BaseTerrain->Find_Component(TEXT("Com_Navigation")))->Add_Cell(pNewCell);
+
+        else if (auto ZeroZoneTerrain = dynamic_pointer_cast<CHill>(pTerrain))  
+            static_pointer_cast<CNavigation>(ZeroZoneTerrain->Find_Component(TEXT("Com_Navigation")))->Add_Cell(pNewCell);
     }
 }
 
-void CPanel_Scene::Erase_Cell()
+void CPanel_Scene::Erase_PreCell()
 {
+    if (m_eNavMode != NAV_MODE::ERASE_CELL || nullptr == m_Context.m_pNavigation.lock())
+    {
+        m_eNavMode = NAV_MODE::ADD_POINT;
+        return;
+    }
+    m_Context.m_Cells.pop_back();
+    for (uint32_t i = 0; i < 3; ++i) 
+        m_Context.m_Points.pop_back();
+    m_Context.m_pNavigation.lock()->Delete_PreCell();
+    m_eNavMode = NAV_MODE::ADD_POINT;
 }
 
 void CPanel_Scene::Create_Object(const wstring_t& strPrototypeTag, float3_t vPickPos, const wstring_t& strModelTag)
@@ -529,7 +588,7 @@ bool_t CPanel_Scene::Pick_TerrainPos(vector_t vRayOrigin, vector_t vRayDir, floa
 
 
 
-unique_ptr<CPanel_Scene> CPanel_Scene::Create(EDITOR_CONTEXT& Context)
+unique_ptr<CPanel_Scene> CPanel_Scene::Create(EDITOR_CONTEXT& Context,ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11DeviceContext> pContext)
 {
-    return unique_ptr<CPanel_Scene>(new CPanel_Scene(Context));
+    return unique_ptr<CPanel_Scene>(new CPanel_Scene(Context, pDevice, pContext));
 }

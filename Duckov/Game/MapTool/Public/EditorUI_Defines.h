@@ -1,6 +1,7 @@
 ﻿#pragma once
 #include "MapTool_Defines.h"
 #include "MapObject.h"
+
 NS_BEGIN(MapTool)
 
 inline constexpr ImGuiWindowFlags g_FixedPanelFlags =
@@ -56,6 +57,12 @@ struct EDITOR_CONTEXT
 	}
 
 	vector<float3_t> m_Points;
+	vector<shared_ptr<class CCell>> m_Cells;
+	weak_ptr<class CNavigation> m_pNavigation;
+	void Add_Cell(shared_ptr<class CCell> pCell)
+	{
+		m_Cells.push_back(pCell);
+	}
 };
 
 // 빈 곳 우클릭 메뉴에 보일 배치 가능한 목록

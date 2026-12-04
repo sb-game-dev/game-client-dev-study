@@ -15,6 +15,7 @@
 #include "Sampler_Manager.h"
 #include "RenderState_Manager.h"
 #include "Navigation.h"
+#include "Cell.h"
 
 // ¹öÆÛ
 #include "VIBuffer_Rect.h"

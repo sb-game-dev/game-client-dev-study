@@ -31,9 +31,6 @@
     <Filter Include="02. GameObjects\01. Player">
       <UniqueIdentifier>{5b6b9fdd-7535-407a-9cc4-aa7792059134}</UniqueIdentifier>
     </Filter>
-    <Filter Include="02. GameObjects\03. Hills">
-      <UniqueIdentifier>{29483659-84d2-404d-bc4d-d423d797ac6c}</UniqueIdentifier>
-    </Filter>
     <Filter Include="02. GameObjects\00. BackGround">
       <UniqueIdentifier>{2d194f4d-4dc9-4d66-9195-fdb43a4f77fc}</UniqueIdentifier>
     </Filter>
@@ -151,18 +148,6 @@
     <Filter Include="01. Levels\02. Base">
       <UniqueIdentifier>{c14f79fd-e2cd-43df-9a13-e91e3d379327}</UniqueIdentifier>
     </Filter>
-    <Filter Include="02. GameObjects\03. Hills\01. ZeroZone_Terrain">
-      <UniqueIdentifier>{7d5dc4bb-642f-442f-8800-e720816b6355}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="02. GameObjects\03. Hills\00. Base_Terrain">
-      <UniqueIdentifier>{a8aebaee-d0f5-4cba-8fb0-364f808b2fc2}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="02. GameObjects\03. Hills\02. Lab1_Terrain">
-      <UniqueIdentifier>{b312c363-b50c-428e-b376-58ad5aace2a3}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="02. GameObjects\03. Hills\03. Lab2_Terrain">
-      <UniqueIdentifier>{8f7ffcce-5ede-49bb-82a1-e720dd04c42c}</UniqueIdentifier>
-    </Filter>
     <Filter Include="02. GameObjects\02. Enemy\00. TargetDummy\01. Helmet_TargetDummy">
       <UniqueIdentifier>{fb353be0-89d8-4832-a5f5-79ed81dcee5f}</UniqueIdentifier>
     </Filter>
@@ -177,6 +162,21 @@
     </Filter>
     <Filter Include="02. GameObjects\02. Enemy\02. SandBag">
       <UniqueIdentifier>{50a180fc-4223-4825-b5a5-33266626ad66}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02. GameObjects\03. Terrains">
+      <UniqueIdentifier>{29483659-84d2-404d-bc4d-d423d797ac6c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02. GameObjects\03. Terrains\01. ZeroZone_Terrain">
+      <UniqueIdentifier>{7d5dc4bb-642f-442f-8800-e720816b6355}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02. GameObjects\03. Terrains\00. Base_Terrain">
+      <UniqueIdentifier>{a8aebaee-d0f5-4cba-8fb0-364f808b2fc2}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02. GameObjects\03. Terrains\02. Lab1_Terrain">
+      <UniqueIdentifier>{b312c363-b50c-428e-b376-58ad5aace2a3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02. GameObjects\03. Terrains\03. Lab2_Terrain">
+      <UniqueIdentifier>{8f7ffcce-5ede-49bb-82a1-e720dd04c42c}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -313,10 +313,10 @@
       <Filter>01. Levels\02. Base</Filter>
     </ClInclude>
     <ClInclude Include="..\public\Hill.h">
-      <Filter>02. GameObjects\03. Hills\01. ZeroZone_Terrain</Filter>
+      <Filter>02. GameObjects\03. Terrains\01. ZeroZone_Terrain</Filter>
     </ClInclude>
     <ClInclude Include="..\public\Base_Terrain1.h">
-      <Filter>02. GameObjects\03. Hills\00. Base_Terrain</Filter>
+      <Filter>02. GameObjects\03. Terrains\00. Base_Terrain</Filter>
     </ClInclude>
     <ClInclude Include="..\public\Helmet_TargetDummy.h">
       <Filter>02. GameObjects\02. Enemy\00. TargetDummy\01. Helmet_TargetDummy</Filter>
@@ -457,10 +457,10 @@
       <Filter>01. Levels\02. Base</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\Hill.cpp">
-      <Filter>02. GameObjects\03. Hills\01. ZeroZone_Terrain</Filter>
+      <Filter>02. GameObjects\03. Terrains\01. ZeroZone_Terrain</Filter>
     </ClCompile>
     <ClCompile Include="..\private\Base_Terrain1.cpp">
-      <Filter>02. GameObjects\03. Hills\00. Base_Terrain</Filter>
+      <Filter>02. GameObjects\03. Terrains\00. Base_Terrain</Filter>
     </ClCompile>
     <ClCompile Include="..\private\Helmet_TargetDummy.cpp">
       <Filter>02. GameObjects\02. Enemy\00. TargetDummy\01. Helmet_TargetDummy</Filter>

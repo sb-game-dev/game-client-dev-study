@@ -18,10 +18,6 @@ public:
 	virtual HRESULT		Render() override;
 	virtual bool_t		Raycast(fvector_t vRayOrigin, fvector_t vRayDir, float3_t& vOutHitPos, f32_t& fOutDist) override;
 
-#ifdef _DEBUG
-	void				Add_Cell(float3_t* vPoints) { m_pNavigationCom->Add_Cell(vPoints); }
-#endif
-
 private:
 	shared_ptr<CModel>				m_pModelCom = { nullptr };
 	shared_ptr<CVertexShader>		m_pVSCom = { nullptr };

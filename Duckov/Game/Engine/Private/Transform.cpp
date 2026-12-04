@@ -1,5 +1,6 @@
 #include "Transform.h"
 #include "ConstantBuffer.h"
+#include "GameInstance.h"
 CTransform::CTransform(ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11DeviceContext> pContext)
 	:CComponent{pDevice, pContext}
 {
@@ -31,16 +32,17 @@ void CTransform::Set_WorldMatrix(matrix_t WorldMatrix)
 	XMStoreFloat4x4(&m_WorldMatrix, WorldMatrix);
 }
 
-void CTransform::Move_Position(fvector_t vDir, f32_t fDeltaTime)
+void CTransform::Move_Position(fvector_t vDir, f32_t fDeltaTime, shared_ptr<CNavigation> pNavigation)
 {
 	vector_t	vPosition = Get_State(STATE::POSITION);
 
 	vPosition += vDir * m_fSpeedPerSec * fDeltaTime;
 
-	Set_State(STATE::POSITION, vPosition);
+	if(nullptr == pNavigation || pNavigation->Can_Move(vPosition))
+		Set_State(STATE::POSITION, vPosition);
 }
 
-void CTransform::Move_To(fvector_t vGoal, f32_t fDeltaTime, f32_t fLimitDistance)
+void CTransform::Move_To(fvector_t vGoal, f32_t fDeltaTime, f32_t fLimitDistance, shared_ptr<CNavigation> pNavigation)
 {
 	vector_t	vPos = Get_State(STATE::POSITION);
 	vector_t	vDir = vGoal - vPos;
@@ -51,43 +53,48 @@ void CTransform::Move_To(fvector_t vGoal, f32_t fDeltaTime, f32_t fLimitDistance
 	//if (XMVectorGetX(XMVector3Length(vDir)) >= fLimitDistance)
 	//	vPos += XMVector3Normalize(vDir) * m_fSpeedPerSec * fDeltaTime;
 
-	Set_State(STATE::POSITION, vPos);
+	if (nullptr == pNavigation || pNavigation->Can_Move(vPos))
+		Set_State(STATE::POSITION, vPos);
 }
 
-void CTransform::Go_Straight(f32_t fDeltaTime)
+void CTransform::Go_Straight(f32_t fDeltaTime, shared_ptr<CNavigation> pNavigation)
 {
 	vector_t	vPosition	= Get_State(STATE::POSITION);
 	vector_t	vLook		= Get_State(STATE::LOOK);
 	vPosition += XMVector3Normalize(vLook) * m_fSpeedPerSec * fDeltaTime;
 
-	Set_State(STATE::POSITION, vPosition);
+	if (nullptr == pNavigation || pNavigation->Can_Move(vPosition))
+		Set_State(STATE::POSITION, vPosition);
 }
 
-void CTransform::Go_Backward(f32_t fDeltaTime)
+void CTransform::Go_Backward(f32_t fDeltaTime, shared_ptr<CNavigation> pNavigation)
 {
 	vector_t	vPosition = Get_State(STATE::POSITION);
 	vector_t	vLook = Get_State(STATE::LOOK);
 	vPosition -= XMVector3Normalize(vLook) * m_fSpeedPerSec * fDeltaTime;
 
-	Set_State(STATE::POSITION, vPosition);
+	if (nullptr == pNavigation || pNavigation->Can_Move(vPosition))
+		Set_State(STATE::POSITION, vPosition);
 }
 
-void CTransform::Go_Left(f32_t fDeltaTime)
+void CTransform::Go_Left(f32_t fDeltaTime, shared_ptr<CNavigation> pNavigation)
 {
 	vector_t	vPosition = Get_State(STATE::POSITION);
 	vector_t	vRight = Get_State(STATE::RIGHT);
 	vPosition -= XMVector3Normalize(vRight) * m_fSpeedPerSec * fDeltaTime;
 
-	Set_State(STATE::POSITION, vPosition);
+	if (nullptr == pNavigation || pNavigation->Can_Move(vPosition))
+		Set_State(STATE::POSITION, vPosition);
 }
 
-void CTransform::Go_Right(f32_t fDeltaTime)
+void CTransform::Go_Right(f32_t fDeltaTime, shared_ptr<CNavigation> pNavigation)
 {
 	vector_t	vPosition = Get_State(STATE::POSITION);
 	vector_t	vRight = Get_State(STATE::RIGHT);
 	vPosition += XMVector3Normalize(vRight) * m_fSpeedPerSec * fDeltaTime;
 
-	Set_State(STATE::POSITION, vPosition);
+	if (nullptr == pNavigation || pNavigation->Can_Move(vPosition))
+		Set_State(STATE::POSITION, vPosition);
 }
 
 void CTransform::Turn(fvector_t vAxis, f32_t fDeltaTime)

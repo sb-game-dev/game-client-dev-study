@@ -11,7 +11,9 @@ public:
 	enum class BRUSH_MODE	{ PAINT, ERASE };
 
 private:
-	explicit CPanel_Scene(EDITOR_CONTEXT& Context) : CPanel{ Context } {}
+	explicit CPanel_Scene(EDITOR_CONTEXT& Context, ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11DeviceContext> pContext) 
+		: CPanel{ Context }, m_pDevice{ pDevice }, m_pContext{ pContext } {
+	}
 public:
 	virtual ~CPanel_Scene() = default;
 
@@ -29,6 +31,10 @@ public:
 	void			Render_Guizmo();
 
 private:
+	ComPtr<ID3D11Device>			m_pDevice = { nullptr };
+	ComPtr<ID3D11DeviceContext>		m_pContext = { nullptr };
+
+private:
 	ImGuizmo::OPERATION		m_eGizmoOp = ImGuizmo::TRANSLATE;
 	float3_t m_vPickPos = {};
 
@@ -43,12 +49,12 @@ private:
 
 private:
 	void Add_NavPoint(float3_t vPosition);
-	void Erase_Cell();
+	void Erase_PreCell();
 
 private:
 	void		Create_Object(const wstring_t& pPrototypeTag, float3_t vPickPos, const wstring_t& strModelTag = g_Models[0].strPrototypeTag);
 	bool_t		Pick_TerrainPos(vector_t vRayOrigin, vector_t vRayDir, float3_t& vOutPos);
 public:
-	static unique_ptr<CPanel_Scene> Create(EDITOR_CONTEXT& Context);
+	static unique_ptr<CPanel_Scene> Create(EDITOR_CONTEXT& Context, ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11DeviceContext> pContext);
 };
 NS_END

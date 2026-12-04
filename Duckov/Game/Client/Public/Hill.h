@@ -28,10 +28,6 @@ public:
 
 	virtual bool_t		Raycast(fvector_t vRayOrigin, fvector_t vRayDir, float3_t& vOutHitPos, f32_t& fOutDist) override;
 
-#ifdef _DEBUG
-	void				Add_Cell(float3_t* vPoints) { m_pNavigationCom->Add_Cell(vPoints); }
-#endif
-
 public:
 	const wstring_t& Get_LayerPath() const { return m_strLayerPath; }
 

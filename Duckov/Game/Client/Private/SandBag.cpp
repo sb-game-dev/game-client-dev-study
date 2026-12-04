@@ -45,6 +45,14 @@ void CSandBag::Priority_Update(f32_t fDeltaTime)
 void CSandBag::Update(f32_t fDeltaTime)
 {
     __super::Update(fDeltaTime);
+    if (m_bBreak == true)
+    {
+        m_pModelCom->PlayAnimation(fDeltaTime);
+        if (m_pModelCom->Is_Animation_Finished())
+        {
+            Set_Dead();
+        }
+    }
 }
 void CSandBag::Late_Update(f32_t fDeltaTime)
 {
@@ -56,7 +64,7 @@ void CSandBag::Late_Update(f32_t fDeltaTime)
     //    return;
     //
     //if (Is_InFrustum())
-        CGameInstance::Get().Add_RenderGroup(RENDERID::NONALPHA, dynamic_pointer_cast<CGameObject>(shared_from_this()));
+    CGameInstance::Get().Add_RenderGroup(RENDERID::NONALPHA, dynamic_pointer_cast<CGameObject>(shared_from_this()));
 }
 
 HRESULT CSandBag::Render()
@@ -73,9 +81,14 @@ void CSandBag::TriggerEnter(shared_ptr<class CCollider> pOtherCollider)
 
 void CSandBag::Take_Damage(const DAMAGE_DESC& Desc)
 {
+    if (m_bBreak == true)
+        return;
     m_fHP -= Desc.fDamage;
-    if (m_fHP <= 0.f) 
-        Set_Dead();
+    if (m_fHP <= 0.f)
+    {
+        m_pCube_Collider->Set_Active(false);
+        m_bBreak = true;
+    }
 }
 
 
@@ -85,15 +98,17 @@ HRESULT CSandBag::Ready_Components()
         TEXT("Com_Model"), m_pModelCom)))
         return E_FAIL;
 
+    m_pModelCom->PlayAnimation(0.f);
+
     if (FAILED(__super::Add_Component(ETOUI(LEVEL::STATIC), Proto::Cube_Collider, TEXT("Com_Cube_Collider"), m_pCube_Collider)))
         return E_FAIL;
 
     const BoundingBox& AABB = m_pModelCom->GetBoundingBox();
     m_pCube_Collider->Set_OBBSize(AABB);
     m_pCube_Collider->Set_Offset({ 0.f, AABB.Center.y, 0.f });
+    m_pCube_Collider->Set_IsTrigger(false);
 
-
-    if (FAILED(__super::Add_Component(ETOUI(LEVEL::STATIC), Proto::VS_MODEL,
+    if (FAILED(__super::Add_Component(ETOUI(LEVEL::STATIC), Proto::VS_ANIM_MODEL,
         TEXT("Com_VS"), m_pVSCom)))
         return E_FAIL;
 
@@ -163,6 +178,9 @@ HRESULT CSandBag::Render_Mesh(const XMMATRIX& matWorld, shared_ptr<CPixelShader>
     uint32_t iNumMeshes = m_pModelCom->Get_NumMeshes();
     for (uint32_t i = 0; i < iNumMeshes; ++i)
     {
+        if (FAILED(m_pModelCom->Bind_BoneMatrix(i, 2)))
+            return E_FAIL;
+
         if (FAILED(m_pModelCom->Bind_Material(i, ModelFile::TEXTURE_TYPE::DIFFUSE, 0, 0)))
             return E_FAIL;
 

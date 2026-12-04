@@ -18,7 +18,7 @@ void CCollision_Manager::Collision(shared_ptr<class CCollider> pDstCollider, sha
 			return;
 		if (pDstCubeCollider->Get_Info().Intersects(pSrcCubeCollider->Get_Info()))
 		{
-			if (pDstCollider->GetIsTrigger() || pSrcCollider->GetIsTrigger())
+			if (pDstCollider->Get_IsTrigger() || pSrcCollider->Get_IsTrigger())
 			{
 				pSrcCubeCollider->Get_Owner().lock()->TriggerEnter(pDstCollider);
 				pDstCubeCollider->Get_Owner().lock()->TriggerEnter(pSrcCollider);

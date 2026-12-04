@@ -29,7 +29,7 @@ namespace
         // { L"../../../Resource/MapProps/Base/Sub_01", false },
 
         // 제로존 (14_Level_GroundZero_1)  
-        { L"../../../Resource/MapProps/ZeroZone",    false },
+        //{ L"../../../Resource/MapProps/ZeroZone",    false },
 
         // 연구실1 (31_Level_JLab_1)
         // { L"../../../Resource/MapProps/Lab/Lab1",    false },

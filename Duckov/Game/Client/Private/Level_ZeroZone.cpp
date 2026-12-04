@@ -27,8 +27,9 @@ HRESULT CLevel_ZeroZone::Initialize(void* pArg)
     if (nullptr != pArg)
     {
         auto pDesc = static_cast<LEVELZEROZONE_DESC*>(pArg);
-        auto pPlayer = CGameInstance::Get().Find_GameObject(ETOUI(LEVEL::STATIC), L"Layer_Static", GO::Player);
+        auto pPlayer = static_pointer_cast<CPlayer>(CGameInstance::Get().Find_GameObject(ETOUI(LEVEL::STATIC), L"Layer_Static", GO::Player));
         pPlayer->Get_Transform()->Set_State(STATE::POSITION, XMVectorSet(pDesc->vPlayerStartPos.x, 0.f, pDesc->vPlayerStartPos.z, 1.f));
+        pPlayer->Change_Navigation(LEVEL::BASE, Proto::ZeroZone_Navigation);
     }
     
 

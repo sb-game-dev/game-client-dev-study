@@ -45,9 +45,12 @@ public:
 	shared_ptr<class CWeapon>		Get_Weapon()	{ return m_pWeapon; }
 	shared_ptr<class CBody_Player>	Get_Body()		{ return m_pBodyPlayer; }
 	void	TriggerEnter(shared_ptr<class CCollider> pOtherCollider) override;
+	HRESULT Change_Navigation(LEVEL eLevel, const wstring_t& strNavigationTag);
 	void	Set_Collider(bool_t bActive) { m_pCube_Collider->Set_Active(bActive); }
 
 private:
+	shared_ptr<CNavigation>			m_pNavigationCom = { nullptr };
+
 	float4_t						m_vGroundPlane = { 0.f, 1.f, 0.f, 0.f };	// ¹ß¹Ø Æò¸é (a,b,c,d)
 
 	shared_ptr<CCube_Collider>		m_pCube_Collider = { nullptr };

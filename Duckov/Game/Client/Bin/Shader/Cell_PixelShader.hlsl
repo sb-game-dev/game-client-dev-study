@@ -2,7 +2,7 @@
 
 struct PS_IN
 {
-    float4 vPosition : POSITION;
+    float4 vPosition : SV_POSITION;
     nointerpolation float4 vColor : COLOR;
 };
 

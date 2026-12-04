@@ -25,11 +25,12 @@ HRESULT CLevel_Base::Initialize(void* pArg)
     if (FAILED(__super::Initialize()))
         return E_FAIL;
 
-    if (nullptr != pArg)
+        if (nullptr != pArg)
     {
         auto pDesc = static_cast<LEVELBASE_DESC*>(pArg);
-        auto pPlayer = CGameInstance::Get().Find_GameObject(ETOUI(LEVEL::STATIC), L"Layer_Static", GO::Player);
+        auto pPlayer = static_pointer_cast<CPlayer>(CGameInstance::Get().Find_GameObject(ETOUI(LEVEL::STATIC), L"Layer_Static", GO::Player));
         pPlayer->Get_Transform()->Set_State(STATE::POSITION, XMVectorSet(pDesc->vPlayerStartPos.x, 0.f, pDesc->vPlayerStartPos.z, 1.f));
+        pPlayer->Change_Navigation(LEVEL::BASE, Proto::Base1_Navigation);
     }
 
     CGameInstance::Get().Set_LayerActive(ETOUI(LEVEL::STATIC), L"Layer_Static", true);
@@ -89,7 +90,7 @@ HRESULT CLevel_Base::Render()
 bool_t CLevel_Base::Spawn_Special(const MAPFILE_ENTRY& Entry, uint32_t iLevelIndex, const wstring_t& strLayerTag)
 {
     const wstring_t strPath = Entry.strModelPath;
-    if (wstring_t::npos != strPath.find(L"prop_sandbagwall.bin"))
+    if (wstring_t::npos != strPath.find(L"prop_sandbagwall_break.bin"))
     {
         uint32_t iNumObject = {};
         while (CGameInstance::Get().Find_GameObject(ETOUI(LEVEL::BASE), strLayerTag, GO::SandBag + to_wstring(iNumObject)))

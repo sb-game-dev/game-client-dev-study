@@ -15,8 +15,8 @@ public:
 
 
 public:
-	virtual void			SetIsTrigger(bool bTrigger)		{ m_bIsTrigger = bTrigger; }
-	virtual bool			GetIsTrigger()					{ return m_bIsTrigger; }
+	virtual void			Set_IsTrigger(bool bTrigger)		{ m_bIsTrigger = bTrigger; }
+	virtual bool			Get_IsTrigger()					{ return m_bIsTrigger; }
 
 	virtual void			Set_Offset(float3_t vOffset)	{ m_vOffset = vOffset; }
 	virtual float3_t		Get_Offset()					{ return m_vOffset; }
