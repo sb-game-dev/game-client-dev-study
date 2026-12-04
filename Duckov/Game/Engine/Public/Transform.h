@@ -48,6 +48,8 @@ public:
 	void				Move_Position(fvector_t vDir, f32_t fDeltaTime, shared_ptr<CNavigation> pNavigation = nullptr);
 	void				Move_To(fvector_t vGoal, f32_t fDeltaTime, f32_t fLimitDistance = 0.1f, shared_ptr<CNavigation> pNavigation = nullptr);
 
+	bool_t				Follow_Route(int32_t iGoalIndex, f32_t fDeltaTime, shared_ptr<CNavigation> pNavigation, f32_t fArriveDistance = 0.3f);
+
 	void				Go_Straight(f32_t fDeltaTime, shared_ptr<CNavigation> pNavigation = nullptr);
 	void				Go_Backward(f32_t fDeltaTime, shared_ptr<CNavigation> pNavigation = nullptr);
 	void				Go_Left(f32_t fDeltaTime, shared_ptr<CNavigation> pNavigation = nullptr);

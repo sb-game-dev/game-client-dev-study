@@ -205,18 +205,12 @@ void CPlayer::TriggerEnter(shared_ptr<class CCollider> pOtherCollider)
 
 HRESULT CPlayer::Change_Navigation(LEVEL eLevel, const wstring_t& strPrototypeNavigationTag)
 {
-    const wstring_t strNavigationTag = (strPrototypeNavigationTag);
-
-    if (false == CGameInstance::Get().Has_Prototype(ETOUI(eLevel), strNavigationTag))
-        return E_FAIL;                              // 원본이 없다면 기존 메시 유지
+    if (false == CGameInstance::Get().Has_Prototype(ETOUI(eLevel), strPrototypeNavigationTag))
+        return E_FAIL;
 
     Remove_Component(TEXT("Com_Navigation"));
 
-    CNavigation::NAVIGATION_DESC Desc = {
-        .pParentTransform = m_pTransformCom
-    };
-
-    if (FAILED(__super::Add_Component(ETOUI(eLevel), strNavigationTag, TEXT("Com_Navigation"), m_pNavigationCom, &Desc)))
+    if (FAILED(__super::Add_Component(ETOUI(eLevel), strPrototypeNavigationTag, TEXT("Com_Navigation"), m_pNavigationCom)))
         return E_FAIL;
 
     return S_OK;

@@ -53,6 +53,11 @@ HRESULT CCell::Render()
 
 	return S_OK;
 }
+vector_t CCell::Get_Center() const
+{
+	vector_t vCenter = (XMLoadFloat3(&m_vPoints[0]) + XMLoadFloat3(&m_vPoints[1]) + XMLoadFloat3(&m_vPoints[2])) / 3.f;
+	return XMVectorSetW(vCenter, 1.f);
+}
 #endif
 vector_t CCell::Get_SlideDir(fvector_t vResultPos, fvector_t vDir)
 {
@@ -69,6 +74,7 @@ vector_t CCell::Get_SlideDir(fvector_t vResultPos, fvector_t vDir)
 			return vNormDir + vNormNormal * -fDot;
 		}
 	}
+	return vector_t();
 }
 bool_t CCell::isIn(fvector_t vResultPos, int32_t* pNeighborIndex)
 {

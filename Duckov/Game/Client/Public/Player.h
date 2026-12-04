@@ -49,10 +49,9 @@ public:
 	void	Set_Collider(bool_t bActive) { m_pCube_Collider->Set_Active(bActive); }
 
 private:
-	shared_ptr<CNavigation>			m_pNavigationCom = { nullptr };
-
 	float4_t						m_vGroundPlane = { 0.f, 1.f, 0.f, 0.f };	// ¹ß¹Ø Æò¸é (a,b,c,d)
 
+	shared_ptr<CNavigation>			m_pNavigationCom = { nullptr };
 	shared_ptr<CCube_Collider>		m_pCube_Collider = { nullptr };
 	weak_ptr<class CInven>			m_pInven;
 	weak_ptr<class CClient_Mouse>	m_pClientMouse;

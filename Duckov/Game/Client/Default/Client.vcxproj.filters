@@ -178,6 +178,9 @@
     <Filter Include="02. GameObjects\03. Terrains\03. Lab2_Terrain">
       <UniqueIdentifier>{8f7ffcce-5ede-49bb-82a1-e720dd04c42c}</UniqueIdentifier>
     </Filter>
+    <Filter Include="02. GameObjects\02. Enemy\01. Monster\00. Wolf">
+      <UniqueIdentifier>{426796bb-09aa-4ec7-81df-0ce25bd3e0b9}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Client.h">

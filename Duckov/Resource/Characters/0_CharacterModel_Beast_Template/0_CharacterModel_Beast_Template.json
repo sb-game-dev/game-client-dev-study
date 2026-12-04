@@ -1,0 +1,531 @@
+{
+ "name": "0_CharacterModel_Beast_Template",
+ "fbx": "0_CharacterModel_Beast_Template.fbx",
+ "category": "Characters",
+ "socket_hint": null,
+ "nodes": 24,
+ "renderers": [
+  {
+   "node": "FakeAO",
+   "type": "MeshRenderer",
+   "mesh": "Quad",
+   "enabled": true,
+   "active": false
+  },
+  {
+   "node": "Mesh_LOD1",
+   "type": "SkinnedMeshRenderer",
+   "mesh": "Mesh",
+   "bones": 10,
+   "blendshapes": [
+    "eyes.blink",
+    "eyes.happy",
+    "eyes.sad",
+    "eyes.sleep",
+    "eyes.annoyed",
+    "eyes.squint",
+    "eyes.shrink",
+    "eyes.dead",
+    "eyes.lookOut",
+    "eyes.lookIn",
+    "eyes.lookUp",
+    "eyes.lookDown",
+    "eyes.excited-1",
+    "eyes.excited-2",
+    "eyes.rabid",
+    "eyes.spin-1",
+    "eyes.spin-2",
+    "eyes.spin-3",
+    "eyes.cry-1",
+    "eyes.cry-2",
+    "eyes.trauma",
+    "teardrop-1.L",
+    "teardrop-2.L",
+    "sweat-1.L",
+    "sweat-2.L",
+    "teardrop-1.R",
+    "teardrop-2.R",
+    "sweat-1.R",
+    "sweat-2.R"
+   ],
+   "enabled": true,
+   "active": true
+  }
+ ],
+ "sockets": [
+  "BackpackSocket",
+  "ArmorSocket",
+  "HelmatSocket",
+  "FaceSocket",
+  "MeleeWeaponSocket",
+  "RightHandSocket",
+  "PopTextSocket"
+ ],
+ "animator": "Wolf",
+ "clips": [
+  {
+   "name": "Attack",
+   "fps": 24.0,
+   "frames": 11,
+   "seconds": 0.4167,
+   "loop": true,
+   "unbound_paths": 0
+  },
+  {
+   "name": "Bounce",
+   "fps": 24.0,
+   "frames": 11,
+   "seconds": 0.4167,
+   "loop": true,
+   "unbound_paths": 0
+  },
+  {
+   "name": "Clicked",
+   "fps": 24.0,
+   "frames": 11,
+   "seconds": 0.4167,
+   "loop": true,
+   "unbound_paths": 0
+  },
+  {
+   "name": "Death",
+   "fps": 24.0,
+   "frames": 11,
+   "seconds": 0.4167,
+   "loop": false,
+   "unbound_paths": 0
+  },
+  {
+   "name": "Eat",
+   "fps": 24.0,
+   "frames": 11,
+   "seconds": 0.4167,
+   "loop": true,
+   "unbound_paths": 0
+  },
+  {
+   "name": "Fear",
+   "fps": 24.0,
+   "frames": 11,
+   "seconds": 0.4167,
+   "loop": true,
+   "unbound_paths": 0
+  },
+  {
+   "name": "Fly",
+   "fps": 24.0,
+   "frames": 11,
+   "seconds": 0.4167,
+   "loop": true,
+   "unbound_paths": 0
+  },
+  {
+   "name": "Hit",
+   "fps": 24.0,
+   "frames": 11,
+   "seconds": 0.4167,
+   "loop": true,
+   "unbound_paths": 0
+  },
+  {
+   "name": "Idle_B",
+   "fps": 24.0,
+   "frames": 11,
+   "seconds": 0.4167,
+   "loop": true,
+   "unbound_paths": 0
+  },
+  {
+   "name": "Idle_C",
+   "fps": 24.0,
+   "frames": 11,
+   "seconds": 0.4167,
+   "loop": true,
+   "unbound_paths": 0
+  },
+  {
+   "name": "Jump",
+   "fps": 24.0,
+   "frames": 11,
+   "seconds": 0.4167,
+   "loop": true,
+   "unbound_paths": 0
+  },
+  {
+   "name": "Roll",
+   "fps": 24.0,
+   "frames": 11,
+   "seconds": 0.4167,
+   "loop": true,
+   "unbound_paths": 0
+  },
+  {
+   "name": "Run",
+   "fps": 24.0,
+   "frames": 11,
+   "seconds": 0.4167,
+   "loop": true,
+   "unbound_paths": 0
+  },
+  {
+   "name": "Sit",
+   "fps": 24.0,
+   "frames": 11,
+   "seconds": 0.4167,
+   "loop": true,
+   "unbound_paths": 0
+  },
+  {
+   "name": "Spin",
+   "fps": 24.0,
+   "frames": 11,
+   "seconds": 0.4167,
+   "loop": true,
+   "unbound_paths": 0
+  },
+  {
+   "name": "Swim",
+   "fps": 24.0,
+   "frames": 11,
+   "seconds": 0.4167,
+   "loop": true,
+   "unbound_paths": 0
+  },
+  {
+   "name": "Walk",
+   "fps": 24.0,
+   "frames": 11,
+   "seconds": 0.4167,
+   "loop": true,
+   "unbound_paths": 0
+  },
+  {
+   "name": "Idle_A",
+   "fps": 24.0,
+   "frames": 11,
+   "seconds": 0.4167,
+   "loop": true,
+   "unbound_paths": 0
+  }
+ ],
+ "lod_groups": null,
+ "light_volumes": null,
+ "materials": [
+  {
+   "name": "FakeAO",
+   "shader": "Universal Render Pipeline/Particles/Unlit",
+   "textures": {
+    "_BaseMap": {
+     "texture": "DustParticles.png",
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "colors": {
+    "_AOColor": [
+     0.0,
+     0.0,
+     0.0,
+     0.7215686440467834
+    ],
+    "_BaseColor": [
+     0.0,
+     0.0,
+     0.0,
+     0.4313725531101227
+    ],
+    "_BaseColorAddSubDiff": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_CameraFadeParams": [
+     0.0,
+     Infinity,
+     0.0,
+     0.0
+    ],
+    "_Color": [
+     0.0,
+     0.0,
+     0.0,
+     0.4313725531101227
+    ],
+    "_EmissionColor": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "_SoftParticleFadeParams": [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ]
+   },
+   "floats": {
+    "_AlphaClip": 0.0,
+    "_AlphaCutoff": 0.5,
+    "_AlphaToMask": 0.0,
+    "_Blend": 0.0,
+    "_BlendOp": 0.0,
+    "_CameraFadingEnabled": 0.0,
+    "_CameraFarFadeDistance": 2.0,
+    "_CameraNearFadeDistance": 1.0,
+    "_ColorMode": 0.0,
+    "_Cull": 2.0,
+    "_Cutoff": 0.5,
+    "_DistortionBlend": 0.5,
+    "_DistortionEnabled": 0.0,
+    "_DistortionStrength": 1.0,
+    "_DistortionStrengthScaled": 0.10000000149011612,
+    "_DstBlend": 10.0,
+    "_DstBlendAlpha": 10.0,
+    "_FadeDistance": 0.07999999821186066,
+    "_FlipbookBlending": 0.0,
+    "_FlipbookMode": 0.0,
+    "_Mode": 0.0,
+    "_QueueControl": 1.0,
+    "_QueueOffset": 0.0,
+    "_ReceiveShadows": 1.0,
+    "_SoftParticlesEnabled": 1.0,
+    "_SoftParticlesFarFadeDistance": 1.0,
+    "_SoftParticlesNearFadeDistance": 0.0,
+    "_SrcBlend": 5.0,
+    "_SrcBlendAlpha": 1.0,
+    "_Surface": 1.0,
+    "_ZWrite": 0.0
+   },
+   "keywords": [
+    "_FADING_ON",
+    "_SOFTPARTICLES_ON",
+    "_SURFACE_TYPE_TRANSPARENT"
+   ],
+   "fbx_name": "FakeAO"
+  },
+  {
+   "name": "M_Wolf",
+   "shader": "SodaCraft/SodaCharacter",
+   "textures": {
+    "_MainTex": {
+     "texture": "T_Wolf.png",
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "colors": {
+    "_AlphaMaskTint": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "_Color": [
+     0.4905660152435303,
+     0.4905660152435303,
+     0.4905660152435303,
+     1.0
+    ],
+    "_EmissionColor": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_MaskTint": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "_Tint": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "floats": {
+    "_AOIntensity": 0.0,
+    "_AO_Blend2Albedo": 0.0,
+    "_AlphaCutoff": 0.5,
+    "_AlphaMask": 0.0,
+    "_AoStrength": 1.0,
+    "_Cutout": 0.0,
+    "_Emission": 0.5,
+    "_FresnelPower": 1.0,
+    "_HurtValue": 0.0,
+    "_Metallic": 0.0,
+    "_NormalScale": 1.0,
+    "_QueueControl": 0.0,
+    "_QueueOffset": 0.0,
+    "_Smoothness": 0.0,
+    "_TempratureLerp": 1.0
+   },
+   "keywords": null,
+   "fbx_name": "M_Wolf"
+  }
+ ],
+ "warnings": [],
+ "node_names_in_fbx": [
+  "0_CharacterModel_Beast_Template",
+  "FakeAO",
+  "Wolf",
+  "Rig",
+  "root",
+  "body",
+  "ear.L",
+  "ear.R",
+  "leg.B.L",
+  "leg.B.R",
+  "leg.F.L",
+  "leg.F.R",
+  "tail.01",
+  "tail.02",
+  "BackpackSocket",
+  "ArmorSocket",
+  "HelmatSocket",
+  "FaceSocket",
+  "MeleeWeaponSocket",
+  "RightHandSocket",
+  "Mesh_LOD1",
+  "RunParticle",
+  "Particle System",
+  "PopTextSocket"
+ ],
+ "unity_components": {
+  "CharacterModel": {
+   "m_GameObject": {
+    "m_FileID": 0,
+    "m_PathID": 9160
+   },
+   "m_Enabled": 1,
+   "m_Script": {
+    "m_FileID": 16777216,
+    "m_PathID": 64692944896
+   },
+   "m_Name": "",
+   "damageReceiverRadius": 0.6499999761581421,
+   "characterRadius": 0.30000001192092896,
+   "attackFxZOffset": 0.0,
+   "vehicleType": 0,
+   "characterMainControl": {
+    "m_FileID": 0,
+    "m_PathID": 0
+   },
+   "invisable": 0,
+   "lefthandSocket": {
+    "m_FileID": 0,
+    "m_PathID": 0
+   },
+   "rightHandSocket": {
+    "m_FileID": 0,
+    "m_PathID": 35835
+   },
+   "hurtVisual": {
+    "m_FileID": 0,
+    "m_PathID": 76816
+   },
+   "armorSocket": {
+    "m_FileID": 0,
+    "m_PathID": 45563
+   },
+   "helmatSocket": {
+    "m_FileID": 0,
+    "m_PathID": 39709
+   },
+   "faceSocket": {
+    "m_FileID": 0,
+    "m_PathID": 45652
+   },
+   "backpackSocket": {
+    "m_FileID": 0,
+    "m_PathID": 39953
+   },
+   "meleeWeaponSocket": {
+    "m_FileID": 0,
+    "m_PathID": 43639
+   },
+   "popTextSocket": {
+    "m_FileID": 0,
+    "m_PathID": 33378
+   },
+   "vehicleSocket": {
+    "m_FileID": 0,
+    "m_PathID": 0
+   },
+   "exitVehicleSockets": [],
+   "subVisuals": [
+    {
+     "m_FileID": 0,
+     "m_PathID": 110827
+    }
+   ],
+   "renderers": [
+    {
+     "m_FileID": 0,
+     "m_PathID": 52893
+    }
+   ],
+   "customFace": {
+    "m_FileID": 0,
+    "m_PathID": 0
+   },
+   "autoSyncRightHandRotation": 1
+  },
+  "CharacterSubVisuals": {
+   "m_GameObject": {
+    "m_FileID": 0,
+    "m_PathID": 9160
+   },
+   "m_Enabled": 1,
+   "m_Script": {
+    "m_FileID": 16777216,
+    "m_PathID": 36238786560
+   },
+   "m_Name": "",
+   "renderers": [
+    {
+     "m_FileID": 0,
+     "m_PathID": 48331
+    },
+    {
+     "m_FileID": 0,
+     "m_PathID": 52893
+    }
+   ],
+   "particles": [
+    {
+     "m_FileID": 0,
+     "m_PathID": 52966
+    },
+    {
+     "m_FileID": 0,
+     "m_PathID": 53155
+    }
+   ],
+   "lights": [],
+   "sodaPointLights": [],
+   "logWhenSetVisual": 0,
+   "mainModel": {
+    "m_FileID": 0,
+    "m_PathID": 0
+   },
+   "debug": 0
+  }
+ }
+}

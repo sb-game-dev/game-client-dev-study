@@ -1,8 +1,10 @@
+#include <queue>
 #include "Navigation.h"
 #include "Cell.h"
 #include "VertexShader.h"
 #include "PixelShader.h"
 #include "Transform.h"
+#include "GameObject.h"
 
 CNavigation::CNavigation(ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11DeviceContext> pContext)
 	:CComponent{pDevice,pContext}
@@ -62,20 +64,19 @@ HRESULT CNavigation::Initialize(void* pArg)
 	if (FAILED(__super::Initialize(pArg)))
 		return E_FAIL;
 
-	if (nullptr != pArg)
-	{
-		auto Desc = static_cast<NAVIGATION_DESC*>(pArg);
+	m_ParentIndices.resize(m_Cells.size(), -1);
+	m_Costs_G.resize(m_Cells.size(), FLT_MAX);
+	m_Visited.resize(m_Cells.size(), false);
 
-		vector_t vPos = Desc->pParentTransform->Get_State(STATE::POSITION);
-		for (const auto& Cell : m_Cells)
-		{
-			if (Cell->isIn(vPos, &m_iCurrentCellIndex))
-			{
-				return S_OK;
-			}
-		}
-	}
 	return S_OK;
+}
+
+void CNavigation::Set_Owner(shared_ptr<class CGameObject> pGameObject)
+{ 
+	__super::Set_Owner(pGameObject);
+	if (nullptr == pGameObject)
+		return;
+	Reset_CurrentCell(pGameObject->Get_Transform()->Get_State(STATE::POSITION));
 }
 
 #ifdef _DEBUG
@@ -174,6 +175,126 @@ bool_t CNavigation::Can_Move(fvector_t vResultPos)
 vector_t CNavigation::On_Navigation(fvector_t vPosition)
 {
 	return XMVectorSetY(vPosition, m_Cells[m_iCurrentCellIndex]->Compute_Height(vPosition));
+}
+
+int32_t CNavigation::Find_CellIndex(fvector_t vPosition)
+{
+	int32_t iTempIndex = { -1 };
+	for (const auto& pCell : m_Cells)
+	{
+		if (true == pCell->isIn(vPosition, &iTempIndex))
+			return static_cast<int32_t>(pCell->Get_Index());
+	}
+	return -1;
+}
+
+bool_t CNavigation::Make_Route(int32_t iGoalIndex)
+{
+	// 경로 비우기
+	m_Route.clear();
+
+	// 목표 인덱스 설정
+	m_iRoutGoalIndex = iGoalIndex;
+
+	// 시작 인덱스 설정
+	int32_t iStartIndex = m_iCurrentCellIndex;
+
+	// 셀의 개수 설정
+	int32_t iNumCells = static_cast<int32_t>(m_Cells.size());
+
+	//시작인덱스, 목표인덱스 값 유효확인
+	if (-1 == iStartIndex || iGoalIndex < 0 || iGoalIndex >= iNumCells)
+		return false;
+
+	// 시작점이 목표지점이라면 탐색하지 않고 중점 하나만 넣어서 루트 생성
+	if (iStartIndex == iGoalIndex)
+	{
+		float3_t vGoal = {};
+		XMStoreFloat3(&vGoal, m_Cells[iGoalIndex]->Get_Center());
+		m_Route.push_back(vGoal);
+		return true;
+	}
+
+	// 벡터 리셋
+	fill(m_ParentIndices.begin(), m_ParentIndices.end(), -1);
+	fill(m_Costs_G.begin(), m_Costs_G.end(), FLT_MAX);
+	fill(m_Visited.begin(), m_Visited.end(), false);
+
+	// OpenList 설정
+	//using NODE = pair<f32_t, int32_t>; //비용, 셀 인덱스
+
+	// priority_queue<T, 컨테이너, 비교>
+	// T			: 넣을 데이터
+	// vector<T>	: 내부 저장소(거의 항상 vector)
+	// 비교			: 어떤 요소를 top에 올릴지 정한다.
+	priority_queue<NODE, vector<NODE>, greater<NODE>> OpenList;
+
+
+	m_Costs_G[iStartIndex] = 0.f;
+	OpenList.push({ Compute_Distance(iStartIndex,iGoalIndex),iStartIndex });
+
+	while (false == OpenList.empty())
+	{
+		// priority_queue를 사용하여 가장 작은 셀을 꺼낸다.
+		// 우선순위 셀은 값을 넣거나 뺄 때 정렬을 한다.
+		// 다만 전체 정렬은 아니고 맨 위가 항상 최솟값이라는 규칙만 즉시 맞춘다.
+		int32_t iCurIndex = OpenList.top().iCellIndex;
+		OpenList.pop();
+
+		if (true == m_Visited[iCurIndex])
+			continue;
+		m_Visited[iCurIndex] = true;
+
+		// 목표지점을 꺼낼 때 종료한다.
+		if (iCurIndex == iGoalIndex)
+			break;
+
+		// 이웃 3개 방문 
+		for (uint32_t i = 0; i < ETOUI(CCell::LINE::END); ++i)
+		{
+			int32_t iNeighborIndex = m_Cells[iCurIndex]->Get_NeighborIndex(i);
+
+			// 이웃이 없다 or 이미 방문한 이웃이라면 건너뛰기
+			if (-1 == iNeighborIndex || true == m_Visited[iNeighborIndex])
+				continue;
+
+			// 시작점에서 현재 셀까지 걸어온 거리 + 현재 셀과 이웃 셀 한 칸의 거리
+			f32_t fCost_NewG = m_Costs_G[iCurIndex] + Compute_Distance(iCurIndex, iNeighborIndex);
+
+			// 현재 탐색중인 셀의 G값이 기존 이웃의 G값이 보다 작은 경우만 OpenList에 등록한다. 
+			// 등록과 동시에 정렬하기 때문에 같은 셀이 여러 번 OpenList에 들어가더라도 가장 적게 이동한 셀이 선택된다.
+			if (fCost_NewG < m_Costs_G[iNeighborIndex])
+			{
+				// 최소 G값 갱신
+				m_Costs_G[iNeighborIndex] = fCost_NewG;
+
+				// 부모 인덱스 갱신
+				m_ParentIndices[iNeighborIndex] = iCurIndex;
+
+				f32_t fCost_H = Compute_Distance(iNeighborIndex, iGoalIndex);
+				OpenList.push({ fCost_NewG + fCost_H , iNeighborIndex });
+			}
+		}
+	}
+
+	// OpenList가 비어져서 while문이 종료되었는데 아직 목표지점을 방문하지 못했다면 false 반환.
+	// OpenList에서 GoalIndex를 꺼내서 while문이 종료되었다면 m_Visited는 true가 되어있기 때문에 아래 조건문에 해당하지 않는다.
+	if (false == m_Visited[iGoalIndex])
+		return false;
+	// 부모를 타고가면서 m_Rute 채우기
+	for (int32_t iIndex = iGoalIndex; iIndex != iStartIndex; iIndex = m_ParentIndices[iIndex])
+	{
+		float3_t vPoint = {};
+		XMStoreFloat3(&vPoint, m_Cells[iIndex]->Get_Center());
+		m_Route.push_front(vPoint);
+	}
+	return true;
+}
+
+f32_t CNavigation::Compute_Distance(int32_t iSrcIndex, int32_t iDstIndex) const
+{
+	return XMVectorGetX(XMVector3Length(
+		m_Cells[iDstIndex]->Get_Center() - m_Cells[iSrcIndex]->Get_Center()));
 }
 
 shared_ptr<CNavigation> CNavigation::Create(ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11DeviceContext> pContext, const tchar_t* pNavigationDataFilePath)
