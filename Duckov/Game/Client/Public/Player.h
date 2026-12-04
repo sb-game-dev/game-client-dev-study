@@ -55,7 +55,6 @@ private:
 
 	shared_ptr<CCube_Collider>		m_pCube_Collider = { nullptr };
 	weak_ptr<class CInven>			m_pInven;
-	weak_ptr<class CHill>			m_pHill;
 	weak_ptr<class CClient_Mouse>	m_pClientMouse;
 	shared_ptr<class CBody_Player>	m_pBodyPlayer;
 	shared_ptr<class CWeapon>		m_pWeapon;

@@ -29,6 +29,12 @@ HRESULT CCell::Initialize(const float3_t* pPoints, uint32_t iIndex)
 	m_vNormals[ETOUI(LINE::BC)] = float3_t(XMVectorGetZ(vDirBC) * -1.f, 0.f, XMVectorGetX(vDirBC));
 	m_vNormals[ETOUI(LINE::CA)] = float3_t(XMVectorGetZ(vDirCA) * -1.f, 0.f, XMVectorGetX(vDirCA));
 
+	XMStoreFloat4(&m_vPlane ,XMPlaneFromPoints(
+		XMLoadFloat3(&m_vPoints[ETOUI(POINT::A)]), 
+		XMLoadFloat3(&m_vPoints[ETOUI(POINT::B)]),
+		XMLoadFloat3(&m_vPoints[ETOUI(POINT::C)])
+	));
+
 #ifdef _DEBUG
 	m_pVIBuffer = CVIBuffer_Cell::Create(m_pDevice, m_pContext, m_vPoints, float4_t(1.f, 0.f, 0.f, 1.f));
 	if (nullptr == m_pVIBuffer)
@@ -104,6 +110,13 @@ bool_t CCell::Compare_Points(fvector_t vSourcePoint, fvector_t vDestPoint)
 	}
 
 	return false;
+}
+
+f32_t CCell::Compute_Height(fvector_t vPosition)
+{
+	float3_t vPos = {};
+	XMStoreFloat3(&vPos, vPosition);
+	return (m_vPlane.x * vPos.x + m_vPlane.z * vPos.z + m_vPlane.w) / -m_vPlane.y;
 }
 
 

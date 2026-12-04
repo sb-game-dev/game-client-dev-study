@@ -171,6 +171,11 @@ bool_t CNavigation::Can_Move(fvector_t vResultPos)
 	return true;
 }
 
+vector_t CNavigation::On_Navigation(fvector_t vPosition)
+{
+	return XMVectorSetY(vPosition, m_Cells[m_iCurrentCellIndex]->Compute_Height(vPosition));
+}
+
 shared_ptr<CNavigation> CNavigation::Create(ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11DeviceContext> pContext, const tchar_t* pNavigationDataFilePath)
 {
 	auto pInstance = shared_ptr<CNavigation>(new CNavigation(pDevice, pContext));

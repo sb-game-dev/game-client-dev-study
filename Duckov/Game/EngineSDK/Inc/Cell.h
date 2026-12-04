@@ -48,6 +48,8 @@ public:
 	// 이웃 등록시 점 비교
 	bool_t Compare_Points(fvector_t vSourcePoint, fvector_t vDestPoint);
 
+	f32_t	Compute_Height(fvector_t vPosition);
+
 private:
 	ComPtr<ID3D11Device>			m_pDevice = { nullptr };
 	ComPtr<ID3D11DeviceContext>		m_pContext = { nullptr };
@@ -57,6 +59,7 @@ private:
 	float3_t	m_vNormals[ETOUI(LINE::END)] = {};
 	uint32_t	m_iIndex = {};
 	int32_t		m_iNeighborIndices[ETOUI(LINE::END)] = { -1,-1,-1 };
+	float4_t	m_vPlane = {};
 
 #ifdef _DEBUG
 private:

@@ -31,7 +31,6 @@ public:
 
 private:
 	float4_t						m_vGroundPlane = { 0.f, 1.f, 0.f, 0.f };	// ¹ß¹Ø Æò¸é (a,b,c,d)
-	weak_ptr<class CHill>			m_pHill;
 
 	float4x4_t						m_HelmetSocketmatrix = {};
 	float4x4_t						m_ArmorSocketmatrix = {};

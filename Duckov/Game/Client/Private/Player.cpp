@@ -1,6 +1,5 @@
 #include "Player.h"
 #include "Inven.h"
-#include "Hill.h"
 #include "Body_Player.h"
 #include "Weapon.h"
 #include "Helmet.h"
@@ -80,9 +79,7 @@ void CPlayer::Priority_Update(f32_t fDeltaTime)
         Update_Thirst(fDeltaTime);
 
         Handle_SlotInput(fDeltaTime);
-
-        if(ETOUI(LEVEL::ZEROZONE) == CGameInstance::Get().Get_CurrentLevelIndex())
-            AdjustPosY();
+        AdjustPosY();
     }
     m_bPreInvenOpen = m_bCurInvenOpen;
 }
@@ -105,6 +102,12 @@ HRESULT CPlayer::Render()
     if (FAILED(__super::Render()))
         return E_FAIL;
     return S_OK;
+}
+
+void CPlayer::AdjustPosY()
+{
+    m_pTransformCom->Set_State(STATE::POSITION,
+        m_pNavigationCom->On_Navigation(m_pTransformCom->Get_State(STATE::POSITION)));
 }
 
 HRESULT CPlayer::Ready_Components()
@@ -189,25 +192,6 @@ HRESULT CPlayer::Ready_PartObjects()
     return S_OK;
 }
 
-void CPlayer::AdjustPosY()
-{
-    auto pHill = m_pHill.lock();
-    if (nullptr == pHill)
-    {
-        pHill = dynamic_pointer_cast<CHill>(CGameInstance::Get().Find_GameObject(
-            ETOUI(LEVEL::ZEROZONE), L"Layer_GameObject", L"GameObject_Hill"));
-        if (nullptr == pHill)
-            return;
-        m_pHill = pHill;
-    }
-
-    vector_t  vPos = m_pTransformCom->Get_State(STATE::POSITION);
-    f32_t x = XMVectorGetX(vPos);
-    f32_t z = XMVectorGetZ(vPos);
-    vPos = XMVectorSetY(vPos, pHill->GetHeight(x, z) + 0.1f);
-    m_pTransformCom->Set_State(STATE::POSITION, vPos);
-    m_vGroundPlane = pHill->GetPlane(x, z);
-}
 
 void CPlayer::TriggerEnter(shared_ptr<class CCollider> pOtherCollider)
 {

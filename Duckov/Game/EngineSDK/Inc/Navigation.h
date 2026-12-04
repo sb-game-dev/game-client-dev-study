@@ -29,6 +29,7 @@ public:
 
 public:
 	bool_t		Can_Move(fvector_t vResultPos);
+	vector_t	On_Navigation(fvector_t vPosition);
 
 private:
 	int32_t								m_iCurrentCellIndex = { -1 };

@@ -3,7 +3,6 @@
 #include "Helmet_TargetDummy.h"
 #include "Armor_TargetDummy.h"
 #include "Armor.h"
-#include "Hill.h"
 #include "UI_HpBar.h"
 
 CTargetDummy::CTargetDummy(ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11DeviceContext> pContext)
@@ -40,17 +39,6 @@ HRESULT CTargetDummy::Initialize(void* pArg)
 
     XMStoreFloat4x4(&m_HelmetSocketmatrix, XMMatrixTranslation(0.f, 0.7f, 0.f));
     XMStoreFloat4x4(&m_ArmorSocketmatrix, XMMatrixTranslation(0.f, 0.35f, 0.f));
-
-    auto pHill = dynamic_pointer_cast<CHill>(CGameInstance::Get().Find_GameObject(ETOUI(LEVEL::ZEROZONE), L"Layer_GameObject", TEXT("GameObject_Hill")));
-    if (nullptr == pHill)
-        return S_OK;
-
-    vector_t  vPos = m_pTransformCom->Get_State(STATE::POSITION);
-    f32_t x = XMVectorGetX(vPos);
-    f32_t z = XMVectorGetZ(vPos);
-    vPos = XMVectorSetY(vPos, pHill->GetHeight(x, z) + 0.13f);
-    m_pTransformCom->Set_State(STATE::POSITION, vPos);
-    m_vGroundPlane = pHill->GetPlane(x, z);
     return S_OK;
 }
 
