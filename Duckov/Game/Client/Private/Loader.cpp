@@ -17,6 +17,7 @@
 #include "MapFile.h"
 #include "LevelTrigger.h"
 #include "SandBag.h"
+#include "Wolf.h"
 
 
 CLoader::CLoader(ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11DeviceContext> pContext)
@@ -119,97 +120,6 @@ HRESULT CLoader::Loading_For_LogoLV()
     return S_OK;
 }
 
-HRESULT CLoader::Loading_For_ZeroZoneLV()
-{
-    lstrcpy(m_szLoadingText, TEXT("텍스쳐를 준비중입니다."));
-
-    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(m_eNextLevelID), Proto::Texture_Cube,
-        CTexture::Create(m_pDevice, m_pContext, TEXT("../../../Resource/Ex/WireFence_Cube.dds"), 1))))
-        return E_FAIL;
-    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(m_eNextLevelID), Proto::Texture_Hill,
-        CTexture::Create(m_pDevice, m_pContext, TEXT("../../../Resource/Ex/grass.dds"), 1))))
-        return E_FAIL;
-    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(m_eNextLevelID), Proto::Texture_SkyBox,
-        CTexture::Create(m_pDevice, m_pContext, TEXT("../../../Resource/Ex/SkyCube_Cube.dds"), 1))))
-        return E_FAIL;
-    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(m_eNextLevelID), Proto::Texture_Mirror,
-        CTexture::Create(m_pDevice, m_pContext, TEXT("../../../Resource/Ex/ice.dds"), 1))))
-        return E_FAIL;
-
-
-    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(m_eNextLevelID), Normalize_AssetPath(L"../../../Resource/Duckov_Extract/Terrain/Terrain_GroundZero_Crop/splat_0.png"),
-        CTexture::Create(m_pDevice, m_pContext, TEXT("../../../Resource/Duckov_Extract/Terrain/Terrain_GroundZero_Crop/splat_0.png"), 1))))
-        return E_FAIL;
-
-    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(m_eNextLevelID), Normalize_AssetPath(L"../../../Resource/Duckov_Extract/Terrain/Terrain_GroundZero_Crop/Layer%d.png"),
-        CTexture::Create(m_pDevice, m_pContext, TEXT("../../../Resource/Duckov_Extract/Terrain/Terrain_GroundZero_Crop/Layer%d.png"), 3))))
-        return E_FAIL;
-
-    lstrcpy(m_szLoadingText, TEXT("모델을 준비중입니다."));
-
-    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(m_eNextLevelID),
-        Normalize_AssetPath(TEXT("Duckov_Extract/Terrain/Terrain_GroundZero_Crop/height_321x321_16bit.raw")),  
-        CVIBuffer_Terrain::Create(m_pDevice, m_pContext,
-            TEXT("../../../Resource/Duckov_Extract/Terrain/Terrain_GroundZero_Crop/height_321x321_16bit.raw")))))  
-        return E_FAIL;
-
-    matrix_t PreTransformMatrix = XMMatrixRotationY(180.f);
-
-    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(m_eNextLevelID),
-        Proto::Model_Tree_01,
-        CModel::Create(m_pDevice, m_pContext,MODEL::NONANIM,
-            "../../../Resource/Mesh/Tree/Pfb_Tree_01_1.bin"))))
-        return E_FAIL;
-
-    lstrcpy(m_szLoadingText, TEXT("셰이더를 준비중입니다."));
-    
-
-    lstrcpy(m_szLoadingText, TEXT("객체원형 준비중입니다."));
-
-    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(m_eNextLevelID), Proto::ZeroZone_Navigation,
-        CNavigation::Create(m_pDevice, m_pContext, L"../../../Resource/SceneData/ZeroZone_NavMesh.data"))))
-        return E_FAIL;
-
-    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(m_eNextLevelID), Proto::Obj_SandBag,
-        CSandBag::Create(m_pDevice, m_pContext))))
-        return E_FAIL;
-
-    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(m_eNextLevelID), Proto::Obj_QuaterViewCam,
-        CQuarterView_Cam::Create(m_pDevice, m_pContext))))
-        return E_FAIL;
-   
-    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(m_eNextLevelID), Proto::Obj_SkyBox,
-        CSkyBox::Create(m_pDevice, m_pContext))))
-        return E_FAIL;
-
-    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(m_eNextLevelID), Proto::Obj_Hill,
-        CHill::Create(m_pDevice, m_pContext))))
-        return E_FAIL;
-
-    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(m_eNextLevelID), Proto::Obj_Fog,
-        CFog::Create(m_pDevice, m_pContext))))
-        return E_FAIL;
-
-    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(m_eNextLevelID), Proto::Obj_Mirror,
-        CMirror::Create(m_pDevice, m_pContext))))
-        return E_FAIL;
-
-    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(m_eNextLevelID), Proto::Obj_StaticProp,
-        CStaticProp::Create(m_pDevice, m_pContext))))
-        return E_FAIL;
-
-    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(m_eNextLevelID), Proto::Obj_TargetDummy,
-        CTargetDummy::Create(m_pDevice, m_pContext))))
-        return E_FAIL;
-    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(m_eNextLevelID), Proto::Obj_Body_TargetDummy,
-        CBody_TargetDummy::Create(m_pDevice, m_pContext))))
-        return E_FAIL;
-
-    lstrcpy(m_szLoadingText, TEXT("로딩이 완료되었습니다."));
-
-    return S_OK;
-}
-
 HRESULT CLoader::Loading_For_BaseLV()
 {
     lstrcpy(m_szLoadingText, TEXT("텍스쳐를 준비중입니다."));
@@ -245,6 +155,10 @@ HRESULT CLoader::Loading_For_BaseLV()
 
     if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(m_eNextLevelID), Proto::Obj_SandBag,
         CSandBag::Create(m_pDevice, m_pContext))))
+        return E_FAIL;
+
+    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(m_eNextLevelID), Proto::Obj_Wolf,
+        CWolf::Create(m_pDevice, m_pContext))))
         return E_FAIL;
 
     if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(m_eNextLevelID), Proto::Obj_Fog,
@@ -284,6 +198,102 @@ HRESULT CLoader::Loading_For_BaseLV()
 
     return S_OK;
 }
+
+HRESULT CLoader::Loading_For_ZeroZoneLV()
+{
+    lstrcpy(m_szLoadingText, TEXT("텍스쳐를 준비중입니다."));
+
+    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(m_eNextLevelID), Proto::Texture_Cube,
+        CTexture::Create(m_pDevice, m_pContext, TEXT("../../../Resource/Ex/WireFence_Cube.dds"), 1))))
+        return E_FAIL;
+    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(m_eNextLevelID), Proto::Texture_Hill,
+        CTexture::Create(m_pDevice, m_pContext, TEXT("../../../Resource/Ex/grass.dds"), 1))))
+        return E_FAIL;
+    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(m_eNextLevelID), Proto::Texture_SkyBox,
+        CTexture::Create(m_pDevice, m_pContext, TEXT("../../../Resource/Ex/SkyCube_Cube.dds"), 1))))
+        return E_FAIL;
+    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(m_eNextLevelID), Proto::Texture_Mirror,
+        CTexture::Create(m_pDevice, m_pContext, TEXT("../../../Resource/Ex/ice.dds"), 1))))
+        return E_FAIL;
+
+
+    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(m_eNextLevelID), Normalize_AssetPath(L"../../../Resource/Duckov_Extract/Terrain/Terrain_GroundZero_Crop/splat_0.png"),
+        CTexture::Create(m_pDevice, m_pContext, TEXT("../../../Resource/Duckov_Extract/Terrain/Terrain_GroundZero_Crop/splat_0.png"), 1))))
+        return E_FAIL;
+
+    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(m_eNextLevelID), Normalize_AssetPath(L"../../../Resource/Duckov_Extract/Terrain/Terrain_GroundZero_Crop/Layer%d.png"),
+        CTexture::Create(m_pDevice, m_pContext, TEXT("../../../Resource/Duckov_Extract/Terrain/Terrain_GroundZero_Crop/Layer%d.png"), 3))))
+        return E_FAIL;
+
+    lstrcpy(m_szLoadingText, TEXT("모델을 준비중입니다."));
+
+    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(m_eNextLevelID),
+        Normalize_AssetPath(TEXT("Duckov_Extract/Terrain/Terrain_GroundZero_Crop/height_321x321_16bit.raw")),
+        CVIBuffer_Terrain::Create(m_pDevice, m_pContext,
+            TEXT("../../../Resource/Duckov_Extract/Terrain/Terrain_GroundZero_Crop/height_321x321_16bit.raw")))))
+        return E_FAIL;
+
+    matrix_t PreTransformMatrix = XMMatrixRotationY(180.f);
+
+    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(m_eNextLevelID),
+        Proto::Model_Tree_01,
+        CModel::Create(m_pDevice, m_pContext, MODEL::NONANIM,
+            "../../../Resource/Mesh/Tree/Pfb_Tree_01_1.bin"))))
+        return E_FAIL;
+
+    lstrcpy(m_szLoadingText, TEXT("셰이더를 준비중입니다."));
+
+
+    lstrcpy(m_szLoadingText, TEXT("객체원형 준비중입니다."));
+
+    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(m_eNextLevelID), Proto::ZeroZone_Navigation,
+        CNavigation::Create(m_pDevice, m_pContext, L"../../../Resource/SceneData/ZeroZone_NavMesh.data"))))
+        return E_FAIL;
+
+    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(m_eNextLevelID), Proto::Obj_SandBag,
+        CSandBag::Create(m_pDevice, m_pContext))))
+        return E_FAIL;
+
+    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(m_eNextLevelID), Proto::Obj_Wolf,
+        CWolf::Create(m_pDevice, m_pContext))))
+        return E_FAIL;
+
+    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(m_eNextLevelID), Proto::Obj_QuaterViewCam,
+        CQuarterView_Cam::Create(m_pDevice, m_pContext))))
+        return E_FAIL;
+
+    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(m_eNextLevelID), Proto::Obj_SkyBox,
+        CSkyBox::Create(m_pDevice, m_pContext))))
+        return E_FAIL;
+
+    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(m_eNextLevelID), Proto::Obj_Hill,
+        CHill::Create(m_pDevice, m_pContext))))
+        return E_FAIL;
+
+    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(m_eNextLevelID), Proto::Obj_Fog,
+        CFog::Create(m_pDevice, m_pContext))))
+        return E_FAIL;
+
+    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(m_eNextLevelID), Proto::Obj_Mirror,
+        CMirror::Create(m_pDevice, m_pContext))))
+        return E_FAIL;
+
+    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(m_eNextLevelID), Proto::Obj_StaticProp,
+        CStaticProp::Create(m_pDevice, m_pContext))))
+        return E_FAIL;
+
+    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(m_eNextLevelID), Proto::Obj_TargetDummy,
+        CTargetDummy::Create(m_pDevice, m_pContext))))
+        return E_FAIL;
+    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(m_eNextLevelID), Proto::Obj_Body_TargetDummy,
+        CBody_TargetDummy::Create(m_pDevice, m_pContext))))
+        return E_FAIL;
+
+    lstrcpy(m_szLoadingText, TEXT("로딩이 완료되었습니다."));
+
+    return S_OK;
+}
+
 HRESULT CLoader::Loading_MapModelPrototypes()
 {
     const wchar_t* pMapPath = Get_MapFilePath(m_eNextLevelID);

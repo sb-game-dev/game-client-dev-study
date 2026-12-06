@@ -109,6 +109,8 @@ namespace Client
 		inline constexpr const wchar_t* Model_BaseTerrain1 = L"levels/05_base_scenev2/05_base_scenev2_map.bin";
 		inline constexpr const wchar_t* Model_BaseTerrain2 = L"levels/05_base_scenev2/05_base_scenev2_map.bin";
 
+		inline constexpr const wchar_t* Model_Wolf = L"mapprops/zerozone/0_charactermodel_beast_template.bin";
+
 		// ---------- Collider ----------
 		inline constexpr const wchar_t* Cube_Collider = L"Prototype_Component_Cube_Collider";
 
@@ -151,6 +153,7 @@ namespace Client
 		inline constexpr const wchar_t* Obj_UI_StaminaRing = L"Prototype_GameObject_UI_StaminaRing";
 		inline constexpr const wchar_t* Obj_QuaterViewCam = L"Prototype_GameObject_QuaterViewCam";
 		inline constexpr const wchar_t* Obj_SandBag = L"Prototype_GameObject_SandBag";
+		inline constexpr const wchar_t* Obj_Wolf = L"Prototype_GameObject_Wolf";
 		inline constexpr const wchar_t* Obj_FreeCam = L"Prototype_GameObject_FreeCam";
 		inline constexpr const wchar_t* Obj_MapToolCam = L"Prototype_GameObject_MapToolCam";
 		inline constexpr const wchar_t* Obj_StaticProp = L"Prototype_GameObject_StaticProp";
@@ -192,6 +195,7 @@ namespace Client
 		inline constexpr const wchar_t* Weapon = L"GameObject_Weapon";
 		inline constexpr const wchar_t* BaseTerrain1 = L"GameObject_BaseTerrain1";
 		inline constexpr const wchar_t* SandBag = L"GameObject_SandBag";
+		inline constexpr const wchar_t* Wolf = L"GameObject_Wolf";
 	}
 
 	/* =========================================================

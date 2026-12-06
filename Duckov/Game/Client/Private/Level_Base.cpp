@@ -14,6 +14,7 @@
 #include "Bullet_Manager.h"
 #include "LevelTrigger.h"
 #include "SandBag.h"
+#include "Wolf.h"
 
 CLevel_Base::CLevel_Base(ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11DeviceContext> pContext)
     :CLevel{ pDevice,pContext }
@@ -25,7 +26,7 @@ HRESULT CLevel_Base::Initialize(void* pArg)
     if (FAILED(__super::Initialize()))
         return E_FAIL;
 
-        if (nullptr != pArg)
+    if (nullptr != pArg)
     {
         auto pDesc = static_cast<LEVELBASE_DESC*>(pArg);
         auto pPlayer = static_pointer_cast<CPlayer>(CGameInstance::Get().Find_GameObject(ETOUI(LEVEL::STATIC), L"Layer_Static", GO::Player));
@@ -90,8 +91,8 @@ HRESULT CLevel_Base::Render()
 bool_t CLevel_Base::Spawn_Special(const MAPFILE_ENTRY& Entry, uint32_t iLevelIndex, const wstring_t& strLayerTag)
 {
     const wstring_t strPath = Entry.strModelPath;
-    if (wstring_t::npos != strPath.find(L"prop_sandbagwall_break.bin"))
-    {
+    if (wstring_t::npos != strPath.find(Proto::Model_SandBag))
+    {        
         uint32_t iNumObject = {};
         while (CGameInstance::Get().Find_GameObject(ETOUI(LEVEL::BASE), strLayerTag, GO::SandBag + to_wstring(iNumObject)))
         {
@@ -100,6 +101,36 @@ bool_t CLevel_Base::Spawn_Special(const MAPFILE_ENTRY& Entry, uint32_t iLevelInd
         auto pCloneObject = dynamic_pointer_cast<CGameObject>(CGameInstance::Get().Clone_Prototype(ETOUI(LEVEL::BASE), Proto::Obj_SandBag));
         pCloneObject->Get_Transform()->Set_WorldMatrix(CMapFile::Compute_WorldMatrix(Entry));
         if (FAILED(CGameInstance::Get().Add_GameObject(ETOUI(LEVEL::BASE),strLayerTag, GO::SandBag + to_wstring(iNumObject), pCloneObject)))
+            return false;
+        else
+            return true;
+    }
+    else if (wstring_t::npos != strPath.find(Proto::Model_Wolf))
+    {
+        uint32_t iNumObject = {};
+        while (CGameInstance::Get().Find_GameObject(ETOUI(LEVEL::BASE), strLayerTag, GO::Wolf + to_wstring(iNumObject)))
+        {
+            ++iNumObject;
+        }
+        auto pPlayer = CGameInstance::Get().Find_GameObject(ETOUI(LEVEL::STATIC), TEXT("Layer_Static"), GO::Player);
+        shared_ptr<CNavigation> pPlayerNavigation = { nullptr };
+        pPlayer->Get_Component(pPlayerNavigation);
+        auto pPlayerTransform = pPlayer->Get_Transform();
+
+        CWolf::WOLF_DESC Desc{};
+        Desc.fSpeedPerSec = 3.f;
+        Desc.fDegreeRotPerSec = 180.f;
+        Desc.pTargetNavigation = pPlayerNavigation;
+        Desc.pTargetTransform = pPlayerTransform;
+
+        auto pCloneObject = dynamic_pointer_cast<CGameObject>(CGameInstance::Get().Clone_Prototype(ETOUI(LEVEL::BASE), Proto::Obj_Wolf, &Desc));
+        pCloneObject->Get_Transform()->Set_WorldMatrix(CMapFile::Compute_WorldMatrix(Entry));
+        
+        shared_ptr<CNavigation> pWolfNav;
+        pCloneObject->Get_Component(pWolfNav);
+        pWolfNav->Reset_CurrentCell(pCloneObject->Get_Transform()->Get_State(STATE::POSITION));
+
+        if (FAILED(CGameInstance::Get().Add_GameObject(ETOUI(LEVEL::BASE),strLayerTag, GO::Wolf + to_wstring(iNumObject), pCloneObject)))
             return false;
         else
             return true;

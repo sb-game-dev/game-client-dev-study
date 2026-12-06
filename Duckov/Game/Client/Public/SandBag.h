@@ -6,7 +6,7 @@ NS_BEGIN(Client)
 class CSandBag : public CGameObject
 {
 public:
-	typedef struct tagSandBagDesc : public GAMEOBJECT_DESC
+	typedef struct tagWolfDesc : public GAMEOBJECT_DESC
 	{
 
 	}SANDBAG_DESC;

@@ -153,6 +153,7 @@ HRESULT CEditorUI::Save_NavMesh(const wstring& strPath)
 
     uint32_t iNumCell = ETOUI(m_Context.m_Cells.size());
     fwrite(&iNumCell, sizeof(uint32_t), 1, pFile);
+
     for (const auto& pCell : m_Context.m_Cells)
     {
         // Point 3개 파일 쓰기
@@ -162,6 +163,9 @@ HRESULT CEditorUI::Save_NavMesh(const wstring& strPath)
             XMStoreFloat3(&vPoint,pCell->Get_Point(CCell::POINT(i)));
             fwrite(&vPoint, sizeof(float3_t), 1, pFile);
         }
+
+
+
         // NeighborIndex 3개 쓰기
         int32_t iNeighborIndex = { -1 };
         for (uint32_t i = 0; i < 3; ++i)
@@ -216,7 +220,7 @@ HRESULT CEditorUI::Load_Scene(const wstring& strPath)
 
 bool_t CEditorUI::Open_FileDialog(wstring& strOutPath, bool_t bSave)
 {
-    wchar_t szFile[MAX_PATH] = L"NewScene.bin";
+    wchar_t szFile[MAX_PATH] = L"NewScene.map";
     if (!m_strCurrentPath.empty())
         lstrcpynW(szFile, m_strCurrentPath.c_str(), MAX_PATH);
 
@@ -258,7 +262,8 @@ bool_t CEditorUI::Open_FileDialog(wstring& strOutPath, bool_t bSave)
     ofn.lpstrDefExt = L"map";
 
     // 플래그 - 동작 옵션
-    ofn.Flags = OFN_NOCHANGEDIR | OFN_PATHMUSTEXIST; // 현재 작업 디렉터리를 원래대로  | 사용자가 입력한 폴더가 실제로 있어야함
+    // 현재 작업 디렉터리를 원래대로  | 사용자가 입력한 폴더가 실제로 있어야함
+    ofn.Flags = OFN_NOCHANGEDIR | OFN_PATHMUSTEXIST; 
 
     if (bSave)
         ofn.Flags |= OFN_OVERWRITEPROMPT;   // 저장할 때 같은 이름의 파일이 있다면 "바꾸시겠습니까?"를 물음

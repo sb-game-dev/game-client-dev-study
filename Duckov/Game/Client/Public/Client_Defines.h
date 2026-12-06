@@ -24,6 +24,18 @@ namespace Client
 		END
 	};
 
+	enum class WOLF_ANIM {
+		ATTACK, 
+		BOUNCE, CLICKED, 
+		DEATH, EAT, FEAR, FLY, 
+		HIT, 
+		IDLE_B, IDLE_C, 
+		JUMP, ROLL, 
+		RUN, SIT, SPIN, SWIM, 
+		WALK, 
+		IDLE_A, END
+	};
+
 	enum class DAMAGE_TYPE { BULLET, MELEE, END };
 
 

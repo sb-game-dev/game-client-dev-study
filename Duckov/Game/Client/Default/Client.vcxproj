@@ -203,6 +203,7 @@
     <ClInclude Include="..\Public\UI_HpBar.h" />
     <ClInclude Include="..\Public\UI_StaminaRing.h" />
     <ClInclude Include="..\public\Weapon.h" />
+    <ClInclude Include="..\public\Wolf.h" />
     <ClInclude Include="Client.h" />
     <ClInclude Include="framework.h" />
     <ClInclude Include="Resource.h" />
@@ -257,6 +258,7 @@
     <ClCompile Include="..\Private\UI_HpBar.cpp" />
     <ClCompile Include="..\Private\UI_StaminaRing.cpp" />
     <ClCompile Include="..\private\Weapon.cpp" />
+    <ClCompile Include="..\private\Wolf.cpp" />
     <ClCompile Include="Client.cpp" />
   </ItemGroup>
   <ItemGroup>

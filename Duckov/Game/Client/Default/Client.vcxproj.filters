@@ -333,6 +333,9 @@
     <ClInclude Include="..\public\SandBag.h">
       <Filter>02. GameObjects\02. Enemy\02. SandBag</Filter>
     </ClInclude>
+    <ClInclude Include="..\public\Wolf.h">
+      <Filter>02. GameObjects\02. Enemy\01. Monster\00. Wolf</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Image Include="Client.ico">
@@ -476,6 +479,9 @@
     </ClCompile>
     <ClCompile Include="..\private\SandBag.cpp">
       <Filter>02. GameObjects\02. Enemy\02. SandBag</Filter>
+    </ClCompile>
+    <ClCompile Include="..\private\Wolf.cpp">
+      <Filter>02. GameObjects\02. Enemy\01. Monster\00. Wolf</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

@@ -221,6 +221,7 @@
     <ClCompile Include="..\..\Client\Private\UI_HpBar.cpp" />
     <ClCompile Include="..\..\Client\Private\UI_StaminaRing.cpp" />
     <ClCompile Include="..\..\Client\Private\Weapon.cpp" />
+    <ClCompile Include="..\..\Client\Private\Wolf.cpp" />
     <ClCompile Include="..\ImGui\imgui.cpp">
       <AdditionalOptions Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">/utf-8 %(AdditionalOptions)</AdditionalOptions>
       <AdditionalOptions Condition="'$(Configuration)|$(Platform)'=='Release|x64'">/utf-8 %(AdditionalOptions)</AdditionalOptions>
