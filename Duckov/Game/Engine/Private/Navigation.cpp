@@ -10,7 +10,10 @@ static f32_t Side(const float3_t& a, const float3_t& b, const float3_t& c)
 {
 	return (c.x - a.x) * (b.z - a.z) - (b.x - a.x) * (c.z - a.z);
 }
-
+static bool_t Same(const float3_t& a, const float3_t& b)
+{
+	return fabsf(a.x - b.x) < 1e-4f && fabsf(a.z - b.z) < 1e-4f;
+}
 CNavigation::CNavigation(ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11DeviceContext> pContext)
 	:CComponent{pDevice,pContext}
 {
@@ -285,13 +288,95 @@ bool_t CNavigation::Make_Route(int32_t iGoalIndex, fvector_t vStartPos, fvector_
 	// OpenList에서 GoalIndex를 꺼내서 while문이 종료되었다면 m_Visited는 true가 되어있기 때문에 아래 조건문에 해당하지 않는다.
 	if (false == m_Visited[iGoalIndex])
 		return false;
-	// 부모를 타고가면서 m_Rute 채우기
-	for (int32_t iIndex = iGoalIndex; iIndex != iStartIndex; iIndex = m_ParentIndices[iIndex])
+
+	// 1. 셀 경로 채우기 (시작 -> 목표 지점)
+	vector<int32_t> Path;
+	for (int32_t i = iGoalIndex; i != iStartIndex; i = m_ParentIndices[i])
+		Path.push_back(i);
+	Path.push_back(iStartIndex);
+	reverse(Path.begin(), Path.end());
+
+	// 2. 포탈 생성
+	vector<float3_t> Lefts, Rights;
+	float3_t vStart, vGoal;
+	XMStoreFloat3(&vStart, vStartPos);
+	XMStoreFloat3(&vGoal, vGoalPos);
+
+	Lefts.push_back(vStart);
+	Rights.push_back(vStart);
+	for (size_t i = 0; i + 1 < Path.size(); ++i)
 	{
-		float3_t vPoint = {};
-		XMStoreFloat3(&vPoint, m_Cells[iIndex]->Get_Center());
-		m_Route.push_front(vPoint);
+		const auto& pCell = m_Cells[Path[i]];
+		for (int32_t j = 0; j < ETOUI(CCell::LINE::END); ++j)
+		{
+			if (pCell->Get_NeighborIndex(j) != Path[i + 1])
+				continue;
+			float3_t vLeft, vRight;
+			XMStoreFloat3(&vLeft, pCell->Get_Point(CCell::POINT(j)));
+			XMStoreFloat3(&vRight, pCell->Get_Point(CCell::POINT((j + 1) % 3)));
+
+			Lefts.push_back(vLeft);
+			Rights.push_back(vRight);
+			break;
+		}
 	}
+	Lefts.push_back(vGoal);
+	Rights.push_back(vGoal);
+
+	float3_t vApex = vStart, vLeft = vStart, vRight = vStart;
+	size_t   iApex = 0, iLeft = 0, iRight = 0;
+
+	for (size_t i = 1; i < Lefts.size(); ++i)
+	{
+		const float3_t& vNewLeft = Lefts[i];
+		const float3_t& vNewRight = Rights[i];
+
+		// 오른쪽 다리 좁히기
+		if (Side(vApex, vRight, vNewRight) <= 0.f)
+		{
+			if (Same(vApex, vRight) || Side(vApex, vLeft, vNewRight) > 0.f)
+			{
+				vRight = vNewRight;  iRight = i;
+			}
+			else
+			{
+				m_Route.push_back(vLeft);
+				vApex = vLeft;           iApex = iLeft;
+				vLeft = vRight = vApex;  iLeft = iRight = iApex;
+				i = iApex;
+				continue;
+			}
+		}
+
+		// 왼쪽 다리 좁히기
+		if (Side(vApex, vLeft, vNewLeft) >= 0.f)
+		{
+			if (Same(vApex, vLeft) || Side(vApex, vRight, vNewLeft) < 0.f)
+			{
+				vLeft = vNewLeft;  iLeft = i;
+			}
+			else
+			{
+				m_Route.push_back(vRight);
+				vApex = vRight;          iApex = iRight;
+				vLeft = vRight = vApex;  iLeft = iRight = iApex;
+				i = iApex;
+				continue;
+			}
+		}
+	}
+
+	// 마지막 문에서 목표점이 이미 들어갔을 수 있으므로 중복 방지
+	if (m_Route.empty() || false == Same(m_Route.back(), vGoal))
+		m_Route.push_back(vGoal);
+	m_Route.push_back(vGoal);
+	//// 부모를 타고가면서 m_Rute 채우기
+	//for (int32_t iIndex = iGoalIndex; iIndex != iStartIndex; iIndex = m_ParentIndices[iIndex])
+	//{
+	//	float3_t vPoint = {};
+	//	XMStoreFloat3(&vPoint, m_Cells[iIndex]->Get_Center());
+	//	m_Route.push_front(vPoint);
+	//}
 	return true;
 }
 

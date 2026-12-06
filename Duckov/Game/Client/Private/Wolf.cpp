@@ -51,29 +51,26 @@ void CWolf::Update(f32_t fDeltaTime)
     __super::Update(fDeltaTime);
 
     auto pTargetNavigation = m_pTargetNavigation.lock();
-    if (nullptr == pTargetNavigation)
+    auto pTargetTransform = m_pTargetTransform.lock();
+    if (nullptr == pTargetNavigation || nullptr == pTargetTransform)
         return;
-    if (false == m_pTransformCom->Follow_Route(pTargetNavigation->Get_CurrentCellIndex(), fDeltaTime, m_pNavigationCom))
+
+    vector_t vPos = m_pTransformCom->Get_State(STATE::POSITION);
+    vector_t vPlayerPos = pTargetTransform->Get_State(STATE::POSITION);
+
+    // 사거리 안: 경로 갱신 없이 플레이어를 바라보고 공격
+    if (XMVectorGetX(XMVector3LengthSq(vPlayerPos - vPos)) < 1.f * 1.f)
     {
-        m_pModelCom->Set_LowerAnimationIndex(ETOUI(WOLF_ANIM::RUN));
+        m_pTransformCom->LookAt(XMVectorSetY(vPlayerPos, XMVectorGetY(vPos)));
+        m_pModelCom->Set_LowerAnimationIndex(ETOUI(WOLF_ANIM::ATTACK));
     }
+    // 사거리 밖: 경로를 따라 추적
     else
     {
-        auto pPlayerTransform = m_pTargetTransform.lock();
-        if (nullptr != pPlayerTransform) {
-            auto vPlayerPos = pPlayerTransform->Get_State(STATE::POSITION);
-            if (XMVectorGetX(XMVector3LengthSq(vPlayerPos - m_pTransformCom->Get_State(STATE::POSITION))) < 1.f * 1.f)
-            {
-                m_pModelCom->Set_LowerAnimationIndex(ETOUI(WOLF_ANIM::ATTACK));
-            }
-            else
-            {
-                m_pTransformCom->LookAt(vPlayerPos);
-                m_pTransformCom->Move_To(vPlayerPos, fDeltaTime);
-                m_pModelCom->Set_LowerAnimationIndex(ETOUI(WOLF_ANIM::RUN));
-            }
-        }
+        m_pTransformCom->Follow_Route(pTargetNavigation->Get_CurrentCellIndex(), vPlayerPos, fDeltaTime, m_pNavigationCom);
+        m_pModelCom->Set_LowerAnimationIndex(ETOUI(WOLF_ANIM::RUN));
     }
+
     m_pModelCom->PlayAnimation(fDeltaTime);
 
     m_fHitTimeRemaining = max(0.f, m_fHitTimeRemaining - fDeltaTime);

@@ -71,20 +71,23 @@ void CTransform::Move_To(fvector_t vGoal, f32_t fDeltaTime, f32_t fLimitDistance
 	}
 }
 
-bool_t CTransform::Follow_Route(int32_t iGoalIndex, f32_t fDeltaTime, shared_ptr<CNavigation> pNavigation, f32_t fArriveDistance)
+void CTransform::Follow_Route(int32_t iGoalIndex, fvector_t vTargetPos, f32_t fDeltaTime, shared_ptr<CNavigation> pNavigation, f32_t fArriveDistance)
 {
 	if (nullptr == pNavigation)
-		return true;
+		return ;
 
-	// 목표지점이 바뀌었을 때만 Route 다시 만들기
-	// ex) 플레이어가 움직여서 셀이 바뀌었을 때만 Make_Rout를 호출하게 된다.
-	if (iGoalIndex != pNavigation->Get_RoutGoalIndex())
-		pNavigation->Make_Route(iGoalIndex);
+	// 목표지점이 바뀌었을 때 + 플레이어가 0.5 이동했을 때 Route 다시 만들기
+	if (iGoalIndex != pNavigation->Get_RoutGoalIndex() ||
+		XMVectorGetX(XMVector3LengthSq(vTargetPos - XMLoadFloat3(&m_vLastRouteTarget))) > 0.5f * 0.5f)
+	{
+		pNavigation->Make_Route(iGoalIndex, Get_State(STATE::POSITION), vTargetPos);
+		XMStoreFloat3(&m_vLastRouteTarget, vTargetPos);
+	}
 
 	list<float3_t>& Route = pNavigation->Get_Route();
 	// Route가 비어있다면 도착했거나 갈 수 없는 경우
 	if (true == Route.empty())
-		return true;
+		return;
 
 	// 다음 경유지를 꺼내고 Y값을 설정한다.
 	vector_t vGoal = XMLoadFloat3(&Route.front());
@@ -95,7 +98,7 @@ bool_t CTransform::Follow_Route(int32_t iGoalIndex, f32_t fDeltaTime, shared_ptr
 	if (XMVectorGetX(XMVector3Length(vGoal - vPos)) <= fArriveDistance)
 	{
 		Route.pop_front();
-		return Route.empty();
+		return;
 	}
 
 	// 경유지를 바라보면서 이동한다
@@ -104,7 +107,7 @@ bool_t CTransform::Follow_Route(int32_t iGoalIndex, f32_t fDeltaTime, shared_ptr
 
 	Set_State(STATE::POSITION, pNavigation->On_Navigation(Get_State(STATE::POSITION)));
 
-	return false;
+	return;
 }
 
 void CTransform::Go_Straight(f32_t fDeltaTime, shared_ptr<CNavigation> pNavigation)

@@ -48,7 +48,7 @@ public:
 	void				Move_Position(fvector_t vDir, f32_t fDeltaTime, shared_ptr<CNavigation> pNavigation = nullptr);
 	void				Move_To(fvector_t vGoal, f32_t fDeltaTime, f32_t fLimitDistance = 0.1f, shared_ptr<CNavigation> pNavigation = nullptr);
 
-	bool_t				Follow_Route(int32_t iGoalIndex, f32_t fDeltaTime, shared_ptr<CNavigation> pNavigation, f32_t fArriveDistance = 0.3f);
+	void				Follow_Route(int32_t iGoalIndex, fvector_t vTargetPos, f32_t fDeltaTime, shared_ptr<CNavigation> pNavigation, f32_t fArriveDistance = 0.3f);
 
 	void				Go_Straight(f32_t fDeltaTime, shared_ptr<CNavigation> pNavigation = nullptr);
 	void				Go_Backward(f32_t fDeltaTime, shared_ptr<CNavigation> pNavigation = nullptr);
@@ -72,6 +72,7 @@ private:
 	float4x4_t		m_WorldMatrix = {};
 	f32_t			m_fSpeedPerSec = {};
 	f32_t			m_fRotationPerSec = {};
+	float3_t		m_vLastRouteTarget = {};
 
 public:
 	static shared_ptr<CTransform> Create(ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11DeviceContext> pContext);
