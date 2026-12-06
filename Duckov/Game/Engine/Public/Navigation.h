@@ -47,7 +47,7 @@ public:
 public:
 	int32_t				Get_CurrentCellIndex() const { return m_iCurrentCellIndex; }
 	int32_t				Find_CellIndex(fvector_t vPosition);
-	bool_t				Make_Route(int32_t iGoalIndex);
+	bool_t				Make_Route(int32_t iGoalIndex, fvector_t vStartPos, fvector_t vGoalPos);
 	list<float3_t>&		Get_Route() { return m_Route; }
 	int32_t				Get_RoutGoalIndex() const { return m_iRoutGoalIndex; }
 

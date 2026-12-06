@@ -6,6 +6,11 @@
 #include "Transform.h"
 #include "GameObject.h"
 
+static f32_t Side(const float3_t& a, const float3_t& b, const float3_t& c)
+{
+	return (c.x - a.x) * (b.z - a.z) - (b.x - a.x) * (c.z - a.z);
+}
+
 CNavigation::CNavigation(ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11DeviceContext> pContext)
 	:CComponent{pDevice,pContext}
 {
@@ -31,11 +36,11 @@ HRESULT CNavigation::Initialize_Prototype(const tchar_t* pNavigationDataFilePath
 			auto pCell = CCell::Create(m_pDevice, m_pContext, vPoints, ETOUI(m_Cells.size()));
 			if (nullptr == pCell)
 				return E_FAIL;
-			for (uint32_t i = 0; i < 3; ++i)
+			for (uint32_t j = 0; j < 3; ++j)
 			{
 				int32_t iNeighborIndex = { -1 };
 				fread(&iNeighborIndex, sizeof(int32_t), 1, pFile);
-				pCell->Set_NeighborIndex(CCell::LINE(i), iNeighborIndex);
+				pCell->Set_NeighborIndex(CCell::LINE(j), iNeighborIndex);
 			}
 			m_Cells.push_back(pCell);
 		}
@@ -188,7 +193,7 @@ int32_t CNavigation::Find_CellIndex(fvector_t vPosition)
 	return -1;
 }
 
-bool_t CNavigation::Make_Route(int32_t iGoalIndex)
+bool_t CNavigation::Make_Route(int32_t iGoalIndex, fvector_t vStartPos, fvector_t vGoalPos)
 {
 	// 경로 비우기
 	m_Route.clear();
@@ -209,8 +214,7 @@ bool_t CNavigation::Make_Route(int32_t iGoalIndex)
 	// 시작점이 목표지점이라면 탐색하지 않고 중점 하나만 넣어서 루트 생성
 	if (iStartIndex == iGoalIndex)
 	{
-		float3_t vGoal = {};
-		XMStoreFloat3(&vGoal, m_Cells[iGoalIndex]->Get_Center());
+		float3_t vGoal = {}; XMStoreFloat3(&vGoal, vGoalPos);
 		m_Route.push_back(vGoal);
 		return true;
 	}
