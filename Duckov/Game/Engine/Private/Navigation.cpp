@@ -309,11 +309,16 @@ bool_t CNavigation::Make_Route(int32_t iGoalIndex, fvector_t vStartPos, fvector_
 		const auto& pCell = m_Cells[Path[i]];
 		for (int32_t j = 0; j < ETOUI(CCell::LINE::END); ++j)
 		{
-			if (pCell->Get_NeighborIndex(j) != Path[i + 1])
+			if (pCell->Get_NeighborIndex(j) != Path[i + 1])	// 다음 경로의 셀과 맞닿은 변인가?
 				continue;
+
+			vector_t vA = pCell->Get_Point(CCell::POINT(j));
+			vector_t vB = pCell->Get_Point(CCell::POINT((j + 1) % 3));
+			vector_t vOffset = XMVector3Normalize(vB - vA) * 0.4f;
+
 			float3_t vLeft, vRight;
-			XMStoreFloat3(&vLeft, pCell->Get_Point(CCell::POINT(j)));
-			XMStoreFloat3(&vRight, pCell->Get_Point(CCell::POINT((j + 1) % 3)));
+			XMStoreFloat3(&vLeft, vA + vOffset);
+			XMStoreFloat3(&vRight, vB - vOffset);
 
 			Lefts.push_back(vLeft);
 			Rights.push_back(vRight);
@@ -323,6 +328,7 @@ bool_t CNavigation::Make_Route(int32_t iGoalIndex, fvector_t vStartPos, fvector_
 	Lefts.push_back(vGoal);
 	Rights.push_back(vGoal);
 
+	// 3. Funnel 적용
 	float3_t vApex = vStart, vLeft = vStart, vRight = vStart;
 	size_t   iApex = 0, iLeft = 0, iRight = 0;
 
@@ -332,18 +338,29 @@ bool_t CNavigation::Make_Route(int32_t iGoalIndex, fvector_t vStartPos, fvector_
 		const float3_t& vNewRight = Rights[i];
 
 		// 오른쪽 다리 좁히기
-		if (Side(vApex, vRight, vNewRight) <= 0.f)
+		if (Side(vApex, vRight, vNewRight) <= 0.f) // 새로운 오른쪽 끝이 안쪽에 있나?
 		{
-			if (Same(vApex, vRight) || Side(vApex, vLeft, vNewRight) > 0.f)
+			if (Same(vApex, vRight) || Side(vApex, vLeft, vNewRight) > 0.f) // 시작 or 방금 꺾였을 때 or 왼쪽 다리를 안넘었을 때
 			{
-				vRight = vNewRight;  iRight = i;
+				vRight = vNewRight;			// 좁힌다.
+				iRight = i;						
 			}
 			else
 			{
+				// 꺾이는 지점 추가
 				m_Route.push_back(vLeft);
-				vApex = vLeft;           iApex = iLeft;
-				vLeft = vRight = vApex;  iLeft = iRight = iApex;
-				i = iApex;
+
+				// Apex 업데이트
+				vApex = vLeft;				
+				iApex = iLeft;
+
+				// Left, Right 초기화
+				vLeft = vApex;
+				vRight = vApex;
+				iLeft = iApex;
+				iRight = iApex;
+
+				i = iApex;					// ++i 되어 iApex+1 부터 돌아와서 다시 탐색
 				continue;
 			}
 		}
@@ -353,13 +370,20 @@ bool_t CNavigation::Make_Route(int32_t iGoalIndex, fvector_t vStartPos, fvector_
 		{
 			if (Same(vApex, vLeft) || Side(vApex, vRight, vNewLeft) < 0.f)
 			{
-				vLeft = vNewLeft;  iLeft = i;
+				vLeft = vNewLeft;
+				iLeft = i;
 			}
 			else
 			{
 				m_Route.push_back(vRight);
-				vApex = vRight;          iApex = iRight;
-				vLeft = vRight = vApex;  iLeft = iRight = iApex;
+				vApex = vRight;
+				iApex = iRight;
+
+				vLeft = vApex;
+				vRight = vApex;
+				iLeft = iApex;
+				iRight = iApex;
+
 				i = iApex;
 				continue;
 			}
@@ -370,6 +394,7 @@ bool_t CNavigation::Make_Route(int32_t iGoalIndex, fvector_t vStartPos, fvector_
 	if (m_Route.empty() || false == Same(m_Route.back(), vGoal))
 		m_Route.push_back(vGoal);
 	m_Route.push_back(vGoal);
+
 	//// 부모를 타고가면서 m_Rute 채우기
 	//for (int32_t iIndex = iGoalIndex; iIndex != iStartIndex; iIndex = m_ParentIndices[iIndex])
 	//{
