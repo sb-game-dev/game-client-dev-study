@@ -60,6 +60,28 @@
 → `LINE l`의 끝점은 `POINT(l)`, `POINT((l + 1) % 3)` 이다.
 현재 셀에서 `Get_NeighborIndex(l) == 다음 셀 인덱스`인 `l`이 공유 변이다.
 
+### 포탈의 왼쪽/오른쪽
+셀의 점은 위에서 내려다볼 때 **시계방향(A→B→C)** 으로 저장되어 있다.
+그래서 어느 변이든 **진행 방향의 오른쪽이 삼각형 안쪽**이다.
+
+```
+   z
+   ↑
+   B
+   |  \
+   |   ● 중심      ← 셀 안쪽에서 변 AB를 바라보며 나간다
+   |     \
+   A ───── C → x
+```
+
+- 셀 안에서 나가는 변을 바라보면 **변의 시작점이 왼쪽, 끝점이 오른쪽**이다.
+- 따라서 변 `l`로 다음 셀에 넘어갈 때 포탈은 항상 다음과 같다.
+
+```
+Left  = POINT(l)
+Right = POINT((l + 1) % 3)
+```
+
 ---
 
 ## 3. 깔때기(Funnel)
@@ -177,15 +199,12 @@ for (size_t i = 0; i + 1 < Path.size(); ++i)
         if (pCell->Get_NeighborIndex(l) != Path[i + 1])
             continue;
 
-        float3_t vA, vB, vCenter;   // LINE l의 양 끝점: (l, l+1)
-        XMStoreFloat3(&vA, pCell->Get_Point(CCell::POINT(l)));
-        XMStoreFloat3(&vB, pCell->Get_Point(CCell::POINT((l + 1) % 3)));
-        XMStoreFloat3(&vCenter, pCell->Get_Center());
+        // 시계방향 셀: 나가는 변의 시작점이 왼쪽, 끝점이 오른쪽
+        float3_t vLeft, vRight;
+        XMStoreFloat3(&vLeft,  pCell->Get_Point(CCell::POINT(l)));
+        XMStoreFloat3(&vRight, pCell->Get_Point(CCell::POINT((l + 1) % 3)));
 
-        if (Side(vCenter, vA, vB) < 0.f)   // 셀 중심에서 봤을 때 B가 오른쪽이 되도록 정렬
-            swap(vA, vB);
-
-        Lefts.push_back(vA);  Rights.push_back(vB);
+        Lefts.push_back(vLeft);  Rights.push_back(vRight);
         break;
     }
 }
@@ -264,8 +283,8 @@ if (iGoalIndex != pNavigation->Get_RoutGoalIndex() ||
 ## 8. 결과가 이상할 때
 | 증상 | 원인 / 해결 |
 |---|---|
-| 경로가 벽 쪽으로 튀거나 엉뚱한 꼭짓점을 찍는다 | 포탈의 좌/우가 뒤집힌 것. 포탈 만들 때 `if (Side(...) < 0.f)`를 `> 0.f`로 바꿔본다. 네비메시 삼각형 감김 방향(시계/반시계)에 따라 다르다. |
-| 모서리를 너무 바짝 돌아서 벽에 걸리고 미끄러진다 | Funnel 경로는 꼭짓점을 정확히 밟는다. 포탈 만들 때 `vA`, `vB`를 서로를 향해 **몬스터 반지름만큼** 당겨준다. |
+| 경로가 벽 쪽으로 튀거나 엉뚱한 꼭짓점을 찍는다 | 포탈의 좌/우가 뒤집힌 것. 맵툴에서 셀 점을 시계방향으로 찍었는지 확인한다. (2. 포탈의 왼쪽/오른쪽) |
+| 모서리를 너무 바짝 돌아서 벽에 걸리고 미끄러진다 | Funnel 경로는 꼭짓점을 정확히 밟는다. 포탈 만들 때 `vLeft`, `vRight`를 서로를 향해 **몬스터 반지름만큼** 당겨준다. |
 | 플레이어 몸에 파고든다 | `fArriveDistance`(기본 0.3)가 너무 작다. 마지막 경유점만 공격 사거리만큼 일찍 멈추게 한다. |
 | 플레이어가 움직여도 안 따라온다 | `Follow_Route` 갱신 조건이 셀 인덱스만 보고 있는지 확인한다. (6-4) |
 
