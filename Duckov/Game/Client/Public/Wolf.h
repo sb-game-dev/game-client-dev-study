@@ -28,23 +28,32 @@ public:
 	virtual void	TriggerEnter(shared_ptr<class CCollider> pOtherCollider)override;
 	virtual void	Take_Damage(const DAMAGE_DESC& Desc)override;
 
-private:
+protected:
 	shared_ptr<CCube_Collider>		m_pCube_Collider = { nullptr };
 	shared_ptr<CModel>				m_pModelCom = { nullptr };
 	shared_ptr<CVertexShader>		m_pVSCom = { nullptr };
 	shared_ptr<CPixelShader>		m_pPSCom = { nullptr };
 	shared_ptr<CNavigation>			m_pNavigationCom = { nullptr };
 
-private:
+protected:
 	weak_ptr<CNavigation>			m_pTargetNavigation;
 	weak_ptr<CTransform>			m_pTargetTransform;
 	shared_ptr<class CUI_HpBar>		m_pHpBar = { nullptr };
 
-private:
+protected:
 	f32_t							m_fHitTimeRemaining = { 0.f };
 	f32_t							m_fHitDuration = { 0.15f };		
 	shared_ptr<CConstantBuffer>		m_pCBHitRatio = { nullptr };
 	float4_t						m_vHitRatio = {};
+
+protected:
+	vector<weak_ptr<CGameObject>>	m_Hit_Targets;
+	DAMAGE_DESC						m_tDamageDesc = {};
+	
+	enum class Monster_State { IDLE, RUN, ATTACK, END };
+	Monster_State					m_eMonster_State = { Monster_State::IDLE };
+	Monster_State					m_ePreMonster_State = { Monster_State::IDLE };
+
 private:
 	HRESULT			Ready_Components();
 	HRESULT			Ready_PartObjects();

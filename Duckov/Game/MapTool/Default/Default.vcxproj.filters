@@ -319,6 +319,9 @@
     <ClCompile Include="..\..\Client\Private\Wolf.cpp">
       <Filter>97. Client_Shared</Filter>
     </ClCompile>
+    <ClCompile Include="..\..\Client\Private\Enemy.cpp">
+      <Filter>97. Client_Shared</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="Default.rc">

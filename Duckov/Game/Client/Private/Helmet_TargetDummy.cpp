@@ -34,9 +34,6 @@ HRESULT CHelmet_TargetDummy::Initialize(void* pArg)
     if (FAILED(Ready_Components()))
         return E_FAIL;
 
-    if (FAILED(Ready_ConstantBuffer()))
-        return E_FAIL;
-
     //m_pTransformCom->Set_Scale(10.f, 10.f, 10.f);
     //m_pTransformCom->Rotation(-90.f, 0.f, 0.f);
     m_pTransformCom->Set_State(STATE::POSITION, XMVectorSet(0.f, 0.25f, 0.f, 1.f));
@@ -52,8 +49,6 @@ void CHelmet_TargetDummy::Priority_Update(f32_t fDeltaTime)
 void CHelmet_TargetDummy::Update(f32_t fDeltaTime)
 {
     __super::Update(fDeltaTime);
-
-    m_fHitTimeRemaining = max(0.f, m_fHitTimeRemaining - fDeltaTime);
     matrix_t        SocketMatrix = XMLoadFloat4x4(m_pSocketMatrix);
     matrix_t        ChildMatrix = XMLoadFloat4x4(m_pTransformCom->Get_WorldMatrixPtr()) * SocketMatrix;
     __super::Update_CombinedWorldMatrix(ChildMatrix);
@@ -64,7 +59,7 @@ void CHelmet_TargetDummy::Late_Update(f32_t fDeltaTime)
 {
     __super::Late_Update(fDeltaTime);
 
-    CGameInstance::Get().Add_RenderGroup(RENDERID::NONALPHA, dynamic_pointer_cast<CGameObject>(shared_from_this()));
+    CGameInstance::Get().Add_RenderGroup(RENDERID::PLAYER, dynamic_pointer_cast<CGameObject>(shared_from_this()));
 }
 
 HRESULT CHelmet_TargetDummy::Render()
@@ -73,9 +68,6 @@ HRESULT CHelmet_TargetDummy::Render()
         return E_FAIL;
 
     if (FAILED(Bind_ShaderResources(XMLoadFloat4x4(&m_CombinedWorldMatrix))))
-        return E_FAIL;
-
-    if (FAILED(m_pCBHitRatio->Bind_Pixel_ShaderResource(7, &m_vHitRatio)))
         return E_FAIL;
 
     uint32_t    iNumMeshes = m_pModelCom->Get_NumMeshes();
@@ -92,25 +84,8 @@ HRESULT CHelmet_TargetDummy::Render()
         if (FAILED(m_pModelCom->Render(i)))
             return E_FAIL;
     }
-    ID3D11Buffer* pNull = nullptr;
-    m_pContext->PSSetConstantBuffers(7, 1, &pNull);
 
-    return S_OK;
-}
-
-HRESULT CHelmet_TargetDummy::Ready_ConstantBuffer()
-{
-    m_pCBHitRatio = CConstantBuffer::Create(m_pDevice, m_pContext, &m_vHitRatio, sizeof(m_vHitRatio));
-    if (nullptr == m_pCBHitRatio)
-        return E_FAIL;
-    return S_OK;
-}
-HRESULT CHelmet_TargetDummy::Update_ConstantBuffer()
-{
-    m_vHitRatio.x = m_fHitTimeRemaining / m_fHitDuration;
-    m_vHitRatio.y = m_fHitTimeRemaining / m_fHitDuration;
-    m_vHitRatio.z = m_fHitTimeRemaining / m_fHitDuration;
-    m_vHitRatio.w = m_fHitTimeRemaining / m_fHitDuration;
+    __super::Unbind_HitRatio();
     return S_OK;
 }
 
@@ -144,7 +119,8 @@ HRESULT CHelmet_TargetDummy::Bind_Shader()
 
 HRESULT CHelmet_TargetDummy::Bind_ShaderResources(const matrix_t& matWorld)
 {
-    Update_ConstantBuffer();
+    if (FAILED(__super::Bind_HitRatio()))
+        return E_FAIL;
     return __super::Bind_Vertex_ShaderResource(ETOUI(VSLOT::WORLD), matWorld);
 }
 

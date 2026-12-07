@@ -2,7 +2,6 @@
 #include "Body_TargetDummy.h"
 #include "Helmet_TargetDummy.h"
 #include "Armor_TargetDummy.h"
-#include "Armor.h"
 #include "UI_HpBar.h"
 
 CTargetDummy::CTargetDummy(ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11DeviceContext> pContext)
@@ -71,11 +70,9 @@ void CTargetDummy::TriggerEnter(shared_ptr<class CCollider> pOtherCollider)
 void CTargetDummy::Take_Damage(const DAMAGE_DESC& Desc)
 {
     m_fHP -= Desc.fDamage;
-    m_pBodyTargetDummy->Set_Hit();
-    if(m_pArmorTargetDummy)     m_pArmorTargetDummy->Set_Hit();
-    if(m_pHelmetTargetDummy)    m_pHelmetTargetDummy->Set_Hit();
-
     m_pHpBar->Initialize_HitAnimation();
+    for (const auto& pPartObj : m_PartObjects)
+        pPartObj.second->Set_Hit();
 }
 
 
@@ -109,8 +106,6 @@ HRESULT CTargetDummy::Ready_PartObjects()
         if (FAILED(__super::Add_PartObject(ETOUI(m_iLevelIndex), Proto::Obj_Helmet_TargetDummy,
             TEXT("Part_Helmet"), &HelmetDesc)))
             return E_FAIL;
-        m_pHelmetTargetDummy = dynamic_pointer_cast<CHelmet_TargetDummy>(m_PartObjects[TEXT("Part_Helmet")]);
-
     }
     if (nullptr != m_pArmorTag)
     {
@@ -121,7 +116,6 @@ HRESULT CTargetDummy::Ready_PartObjects()
         if (FAILED(__super::Add_PartObject(ETOUI(m_iLevelIndex), Proto::Obj_Armor_TargetDummy,
             TEXT("Part_Armor"), &ArmorDesc)))
             return E_FAIL;
-        m_pArmorTargetDummy = dynamic_pointer_cast<CArmor_TargetDummy>(m_PartObjects[TEXT("Part_Armor")]);
     }
 
     CUI_HpBar::UIHPBAR_DESC    UI_HpBarDesc{};

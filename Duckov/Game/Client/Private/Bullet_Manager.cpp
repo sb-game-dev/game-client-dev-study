@@ -88,10 +88,13 @@ void CBullet_Manager::Check_Collision(const vector<shared_ptr<CGameObject>>& vec
 
         shared_ptr<CGameObject> pHitObject = { nullptr };
         f32_t fMinDist = FLT_MAX;
+        auto pAttacker = pBullet->Get_DamageDesc().pAttackObject.lock();
 
         for (auto& pObj : vecObjects)
         {
             if (nullptr == pObj || !pObj->Is_Active() || pObj->Is_Dead())
+                continue;
+            if (pObj == pAttacker)
                 continue;
             shared_ptr<CCollider> pSrcCollider = { nullptr };
             pObj->Get_Component(pSrcCollider);

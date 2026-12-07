@@ -104,6 +104,7 @@ HRESULT CFaceMask::Render()
             return E_FAIL;
     }
 
+    __super::Unbind_HitRatio();
     return S_OK;
 }
 
@@ -151,6 +152,8 @@ HRESULT CFaceMask::Bind_Shader()
 
 HRESULT CFaceMask::Bind_ShaderResources(const matrix_t& matWorld)
 {
+    if (FAILED(__super::Bind_HitRatio()))
+        return E_FAIL;
     return __super::Bind_Vertex_ShaderResource(ETOUI(VSLOT::WORLD), matWorld);
 }
 

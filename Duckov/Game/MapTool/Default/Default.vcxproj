@@ -191,6 +191,7 @@
     <ClCompile Include="..\..\Client\Private\Client_Mouse.cpp" />
     <ClCompile Include="..\..\Client\Private\Cube.cpp" />
     <ClCompile Include="..\..\Client\Private\Cube_Instance.cpp" />
+    <ClCompile Include="..\..\Client\Private\Enemy.cpp" />
     <ClCompile Include="..\..\Client\Private\FaceMask.cpp" />
     <ClCompile Include="..\..\Client\Private\Fog.cpp" />
     <ClCompile Include="..\..\Client\Private\Free_Cam.cpp" />

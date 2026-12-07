@@ -1,0 +1,67 @@
+#pragma once
+#include "Enemy.h"
+
+NS_BEGIN(Client)
+class CLittle_Duck : public CEnemy
+{
+public:
+	typedef struct tagLittleDuck_Desc : public CEnemy::ENEMY_DESC
+	{
+		const wchar_t* pBodyTag = { nullptr };
+		const wchar_t* pHelmetTag = { nullptr };
+		const wchar_t* pArmorTag = { nullptr };
+		const wchar_t* pWeaponTag = { nullptr };
+	}LITTLEDUCK_DESC;
+
+private:
+	CLittle_Duck(ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11DeviceContext> pContext);
+public:
+	~CLittle_Duck() = default;
+
+public:
+	virtual HRESULT Initialize_Prototype() override;
+	virtual HRESULT Initialize(void* pArg) override;
+	virtual	void	Priority_Update(f32_t fDeltaTime) override;
+	virtual	void	Update(f32_t fDeltaTime) override;
+	virtual	void	Late_Update(f32_t fDeltaTime) override;
+	virtual HRESULT	Render() override;
+
+public:
+	shared_ptr<class CBody_Player> Get_Body() { return m_pBody_LittleDuck; }
+
+private:
+	const wchar_t* m_pBodyTag = { nullptr };
+	const wchar_t* m_pHelmetTag = { nullptr };
+	const wchar_t* m_pArmorTag = { nullptr };
+	const wchar_t* m_pWeaponTag = { nullptr };
+
+	shared_ptr<class CBody_Player>			m_pBody_LittleDuck;
+	shared_ptr<class CWeapon_TargetDummy>	m_pWeapon_LittleDuck;
+
+private:
+	enum class LITTLEDUCK_STATE { IDLE, WALK, SPRINT, ROLL, ATTACK, END };
+	LITTLEDUCK_STATE    m_eState = { LITTLEDUCK_STATE::IDLE };
+
+private:
+	virtual HRESULT			Ready_PartObjects()override;
+	virtual	HRESULT			Ready_Components();
+
+private:
+	void			Update_State(f32_t fDeltaTime);
+	void			Initialize_State(LITTLEDUCK_STATE eNext);
+
+	void			Update_State_Idle(f32_t fDeltaTime);
+	void			Update_State_Walk(f32_t fDeltaTime);
+	void			Update_State_Roll(f32_t fDeltaTime);
+	void			Update_State_Attack(f32_t fDeltaTime);
+
+	void			Change_Animation(PLAYER_ANIM eMoveState, bool_t bUpper = false, f32_t fAnimPlaySpeed = 1.f, f32_t fBlendDuration = 0.2f);
+	
+
+public:
+	static shared_ptr<CLittle_Duck>	Create(ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11DeviceContext> pContext);
+	virtual shared_ptr<CPrototype> Clone(void* pArg) override;
+
+};
+
+NS_END

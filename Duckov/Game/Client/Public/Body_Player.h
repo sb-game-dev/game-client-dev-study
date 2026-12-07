@@ -8,6 +8,7 @@ public:
 	typedef struct tagBodyDesc : public CPartObject::PARTOBJECT_DESC
 	{
 		float4_t*	pGroundPlane = { nullptr };
+		const wchar_t* pModelTag = { nullptr };
 	}BODY_DESC;
 private:
 	CBody_Player(ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11DeviceContext> pContext);
@@ -52,6 +53,7 @@ private:
 	shared_ptr<CPixelShader>		m_pPS_Shadow = { nullptr };
 	shared_ptr<CPixelShader>		m_pPS_Occluded = { nullptr };
 
+	const wchar_t* m_pModelTag = { nullptr };
 
 private:
 	PLAYER_ANIM						m_eLowerAnimState = { PLAYER_ANIM::END };

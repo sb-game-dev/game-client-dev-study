@@ -23,6 +23,7 @@ HRESULT CBody_Player::Initialize(void* pArg)
     {
         auto        pDesc = static_cast<CBody_Player::BODY_DESC*>(pArg);
         m_pGroundPlane = pDesc->pGroundPlane;
+        m_pModelTag = pDesc->pModelTag;
     }
     if (FAILED(__super::Initialize(pArg)))
         return E_FAIL;
@@ -112,6 +113,8 @@ HRESULT CBody_Player::Bind_Shader(shared_ptr<CVertexShader> pVS, shared_ptr<CPix
 
 HRESULT CBody_Player::Bind_ShaderResources(const matrix_t& matWorld)
 {
+    if (FAILED(__super::Bind_HitRatio()))
+        return E_FAIL;
     return __super::Bind_Vertex_ShaderResource(ETOUI(VSLOT::WORLD), matWorld);
 }
 
@@ -140,6 +143,8 @@ HRESULT CBody_Player::Render_Mesh(const matrix_t& matWorld, shared_ptr<CPixelSha
         if (FAILED(m_pModelCom->Render(i)))
             return E_FAIL;
     }
+
+    __super::Unbind_HitRatio();
     return S_OK;
 }
 
@@ -170,7 +175,7 @@ f32_t CBody_Player::Get_Duration(bool_t Is_Upper)
 
 HRESULT CBody_Player::Ready_Components()
 {
-    if (FAILED(__super::Add_Component(ETOUI(LEVEL::STATIC), Normalize_AssetPath(TEXT("Characters/S12_DuckV2_2/S12_DuckV2_2.bin")),
+    if (FAILED(__super::Add_Component(ETOUI(LEVEL::STATIC), Normalize_AssetPath(m_pModelTag),
         TEXT("Com_Model"), m_pModelCom)))
         return E_FAIL;
 

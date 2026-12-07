@@ -8,7 +8,7 @@ class CPlayer : public CContainerObject
 public:
 	typedef struct tagPlayerDesc : public CONTAINEROBJECT_DESC
 	{
-
+		const wchar_t* pModelTag = { nullptr };
 	}PLAYER_DESC;
 private:
 	CPlayer(ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11DeviceContext> pContext);
@@ -44,10 +44,13 @@ public:
 
 	shared_ptr<class CWeapon>		Get_Weapon()	{ return m_pWeapon; }
 	shared_ptr<class CBody_Player>	Get_Body()		{ return m_pBodyPlayer; }
-	void	TriggerEnter(shared_ptr<class CCollider> pOtherCollider) override;
+
 	HRESULT Change_Navigation(LEVEL eLevel, const wstring_t& strNavigationTag);
 	void	Set_Collider(bool_t bActive) { m_pCube_Collider->Set_Active(bActive); }
 
+public:
+	virtual void	TriggerEnter(shared_ptr<class CCollider> pOtherCollider)override;
+	virtual void	Take_Damage(const DAMAGE_DESC& Desc)override;
 private:
 	float4_t						m_vGroundPlane = { 0.f, 1.f, 0.f, 0.f };	// ¹ß¹Ø Æò¸é (a,b,c,d)
 
@@ -58,6 +61,8 @@ private:
 	shared_ptr<class CBody_Player>	m_pBodyPlayer;
 	shared_ptr<class CWeapon>		m_pWeapon;
 
+	const wchar_t* m_pModelTag = { nullptr };
+
 	bool_t							m_bPreInvenOpen = { false };
 	bool_t							m_bCurInvenOpen = { false };
 
@@ -66,6 +71,7 @@ private:
 	
 	bool_t							m_bSlowTrun = { false };
 	float4_t						m_vRollStartMoveDir = {};
+
 
 private:
 	typedef struct tagPlayerInput
@@ -109,7 +115,6 @@ private:
 	f32_t							m_fMaxThirst = { 100.f };
 	f32_t							m_fThirstDecayRate = { 10.5f };
 
-
 private:
 	HRESULT			Ready_Components();
 	HRESULT			Ready_PartObjects();
@@ -132,7 +137,7 @@ private:
 	bool_t			Can_Sprint() const { return !m_bStaminaLock && m_fStamina > 0.f; }
 	bool_t			Has_MoveInput() const { return 0.f != m_tInput.fMoveX || 0.f != m_tInput.fMoveZ; }
 	bool_t			Has_Weapon();	
-	bool_t          Is_MeleeSlot();	
+	bool_t          Is_MeleeSlot();
 	vector_t		Calc_MoveDir();
 
 	void			LookAtMouse(f32_t fDeltaTime);

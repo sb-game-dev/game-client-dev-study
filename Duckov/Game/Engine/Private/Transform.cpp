@@ -85,9 +85,15 @@ void CTransform::Follow_Route(int32_t iGoalIndex, fvector_t vTargetPos, f32_t fD
 	}
 
 	list<float3_t>& Route = pNavigation->Get_Route();
-	// Route가 비어있다면 도착했거나 갈 수 없는 경우
+	// Route가 비어있다면 도착했거나 갈 수 없는 경우이고 이 경우에는 루트로 이동하지 않고 -> 직접 플레이어를 따라간다.
 	if (true == Route.empty())
+	{
+		vector_t vGoal = XMVectorSetY(vTargetPos, XMVectorGetY(Get_State(STATE::POSITION)));
+		LookAt(vGoal);
+		Move_To(vGoal, fDeltaTime, fArriveDistance, pNavigation);
+		Set_State(STATE::POSITION, pNavigation->On_Navigation(Get_State(STATE::POSITION)));
 		return;
+	}
 
 	// 다음 경유지를 꺼내고 Y값을 설정한다.
 	vector_t vGoal = XMLoadFloat3(&Route.front());
@@ -251,6 +257,9 @@ void CTransform::LookAt(fvector_t vAt)
 	vector_t	vLook	= vAt - Get_State(STATE::POSITION);
 	vector_t	vRight	= XMVector3Cross(vector_t{ 0.f,1.f,0.f,0.f }, vLook);
 	vector_t	vUp		= XMVector3Cross(vLook, vRight);
+
+	if (XMVectorGetX(XMVector3LengthSq(vLook)) < 0.001f) return;
+	if (XMVectorGetX(XMVector3LengthSq(vRight)) < 0.001f) return;
 
 	Set_State(STATE::RIGHT, XMVector3Normalize(vRight) * vScaled.x);
 	Set_State(STATE::UP,	XMVector3Normalize(vUp) * vScaled.y);

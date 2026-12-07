@@ -181,6 +181,12 @@
     <Filter Include="02. GameObjects\02. Enemy\01. Monster\00. Wolf">
       <UniqueIdentifier>{426796bb-09aa-4ec7-81df-0ce25bd3e0b9}</UniqueIdentifier>
     </Filter>
+    <Filter Include="02. GameObjects\02. Enemy\03. Little_Duck">
+      <UniqueIdentifier>{cab66fbc-e7bf-43aa-8887-8e302a444b49}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02. GameObjects\02. Enemy\00. TargetDummy\03. Weapon_TargetDummy">
+      <UniqueIdentifier>{673b5904-6af1-4e4f-8298-75ebef5044be}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Client.h">
@@ -336,6 +342,15 @@
     <ClInclude Include="..\public\Wolf.h">
       <Filter>02. GameObjects\02. Enemy\01. Monster\00. Wolf</Filter>
     </ClInclude>
+    <ClInclude Include="..\public\Enemy.h">
+      <Filter>02. GameObjects\02. Enemy</Filter>
+    </ClInclude>
+    <ClInclude Include="..\public\Little_Duck.h">
+      <Filter>02. GameObjects\02. Enemy\03. Little_Duck</Filter>
+    </ClInclude>
+    <ClInclude Include="..\public\Weapon_TargetDummy.h">
+      <Filter>02. GameObjects\02. Enemy\00. TargetDummy\03. Weapon_TargetDummy</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Image Include="Client.ico">
@@ -482,6 +497,15 @@
     </ClCompile>
     <ClCompile Include="..\private\Wolf.cpp">
       <Filter>02. GameObjects\02. Enemy\01. Monster\00. Wolf</Filter>
+    </ClCompile>
+    <ClCompile Include="..\private\Enemy.cpp">
+      <Filter>02. GameObjects\02. Enemy</Filter>
+    </ClCompile>
+    <ClCompile Include="..\private\Little_Duck.cpp">
+      <Filter>02. GameObjects\02. Enemy\03. Little_Duck</Filter>
+    </ClCompile>
+    <ClCompile Include="..\private\Weapon_TargetDummy.cpp">
+      <Filter>02. GameObjects\02. Enemy\00. TargetDummy\03. Weapon_TargetDummy</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

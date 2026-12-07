@@ -33,6 +33,12 @@ HRESULT CPlayer::Initialize(void* pArg)
 {
     if (FAILED(__super::Initialize(pArg)))
         return E_FAIL;
+    if (nullptr != pArg)
+    {
+        auto pDesc = static_cast<PLAYER_DESC*>(pArg);
+
+        m_pModelTag = pDesc->pModelTag;
+    }
     if (FAILED(Ready_PartObjects()))
         return E_FAIL;
     if (FAILED(Ready_Components()))
@@ -127,7 +133,7 @@ HRESULT CPlayer::Ready_PartObjects()
     CBody_Player::BODY_DESC     BodyDesc{};
     BodyDesc.pParentTransformCom = m_pTransformCom;
     BodyDesc.pGroundPlane = &m_vGroundPlane;
-
+    BodyDesc.pModelTag = m_pModelTag;
     if (FAILED(__super::Add_PartObject(ETOUI(LEVEL::STATIC), Proto::Obj_Body_Player,
         TEXT("Part_Body"), &BodyDesc)))
         return E_FAIL;
@@ -201,6 +207,14 @@ void CPlayer::TriggerEnter(shared_ptr<class CCollider> pOtherCollider)
 
     if (dynamic_pointer_cast<CLevelTrigger>(pOtherObject))
         m_pCube_Collider->Set_Active(false);
+}
+
+void CPlayer::Take_Damage(const DAMAGE_DESC& Desc)
+{
+    if (m_fHP > 0)
+        m_fHP -= Desc.fDamage;
+    for (const auto& pPartObject : m_PartObjects)
+        pPartObject.second->Set_Hit();
 }
 
 HRESULT CPlayer::Change_Navigation(LEVEL eLevel, const wstring_t& strPrototypeNavigationTag)

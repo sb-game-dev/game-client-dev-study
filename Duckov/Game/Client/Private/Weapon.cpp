@@ -141,6 +141,7 @@ HRESULT CWeapon::Render()
             return E_FAIL;
     }
 
+    __super::Unbind_HitRatio();
     return S_OK;
 }
 
@@ -217,7 +218,8 @@ void CWeapon::TriggerEnter(shared_ptr<class CCollider> pOtherCollider)
     if (false == m_pCube_Collider->Get_Active())
         return;
     auto pOtherObject = pOtherCollider->Get_Owner().lock();
-
+    if (pOtherObject == static_pointer_cast<CGameObject>(m_pParent.lock()))
+        return;
     for (auto pHit_Target : m_Hit_Targets)
     {
         if (pHit_Target.lock() == pOtherObject)
@@ -267,6 +269,8 @@ HRESULT CWeapon::Bind_Shader()
 
 HRESULT CWeapon::Bind_ShaderResources(const matrix_t& matWorld)
 {
+    if (FAILED(__super::Bind_HitRatio()))
+        return E_FAIL;
     return __super::Bind_Vertex_ShaderResource(ETOUI(VSLOT::WORLD), matWorld);
 }
 

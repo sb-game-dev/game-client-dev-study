@@ -23,8 +23,20 @@ public:
 	virtual HRESULT		Render()override;
 
 	virtual void		Set_Parent(shared_ptr<class CContainerObject> pParent) { m_pParent = pParent; }
+	virtual void		Set_Hit(f32_t fDuration = 0.15f) { m_fHitDuration = fDuration; m_fHitTimeRemaining = fDuration; }
 protected:
 	virtual matrix_t	Get_ColliderMatrix()override { return XMLoadFloat4x4(&m_CombinedWorldMatrix); }
+
+protected:
+	HRESULT Bind_HitRatio(uint32_t iSlot = 7);
+	void    Unbind_HitRatio(uint32_t iSlot = 7);
+
+private:
+	f32_t							m_fHitTimeRemaining = { 0.f };
+	f32_t							m_fHitDuration = { 0.15f };
+	shared_ptr<CConstantBuffer>		m_pCBHitRatio = { nullptr };
+	float4_t						m_vHitRatio = {};
+
 
 protected:
 	float4x4_t						m_CombinedWorldMatrix = {};

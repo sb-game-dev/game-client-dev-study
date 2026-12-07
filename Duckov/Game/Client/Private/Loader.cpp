@@ -13,11 +13,13 @@
 #include "Body_TargetDummy.h"
 #include "Helmet_TargetDummy.h"
 #include "Armor_TargetDummy.h"
+#include "Weapon_TargetDummy.h"
 #include "Base_Terrain1.h"
 #include "MapFile.h"
 #include "LevelTrigger.h"
 #include "SandBag.h"
 #include "Wolf.h"
+#include "Little_Duck.h"
 
 
 CLoader::CLoader(ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11DeviceContext> pContext)
@@ -282,11 +284,24 @@ HRESULT CLoader::Loading_For_ZeroZoneLV()
         CStaticProp::Create(m_pDevice, m_pContext))))
         return E_FAIL;
 
-    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(m_eNextLevelID), Proto::Obj_TargetDummy,
-        CTargetDummy::Create(m_pDevice, m_pContext))))
+    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(m_eNextLevelID), Proto::Obj_LittleDuck,
+        CLittle_Duck::Create(m_pDevice, m_pContext))))
         return E_FAIL;
+
     if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(m_eNextLevelID), Proto::Obj_Body_TargetDummy,
         CBody_TargetDummy::Create(m_pDevice, m_pContext))))
+        return E_FAIL;
+
+    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(m_eNextLevelID), Proto::Obj_Helmet_TargetDummy,
+        CHelmet_TargetDummy::Create(m_pDevice, m_pContext))))
+        return E_FAIL;
+
+    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(m_eNextLevelID), Proto::Obj_Armor_TargetDummy,
+        CArmor_TargetDummy::Create(m_pDevice, m_pContext))))
+        return E_FAIL;
+
+    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(m_eNextLevelID), Proto::Obj_Weapon_TargetDummy,
+        CWeapon_TargetDummy::Create(m_pDevice, m_pContext))))
         return E_FAIL;
 
     lstrcpy(m_szLoadingText, TEXT("로딩이 완료되었습니다."));

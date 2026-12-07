@@ -38,6 +38,9 @@ HRESULT CWolf::Initialize(void* pArg)
     if (FAILED(Ready_PartObjects()))
         return E_FAIL;
 
+    m_tDamageDesc.fDamage = 10.f;
+    m_tDamageDesc.pAttackObject = static_pointer_cast<CGameObject>(shared_from_this());
+
     return S_OK;
 }
 
@@ -49,6 +52,7 @@ void CWolf::Priority_Update(f32_t fDeltaTime)
 void CWolf::Update(f32_t fDeltaTime)
 {
     __super::Update(fDeltaTime);
+    m_ePreMonster_State = m_eMonster_State;
 
     auto pTargetNavigation = m_pTargetNavigation.lock();
     auto pTargetTransform = m_pTargetTransform.lock();
@@ -59,14 +63,19 @@ void CWolf::Update(f32_t fDeltaTime)
     vector_t vPlayerPos = pTargetTransform->Get_State(STATE::POSITION);
 
     // 사거리 안: 경로 갱신 없이 플레이어를 바라보고 공격
-    if (XMVectorGetX(XMVector3LengthSq(vPlayerPos - vPos)) < 1.f * 1.f)
+    if (XMVectorGetX(XMVector3LengthSq(vPlayerPos - vPos)) <= 0.4f * 0.4f)
     {
+        m_eMonster_State = Monster_State::ATTACK;
         m_pTransformCom->LookAt(XMVectorSetY(vPlayerPos, XMVectorGetY(vPos)));
         m_pModelCom->Set_LowerAnimationIndex(ETOUI(WOLF_ANIM::ATTACK));
+        f32_t fAnim_Ratio = m_pModelCom->Get_CurrentTrackPosition() / m_pModelCom->Get_Duration();
+        if (fAnim_Ratio <= 0.01f)
+            m_Hit_Targets.clear();
     }
     // 사거리 밖: 경로를 따라 추적
     else
     {
+        m_eMonster_State = Monster_State::RUN;
         m_pTransformCom->Follow_Route(pTargetNavigation->Get_CurrentCellIndex(), vPlayerPos, fDeltaTime, m_pNavigationCom);
         m_pModelCom->Set_LowerAnimationIndex(ETOUI(WOLF_ANIM::RUN));
     }
@@ -97,18 +106,28 @@ HRESULT CWolf::Render()
 
 void CWolf::TriggerEnter(shared_ptr<class CCollider> pOtherCollider)
 {
+    if (m_eMonster_State != Monster_State::ATTACK)
+        return;
 
+    if (false == m_pCube_Collider->Get_Active())
+        return;
+    auto pOtherObject = pOtherCollider->Get_Owner().lock();
+
+    for (auto pHit_Target : m_Hit_Targets)
+    {
+        if (pHit_Target.lock() == pOtherObject)
+            return;
+    }
+    pOtherObject->Take_Damage(m_tDamageDesc);
+    m_Hit_Targets.push_back(pOtherObject);
 }
 
 void CWolf::Take_Damage(const DAMAGE_DESC& Desc)
 {
-    if (m_fHP > 0)
-    {
-        m_fHP -= Desc.fDamage;
-        m_pHpBar->Initialize_HitAnimation();
-        m_fHitTimeRemaining = m_fHitDuration;
-    }
-    else
+    m_fHP -= Desc.fDamage;
+    m_pHpBar->Initialize_HitAnimation();
+    m_fHitTimeRemaining = m_fHitDuration;
+    if (m_fHP <= 0)
         Set_Dead();
 }
 
@@ -135,7 +154,7 @@ HRESULT CWolf::Ready_Components()
     const BoundingBox& AABB = m_pModelCom->GetBoundingBox();
     m_pCube_Collider->Set_OBBSize(AABB);
     m_pCube_Collider->Set_Offset({ 0.f, AABB.Center.y, 0.f });
-    m_pCube_Collider->Set_IsTrigger(false);
+    m_pCube_Collider->Set_IsTrigger(true);
 
     if (FAILED(__super::Add_Component(ETOUI(LEVEL::STATIC), Proto::VS_ANIM_MODEL,
         TEXT("Com_VS"), m_pVSCom)))

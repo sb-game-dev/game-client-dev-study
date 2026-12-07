@@ -11,6 +11,7 @@
 #include "Bullet.h"
 #include "Weapon.h"
 #include "TargetDummy.h"
+#include "Little_Duck.h"
 #include "Bullet_Manager.h"
 
 CLevel_ZeroZone::CLevel_ZeroZone(ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11DeviceContext> pContext)
@@ -29,7 +30,8 @@ HRESULT CLevel_ZeroZone::Initialize(void* pArg)
         auto pDesc = static_cast<LEVELZEROZONE_DESC*>(pArg);
         auto pPlayer = static_pointer_cast<CPlayer>(CGameInstance::Get().Find_GameObject(ETOUI(LEVEL::STATIC), L"Layer_Static", GO::Player));
         pPlayer->Get_Transform()->Set_State(STATE::POSITION, XMVectorSet(pDesc->vPlayerStartPos.x, 0.f, pDesc->vPlayerStartPos.z, 1.f));
-        pPlayer->Change_Navigation(LEVEL::BASE, Proto::ZeroZone_Navigation);
+        pPlayer->Change_Navigation(LEVEL::ZEROZONE, Proto::ZeroZone_Navigation);
+        pPlayer->Set_Collider(true);
     }
     
 
@@ -40,10 +42,10 @@ HRESULT CLevel_ZeroZone::Initialize(void* pArg)
         return E_FAIL;
     if (FAILED(Ready_Layer_Camera(TEXT("Layer_Camera"))))
         return E_FAIL;
-    //if(FAILED(Load_Scene_Instanced(TEXT("../../../Resource/SceneData/ZeroZone.map"),ETOUI(LEVEL::ZEROZONE),TEXT("Layer_GameObject"))))
-    //    return E_FAIL;
-    //if(FAILED(Load_Scene_Instanced(TEXT("../../../Resource/SceneData/ZeroZone_Trees.map"),ETOUI(LEVEL::ZEROZONE),TEXT("Layer_GameObject"))))
-    //    return E_FAIL;
+    if(FAILED(Load_Scene_Instanced(TEXT("../../../Resource/SceneData/ZeroZone.map"),ETOUI(LEVEL::ZEROZONE),TEXT("Layer_GameObject"))))
+        return E_FAIL;
+    if(FAILED(Load_Scene_Instanced(TEXT("../../../Resource/SceneData/ZeroZone_Trees.map"),ETOUI(LEVEL::ZEROZONE),TEXT("Layer_GameObject"))))
+        return E_FAIL;
 
     return S_OK;
 }
@@ -69,10 +71,10 @@ void CLevel_ZeroZone::Update(f32_t fDeltaTime)
         if (SUCCEEDED(GamePlayLevelObject->Get_Component(pCollider)))
             Objects.push_back(GamePlayLevelObject);
     }
+    Objects.push_back(Player);
     pBulletManager->Check_Collision(Objects);
 
     Objects.push_back(Weapon);
-    Objects.push_back(Player);
     Process_Collision(Objects);
 
     //Process_Collision(*StaticObjects,*GamePlayLevelObjects);
@@ -118,8 +120,27 @@ HRESULT CLevel_ZeroZone::Ready_Layer_GameObject(const tchar_t* pLayerTag)
     //
     //auto pMirror = CGameInstance::Get().Find_GameObject(ETOUI(LEVEL::ZEROZONE), pLayerTag, GO::Mirror);
     //CGameInstance::Get().Set_Mirror(pMirror);    
+    auto pPlayer = CGameInstance::Get().Find_GameObject(ETOUI(LEVEL::STATIC), TEXT("Layer_Static"), GO::Player);
 
-    auto pPlayer = CGameInstance::Get().Find_GameObject(ETOUI(LEVEL::STATIC), L"Layer_Static", GO::Player);
+    shared_ptr<CNavigation> pPlayerNavigation = { nullptr };
+    pPlayer->Get_Component(pPlayerNavigation);
+    auto pPlayerTransform = pPlayer->Get_Transform();
+
+    CLittle_Duck::LITTLEDUCK_DESC LittleDuck_Desc{};
+    LittleDuck_Desc.iLevelIndex = ETOUI(LEVEL::BASE);
+    LittleDuck_Desc.vPosition = { 45.3f,0.f,-212.f };
+    LittleDuck_Desc.pArmorTag = Proto::Model_Armor_LV3;
+    LittleDuck_Desc.pBodyTag = Proto::Model_Duck;
+    LittleDuck_Desc.pWeaponTag = Proto::Model_Weapon_AK47;
+    LittleDuck_Desc.fDegreeRotPerSec = 180.f;
+    LittleDuck_Desc.fSpeedPerSec = 5.f;
+    LittleDuck_Desc.pTargetNavigation = pPlayerNavigation;
+    LittleDuck_Desc.pTargetTransform = pPlayerTransform;
+
+    if (FAILED(CGameInstance::Get().Add_GameObject(ETOUI(LEVEL::ZEROZONE), Proto::Obj_LittleDuck,
+        ETOUI(LEVEL::ZEROZONE), pLayerTag, GO::LittleDuck, &LittleDuck_Desc)))
+        return E_FAIL;
+
     auto pPlayer_PointLight = CPlayer_PointLight::Create(m_pDevice, m_pContext);
     pPlayer_PointLight->SetPlayer(pPlayer);
     CGameInstance::Get().AddLight(L"Player_PointLight", pPlayer_PointLight);

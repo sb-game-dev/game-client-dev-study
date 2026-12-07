@@ -1,0 +1,118 @@
+#include "Enemy.h"
+#include "Body_TargetDummy.h"
+#include "Helmet_TargetDummy.h"
+#include "Armor_TargetDummy.h"
+#include "Armor.h"
+#include "Hill.h"
+#include "UI_HpBar.h"
+
+CEnemy::CEnemy(ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11DeviceContext> pContext)
+    :CContainerObject(pDevice, pContext)
+{
+}
+
+HRESULT CEnemy::Initialize_Prototype()
+{
+    if (FAILED(__super::Initialize_Prototype()))
+        return E_FAIL;
+    return S_OK;
+}
+
+HRESULT CEnemy::Initialize(void* pArg)
+{
+    if (FAILED(__super::Initialize(pArg)))
+        return E_FAIL;
+
+    if (nullptr != pArg)
+    {
+        auto        pDesc = static_cast<CEnemy::ENEMY_DESC*>(pArg);
+
+        m_pTargetNavigation = pDesc->pTargetNavigation;
+        m_pTargetTransform = pDesc->pTargetTransform;
+    }
+
+    return S_OK;
+}
+
+void CEnemy::Priority_Update(f32_t fDeltaTime)
+{
+    __super::Priority_Update(fDeltaTime); 
+    m_pTransformCom->Set_State(STATE::POSITION,
+        m_pNavigationCom->On_Navigation(m_pTransformCom->Get_State(STATE::POSITION)));
+}
+
+void CEnemy::Update(f32_t fDeltaTime)
+{
+    __super::Update(fDeltaTime);
+}
+void CEnemy::Late_Update(f32_t fDeltaTime)
+{
+    __super::Late_Update(fDeltaTime);
+
+    vector_t vCam = CGameInstance::Get().Get_CamPosition();
+    vector_t vPos = m_pTransformCom->Get_State(STATE::POSITION);
+    if (XMVectorGetX(XMVector3LengthSq(vPos - vCam)) > 100.f * 100.f)
+        return;
+
+    if (Is_InFrustum())
+        CGameInstance::Get().Add_RenderGroup(RENDERID::NONALPHA, dynamic_pointer_cast<CGameObject>(shared_from_this()));
+}
+
+HRESULT CEnemy::Render()
+{
+    if (FAILED(__super::Render()))
+        return E_FAIL;
+    return S_OK;
+}
+
+void CEnemy::TriggerEnter(shared_ptr<class CCollider> pOtherCollider)
+{
+    if (m_eMonster_State != Monster_State::ATTACK)
+        return;
+
+    if (false == m_pCube_Collider->Get_Active())
+        return;
+    auto pOtherObject = pOtherCollider->Get_Owner().lock();
+
+    for (auto pHit_Target : m_Hit_Targets)
+    {
+        if (pHit_Target.lock() == pOtherObject)
+            return;
+    }
+    pOtherObject->Take_Damage(m_tDamageDesc);
+    m_Hit_Targets.push_back(pOtherObject);
+}
+
+void CEnemy::Take_Damage(const DAMAGE_DESC& Desc)
+{
+    m_fHP -= Desc.fDamage;
+    m_pHpBar->Initialize_HitAnimation();
+    for (const auto& pPartObject : m_PartObjects)
+        pPartObject.second->Set_Hit();
+    if (m_fHP <= 0)
+        Set_Dead();
+}
+
+HRESULT CEnemy::Ready_PartObjects()
+{
+    CUI_HpBar::UIHPBAR_DESC    UI_HpBarDesc{};
+    UI_HpBarDesc.pParentTransformCom = m_pTransformCom;
+    if (FAILED(__super::Add_PartObject(ETOUI(LEVEL::STATIC), Proto::Obj_UI_HpBar,
+        TEXT("Part_HpBar"), &UI_HpBarDesc)))
+        return E_FAIL;
+    m_pHpBar = dynamic_pointer_cast<CUI_HpBar>(m_PartObjects[TEXT("Part_HpBar")]);
+    return S_OK;
+}
+
+
+shared_ptr<CPrototype> CEnemy::Clone(void* pArg)
+{
+    auto pInstance = shared_ptr<CEnemy>(new CEnemy(*this));
+
+    if (FAILED(pInstance->Initialize(pArg)))
+    {
+        MSG_BOX("Clone Failed : CEnemy");
+        pInstance.reset();
+    }
+    return pInstance;
+}

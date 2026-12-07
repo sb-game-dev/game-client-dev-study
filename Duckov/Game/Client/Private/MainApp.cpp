@@ -480,6 +480,7 @@ HRESULT CMainApp::Ready_Static_Layer()
     Player_Desc.fDegreeRotPerSec = { 180.f };
     Player_Desc.fPosX = { -4.96f };
     Player_Desc.fPosZ = { -87.38f };
+    Player_Desc.pModelTag = TEXT("Characters/S12_DuckV2_2/S12_DuckV2_2.bin");
 
     if (FAILED(CGameInstance::Get().Add_GameObject(ETOUI(LEVEL::STATIC), Proto::Obj_Player,
         ETOUI(LEVEL::STATIC), pLayerTag, GO::Player, &Player_Desc)))
