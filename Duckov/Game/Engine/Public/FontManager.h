@@ -10,8 +10,9 @@ public:
 	~CFontManager() = default;
 
 public:
-	HRESULT	Add_Font(const wstring_t& strFontTag, const tchar_t* pFontFilePath);
-	void Draw_Font(const wstring_t& strFontTag, const tchar_t* pText, fvector_t vPosition, fvector_t vColor);
+	HRESULT		Add_Font(const wstring_t& strFontTag, const tchar_t* pFontFilePath);
+	void		Draw_Font(const wstring_t& strFontTag, const tchar_t* pText, fvector_t vPosition, fvector_t vColor);
+	float2_t	Measure_Font(const wstring_t& strFontTag, const tchar_t* pText);
 
 private:
 	ComPtr<ID3D11Device>			m_pDevice = { nullptr };

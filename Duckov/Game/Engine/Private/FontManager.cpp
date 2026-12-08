@@ -26,6 +26,14 @@ void CFontManager::Draw_Font(const wstring_t& strFontTag, const tchar_t* pText, 
     pFont->Render(pText, vPosition, vColor);
 }
 
+float2_t CFontManager::Measure_Font(const wstring_t& strFontTag, const tchar_t* pText)
+{
+    auto pFont = Find_Font(strFontTag);
+    if (nullptr == pFont)
+        return float2_t(0.f, 0.f);
+    return pFont->Measure(pText);
+}
+
 shared_ptr<class CCustomFont> CFontManager::Find_Font(const wstring_t& strFontTag)
 {
     auto iter = m_Fonts.find(strFontTag);

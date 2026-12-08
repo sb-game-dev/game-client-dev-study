@@ -20,6 +20,13 @@ void CCustomFont::Render(const tchar_t* pText, fvector_t vPosition, fvector_t vC
     m_pBatch->End();
 }
 
+float2_t CCustomFont::Measure(const wchar_t* pText)
+{
+    float2_t vSize{};
+    XMStoreFloat2(&vSize, m_pFont->MeasureString(pText));
+    return vSize;
+}
+
 shared_ptr<CCustomFont> CCustomFont::Create(ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11DeviceContext> pContext, const tchar_t* pFontFilePath)
 {
     auto pInstance = shared_ptr<CCustomFont>(new CCustomFont(pDevice, pContext));

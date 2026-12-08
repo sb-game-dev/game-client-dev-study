@@ -10,8 +10,9 @@ public:
 	~CCustomFont() = default;
 
 public:
-	HRESULT Initialize(const tchar_t* pFontFilePath);
-	void	Render(const tchar_t* pText, fvector_t vPosition, fvector_t vColor);
+	HRESULT		Initialize(const tchar_t* pFontFilePath);
+	void		Render(const tchar_t* pText, fvector_t vPosition, fvector_t vColor);
+	float2_t	Measure(const wchar_t* pText);
 
 private:
 	ComPtr<ID3D11Device>		m_pDevice = { nullptr };

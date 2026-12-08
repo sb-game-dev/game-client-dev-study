@@ -97,7 +97,6 @@ void CBullet_Manager::Check_Collision(const vector<shared_ptr<CGameObject>>& vec
             if (pObj == pAttacker)
                 continue;
             shared_ptr<CCollider> pSrcCollider = { nullptr };
-            pObj->Get_Component(pSrcCollider);
             if (FAILED(pObj->Get_Component(pSrcCollider)) || !pSrcCollider->Get_Active())
                 continue;
 
@@ -117,7 +116,7 @@ void CBullet_Manager::Check_Collision(const vector<shared_ptr<CGameObject>>& vec
             {
                 if (dynamic_pointer_cast<CPlayer>(pBullet->Get_DamageDesc().pAttackObject.lock()) && pSandBag->Get_Touched())
                 {
-                    return;
+                    continue;
                 }
             }
             pBullet->On_Hit(pHitObject);

@@ -194,6 +194,7 @@ HRESULT CWolf::Ready_PartObjects()
 {
     CUI_HpBar::UIHPBAR_DESC    UI_HpBarDesc{};
     UI_HpBarDesc.pParentTransformCom = m_pTransformCom;
+    UI_HpBarDesc.pName = TEXT("´Á´ë");
     if (FAILED(__super::Add_PartObject(ETOUI(LEVEL::STATIC), Proto::Obj_UI_HpBar,
         TEXT("Part_HpBar"), &UI_HpBarDesc)))
         return E_FAIL;

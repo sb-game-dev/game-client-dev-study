@@ -198,7 +198,7 @@ void CLittle_Duck::Update_State_Walk(f32_t fDeltaTime)
 	else
 	{
 		m_pWeapon_LittleDuck->Set_Fire(true);
-		m_pTransformCom->Follow_Route(pTargetNavigation->Get_CurrentCellIndex(), vPlayerPos, fDeltaTime, m_pNavigationCom, m_fDetectRange * m_fDetectRange);
+		m_pTransformCom->Follow_Route(pTargetNavigation->Get_CurrentCellIndex(), vPlayerPos, fDeltaTime, m_pNavigationCom);
 	}
 
 	Change_Animation(PLAYER_ANIM::WALK_FORWARD_RH);

@@ -189,8 +189,12 @@ void CUI_HpBar::Build_Instances()
 
 		if (nullptr != m_pName)
 		{
-			m_fNamePosX = (XMVectorGetX(vNDC) + 1) * 0.5f * g_iWinSizeX - 15.f;
-			m_fNamePosY = (1 - XMVectorGetY(vNDC)) * 0.5f * g_iWinSizeY - 17.f;
+			float2_t vSize = CGameInstance::Get().Measure_Font(TEXT("Font_12"), m_pName);
+			f32_t fScreenX = (XMVectorGetX(vNDC) + 1) * 0.5f * g_iWinSizeX;
+			f32_t fScreenY = (1 - XMVectorGetY(vNDC)) * 0.5f * g_iWinSizeY;
+
+			m_fNamePosX = fScreenX - vSize.x * 0.5f;
+			m_fNamePosY = fScreenY - HP_SLIDER_HEIGHT * 0.5f - vSize.y - 2.f; 
 		}
 	}
 }
