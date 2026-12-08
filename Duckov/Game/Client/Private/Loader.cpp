@@ -20,7 +20,7 @@
 #include "SandBag.h"
 #include "Wolf.h"
 #include "Little_Duck.h"
-
+#include "DeadBox.h"
 
 CLoader::CLoader(ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11DeviceContext> pContext)
     : m_pDevice{pDevice}
@@ -141,15 +141,32 @@ HRESULT CLoader::Loading_For_BaseLV()
         CModel::Create(m_pDevice, m_pContext, MODEL::NONANIM,
             "../../../Resource/Characters/CharacterModel_Dummy_1/CharacterModel_Dummy_1.bin"))))
         return E_FAIL;
+    PreTransformMatrix = XMMatrixScaling(0.6f, 0.6f, 0.6f);
+    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(m_eNextLevelID),
+        Proto::Model_LittleDuck,
+        CModel::Create(m_pDevice, m_pContext, MODEL::ANIM,
+            "../../../Resource/Characters/CharacterModel_Duck_Boss_1/CharacterModel_Duck_Boss_1.bin"))))
+        return E_FAIL;
 
-    lstrcpy(m_szLoadingText, TEXT("셰이더를 준비중입니다."));
+    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(m_eNextLevelID),
+        Proto::Model_BBQ,
+        CModel::Create(m_pDevice, m_pContext, MODEL::NONANIM,
+            "../../../Resource/prefabs/lootboxes/lootbox_enemydie_template.bin"))))
+        return E_FAIL;
 
+    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(m_eNextLevelID),
+        Proto::Model_DeadBox,
+        CModel::Create(m_pDevice, m_pContext, MODEL::NONANIM,
+            "../../../Resource/prefabs/lootboxes/lootbox_enemydie_box.bin"))))
+        return E_FAIL;
 
-    lstrcpy(m_szLoadingText, TEXT("객체원형 준비중입니다."));
+    lstrcpy(m_szLoadingText, TEXT("네비게이션을 준비중입니다."));
 
     if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(m_eNextLevelID), Proto::Base1_Navigation,
         CNavigation::Create(m_pDevice, m_pContext, L"../../../Resource/SceneData/Base_NavMesh.data"))))
         return E_FAIL;
+
+    lstrcpy(m_szLoadingText, TEXT("객체원형 준비중입니다."));
 
     if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(m_eNextLevelID), Proto::Obj_QuaterViewCam,
         CQuarterView_Cam::Create(m_pDevice, m_pContext))))
@@ -194,8 +211,13 @@ HRESULT CLoader::Loading_For_BaseLV()
     if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(m_eNextLevelID), Proto::Obj_BaseTerrain1,
         CBase_Terrain1::Create(m_pDevice, m_pContext))))
         return E_FAIL;
+
     if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(m_eNextLevelID), Proto::Obj_LittleDuck,
         CLittle_Duck::Create(m_pDevice, m_pContext))))
+        return E_FAIL;
+
+    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(m_eNextLevelID), Proto::Obj_DeadBox,
+        CDeadBox::Create(m_pDevice, m_pContext))))
         return E_FAIL;
 
     if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(m_eNextLevelID), Proto::Obj_LevelTrigger,
@@ -247,6 +269,23 @@ HRESULT CLoader::Loading_For_ZeroZoneLV()
         Proto::Model_Tree_01,
         CModel::Create(m_pDevice, m_pContext, MODEL::NONANIM,
             "../../../Resource/Mesh/Tree/Pfb_Tree_01_1.bin"))))
+        return E_FAIL;
+    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(m_eNextLevelID),
+        Proto::Model_LittleDuck,
+        CModel::Create(m_pDevice, m_pContext, MODEL::ANIM,
+            "../../../Resource/Characters/CharacterModel_Duck_Boss_1/CharacterModel_Duck_Boss_1.bin"))))
+        return E_FAIL;
+
+    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(m_eNextLevelID),
+        Proto::Model_BBQ,
+        CModel::Create(m_pDevice, m_pContext, MODEL::NONANIM,
+            "../../../Resource/prefabs/lootboxes/lootbox_enemydie_template.bin"))))
+        return E_FAIL;
+
+    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(m_eNextLevelID),
+        Proto::Model_DeadBox,
+        CModel::Create(m_pDevice, m_pContext, MODEL::NONANIM,
+            "../../../Resource/prefabs/lootboxes/lootbox_enemydie_box.bin"))))
         return E_FAIL;
 
     lstrcpy(m_szLoadingText, TEXT("셰이더를 준비중입니다."));
@@ -310,6 +349,10 @@ HRESULT CLoader::Loading_For_ZeroZoneLV()
         CWeapon_TargetDummy::Create(m_pDevice, m_pContext))))
         return E_FAIL;
 
+    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(m_eNextLevelID), Proto::Obj_DeadBox,
+        CDeadBox::Create(m_pDevice, m_pContext))))
+        return E_FAIL;
+
     lstrcpy(m_szLoadingText, TEXT("로딩이 완료되었습니다."));
 
     return S_OK;
@@ -325,13 +368,6 @@ HRESULT CLoader::Loading_MapModelPrototypes()
     vector<MAPFILE_ENTRY> Entries;
     if(FAILED(CMapFile::Load_Entries(pMapPath, Entries)))
         return E_FAIL;
-    if (m_eNextLevelID == LEVEL::ZEROZONE)
-    {
-        vector<MAPFILE_ENTRY> TreeEntries;
-        if (FAILED(CMapFile::Load_Entries(L"../../../Resource/SceneData/ZeroZone_Trees.map", TreeEntries)))
-            return E_FAIL;
-        CMapFile::Register_ModelPrototypes(m_pDevice, m_pContext, ETOUI(m_eNextLevelID), CMapFile::Collect_UniqueModelPaths(TreeEntries));
-    }
 
     return CMapFile::Register_ModelPrototypes(m_pDevice,m_pContext,ETOUI(m_eNextLevelID),CMapFile::Collect_UniqueModelPaths(Entries));
 }

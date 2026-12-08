@@ -11,6 +11,7 @@ public:
 		const wchar_t* pHelmetTag = { nullptr };
 		const wchar_t* pArmorTag = { nullptr };
 		const wchar_t* pWeaponTag = { nullptr };
+		const wchar_t* pName = { nullptr };
 	}LITTLEDUCK_DESC;
 
 private:
@@ -34,21 +35,20 @@ private:
 	const wchar_t* m_pHelmetTag = { nullptr };
 	const wchar_t* m_pArmorTag = { nullptr };
 	const wchar_t* m_pWeaponTag = { nullptr };
+	const wchar_t* m_pName = { nullptr };
 
 	shared_ptr<class CBody_Player>			m_pBody_LittleDuck;
 	shared_ptr<class CWeapon_TargetDummy>	m_pWeapon_LittleDuck;
 
-private:
-	enum class LITTLEDUCK_STATE { IDLE, WALK, SPRINT, ROLL, ATTACK, END };
-	LITTLEDUCK_STATE    m_eState = { LITTLEDUCK_STATE::IDLE };
+	f32_t				m_fDetectRange = { 10.f };
 
 private:
-	virtual HRESULT			Ready_PartObjects()override;
+	virtual HRESULT			Ready_PartObjects(const wchar_t* pName)override;
 	virtual	HRESULT			Ready_Components();
-
+	
 private:
 	void			Update_State(f32_t fDeltaTime);
-	void			Initialize_State(LITTLEDUCK_STATE eNext);
+	void			Initialize_State(MONSTER_STATE eNext);
 
 	void			Update_State_Idle(f32_t fDeltaTime);
 	void			Update_State_Walk(f32_t fDeltaTime);

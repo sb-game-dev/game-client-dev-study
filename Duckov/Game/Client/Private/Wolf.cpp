@@ -5,6 +5,7 @@
 #include "Armor.h"
 #include "Hill.h"
 #include "UI_HpBar.h"
+#include "DeadBox.h"
 
 CWolf::CWolf(ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11DeviceContext> pContext)
     :CContainerObject(pDevice, pContext)
@@ -94,7 +95,7 @@ void CWolf::Late_Update(f32_t fDeltaTime)
         return;
     
     if (Is_InFrustum())
-        CGameInstance::Get().Add_RenderGroup(RENDERID::NONALPHA, dynamic_pointer_cast<CGameObject>(shared_from_this()));
+        CGameInstance::Get().Add_RenderGroup(RENDERID::PLAYER, dynamic_pointer_cast<CGameObject>(shared_from_this()));
 }
 
 HRESULT CWolf::Render()
@@ -128,7 +129,10 @@ void CWolf::Take_Damage(const DAMAGE_DESC& Desc)
     m_pHpBar->Initialize_HitAnimation();
     m_fHitTimeRemaining = m_fHitDuration;
     if (m_fHP <= 0)
+    {
+        Create_DeadBox();
         Set_Dead();
+    }
 }
 
 
@@ -151,9 +155,9 @@ HRESULT CWolf::Ready_Components()
     if (FAILED(__super::Add_Component(ETOUI(LEVEL::STATIC), Proto::Cube_Collider, TEXT("Com_Cube_Collider"), m_pCube_Collider)))
         return E_FAIL;
 
-    const BoundingBox& AABB = m_pModelCom->GetBoundingBox();
-    m_pCube_Collider->Set_OBBSize(AABB);
-    m_pCube_Collider->Set_Offset({ 0.f, AABB.Center.y, 0.f });
+    BoundingBox tBox{ { 0.f, 0.554f, 0.f }, { 0.25f, 0.553f, 0.807f } };
+    m_pCube_Collider->Set_OBBSize(tBox);
+    m_pCube_Collider->Set_Offset({ 0.f, tBox.Extents.y, 0.f });
     m_pCube_Collider->Set_IsTrigger(true);
 
     if (FAILED(__super::Add_Component(ETOUI(LEVEL::STATIC), Proto::VS_ANIM_MODEL,
@@ -165,6 +169,25 @@ HRESULT CWolf::Ready_Components()
         return E_FAIL;
 
     return S_OK;
+}
+void CWolf::Create_DeadBox()
+{
+    CDeadBox::DEADBOX_DESC pDesc = {};
+    pDesc.eDeadBox_Type = CDeadBox::DEADBOX_TYPE::BBQ;
+    float3_t vPos = {};
+    XMStoreFloat3(&vPos, m_pTransformCom->Get_State(STATE::POSITION));
+    pDesc.fPosX = vPos.x;
+    pDesc.fPosY = vPos.y;
+    pDesc.fPosZ = vPos.z;
+    uint32_t iNumBBQ = {};
+    while (CGameInstance::Get().Find_GameObject(ETOUI(m_iLevelIndex), TEXT("Layer_GameObject"), GO::Dead_Box + to_wstring(iNumBBQ)))
+    {
+        ++iNumBBQ;
+    }
+
+    if (FAILED(CGameInstance::Get().Add_GameObject(ETOUI(m_iLevelIndex), Proto::Obj_DeadBox,
+        ETOUI(m_iLevelIndex), TEXT("Layer_GameObject"), GO::Dead_Box + to_wstring(iNumBBQ), &pDesc)))
+        return;
 }
 
 HRESULT CWolf::Ready_PartObjects()
@@ -262,6 +285,7 @@ HRESULT CWolf::Render_Mesh(const XMMATRIX& matWorld, shared_ptr<CPixelShader> pP
     ID3D11Buffer* pNull = nullptr;
     m_pContext->PSSetConstantBuffers(7, 1, &pNull);
 
+    m_pCube_Collider->Render_Collider(float4_t(0.f, 1.f, 0.f, 1.f));
     return S_OK;
 }
 

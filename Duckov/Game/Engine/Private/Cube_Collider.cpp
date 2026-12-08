@@ -7,6 +7,8 @@ CCube_Collider::CCube_Collider(ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11Device
 
 HRESULT CCube_Collider::Initialize_Prototype()
 {
+	if (FAILED(__super::Initialize_Prototype()))
+		return E_FAIL;
 	m_eColliderType = COLLIDER_TYPE::CUBE;
 	m_BoundingBox.Extents = { 1.f,1.f,1.f };
 	return S_OK;
@@ -14,6 +16,8 @@ HRESULT CCube_Collider::Initialize_Prototype()
 
 HRESULT CCube_Collider::Initialize(void* pArg)
 {
+	if (FAILED(__super::Initialize(pArg)))
+		return E_FAIL;
 	return S_OK;
 }
 
@@ -29,7 +33,6 @@ BoundingOrientedBox& CCube_Collider::Get_Info()
 
 		vector_t vOffset = XMVector3Rotate(XMLoadFloat3(&m_vOffset) * vScale, vRotQuat);
 
-		vTrans += XMVectorSetW(XMLoadFloat3(&m_vOffset), 1.f);
 		XMStoreFloat3(&m_BoundingBox.Center, vTrans + vOffset);
 
 		XMStoreFloat4(&m_BoundingBox.Orientation, vRotQuat);
@@ -39,12 +42,18 @@ BoundingOrientedBox& CCube_Collider::Get_Info()
 
 void CCube_Collider::Render_Collider(float4_t vColor)
 {
-	Get_Info();
-	float3_t vCorners[8];
+	m_pShader->SetWorld(XMMatrixIdentity());
+	m_pShader->SetView(CGameInstance::Get().Get_Perspective_Transform(D3DTS::VIEW));
+	m_pShader->SetProjection(CGameInstance::Get().Get_Perspective_Transform(D3DTS::PROJ));
 
-	m_BoundingBox.GetCorners(vCorners);
 
-	
+	m_pShader->Apply(m_pContext.Get());
+	m_pContext->IASetInputLayout(m_pInputLayout.Get());
+	m_pBatch->Begin();
+
+	DX::Draw(m_pBatch.get(), m_BoundingBox, XMLoadFloat4(&vColor));
+
+	m_pBatch->End();
 }
 
 void CCube_Collider::Set_OBBSize(BoundingBox Box_AABB)

@@ -53,12 +53,15 @@ void CTargetDummy::Update(f32_t fDeltaTime)
 void CTargetDummy::Late_Update(f32_t fDeltaTime)
 {
     __super::Late_Update(fDeltaTime);
+
+    CGameInstance::Get().Add_RenderGroup(RENDERID::NONALPHA, static_pointer_cast<CGameObject>(shared_from_this()));
 }
 
 HRESULT CTargetDummy::Render()
 {
     if (FAILED(__super::Render()))
         return E_FAIL;
+    m_pCube_Collider->Render_Collider(float4_t(0.f, 1.f, 0.f, 1.f));
     return S_OK;
 }
 

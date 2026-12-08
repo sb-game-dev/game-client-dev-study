@@ -110,6 +110,15 @@ namespace Client
 		inline constexpr const wchar_t* Model_BaseTerrain2 = L"levels/05_base_scenev2/05_base_scenev2_map.bin";
 
 		inline constexpr const wchar_t* Model_Wolf = L"mapprops/zerozone/0_charactermodel_beast_template.bin";
+		inline constexpr const wchar_t* Model_LittleDuck = L"characters/charactermodel_duck_boss_1/charactermodel_duck_boss_1.bin";
+		inline constexpr const wchar_t* Model_LightMan = L"characters/charactermodel_duck_boss_1/charactermodel_duck_boss_1.bin";
+		inline constexpr const wchar_t* Model_Scav = L"characters/charactermodel_duck_scav/charactermodel_duck_scav.bin";
+		inline constexpr const wchar_t* Model_ScavRage = L"characters/charactermodel_duck_scavrage/charactermodel_duck_scavrage.bin";
+		inline constexpr const wchar_t* Model_Usec = L"characters/charactermodel_duck_usec/charactermodel_duck_usec.bin";
+
+
+		inline constexpr const wchar_t* Model_BBQ = L"prefabs/lootboxes/lootbox_enemydie_template.bin";
+		inline constexpr const wchar_t* Model_DeadBox = L"prefabs/lootboxes/lootbox_enemydie_box.bin";
 
 		// ---------- Collider ----------
 		inline constexpr const wchar_t* Cube_Collider = L"Prototype_Component_Cube_Collider";
@@ -127,6 +136,7 @@ namespace Client
 		inline constexpr const wchar_t* Obj_Player = L"Prototype_GameObject_Player";
 		inline constexpr const wchar_t* Obj_TargetDummy = L"Prototype_GameObject_TargetDummy";
 		inline constexpr const wchar_t* Obj_LittleDuck = L"Prototype_GameObject_LittleDuck";
+		inline constexpr const wchar_t* Obj_DeadBox = L"Prototype_GameObject_DeadBox";
 		inline constexpr const wchar_t* Obj_Body_Player = L"Prototype_GameObject_Player_Body";
 		inline constexpr const wchar_t* Obj_Body_TargetDummy = L"Prototype_GameObject_Body_TargetDummy";
 		inline constexpr const wchar_t* Obj_LevelTrigger = L"Prototype_GameObject_LevelTrigger";
@@ -199,6 +209,7 @@ namespace Client
 		inline constexpr const wchar_t* BaseTerrain1 = L"GameObject_BaseTerrain1";
 		inline constexpr const wchar_t* SandBag = L"GameObject_SandBag";
 		inline constexpr const wchar_t* Wolf = L"GameObject_Wolf";
+		inline constexpr const wchar_t* Dead_Box = L"GameObject_DeadBox";
 	}
 
 	/* =========================================================

@@ -191,6 +191,7 @@
     <ClCompile Include="..\..\Client\Private\Client_Mouse.cpp" />
     <ClCompile Include="..\..\Client\Private\Cube.cpp" />
     <ClCompile Include="..\..\Client\Private\Cube_Instance.cpp" />
+    <ClCompile Include="..\..\Client\Private\DeadBox.cpp" />
     <ClCompile Include="..\..\Client\Private\Enemy.cpp" />
     <ClCompile Include="..\..\Client\Private\FaceMask.cpp" />
     <ClCompile Include="..\..\Client\Private\Fog.cpp" />
@@ -206,6 +207,7 @@
     <ClCompile Include="..\..\Client\Private\Level_Loading.cpp" />
     <ClCompile Include="..\..\Client\Private\Level_Logo.cpp" />
     <ClCompile Include="..\..\Client\Private\Level_ZeroZone.cpp" />
+    <ClCompile Include="..\..\Client\Private\Little_Duck.cpp" />
     <ClCompile Include="..\..\Client\Private\Loader.cpp" />
     <ClCompile Include="..\..\Client\Private\MainApp.cpp" />
     <ClCompile Include="..\..\Client\Private\Mirror.cpp" />
@@ -222,6 +224,7 @@
     <ClCompile Include="..\..\Client\Private\UI_HpBar.cpp" />
     <ClCompile Include="..\..\Client\Private\UI_StaminaRing.cpp" />
     <ClCompile Include="..\..\Client\Private\Weapon.cpp" />
+    <ClCompile Include="..\..\Client\Private\Weapon_TargetDummy.cpp" />
     <ClCompile Include="..\..\Client\Private\Wolf.cpp" />
     <ClCompile Include="..\ImGui\imgui.cpp">
       <AdditionalOptions Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">/utf-8 %(AdditionalOptions)</AdditionalOptions>

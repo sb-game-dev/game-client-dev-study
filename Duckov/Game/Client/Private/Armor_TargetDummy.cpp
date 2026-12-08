@@ -20,17 +20,19 @@ HRESULT CArmor_TargetDummy::Initialize_Prototype()
 
 HRESULT CArmor_TargetDummy::Initialize(void* pArg)
 {
+
+    /* 백그라운드 사본객체를 생성할때 원형이 읽어놓은 정보를 사본객체에게 채워준다. */
+    if (FAILED(__super::Initialize(pArg)))
+        return E_FAIL;
+
     if (nullptr != pArg)
     {
         auto        pDesc = static_cast<CArmor_TargetDummy::ARMORTARGETDUMMY_DESC*>(pArg);
 
         m_pSocketMatrix = pDesc->pSocketMatrix;
         m_pArmorTag = pDesc->pArmorTag;
+        m_pTransformCom->Set_Scale(pDesc->vModelScale.x, pDesc->vModelScale.y, pDesc->vModelScale.z);
     }
-
-    /* 백그라운드 사본객체를 생성할때 원형이 읽어놓은 정보를 사본객체에게 채워준다. */
-    if (FAILED(__super::Initialize(pArg)))
-        return E_FAIL;
 
     if (FAILED(Ready_Components()))
         return E_FAIL;

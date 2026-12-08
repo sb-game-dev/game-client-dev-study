@@ -59,6 +59,12 @@ HRESULT CUI_HpBar::Initialize(void* pArg)
 	if (FAILED(__super::Initialize(pArg)))
 		return E_FAIL;
 
+	if (nullptr != pArg)
+	{
+		auto pDesc = static_cast<UIHPBAR_DESC*>(pArg);
+		m_pName = pDesc->pName;
+	}
+
 	if (FAILED(Ready_Components()))
 		return E_FAIL;
 	if (FAILED(Ready_InstanceBuffer()))
@@ -128,6 +134,12 @@ HRESULT CUI_HpBar::Render()
 
 	m_pContext->DrawIndexedInstanced(m_iIndexCnt, iCount, 0, 0, 0);
 
+	//---------------- 폰트 ----------------//
+
+	if(nullptr != m_pName)
+		CGameInstance::Get().Draw_Font(TEXT("Font_12"), m_pName, XMVectorSet(m_fNamePosX, m_fNamePosY, 0.f, 0.f), XMVectorSet(1.f, 1.f, 1.f, 1.f));
+
+
 	return S_OK;
 }
 
@@ -149,10 +161,10 @@ void CUI_HpBar::Build_Instances()
 		auto matPlayerWorld = m_pParentTransformCom->Get_World(); 
 		
 		matrix_t matVP = CGameInstance::Get().Get_Perspective_Transform(D3DTS::VIEW) * CGameInstance::Get().Get_Perspective_Transform(D3DTS::PROJ);
-		vector_t vScreenPos = XMVector3TransformCoord(vHead, matVP);
+		vector_t vNDC = XMVector3TransformCoord(vHead, matVP);
 
-		f32_t x = XMVectorGetX(vScreenPos) * g_iWinSizeX * 0.5f;
-		f32_t y = XMVectorGetY(vScreenPos) * g_iWinSizeY * 0.5f;
+		f32_t x = XMVectorGetX(vNDC) * g_iWinSizeX * 0.5f;
+		f32_t y = XMVectorGetY(vNDC) * g_iWinSizeY * 0.5f;
 
 		// 애니메이션의 남은 시간 비율 -> 1이면 애니메이션 처음 시작, 0이면 애니메이션 끝
 		f32_t fRatio = m_fHitTimeRemaining / m_fHitDuration;
@@ -174,6 +186,12 @@ void CUI_HpBar::Build_Instances()
 
 		Push_Bar(left, top, w, h, 
 			pParent->Get_HP() / pParent->Get_MaxHP(), AddWhiteColor(COLOR_HP_FILL, fRatio), h * 0.5f);
+
+		if (nullptr != m_pName)
+		{
+			m_fNamePosX = (XMVectorGetX(vNDC) + 1) * 0.5f * g_iWinSizeX - 15.f;
+			m_fNamePosY = (1 - XMVectorGetY(vNDC)) * 0.5f * g_iWinSizeY - 17.f;
+		}
 	}
 }
 

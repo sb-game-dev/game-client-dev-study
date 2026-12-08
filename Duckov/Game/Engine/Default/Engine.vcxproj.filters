@@ -208,6 +208,9 @@
     <Filter Include="99. Defines\Shader_Files\Helper">
       <UniqueIdentifier>{12287ab2-a9da-4723-b160-c9453e118836}</UniqueIdentifier>
     </Filter>
+    <Filter Include="06. Component\05. Collider\99. DebugDraw">
+      <UniqueIdentifier>{0fe0970e-f2dd-4aa4-921d-74c57b07949d}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\Public\Engine_Defines.h">
@@ -414,6 +417,9 @@
     <ClInclude Include="..\public\VIBuffer_Cell.h">
       <Filter>06. Component\02. VIBuffer\05. Cell</Filter>
     </ClInclude>
+    <ClInclude Include="..\Public\DebugDraw.h">
+      <Filter>06. Component\05. Collider\99. DebugDraw</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="..\Private\Timer.cpp">
@@ -595,6 +601,9 @@
     </ClCompile>
     <ClCompile Include="..\private\VIBuffer_Cell.cpp">
       <Filter>06. Component\02. VIBuffer\05. Cell</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\DebugDraw.cpp">
+      <Filter>06. Component\05. Collider\99. DebugDraw</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

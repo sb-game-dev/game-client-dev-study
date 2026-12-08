@@ -27,12 +27,18 @@ public:
 	virtual COLLIDER_TYPE	GetColliderType()				{ return m_eColliderType; }
 
 	virtual void			Render_Collider(float4_t vColor) PURE;
+
 protected:
 	bool				m_bIsTrigger = { true };
 	COLLIDER_TYPE		m_eColliderType = {COLLIDER_TYPE::END};
 	float3_t			m_vOffset = { 0,0,0 };
 	bool				m_bActive = true;
-
+#ifdef _DEBUG
+protected:
+	shared_ptr<PrimitiveBatch<VertexPositionColor>>		m_pBatch = { nullptr };
+	shared_ptr<BasicEffect>								m_pShader = { nullptr };
+	ComPtr<ID3D11InputLayout>							m_pInputLayout = { nullptr };
+#endif
 public:
 	virtual shared_ptr<CPrototype> Clone(void* pArg) PURE;
 };

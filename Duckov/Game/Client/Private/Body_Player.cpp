@@ -24,6 +24,7 @@ HRESULT CBody_Player::Initialize(void* pArg)
         auto        pDesc = static_cast<CBody_Player::BODY_DESC*>(pArg);
         m_pGroundPlane = pDesc->pGroundPlane;
         m_pModelTag = pDesc->pModelTag;
+        m_eBodyLevel = pDesc->eBodyLevel;
     }
     if (FAILED(__super::Initialize(pArg)))
         return E_FAIL;
@@ -150,6 +151,8 @@ HRESULT CBody_Player::Render_Mesh(const matrix_t& matWorld, shared_ptr<CPixelSha
 
 void CBody_Player::Change_Animation(PLAYER_ANIM eMoveState, bool_t bUpper, f32_t fAnimPlaySpeed, f32_t fBlendDuration)
 {
+    if (m_pModelCom->Get_ModelType() == MODEL::NONANIM)
+        return;
     m_pModelCom->SetAnimPlaySpeed(fAnimPlaySpeed, bUpper);
     if (bUpper)
     {
@@ -173,9 +176,23 @@ f32_t CBody_Player::Get_Duration(bool_t Is_Upper)
     return m_pModelCom->Get_Duration(Is_Upper);
 }
 
+HRESULT CBody_Player::Change_Model(const wstring_t& strModelPath)
+{
+    const wstring_t strModelTag = Normalize_AssetPath(strModelPath);
+
+    if (false == CGameInstance::Get().Has_Prototype(ETOUI(m_eBodyLevel), strModelTag))
+        return E_FAIL;
+
+    Remove_Component(TEXT("Com_Model"));
+    if (FAILED(__super::Add_Component(ETOUI(m_eBodyLevel), strModelTag, TEXT("Com_Model"), m_pModelCom)))
+        return E_FAIL;
+
+    return S_OK;
+}
+
 HRESULT CBody_Player::Ready_Components()
 {
-    if (FAILED(__super::Add_Component(ETOUI(LEVEL::STATIC), Normalize_AssetPath(m_pModelTag),
+    if (FAILED(__super::Add_Component(ETOUI(m_eBodyLevel), Normalize_AssetPath(m_pModelTag),
         TEXT("Com_Model"), m_pModelCom)))
         return E_FAIL;
 

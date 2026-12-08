@@ -174,6 +174,7 @@ xcopy "$(SolutionDir)Engine\Bin\ShaderFiles" "$(SolutionDir)MapTool\Bin\Shader\"
     <ClInclude Include="..\public\ContainerObject.h" />
     <ClInclude Include="..\public\Cube_Collider.h" />
     <ClInclude Include="..\public\CustomFont.h" />
+    <ClInclude Include="..\Public\DebugDraw.h" />
     <ClInclude Include="..\public\DirectionalLight.h" />
     <ClInclude Include="..\Public\Engine_Global.h" />
     <ClInclude Include="..\public\FontManager.h" />
@@ -244,6 +245,7 @@ xcopy "$(SolutionDir)Engine\Bin\ShaderFiles" "$(SolutionDir)MapTool\Bin\Shader\"
     <ClCompile Include="..\private\ContainerObject.cpp" />
     <ClCompile Include="..\private\Cube_Collider.cpp" />
     <ClCompile Include="..\private\CustomFont.cpp" />
+    <ClCompile Include="..\Private\DebugDraw.cpp" />
     <ClCompile Include="..\Private\DirectionalLight.cpp" />
     <ClCompile Include="..\private\FontManager.cpp" />
     <ClCompile Include="..\Private\GameInstance.cpp" />

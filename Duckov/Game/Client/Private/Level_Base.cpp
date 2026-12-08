@@ -190,12 +190,13 @@ HRESULT CLevel_Base::Ready_Layer_GameObject(const tchar_t* pLayerTag)
     LittleDuck_Desc.iLevelIndex = ETOUI(LEVEL::BASE);
     LittleDuck_Desc.vPosition = { -4.96f, 0.038f, -87.38f };
     LittleDuck_Desc.pArmorTag = Proto::Model_Armor_LV3;
-    LittleDuck_Desc.pBodyTag = Proto::Model_Duck;
+    LittleDuck_Desc.pBodyTag = Proto::Model_LittleDuck;
     LittleDuck_Desc.pWeaponTag = Proto::Model_Weapon_AK47;
     LittleDuck_Desc.fDegreeRotPerSec = 180.f;
     LittleDuck_Desc.fSpeedPerSec = 5.f;
     LittleDuck_Desc.pTargetNavigation = pPlayerNavigation;
     LittleDuck_Desc.pTargetTransform = pPlayerTransform;
+    LittleDuck_Desc.pName = TEXT("²¿¸¶´ö");
 
     if (FAILED(CGameInstance::Get().Add_GameObject(ETOUI(LEVEL::BASE), Proto::Obj_LittleDuck,
         ETOUI(LEVEL::BASE), pLayerTag, GO::LittleDuck, &LittleDuck_Desc)))

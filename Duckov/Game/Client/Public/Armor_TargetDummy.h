@@ -12,6 +12,7 @@ public:
 	{
 		const float4x4_t* pSocketMatrix = { nullptr };
 		const wchar_t* pArmorTag = { nullptr };
+		float3_t vModelScale = {1.f,1.f,1.f};
 	}ARMORTARGETDUMMY_DESC;
 private:
 	CArmor_TargetDummy(ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11DeviceContext> pContext);

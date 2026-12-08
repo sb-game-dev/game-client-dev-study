@@ -27,6 +27,7 @@ public:
 	{
 		const float4x4_t* pSocketMatrix = { nullptr };
 		const uint32_t* pParentState = { nullptr };
+		const wchar_t* pName = { nullptr };
 	}UIHPBAR_DESC;
 
 private:
@@ -57,8 +58,12 @@ private:
 
 	weak_ptr<class CInven>			m_pInven;
 
-	f32_t       m_fHitTimeRemaining = { 0.f };	// 남은 시간
-	f32_t       m_fHitDuration = { 0.15f };		// 전체 애니메이션 길이
+	f32_t			m_fHitTimeRemaining = { 0.f };	// 남은 시간
+	f32_t			m_fHitDuration = { 0.15f };		// 전체 애니메이션 길이
+
+	f32_t			m_fNamePosX = {};
+	f32_t			m_fNamePosY = {};
+	const wchar_t*	m_pName = { nullptr };
 
 private:
 	HRESULT					Ready_Components();

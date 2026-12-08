@@ -42,9 +42,7 @@ HRESULT CLevel_ZeroZone::Initialize(void* pArg)
         return E_FAIL;
     if (FAILED(Ready_Layer_Camera(TEXT("Layer_Camera"))))
         return E_FAIL;
-    if(FAILED(Load_Scene_Instanced(TEXT("../../../Resource/SceneData/ZeroZone.map"),ETOUI(LEVEL::ZEROZONE),TEXT("Layer_GameObject"))))
-        return E_FAIL;
-    if(FAILED(Load_Scene_Instanced(TEXT("../../../Resource/SceneData/ZeroZone_Trees.map"),ETOUI(LEVEL::ZEROZONE),TEXT("Layer_GameObject"))))
+    if(FAILED(Load_Scene_Instanced(TEXT("../../../Resource/SceneData/NewZeroZone.map"),ETOUI(LEVEL::ZEROZONE),TEXT("Layer_GameObject"))))
         return E_FAIL;
 
     return S_OK;
@@ -125,17 +123,18 @@ HRESULT CLevel_ZeroZone::Ready_Layer_GameObject(const tchar_t* pLayerTag)
     shared_ptr<CNavigation> pPlayerNavigation = { nullptr };
     pPlayer->Get_Component(pPlayerNavigation);
     auto pPlayerTransform = pPlayer->Get_Transform();
-
+    
     CLittle_Duck::LITTLEDUCK_DESC LittleDuck_Desc{};
-    LittleDuck_Desc.iLevelIndex = ETOUI(LEVEL::BASE);
-    LittleDuck_Desc.vPosition = { 45.3f,0.f,-212.f };
+    LittleDuck_Desc.iLevelIndex = ETOUI(LEVEL::ZEROZONE);
+    LittleDuck_Desc.vPosition = { 56.f, 0.f, -216.f };
     LittleDuck_Desc.pArmorTag = Proto::Model_Armor_LV3;
-    LittleDuck_Desc.pBodyTag = Proto::Model_Duck;
+    LittleDuck_Desc.pBodyTag = Proto::Model_LittleDuck;
     LittleDuck_Desc.pWeaponTag = Proto::Model_Weapon_AK47;
     LittleDuck_Desc.fDegreeRotPerSec = 180.f;
     LittleDuck_Desc.fSpeedPerSec = 5.f;
     LittleDuck_Desc.pTargetNavigation = pPlayerNavigation;
     LittleDuck_Desc.pTargetTransform = pPlayerTransform;
+    LittleDuck_Desc.pName = TEXT("²¿¸¶´ö");
 
     if (FAILED(CGameInstance::Get().Add_GameObject(ETOUI(LEVEL::ZEROZONE), Proto::Obj_LittleDuck,
         ETOUI(LEVEL::ZEROZONE), pLayerTag, GO::LittleDuck, &LittleDuck_Desc)))

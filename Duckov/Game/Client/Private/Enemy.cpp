@@ -5,6 +5,7 @@
 #include "Armor.h"
 #include "Hill.h"
 #include "UI_HpBar.h"
+#include "DeadBox.h"
 
 CEnemy::CEnemy(ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11DeviceContext> pContext)
     :CContainerObject(pDevice, pContext)
@@ -55,19 +56,20 @@ void CEnemy::Late_Update(f32_t fDeltaTime)
         return;
 
     if (Is_InFrustum())
-        CGameInstance::Get().Add_RenderGroup(RENDERID::NONALPHA, dynamic_pointer_cast<CGameObject>(shared_from_this()));
+        CGameInstance::Get().Add_RenderGroup(RENDERID::PLAYER, dynamic_pointer_cast<CGameObject>(shared_from_this()));
 }
 
 HRESULT CEnemy::Render()
 {
     if (FAILED(__super::Render()))
         return E_FAIL;
+    m_pCube_Collider->Render_Collider(float4_t(0.f, 1.f, 0.f, 1.f));
     return S_OK;
 }
 
 void CEnemy::TriggerEnter(shared_ptr<class CCollider> pOtherCollider)
 {
-    if (m_eMonster_State != Monster_State::ATTACK)
+    if (m_eMonster_State != MONSTER_STATE::ATTACK)
         return;
 
     if (false == m_pCube_Collider->Get_Active())
@@ -85,17 +87,24 @@ void CEnemy::TriggerEnter(shared_ptr<class CCollider> pOtherCollider)
 
 void CEnemy::Take_Damage(const DAMAGE_DESC& Desc)
 {
+    if (m_fHP < 0)
+        return;
+
     m_fHP -= Desc.fDamage;
     m_pHpBar->Initialize_HitAnimation();
     for (const auto& pPartObject : m_PartObjects)
         pPartObject.second->Set_Hit();
     if (m_fHP <= 0)
+    {
+        Create_DeadBox();
         Set_Dead();
+    }
 }
 
-HRESULT CEnemy::Ready_PartObjects()
+HRESULT CEnemy::Ready_PartObjects(const wchar_t* pName)
 {
     CUI_HpBar::UIHPBAR_DESC    UI_HpBarDesc{};
+    UI_HpBarDesc.pName = pName;
     UI_HpBarDesc.pParentTransformCom = m_pTransformCom;
     if (FAILED(__super::Add_PartObject(ETOUI(LEVEL::STATIC), Proto::Obj_UI_HpBar,
         TEXT("Part_HpBar"), &UI_HpBarDesc)))
@@ -104,6 +113,25 @@ HRESULT CEnemy::Ready_PartObjects()
     return S_OK;
 }
 
+void CEnemy::Create_DeadBox()
+{
+    CDeadBox::DEADBOX_DESC pDesc = {};
+    pDesc.eDeadBox_Type = CDeadBox::DEADBOX_TYPE::BBQ;
+    float3_t vPos = {};
+    XMStoreFloat3(&vPos, m_pTransformCom->Get_State(STATE::POSITION));
+    pDesc.fPosX = vPos.x;
+    pDesc.fPosY = vPos.y;
+    pDesc.fPosZ = vPos.z;
+    uint32_t iNumBBQ = {};
+    while (CGameInstance::Get().Find_GameObject(ETOUI(m_iLevelIndex), TEXT("Layer_GameObject"), GO::Dead_Box + to_wstring(iNumBBQ)))
+    {
+        ++iNumBBQ;
+    }
+
+    if (FAILED(CGameInstance::Get().Add_GameObject(ETOUI(m_iLevelIndex), Proto::Obj_DeadBox,
+        ETOUI(m_iLevelIndex), TEXT("Layer_GameObject"), GO::Dead_Box + to_wstring(iNumBBQ), &pDesc)))
+        return;
+}
 
 shared_ptr<CPrototype> CEnemy::Clone(void* pArg)
 {

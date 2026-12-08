@@ -147,7 +147,6 @@ void CSandBag::Update_ConstantBuffer()
 
 HRESULT CSandBag::Bind_Shader(shared_ptr<CPixelShader> pPS)
 {
-
     if (FAILED(m_pVSCom->Begin()))
         return E_FAIL;
 

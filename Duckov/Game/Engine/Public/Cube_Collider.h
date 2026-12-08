@@ -1,6 +1,7 @@
 #pragma once
 #include "Engine_Defines.h"
 #include "Collider.h"
+#include "DebugDraw.h"
 NS_BEGIN(Engine)
 class ENGINE_DLL CCube_Collider : public CCollider
 {

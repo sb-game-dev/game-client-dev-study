@@ -270,7 +270,7 @@ void CWeapon_TargetDummy::Fire(const float3_t vPos, const float3_t& vDir, f32_t 
     auto pBullet_Manager = m_pBullet_Manager.lock();
     if (nullptr == pBullet_Manager)
         return;
-    pBullet_Manager->Bullet_Active(vPos, vDir, fSpeed, static_pointer_cast<CGameObject>(m_pParent.lock()), 20.f);
+    pBullet_Manager->Bullet_Active(vPos, vDir, fSpeed, static_pointer_cast<CGameObject>(m_pParent.lock()), 1.f);
 }
 
 shared_ptr<CWeapon_TargetDummy> CWeapon_TargetDummy::Create(ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11DeviceContext> pContext)

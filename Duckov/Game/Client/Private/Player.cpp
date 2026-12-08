@@ -101,12 +101,14 @@ void CPlayer::Update(f32_t fDeltaTime)
 void CPlayer::Late_Update(f32_t fDeltaTime)
 {
     __super::Late_Update(fDeltaTime);
+    CGameInstance::Get().Add_RenderGroup(RENDERID::PLAYER, static_pointer_cast<CGameObject>(shared_from_this()));
 }
 
 HRESULT CPlayer::Render()
 {
     if (FAILED(__super::Render()))
         return E_FAIL;
+    m_pCube_Collider->Render_Collider(float4_t(0.f, 1.f, 0.f, 1.f));
     return S_OK;
 }
 
@@ -123,7 +125,7 @@ HRESULT CPlayer::Ready_Components()
 
     const BoundingBox& AABB = m_pBodyPlayer->Get_AABB();
     m_pCube_Collider->Set_OBBSize(AABB);
-    m_pCube_Collider->Set_Offset({ 0.f, AABB.Center.y, 0.f });
+    m_pCube_Collider->Set_Offset({ 0.f, AABB.Extents.y, 0.f });
     m_pCube_Collider->Set_IsTrigger(false);
     return S_OK;
 }

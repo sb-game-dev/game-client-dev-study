@@ -142,6 +142,7 @@ HRESULT CWeapon::Render()
     }
 
     __super::Unbind_HitRatio();
+    m_pCube_Collider->Render_Collider(float4_t(0.f, 1.f, 0.f, 1.f));
     return S_OK;
 }
 
@@ -156,7 +157,10 @@ HRESULT CWeapon::Change_Model(const wstring_t& strModelPath)
     if (FAILED(__super::Add_Component(m_iLevelIndex, strModelTag, TEXT("Com_Model"), m_pModelCom)))
         return E_FAIL;
     if (EQUIP_SLOT::MELEE == m_pInven.lock()->Get_ActiveSlot())
+    {
         m_pCube_Collider->Set_OBBSize(m_pModelCom->GetBoundingBox());
+        m_pCube_Collider->Set_Offset(m_pModelCom->GetBoundingBox().Center);
+    }
     else
         m_pCube_Collider->Set_Active(false);
 
@@ -203,7 +207,7 @@ void CWeapon::Update_MeleeAttack()
         return;
     }
     f32_t fRatio = pBody->Get_CurrentTrackPosition(true) / pBody->Get_Duration(true);
-    if (fRatio > 0.5f && fRatio < 0.8f)
+    if (fRatio > 0.2f && fRatio < 0.6f)
     {
         m_pCube_Collider->Set_Active(true);
     }
@@ -253,6 +257,7 @@ HRESULT CWeapon::Ready_Components()
         return E_FAIL;
     m_pCube_Collider->Set_OBBSize(m_pModelCom->GetBoundingBox());
     m_pCube_Collider->Set_Active(false);
+    m_pCube_Collider->Set_Offset(m_pModelCom->GetBoundingBox().Center);
     return S_OK;
 }
 

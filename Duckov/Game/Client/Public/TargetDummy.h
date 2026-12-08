@@ -47,7 +47,7 @@ private:
 private:
 	HRESULT			Ready_Components();
 	HRESULT			Ready_PartObjects();
-;
+
 public:
 	static shared_ptr<CTargetDummy> Create(ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11DeviceContext> pContext);
 	virtual shared_ptr<CPrototype> Clone(void* pArg) override;

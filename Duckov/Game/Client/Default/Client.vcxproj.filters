@@ -64,9 +64,6 @@
     <Filter Include="02. GameObjects\99. UI\01. HUD">
       <UniqueIdentifier>{7eef2ffd-7f6f-42b2-9c6c-f5289a0ad6a2}</UniqueIdentifier>
     </Filter>
-    <Filter Include="02. GameObjects\04. Fog">
-      <UniqueIdentifier>{68a9e740-f4a5-40d5-8f40-e3dca27baea9}</UniqueIdentifier>
-    </Filter>
     <Filter Include="02. GameObjects\05. Mirror">
       <UniqueIdentifier>{788bfbd8-e4e5-4f98-a2f0-8e20abd27620}</UniqueIdentifier>
     </Filter>
@@ -163,21 +160,6 @@
     <Filter Include="02. GameObjects\02. Enemy\02. SandBag">
       <UniqueIdentifier>{50a180fc-4223-4825-b5a5-33266626ad66}</UniqueIdentifier>
     </Filter>
-    <Filter Include="02. GameObjects\03. Terrains">
-      <UniqueIdentifier>{29483659-84d2-404d-bc4d-d423d797ac6c}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="02. GameObjects\03. Terrains\01. ZeroZone_Terrain">
-      <UniqueIdentifier>{7d5dc4bb-642f-442f-8800-e720816b6355}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="02. GameObjects\03. Terrains\00. Base_Terrain">
-      <UniqueIdentifier>{a8aebaee-d0f5-4cba-8fb0-364f808b2fc2}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="02. GameObjects\03. Terrains\02. Lab1_Terrain">
-      <UniqueIdentifier>{b312c363-b50c-428e-b376-58ad5aace2a3}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="02. GameObjects\03. Terrains\03. Lab2_Terrain">
-      <UniqueIdentifier>{8f7ffcce-5ede-49bb-82a1-e720dd04c42c}</UniqueIdentifier>
-    </Filter>
     <Filter Include="02. GameObjects\02. Enemy\01. Monster\00. Wolf">
       <UniqueIdentifier>{426796bb-09aa-4ec7-81df-0ce25bd3e0b9}</UniqueIdentifier>
     </Filter>
@@ -186,6 +168,27 @@
     </Filter>
     <Filter Include="02. GameObjects\02. Enemy\00. TargetDummy\03. Weapon_TargetDummy">
       <UniqueIdentifier>{673b5904-6af1-4e4f-8298-75ebef5044be}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02. GameObjects\03. DeadBox">
+      <UniqueIdentifier>{c6c70148-803e-4567-8dfc-bb17732ac857}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02. GameObjects\04. Terrains">
+      <UniqueIdentifier>{29483659-84d2-404d-bc4d-d423d797ac6c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02. GameObjects\04. Terrains\01. ZeroZone_Terrain">
+      <UniqueIdentifier>{7d5dc4bb-642f-442f-8800-e720816b6355}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02. GameObjects\04. Terrains\00. Base_Terrain">
+      <UniqueIdentifier>{a8aebaee-d0f5-4cba-8fb0-364f808b2fc2}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02. GameObjects\04. Terrains\02. Lab1_Terrain">
+      <UniqueIdentifier>{b312c363-b50c-428e-b376-58ad5aace2a3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02. GameObjects\04. Terrains\03. Lab2_Terrain">
+      <UniqueIdentifier>{8f7ffcce-5ede-49bb-82a1-e720dd04c42c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02. GameObjects\98. Fog">
+      <UniqueIdentifier>{68a9e740-f4a5-40d5-8f40-e3dca27baea9}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -247,7 +250,7 @@
       <Filter>03. Camera\00. QuaterView_Cam</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\Fog.h">
-      <Filter>02. GameObjects\04. Fog</Filter>
+      <Filter>02. GameObjects\98. Fog</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\Mirror.h">
       <Filter>02. GameObjects\05. Mirror</Filter>
@@ -322,10 +325,10 @@
       <Filter>01. Levels\02. Base</Filter>
     </ClInclude>
     <ClInclude Include="..\public\Hill.h">
-      <Filter>02. GameObjects\03. Terrains\01. ZeroZone_Terrain</Filter>
+      <Filter>02. GameObjects\04. Terrains\01. ZeroZone_Terrain</Filter>
     </ClInclude>
     <ClInclude Include="..\public\Base_Terrain1.h">
-      <Filter>02. GameObjects\03. Terrains\00. Base_Terrain</Filter>
+      <Filter>02. GameObjects\04. Terrains\00. Base_Terrain</Filter>
     </ClInclude>
     <ClInclude Include="..\public\Helmet_TargetDummy.h">
       <Filter>02. GameObjects\02. Enemy\00. TargetDummy\01. Helmet_TargetDummy</Filter>
@@ -350,6 +353,9 @@
     </ClInclude>
     <ClInclude Include="..\public\Weapon_TargetDummy.h">
       <Filter>02. GameObjects\02. Enemy\00. TargetDummy\03. Weapon_TargetDummy</Filter>
+    </ClInclude>
+    <ClInclude Include="..\public\DeadBox.h">
+      <Filter>02. GameObjects\03. DeadBox</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -406,7 +412,7 @@
       <Filter>03. Camera\00. QuaterView_Cam</Filter>
     </ClCompile>
     <ClCompile Include="..\private\Fog.cpp">
-      <Filter>02. GameObjects\04. Fog</Filter>
+      <Filter>02. GameObjects\98. Fog</Filter>
     </ClCompile>
     <ClCompile Include="..\private\Mirror.cpp">
       <Filter>02. GameObjects\05. Mirror</Filter>
@@ -478,10 +484,10 @@
       <Filter>01. Levels\02. Base</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\Hill.cpp">
-      <Filter>02. GameObjects\03. Terrains\01. ZeroZone_Terrain</Filter>
+      <Filter>02. GameObjects\04. Terrains\01. ZeroZone_Terrain</Filter>
     </ClCompile>
     <ClCompile Include="..\private\Base_Terrain1.cpp">
-      <Filter>02. GameObjects\03. Terrains\00. Base_Terrain</Filter>
+      <Filter>02. GameObjects\04. Terrains\00. Base_Terrain</Filter>
     </ClCompile>
     <ClCompile Include="..\private\Helmet_TargetDummy.cpp">
       <Filter>02. GameObjects\02. Enemy\00. TargetDummy\01. Helmet_TargetDummy</Filter>
@@ -506,6 +512,9 @@
     </ClCompile>
     <ClCompile Include="..\private\Weapon_TargetDummy.cpp">
       <Filter>02. GameObjects\02. Enemy\00. TargetDummy\03. Weapon_TargetDummy</Filter>
+    </ClCompile>
+    <ClCompile Include="..\private\DeadBox.cpp">
+      <Filter>02. GameObjects\03. DeadBox</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

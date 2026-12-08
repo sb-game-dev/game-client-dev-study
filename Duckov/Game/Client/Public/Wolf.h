@@ -64,7 +64,7 @@ private:
 	HRESULT			Bind_ShaderResources(const matrix_t& matWorld);
 
 	HRESULT			Render_Mesh(const XMMATRIX& matWorld, shared_ptr<CPixelShader> pPS = nullptr);
-
+	void			Create_DeadBox();
 public:
 	static shared_ptr<CWolf> Create(ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11DeviceContext> pContext);
 	virtual shared_ptr<CPrototype> Clone(void* pArg) override;

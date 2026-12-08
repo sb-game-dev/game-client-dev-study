@@ -9,6 +9,7 @@ public:
 	{
 		float4_t*	pGroundPlane = { nullptr };
 		const wchar_t* pModelTag = { nullptr };
+		LEVEL		eBodyLevel = {};
 	}BODY_DESC;
 private:
 	CBody_Player(ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11DeviceContext> pContext);
@@ -44,6 +45,8 @@ public:
 
 	BoundingBox		Get_AABB() { return m_pModelCom->GetBoundingBox(); }
 
+	HRESULT			Change_Model(const wstring_t& strModelPath);
+
 private:
 	float4_t*						m_pGroundPlane = { nullptr };
 
@@ -54,6 +57,7 @@ private:
 	shared_ptr<CPixelShader>		m_pPS_Occluded = { nullptr };
 
 	const wchar_t* m_pModelTag = { nullptr };
+	LEVEL	m_eBodyLevel = {};
 
 private:
 	PLAYER_ANIM						m_eLowerAnimState = { PLAYER_ANIM::END };

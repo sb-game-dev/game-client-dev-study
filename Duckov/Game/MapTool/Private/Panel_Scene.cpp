@@ -535,6 +535,8 @@ void CPanel_Scene::Add_NavPoint(float3_t vPosition)
 
 void CPanel_Scene::Erase_PreCell()
 {
+    if (m_Context.m_Cells.empty())
+        return;
     if (m_eNavMode != NAV_MODE::ERASE_CELL || nullptr == m_Context.m_pNavigation.lock())
     {
         m_eNavMode = NAV_MODE::ADD_POINT;

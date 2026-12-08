@@ -27,9 +27,10 @@ HRESULT CLittle_Duck::Initialize(void* pArg)
 		m_pArmorTag = pDesc->pArmorTag;
 		m_pHelmetTag = pDesc->pHelmetTag;
 		m_pWeaponTag = pDesc->pWeaponTag;
+		m_pName = pDesc->pName;
 	}
 
-	if (FAILED(Ready_PartObjects()))
+	if (FAILED(Ready_PartObjects(m_pName)))
 		return E_FAIL;
 	if (FAILED(Ready_Components()))
 		return E_FAIL;
@@ -62,9 +63,9 @@ HRESULT CLittle_Duck::Render()
 	return S_OK;
 }
 
-HRESULT CLittle_Duck::Ready_PartObjects()
+HRESULT CLittle_Duck::Ready_PartObjects(const wchar_t* pName)
 {
-	if (FAILED(__super::Ready_PartObjects()))
+	if (FAILED(__super::Ready_PartObjects(pName)))
 		return E_FAIL;
 
 	if (nullptr != m_pBodyTag)
@@ -73,6 +74,7 @@ HRESULT CLittle_Duck::Ready_PartObjects()
 		BodyDesc.pParentTransformCom = m_pTransformCom;
 		BodyDesc.pGroundPlane = &m_vGroundPlane;
 		BodyDesc.pModelTag = m_pBodyTag;
+		BodyDesc.eBodyLevel = LEVEL(m_iLevelIndex);
 		if (FAILED(__super::Add_PartObject(ETOUI(LEVEL::STATIC), Proto::Obj_Body_Player,
 			TEXT("Part_Body"), &BodyDesc)))
 			return E_FAIL;
@@ -94,6 +96,7 @@ HRESULT CLittle_Duck::Ready_PartObjects()
 		ArmorDesc.pParentTransformCom = m_pTransformCom;
 		ArmorDesc.pSocketMatrix = m_pBody_LittleDuck->Get_SocketMatrix("Spine.001");
 		ArmorDesc.pArmorTag = m_pArmorTag;
+		ArmorDesc.vModelScale = float3_t{ 1.2f,1.2f,1.2f };
 		if (FAILED(__super::Add_PartObject(ETOUI(m_iLevelIndex), Proto::Obj_Armor_TargetDummy,
 			TEXT("Part_Armor"), &ArmorDesc)))
 			return E_FAIL;
@@ -129,33 +132,31 @@ HRESULT CLittle_Duck::Ready_Components()
 
 	const BoundingBox& AABB = m_pBody_LittleDuck->Get_AABB();
 	m_pCube_Collider->Set_OBBSize(AABB);
-	m_pCube_Collider->Set_Offset({ 0.f, AABB.Center.y, 0.f });
+	m_pCube_Collider->Set_Offset({ 0.f, AABB.Extents.y, 0.f });
 	m_pCube_Collider->Set_IsTrigger(false);
 	return S_OK;
 }
 
-
-
 void CLittle_Duck::Update_State(f32_t fDeltaTime)
 {
-	switch (m_eState)
+	switch (m_eMonster_State)
 	{
-	case LITTLEDUCK_STATE::IDLE:           Update_State_Idle(fDeltaTime);          break;
-	case LITTLEDUCK_STATE::WALK:           Update_State_Walk(fDeltaTime);          break;
-	case LITTLEDUCK_STATE::ROLL:           Update_State_Roll(fDeltaTime);          break;
-	case LITTLEDUCK_STATE::ATTACK:         Update_State_Attack(fDeltaTime);        break;
+	case MONSTER_STATE::IDLE:           Update_State_Idle(fDeltaTime);          break;
+	case MONSTER_STATE::MOVE:           Update_State_Walk(fDeltaTime);          break;
+	case MONSTER_STATE::ROLL:           Update_State_Roll(fDeltaTime);          break;
+	case MONSTER_STATE::ATTACK:         Update_State_Attack(fDeltaTime);        break;
 	}
 }
 
-void CLittle_Duck::Initialize_State(LITTLEDUCK_STATE eNext)
+void CLittle_Duck::Initialize_State(MONSTER_STATE eNext)
 {
-	m_eState = eNext;
-	switch (m_eState)
+	m_eMonster_State = eNext;
+	switch (m_eMonster_State)
 	{
-	case LITTLEDUCK_STATE::IDLE:                break;
-	case LITTLEDUCK_STATE::WALK:                break;
-	case LITTLEDUCK_STATE::ROLL:                break;
-	case LITTLEDUCK_STATE::ATTACK:				break;
+	case MONSTER_STATE::IDLE:                break;
+	case MONSTER_STATE::MOVE:                break;
+	case MONSTER_STATE::ROLL:                break;
+	case MONSTER_STATE::ATTACK:				 break;
 	}
 }
 
@@ -167,9 +168,9 @@ void CLittle_Duck::Update_State_Idle(f32_t fDeltaTime)
 	vector_t vPos = m_pTransformCom->Get_State(STATE::POSITION);
 	vector_t vPlayerPos = pTargetTransform->Get_State(STATE::POSITION);
 
-	if (XMVectorGetX(XMVector3LengthSq(vPlayerPos - vPos)) <= 5.f * 5.f)
+	if (XMVectorGetX(XMVector3LengthSq(vPlayerPos - vPos)) <= m_fDetectRange * m_fDetectRange * 0.25f)
 	{
-		Initialize_State(LITTLEDUCK_STATE::WALK); 
+		Initialize_State(MONSTER_STATE::MOVE);
 		return;
 	}
 
@@ -187,17 +188,17 @@ void CLittle_Duck::Update_State_Walk(f32_t fDeltaTime)
 	vector_t vPlayerPos = pTargetTransform->Get_State(STATE::POSITION);
 
 	// 플레이어와 거리가 멀어졌을 때 -> Idle
-	if (XMVectorGetX(XMVector3LengthSq(vPlayerPos - vPos)) >= 10.f * 10.f)
+	if (XMVectorGetX(XMVector3LengthSq(vPlayerPos - vPos)) >= m_fDetectRange * m_fDetectRange)
 	{
 		m_pWeapon_LittleDuck->Set_Fire(false);
-		Initialize_State(LITTLEDUCK_STATE::IDLE); 
+		Initialize_State(MONSTER_STATE::IDLE);
 		return;
 	}
 	// 플레이어가 사정거리 안에 있을 때 -> 공격
 	else
 	{
 		m_pWeapon_LittleDuck->Set_Fire(true);
-		m_pTransformCom->Follow_Route(pTargetNavigation->Get_CurrentCellIndex(), vPlayerPos, fDeltaTime, m_pNavigationCom);
+		m_pTransformCom->Follow_Route(pTargetNavigation->Get_CurrentCellIndex(), vPlayerPos, fDeltaTime, m_pNavigationCom, m_fDetectRange * m_fDetectRange);
 	}
 
 	Change_Animation(PLAYER_ANIM::WALK_FORWARD_RH);

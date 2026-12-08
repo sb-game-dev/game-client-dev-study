@@ -9,6 +9,9 @@
 #include "DirectXTK/WICTextureLoader.h"
 #include "DirectXTK/SpriteFont.h"
 #include "DirectXTK/SpriteBatch.h"
+#include "DirectXTK/PrimitiveBatch.h"
+#include "DirectXTK/Effects.h"
+#include "DirectXTK/VertexTypes.h"
 
 using namespace DirectX;
 

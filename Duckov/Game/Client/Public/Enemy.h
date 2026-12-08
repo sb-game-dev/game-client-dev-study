@@ -28,6 +28,8 @@ public:
 	virtual void	TriggerEnter(shared_ptr<class CCollider> pOtherCollider)override;
 	virtual void	Take_Damage(const DAMAGE_DESC& Desc)override;
 
+	virtual HRESULT Change_Dead_Model() { return S_OK; }
+
 protected:
 	shared_ptr<CCube_Collider>		m_pCube_Collider = { nullptr };
 	shared_ptr<CNavigation>			m_pNavigationCom = { nullptr };
@@ -45,12 +47,15 @@ protected:
 	float4_t m_vGroundPlane = { 0.f, 1.f, 0.f, 0.f };
 
 protected:
-	enum class Monster_State { IDLE, RUN, ATTACK, END };
-	Monster_State					m_eMonster_State = { Monster_State::IDLE };
-	Monster_State					m_ePreMonster_State = { Monster_State::IDLE };
+	enum class MONSTER_STATE { IDLE, MOVE, ATTACK, ROLL, DEAD, END };
+	MONSTER_STATE					m_eMonster_State = { MONSTER_STATE::IDLE };
+	MONSTER_STATE					m_ePreMonster_State = { MONSTER_STATE::IDLE };
 
 protected:
-	virtual HRESULT			Ready_PartObjects();
+	virtual HRESULT			Ready_PartObjects(const wchar_t* pName);
+
+private:
+	void					Create_DeadBox();
 
 public:
 	virtual shared_ptr<CPrototype> Clone(void* pArg) override;
