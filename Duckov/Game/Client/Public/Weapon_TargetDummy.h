@@ -35,6 +35,7 @@ public:
 	void	TriggerEnter(shared_ptr<class CCollider> pOtherCollider) override;
 	void	Clear_Hit_Targets();
 	void	Set_Fire(bool_t bFire) { m_bFire = bFire; }
+	void	Set_FireInterval(f32_t fFireinterval) { m_fFireinterval = fFireinterval; }
 
 private:
 	shared_ptr<CVertexShader>				m_pVSCom = { nullptr };

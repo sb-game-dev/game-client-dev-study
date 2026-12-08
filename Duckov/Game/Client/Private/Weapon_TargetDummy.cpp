@@ -202,6 +202,9 @@ HRESULT CWeapon_TargetDummy::Ready_Components()
         TEXT("Com_Model"), m_pModelCom)))
         return E_FAIL;
 
+    if (m_pModelTag == Proto::Model_Weapon_AK47)
+        m_fFireinterval = 0.5f;
+
     if (FAILED(__super::Add_Component(ETOUI(LEVEL::STATIC), Proto::VS_MODEL,
         TEXT("Com_VS"), m_pVSCom)))
         return E_FAIL;

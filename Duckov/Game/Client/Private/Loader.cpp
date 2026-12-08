@@ -187,10 +187,16 @@ HRESULT CLoader::Loading_For_BaseLV()
         CArmor_TargetDummy::Create(m_pDevice, m_pContext))))
         return E_FAIL;
 
+    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(m_eNextLevelID), Proto::Obj_Weapon_TargetDummy,
+        CWeapon_TargetDummy::Create(m_pDevice, m_pContext))))
+        return E_FAIL;
+
     if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(m_eNextLevelID), Proto::Obj_BaseTerrain1,
         CBase_Terrain1::Create(m_pDevice, m_pContext))))
         return E_FAIL;
-
+    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(m_eNextLevelID), Proto::Obj_LittleDuck,
+        CLittle_Duck::Create(m_pDevice, m_pContext))))
+        return E_FAIL;
 
     if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(m_eNextLevelID), Proto::Obj_LevelTrigger,
         CLevelTrigger::Create(m_pDevice, m_pContext))))

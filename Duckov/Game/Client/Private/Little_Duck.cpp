@@ -114,9 +114,16 @@ HRESULT CLittle_Duck::Ready_PartObjects()
 
 HRESULT CLittle_Duck::Ready_Components()
 {
-	if (FAILED(__super::Add_Component(m_iLevelIndex, Proto::ZeroZone_Navigation, TEXT("Com_Navigation"), m_pNavigationCom)))
-		return E_FAIL;
-
+	if (m_iLevelIndex == ETOUI(LEVEL::BASE))
+	{
+		if (FAILED(__super::Add_Component(m_iLevelIndex, Proto::Base1_Navigation, TEXT("Com_Navigation"), m_pNavigationCom)))
+			return E_FAIL;
+	}
+	else if (m_iLevelIndex == ETOUI(LEVEL::ZEROZONE))
+	{
+		if (FAILED(__super::Add_Component(m_iLevelIndex, Proto::ZeroZone_Navigation, TEXT("Com_Navigation"), m_pNavigationCom)))
+			return E_FAIL;
+	}
 	if (FAILED(__super::Add_Component(ETOUI(LEVEL::STATIC), Proto::Cube_Collider, TEXT("Com_Cube_Collider"), m_pCube_Collider)))
 		return E_FAIL;
 

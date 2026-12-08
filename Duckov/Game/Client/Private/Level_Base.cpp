@@ -15,6 +15,7 @@
 #include "LevelTrigger.h"
 #include "SandBag.h"
 #include "Wolf.h"
+#include "Little_Duck.h"
 
 CLevel_Base::CLevel_Base(ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11DeviceContext> pContext)
     :CLevel{ pDevice,pContext }
@@ -73,10 +74,10 @@ void CLevel_Base::Update(f32_t fDeltaTime)
         if (SUCCEEDED(GamePlayLevelObject->Get_Component(pCollider)))
             Objects.push_back(GamePlayLevelObject);
     }
+    Objects.push_back(Player);
     pBulletManager->Check_Collision(Objects);
 
     Objects.push_back(Weapon);
-    Objects.push_back(Player);
     Process_Collision(Objects);
 
     //Process_Collision(*StaticObjects,*BaseLevelObjects);
@@ -116,6 +117,8 @@ bool_t CLevel_Base::Spawn_Special(const MAPFILE_ENTRY& Entry, uint32_t iLevelInd
         shared_ptr<CNavigation> pPlayerNavigation = { nullptr };
         pPlayer->Get_Component(pPlayerNavigation);
         auto pPlayerTransform = pPlayer->Get_Transform();
+
+        
 
         CWolf::WOLF_DESC Desc{};
         Desc.fSpeedPerSec = 3.f;
@@ -179,6 +182,24 @@ HRESULT CLevel_Base::Ready_Layer_GameObject(const tchar_t* pLayerTag)
         return E_FAIL;
 
     auto pPlayer = CGameInstance::Get().Find_GameObject(ETOUI(LEVEL::STATIC), L"Layer_Static", GO::Player);
+    shared_ptr<CNavigation> pPlayerNavigation = { nullptr };
+    pPlayer->Get_Component(pPlayerNavigation);
+    auto pPlayerTransform = pPlayer->Get_Transform();
+
+    CLittle_Duck::LITTLEDUCK_DESC LittleDuck_Desc{};
+    LittleDuck_Desc.iLevelIndex = ETOUI(LEVEL::BASE);
+    LittleDuck_Desc.vPosition = { -4.96f, 0.038f, -87.38f };
+    LittleDuck_Desc.pArmorTag = Proto::Model_Armor_LV3;
+    LittleDuck_Desc.pBodyTag = Proto::Model_Duck;
+    LittleDuck_Desc.pWeaponTag = Proto::Model_Weapon_AK47;
+    LittleDuck_Desc.fDegreeRotPerSec = 180.f;
+    LittleDuck_Desc.fSpeedPerSec = 5.f;
+    LittleDuck_Desc.pTargetNavigation = pPlayerNavigation;
+    LittleDuck_Desc.pTargetTransform = pPlayerTransform;
+
+    if (FAILED(CGameInstance::Get().Add_GameObject(ETOUI(LEVEL::BASE), Proto::Obj_LittleDuck,
+        ETOUI(LEVEL::BASE), pLayerTag, GO::LittleDuck, &LittleDuck_Desc)))
+        return E_FAIL;
 
     auto pPlayer_PointLight = CPlayer_PointLight::Create(m_pDevice, m_pContext);
     pPlayer_PointLight->SetPlayer(pPlayer);
