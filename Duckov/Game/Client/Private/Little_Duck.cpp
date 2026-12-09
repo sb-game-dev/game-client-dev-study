@@ -143,8 +143,8 @@ void CLittle_Duck::Update_State(f32_t fDeltaTime)
 	{
 	case MONSTER_STATE::IDLE:           Update_State_Idle(fDeltaTime);          break;
 	case MONSTER_STATE::MOVE:           Update_State_Walk(fDeltaTime);          break;
-	case MONSTER_STATE::ROLL:           Update_State_Roll(fDeltaTime);          break;
 	case MONSTER_STATE::ATTACK:         Update_State_Attack(fDeltaTime);        break;
+	case MONSTER_STATE::ROLL:           Update_State_Roll(fDeltaTime);          break;
 	}
 }
 
@@ -153,10 +153,18 @@ void CLittle_Duck::Initialize_State(MONSTER_STATE eNext)
 	m_eMonster_State = eNext;
 	switch (m_eMonster_State)
 	{
-	case MONSTER_STATE::IDLE:                break;
-	case MONSTER_STATE::MOVE:                break;
-	case MONSTER_STATE::ROLL:                break;
-	case MONSTER_STATE::ATTACK:				 break;
+	case MONSTER_STATE::IDLE:
+		m_pWeapon_LittleDuck->Set_Fire(false);
+		break;
+	case MONSTER_STATE::MOVE:
+		m_pWeapon_LittleDuck->Set_Fire(false);
+		break;
+	case MONSTER_STATE::ATTACK:
+		m_pWeapon_LittleDuck->Set_Fire(true);
+		break;
+	case MONSTER_STATE::ROLL:
+		m_pWeapon_LittleDuck->Set_Fire(false);
+		break;
 	}
 }
 
@@ -168,7 +176,7 @@ void CLittle_Duck::Update_State_Idle(f32_t fDeltaTime)
 	vector_t vPos = m_pTransformCom->Get_State(STATE::POSITION);
 	vector_t vPlayerPos = pTargetTransform->Get_State(STATE::POSITION);
 
-	if (XMVectorGetX(XMVector3LengthSq(vPlayerPos - vPos)) <= m_fDetectRange * m_fDetectRange * 0.25f)
+	if (XMVectorGetX(XMVector3LengthSq(vPlayerPos - vPos)) <= m_fDetectRange * m_fDetectRange)
 	{
 		Initialize_State(MONSTER_STATE::MOVE);
 		return;
@@ -186,18 +194,25 @@ void CLittle_Duck::Update_State_Walk(f32_t fDeltaTime)
 
 	vector_t vPos = m_pTransformCom->Get_State(STATE::POSITION);
 	vector_t vPlayerPos = pTargetTransform->Get_State(STATE::POSITION);
+	int32_t iCellIndex = m_pNavigationCom->Get_CurrentCellIndex();
+	int32_t iPlayerCellIndex = pTargetNavigation->Get_CurrentCellIndex();
+	f32_t	fDistanceSq = XMVectorGetX(XMVector3LengthSq(vPlayerPos - vPos));
 
 	// 플레이어와 거리가 멀어졌을 때 -> Idle
-	if (XMVectorGetX(XMVector3LengthSq(vPlayerPos - vPos)) >= m_fDetectRange * m_fDetectRange)
+	if (fDistanceSq >= m_fLostRange * m_fLostRange)
 	{
-		m_pWeapon_LittleDuck->Set_Fire(false);
-		Initialize_State(MONSTER_STATE::IDLE);
+		Initialize_State(MONSTER_STATE::IDLE);	
 		return;
 	}
-	// 플레이어가 사정거리 안에 있을 때 -> 공격
+	// 플레이어가 사정거리 안에 있을 때 && 벽이 없을 때 -> 공격
+	else if (fDistanceSq <= m_fAttackRange * m_fAttackRange && 
+		m_pNavigationCom->Raycast(vPos, vPlayerPos, iCellIndex, iPlayerCellIndex))
+	{
+		Initialize_State(MONSTER_STATE::ATTACK);	
+		return;
+	}
 	else
 	{
-		m_pWeapon_LittleDuck->Set_Fire(true);
 		m_pTransformCom->Follow_Route(pTargetNavigation->Get_CurrentCellIndex(), vPlayerPos, fDeltaTime, m_pNavigationCom);
 	}
 
@@ -206,12 +221,28 @@ void CLittle_Duck::Update_State_Walk(f32_t fDeltaTime)
 
 void CLittle_Duck::Update_State_Roll(f32_t fDeltaTime)
 {
-
+	
 }
 
 void CLittle_Duck::Update_State_Attack(f32_t fDeltaTime)
 {
+	auto pTargetNavigation = m_pTargetNavigation.lock();
+	auto pTargetTransform = m_pTargetTransform.lock();
+	if (nullptr == pTargetNavigation || nullptr == pTargetTransform)
+		return;
 
+	vector_t vPos = m_pTransformCom->Get_State(STATE::POSITION);
+	vector_t vPlayerPos = pTargetTransform->Get_State(STATE::POSITION);
+
+	int32_t iCellIndex = m_pNavigationCom->Get_CurrentCellIndex();
+	int32_t iPlayerCellIndex = pTargetNavigation->Get_CurrentCellIndex();
+	if(false == m_pNavigationCom->Raycast(vPos, vPlayerPos, iCellIndex, iPlayerCellIndex))
+	{
+		Initialize_State(MONSTER_STATE::MOVE);	return;
+	}
+
+	m_pTransformCom->LookAt(vPlayerPos);
+	Change_Animation(PLAYER_ANIM::IDLE_RH);
 }
 
 void CLittle_Duck::Change_Animation(PLAYER_ANIM eMoveState, bool_t bUpper, f32_t fAnimPlaySpeed, f32_t fBlendDuration)

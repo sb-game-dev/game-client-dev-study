@@ -43,6 +43,7 @@ public:
 	void		Reset_CurrentCell(fvector_t vPos) { m_iCurrentCellIndex = Find_CellIndex(vPos); }
 	bool_t		Can_Move(fvector_t vResultPos);
 	vector_t	On_Navigation(fvector_t vPosition);
+	bool_t		Raycast(fvector_t vStart, fvector_t vEnd, int32_t iStartCell, int32_t iTargetCell)const;
 
 public:
 	int32_t				Get_CurrentCellIndex() const { return m_iCurrentCellIndex; }

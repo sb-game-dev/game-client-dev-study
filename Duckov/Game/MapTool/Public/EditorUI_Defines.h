@@ -29,6 +29,7 @@ struct EDITOR_CONTEXT
 	// 오브젝트 선택
 	// Hierarchy가 바꾸고 Inspector가 읽는다. (나중에 Scene 피킹도 여기에 쓴다)
 	weak_ptr<CMapObject>	pSelected;			// weak_ptr: 지워지면 자동으로 만료
+	weak_ptr<CMapObject>	pCopyObject;			// weak_ptr: 지워지면 자동으로 만료
 	wstring_t				strSelectedTag;		// 선택된 객체의 이름 ("Prop_01")
 	uint32_t				iNumObject = {};		// "Prop_N"의 N
 	wstring_t				strBrushModelTag = {};	// 브러쉬에 사용할 현재 모델의 태그

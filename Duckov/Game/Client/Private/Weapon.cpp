@@ -90,8 +90,13 @@ void CWeapon::Update(f32_t fDeltaTime)
     if (nullptr == pInven || nullptr == pInven->Get_ActiveItem())
         return;
     Change_Model(pInven->Get_ActiveItem()->strItemName);
+    const bool_t bMelee = (EQUIP_SLOT::MELEE == pInven->Get_ActiveSlot());
+
+    if (false == bMelee)
+        Update_GunAttack(fDeltaTime);
+
     Play_FireAnim(fDeltaTime);
-    
+
     matrix_t        SocketMatrix = XMLoadFloat4x4(m_pSocketMatrix);
     matrix_t        ChildMatrix;
     
@@ -107,8 +112,8 @@ void CWeapon::Update(f32_t fDeltaTime)
     }
     __super::Update_CombinedWorldMatrix(ChildMatrix);
 
-    if(EQUIP_SLOT::MELEE == pInven->Get_ActiveSlot())       Update_MeleeAttack();
-    else                                                    Update_GunAttack(fDeltaTime);
+    if(bMelee)
+        Update_MeleeAttack();
 }
 
 
@@ -148,10 +153,14 @@ HRESULT CWeapon::Render()
 
 HRESULT CWeapon::Change_Model(const wstring_t& strModelPath)
 {
+    if (strModelPath == m_strCurModelPath)   // 바뀐 게 없으면 아무것도 안 함
+        return S_OK;
+
     const wstring_t strModelTag = Normalize_AssetPath(strModelPath);
 
     if (false == CGameInstance::Get().Has_Prototype(m_iLevelIndex, strModelTag))
         return E_FAIL;
+    m_strCurModelPath = strModelPath;
 
     Remove_Component(TEXT("Com_Model"));
     if (FAILED(__super::Add_Component(m_iLevelIndex, strModelTag, TEXT("Com_Model"), m_pModelCom)))
@@ -164,7 +173,6 @@ HRESULT CWeapon::Change_Model(const wstring_t& strModelPath)
     else
         m_pCube_Collider->Set_Active(false);
 
-
     return S_OK;
 }
 
@@ -174,28 +182,15 @@ void CWeapon::Play_FireAnim(const f32_t fDeltaTime)
     if (nullptr == pInven || EQUIP_SLOT::MELEE == pInven->Get_ActiveSlot())
     {
         m_pTransformCom->Set_State(STATE::POSITION, XMVectorSet(0.0f, 0.f, 0.f, 1.f));
+        m_fRecoilOffset = 0.f;
         return;
     }
-    auto pPlayer = static_pointer_cast<CPlayer>(m_pParent.lock());
-    if (nullptr != pPlayer)
-    {
-        if(false == pPlayer->Is_Firing())
-            m_fRecoilOffset = 0.f;
-        else
-        {
-            m_fRecoilOffset += m_fRecoilSpeed * fDeltaTime;
-            if (m_fRecoilOffset >= 0.1f)
-            {
-                m_fRecoilOffset = 0.1f; 
-                m_fRecoilSpeed = -2.f;
-            }
-            else if (m_fRecoilOffset <= 0.f)
-            { 
-                m_fRecoilOffset = 0.f;  
-                m_fRecoilSpeed = 2.f;
-            }
-        }
-    }
+    const f32_t fKick = 0.1f;
+    const f32_t fRecover = min(m_fFireinterval, 0.08f);
+
+    f32_t fElapsed = m_fFireinterval - m_fFireTimer;
+    f32_t fRatio = 1.f - fElapsed / fRecover;
+    m_fRecoilOffset = fKick * max(0.f, min(fRatio, 1.f));
 }
 
 void CWeapon::Update_MeleeAttack()

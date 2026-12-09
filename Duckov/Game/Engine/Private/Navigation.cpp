@@ -185,6 +185,65 @@ vector_t CNavigation::On_Navigation(fvector_t vPosition)
 	return XMVectorSetY(vPosition, m_Cells[m_iCurrentCellIndex]->Compute_Height(vPosition));
 }
 
+bool_t CNavigation::Raycast(fvector_t vStart, fvector_t vEnd, int32_t iStartCell, int32_t iTargetCell) const
+{
+	const int32_t iNumCells = static_cast<int32_t>(m_Cells.size());
+
+	// 1. 인덱스 유효성 검사
+	if (iStartCell < 0 || iStartCell >= iNumCells ||
+		iTargetCell < 0 || iTargetCell >= iNumCells)
+		return false;
+
+	if (iStartCell == iTargetCell)
+		return true;
+
+	// 2. 선분을 XZ 평면 기준으로 준비 (Y는 시작점 높이로 고정)
+	vector_t vDir = XMVectorSetY(vEnd - vStart, 0.f);
+	f32_t    fLength = XMVectorGetX(XMVector3Length(vDir));
+
+	if (fLength < 1e-4f)	// 거의 같은 위치
+		return true;
+
+	// 3. 샘플 개수 계산 (간격 0.2)
+	const f32_t   fStep = 0.2f;
+	const int32_t iNumSample = static_cast<int32_t>(ceilf(fLength / fStep));
+
+	int32_t iCurIndex = iStartCell;
+
+	// 4. 선분 위의 점을 순서대로 검사
+	for (int32_t i = 1; i <= iNumSample; ++i)
+	{
+		f32_t    fT = static_cast<f32_t>(i) / iNumSample;	// 0 ~ 1
+		vector_t vSamplePos = vStart + vDir * fT;
+
+		// 5. 이 점이 들어 있는 셀을 찾을 때까지 이웃으로 넘어간다
+		//    (샘플 간격 사이에 얇은 셀이 끼어 있을 수 있어 여러 번 넘어갈 수 있음)
+		for (int32_t iIter = 0; iIter < iNumCells; ++iIter)
+		{
+			int32_t iNeighborIndex = -1;
+
+			// 현재 셀 안에 있으면 다음 샘플로
+			if (true == m_Cells[iCurIndex]->isIn(vSamplePos, &iNeighborIndex))
+				break;
+
+			// 밖으로 나갔는데 그 변에 이웃이 없음 = 벽
+			if (-1 == iNeighborIndex)
+				return false;
+
+			iCurIndex = iNeighborIndex;
+		}
+
+		// 6. 목표 셀에 도착하면 보임
+		if (iCurIndex == iTargetCell)
+			return true;
+	}
+
+	// 7. 끝점까지 벽을 만나지 않았다 -> 보임
+	//    (플레이어 셀 인덱스가 한 프레임 늦게 갱신된 경우 등)
+	return false;
+
+}
+
 int32_t CNavigation::Find_CellIndex(fvector_t vPosition)
 {
 	int32_t iTempIndex = { -1 };
@@ -393,7 +452,6 @@ bool_t CNavigation::Make_Route(int32_t iGoalIndex, fvector_t vStartPos, fvector_
 	// 마지막 문에서 목표점이 이미 들어갔을 수 있으므로 중복 방지
 	if (m_Route.empty() || false == Same(m_Route.back(), vGoal))
 		m_Route.push_back(vGoal);
-	m_Route.push_back(vGoal);
 
 	//// 부모를 타고가면서 m_Rute 채우기
 	//for (int32_t iIndex = iGoalIndex; iIndex != iStartIndex; iIndex = m_ParentIndices[iIndex])

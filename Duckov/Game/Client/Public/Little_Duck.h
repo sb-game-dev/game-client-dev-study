@@ -40,7 +40,9 @@ private:
 	shared_ptr<class CBody_Player>			m_pBody_LittleDuck;
 	shared_ptr<class CWeapon_TargetDummy>	m_pWeapon_LittleDuck;
 
-	f32_t				m_fDetectRange = { 10.f };
+	f32_t				m_fDetectRange = { 15.f };
+	f32_t				m_fLostRange = { 20.f };
+	f32_t				m_fAttackRange = { 8.f };
 
 private:
 	virtual HRESULT			Ready_PartObjects(const wchar_t* pName)override;

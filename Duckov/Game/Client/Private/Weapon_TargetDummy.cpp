@@ -66,6 +66,10 @@ void CWeapon_TargetDummy::Priority_Update(f32_t fDeltaTime)
 void CWeapon_TargetDummy::Update(f32_t fDeltaTime)
 {
     __super::Update(fDeltaTime);
+
+    if (m_eWeaponType == ITEM_TYPE::GUN)
+        Update_GunAttack(fDeltaTime);
+
     Play_FireAnim(fDeltaTime);
 
     matrix_t        SocketMatrix = XMLoadFloat4x4(m_pSocketMatrix);
@@ -81,7 +85,6 @@ void CWeapon_TargetDummy::Update(f32_t fDeltaTime)
         matrix_t SocketMatrixOnlyPos = XMMatrixTranslationFromVector(SocketMatrix.r[3]);
         matrix_t Recoil = XMMatrixTranslation(0.f, 0.f, -m_fRecoilOffset);
         ChildMatrix = Recoil * SocketMatrixOnlyPos;
-        Update_GunAttack(fDeltaTime);
     }
     __super::Update_CombinedWorldMatrix(ChildMatrix);
                                                   
@@ -134,24 +137,12 @@ HRESULT CWeapon_TargetDummy::Change_Model(const wstring_t& strModelPath)
 
 void CWeapon_TargetDummy::Play_FireAnim(const f32_t fDeltaTime)
 {
+    const f32_t fKick = 0.1f;                           // 최대 뒤로 밀리는 거리
+    const f32_t fRecover = min(m_fFireinterval, 0.08f); // 원래 위치로 돌아오는 시간
 
-    if (false == m_bFire)
-        m_fRecoilOffset = 0.f;
-    else
-    {
-        m_fRecoilOffset += m_fRecoilSpeed * fDeltaTime;
-        if (m_fRecoilOffset >= 0.1f)
-        {
-            m_fRecoilOffset = 0.1f;
-            m_fRecoilSpeed = -2.f;
-        }
-        else if (m_fRecoilOffset <= 0.f)
-        {
-            m_fRecoilOffset = 0.f;
-            m_fRecoilSpeed = 2.f;
-        }
-    }
-    
+    f32_t fElapsed = m_fFireinterval - m_fFireTimer;    // 마지막 발사 후 지난 시간
+    f32_t fRatio = 1.f - fElapsed / fRecover;           // 발사 직후 1 -> 회복이 끝나면 0
+    m_fRecoilOffset = fKick * max(0.f, min(fRatio, 1.f));    
 }
 
 void CWeapon_TargetDummy::Update_MeleeAttack()

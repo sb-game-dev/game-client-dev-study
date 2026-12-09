@@ -136,7 +136,8 @@ void CPanel_Scene::Render(const PANEL_RECT& tRect)
         PickTerrain_EditMode(vRayOrigin, vRayDir);
         Render_Guizmo();
         PickObject(vRayOrigin, vRayDir);
-
+        CopySelection();
+        PasteAtPickPos(vRayOrigin, vRayDir);
         if (m_eBrushMode == BRUSH_MODE::PAINT)
             Brush(vRayOrigin, vRayDir);
         else
@@ -460,6 +461,37 @@ void CPanel_Scene::Render_Guizmo()
         }
     }
 
+}
+
+void CPanel_Scene::CopySelection()
+{
+    if (!(CGameInstance::Get().Key_Pressing(DIK_LCONTROL) && CGameInstance::Get().Key_Down(DIK_C)))
+        return;
+    auto pSelected = m_Context.pSelected.lock();
+    if (nullptr == pSelected)
+        return;
+    m_Context.pCopyObject = pSelected;
+}
+
+void CPanel_Scene::PasteAtPickPos(vector_t vRayOrigin, vector_t vRayDir)
+{
+    if (!(CGameInstance::Get().Key_Pressing(DIK_LCONTROL) && CGameInstance::Get().Key_Down(DIK_V)))
+        return;
+    auto pSrc = dynamic_pointer_cast<CMapObject>(m_Context.pCopyObject.lock());
+    if (nullptr == pSrc)
+        return;
+
+    if (!Pick_TerrainPos(vRayOrigin, vRayDir, m_vPickPos))
+        return;
+
+    const float4_t vQuat = pSrc->Get_Quaternion();
+    const float3_t vScale = pSrc->Get_Scale();
+    
+    auto ModelPath = pSrc->Get_ModelPath();
+    Create_Object(s_Placeables[0].pPrototypeTag, m_vPickPos, ModelPath);
+
+    if (auto pNew = dynamic_pointer_cast<CMapObject>(m_Context.pSelected.lock()))
+        pNew->Set_Transform(m_vPickPos, vQuat, vScale);
 }
 
 void CPanel_Scene::Add_NavPoint(float3_t vPosition)

@@ -29,6 +29,8 @@ public:
 	void			Brush(vector_t vRayOrigin, vector_t vRayDir);
 	void			Erase(vector_t vRayOrigin, vector_t vRayDir);
 	void			Render_Guizmo();
+	void			CopySelection();
+	void			PasteAtPickPos(vector_t vRayOrigin, vector_t vRayDir);
 
 private:
 	ComPtr<ID3D11Device>			m_pDevice = { nullptr };

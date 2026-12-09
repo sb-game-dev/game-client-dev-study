@@ -58,7 +58,6 @@ private:
 	ITEM_TYPE	m_eWeaponType = {ITEM_TYPE::GUN};
 private:
 	f32_t m_fRecoilOffset = { 0.f };
-	f32_t m_fRecoilSpeed = { 2.f };
 
 	f32_t m_fAimBlend = { 1.f };
 	f32_t m_fAimBlendDuration = { 0.2f };

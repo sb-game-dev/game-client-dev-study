@@ -110,10 +110,14 @@ HRESULT CArmor::Render()
 
 HRESULT CArmor::Change_Model(const wstring_t& strModelPath)
 {
+    if (strModelPath == m_strCurModelPath)
+        return S_OK;
+
     const wstring_t strModelTag = Normalize_AssetPath(strModelPath);
 
     if (false == CGameInstance::Get().Has_Prototype(m_iLevelIndex, strModelTag))
         return E_FAIL;
+    m_strCurModelPath = strModelPath;
 
     Remove_Component(TEXT("Com_Model"));
     if (FAILED(__super::Add_Component(m_iLevelIndex, strModelTag, TEXT("Com_Model"), m_pModelCom)))
