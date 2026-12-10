@@ -136,6 +136,18 @@ HRESULT CBody_TargetDummy::Ready_Components()
         TEXT("Com_Model"), m_pModelCom)))
         return E_FAIL;
 
+    if (m_pModelCom->Get_ModelType() == MODEL::ANIM)
+    {
+        m_pModelCom->Set_Animation_Loop(ETOUI(PLAYER_ANIM::WALK_FORWARD));
+        m_pModelCom->Set_Animation_Loop(ETOUI(PLAYER_ANIM::WALK_FORWARD_RH));
+        m_pModelCom->Set_Animation_Loop(ETOUI(PLAYER_ANIM::WALK_BACKWARD));
+        m_pModelCom->Set_Animation_Loop(ETOUI(PLAYER_ANIM::WALK_BACKWARD_RH));
+        m_pModelCom->Set_Animation_Loop(ETOUI(PLAYER_ANIM::WALK_LEFT));
+        m_pModelCom->Set_Animation_Loop(ETOUI(PLAYER_ANIM::WALK_LEFT_RH_OUT));
+        m_pModelCom->Set_Animation_Loop(ETOUI(PLAYER_ANIM::IDLE));
+        m_pModelCom->Set_Animation_Loop(ETOUI(PLAYER_ANIM::IDLE_RH));
+    }
+
     if (FAILED(__super::Add_Component(ETOUI(LEVEL::STATIC), Proto::VS_MODEL,
         TEXT("Com_VS"), m_pVSCom)))
         return E_FAIL;

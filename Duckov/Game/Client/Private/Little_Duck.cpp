@@ -43,6 +43,7 @@ void CLittle_Duck::Priority_Update(f32_t fDeltaTime)
 	__super::Priority_Update(fDeltaTime);
 
 	Update_State(fDeltaTime);
+	m_fRollCoolTime = max(m_fRollCoolTime - fDeltaTime, 0.f);
 }
 
 void CLittle_Duck::Update(f32_t fDeltaTime)
@@ -61,6 +62,14 @@ HRESULT CLittle_Duck::Render()
 		return E_FAIL;
 
 	return S_OK;
+}
+
+void CLittle_Duck::Take_Damage(const DAMAGE_DESC& Desc)
+{
+	__super::Take_Damage(Desc);
+
+	if (m_fRollCoolTime <= 0)
+		Initialize_State(MONSTER_STATE::ROLL);
 }
 
 HRESULT CLittle_Duck::Ready_PartObjects(const wchar_t* pName)
@@ -164,6 +173,11 @@ void CLittle_Duck::Initialize_State(MONSTER_STATE eNext)
 		break;
 	case MONSTER_STATE::ROLL:
 		m_pWeapon_LittleDuck->Set_Fire(false);
+		m_fRollCoolTime = m_fRollInterval;
+		vector_t vPos = m_pTransformCom->Get_State(STATE::POSITION);
+		vector_t vRight = m_pTransformCom->Get_State(STATE::RIGHT);
+		vPos += (0 == rand() % 2 ? 1.f : -1.f) *vRight * 0.3f;
+		m_pTransformCom->LookAt(vPos);
 		break;
 	}
 }
@@ -221,7 +235,14 @@ void CLittle_Duck::Update_State_Walk(f32_t fDeltaTime)
 
 void CLittle_Duck::Update_State_Roll(f32_t fDeltaTime)
 {
-	
+	if (m_pBody_LittleDuck->Is_Animation_Finished())
+	{
+		Initialize_State(MONSTER_STATE::MOVE);
+		return;
+	}
+
+	m_pTransformCom->Go_Straight(fDeltaTime, m_pNavigationCom);
+	Change_Animation(PLAYER_ANIM::ROLL);
 }
 
 void CLittle_Duck::Update_State_Attack(f32_t fDeltaTime)

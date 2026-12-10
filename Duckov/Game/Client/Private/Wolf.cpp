@@ -67,7 +67,7 @@ void CWolf::Update(f32_t fDeltaTime)
     if (XMVectorGetX(XMVector3LengthSq(vPlayerPos - vPos)) <= 0.4f * 0.4f)
     {
         m_eMonster_State = Monster_State::ATTACK;
-        m_pTransformCom->LookAt(XMVectorSetY(vPlayerPos, XMVectorGetY(vPos)));
+        m_pTransformCom->LookAtSmooth(XMVectorSetY(vPlayerPos, XMVectorGetY(vPos)),fDeltaTime);
         m_pModelCom->Set_LowerAnimationIndex(ETOUI(WOLF_ANIM::ATTACK));
         f32_t fAnim_Ratio = m_pModelCom->Get_CurrentTrackPosition() / m_pModelCom->Get_Duration();
         if (fAnim_Ratio <= 0.01f)

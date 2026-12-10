@@ -29,6 +29,7 @@ public:
 
 public:
 	shared_ptr<class CBody_Player> Get_Body() { return m_pBody_LittleDuck; }
+	virtual void	Take_Damage(const DAMAGE_DESC& Desc)override;
 
 private:
 	const wchar_t* m_pBodyTag = { nullptr };
@@ -43,6 +44,8 @@ private:
 	f32_t				m_fDetectRange = { 15.f };
 	f32_t				m_fLostRange = { 20.f };
 	f32_t				m_fAttackRange = { 8.f };
+	f32_t				m_fRollCoolTime = { 0.f };
+	f32_t				m_fRollInterval = { 10.f };
 
 private:
 	virtual HRESULT			Ready_PartObjects(const wchar_t* pName)override;

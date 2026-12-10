@@ -89,7 +89,7 @@ void CTransform::Follow_Route(int32_t iGoalIndex, fvector_t vTargetPos, f32_t fD
 	if (true == Route.empty())
 	{
 		vector_t vGoal = XMVectorSetY(vTargetPos, XMVectorGetY(Get_State(STATE::POSITION)));
-		LookAt(vGoal);
+		LookAtSmooth(vGoal, fDeltaTime);
 		Move_To(vGoal, fDeltaTime, fArriveDistance, pNavigation);
 		Set_State(STATE::POSITION, pNavigation->On_Navigation(Get_State(STATE::POSITION)));
 		return;
@@ -108,7 +108,7 @@ void CTransform::Follow_Route(int32_t iGoalIndex, fvector_t vTargetPos, f32_t fD
 	}
 
 	// 경유지를 바라보면서 이동한다
-	LookAt(vGoal);
+	LookAtSmooth(vGoal, fDeltaTime);
 	Move_To(vGoal, fDeltaTime, fArriveDistance, pNavigation);
 
 	Set_State(STATE::POSITION, pNavigation->On_Navigation(Get_State(STATE::POSITION)));
@@ -264,6 +264,27 @@ void CTransform::LookAt(fvector_t vAt)
 	Set_State(STATE::RIGHT, XMVector3Normalize(vRight) * vScaled.x);
 	Set_State(STATE::UP,	XMVector3Normalize(vUp) * vScaled.y);
 	Set_State(STATE::LOOK,	XMVector3Normalize(vLook) * vScaled.z);
+}
+
+void CTransform::LookAtSmooth(fvector_t vAt, f32_t fDeltaTime)
+{
+	vector_t	vRight = Get_State(STATE::RIGHT);
+	vector_t	vUp = Get_State(STATE::UP);
+	vector_t	vLook = Get_State(STATE::LOOK);
+
+	vector_t	vTargetLook = vAt - Get_State(STATE::POSITION);
+	
+	vector_t	vAxis = XMVector3Cross(vLook, vTargetLook);
+	f32_t		vAngle = acosf(XMVectorGetX(XMVector3Dot(vLook, XMVector3Normalize(vTargetLook))));
+
+	if (XMConvertToDegrees(vAngle) < 0.0001f)
+		return;
+
+	matrix_t	RotationMatrix = XMMatrixRotationAxis(vAxis, m_fRotationPerSec * fDeltaTime);
+
+	Set_State(STATE::RIGHT, XMVector3TransformNormal(vRight, RotationMatrix));
+	Set_State(STATE::UP, XMVector3TransformNormal(vUp, RotationMatrix));
+	Set_State(STATE::LOOK, XMVector3TransformNormal(vLook, RotationMatrix));
 }
 
 

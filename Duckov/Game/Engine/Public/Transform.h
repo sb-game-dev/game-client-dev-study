@@ -67,6 +67,7 @@ public:
 	void				Scaling(f32_t ScaleX = 1, f32_t ScaleY = 1, f32_t ScaleZ = 1);
 
 	void				LookAt(fvector_t vAt);
+	void				LookAtSmooth(fvector_t vAt, f32_t fDeltaTime);
 
 private:
 	float4x4_t		m_WorldMatrix = {};
