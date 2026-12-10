@@ -41,7 +41,7 @@ HRESULT CWeapon_TargetDummy::Initialize(void* pArg)
     m_pTransformCom->Rotation(-90.f, 0.f, 0.f);
     //m_pTransformCom->Set_State(STATE::POSITION, XMVectorSet(0.8f, 0.f, 0.f, 1.f));
 
-    m_tDamageDesc.fDamage = 50.f;
+    m_tDamageDesc.fDamage = 10.f;
     m_tDamageDesc.pWeapon = static_pointer_cast<CGameObject>(shared_from_this());
     m_tDamageDesc.iDamageType = ETOUI(DAMAGE_TYPE::MELEE);
     m_tDamageDesc.pAttackObject = static_pointer_cast<CGameObject>(m_pParent.lock());
