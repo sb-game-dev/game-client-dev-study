@@ -20,6 +20,7 @@ public:
 	virtual		HRESULT		Initialize(void* pArg);
 	virtual		void		Update(f32_t fDeltaTime) override;
 	virtual		HRESULT		Render() override;
+	virtual		bool_t		Spawn_Special(const MAPFILE_ENTRY& Entry, uint32_t iLevelIndex, const wstring_t& strLayerTag) override;
 
 private:
 	HRESULT Ready_Layer_BackGround(const tchar_t* pLayerTag);

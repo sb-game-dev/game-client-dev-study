@@ -7,6 +7,7 @@
 #include "Engine_Defines.h"
 #include "GameInstance.h"
 #include "Client_Tags.h"
+#include "GameObject.h"
 namespace Client
 {
 	static constexpr uint32_t g_iWinSizeX = 1280;
@@ -49,6 +50,27 @@ namespace Client
 		case LEVEL::LAB_2:		return L"../../../Resource/SceneData/Lab2.map";
 		default:				return nullptr;
 		}
+	}
+
+	inline bool_t Spawn_Monster(const MAPFILE_ENTRY& Entry, uint32_t iLevelIndex, const wstring_t& strLayerTag, const wstring_t& strModelTag, const wstring_t& PrototypeTag, void* pArg = nullptr)
+	{
+		uint32_t iNumObject = {};
+
+		while (CGameInstance::Get().Find_GameObject(iLevelIndex, strLayerTag, PrototypeTag + to_wstring(iNumObject)))
+			++iNumObject;
+
+		auto pCloneObject = dynamic_pointer_cast<CGameObject>(CGameInstance::Get().Clone_Prototype(iLevelIndex, PrototypeTag, pArg));
+		pCloneObject->Get_Transform()->Set_WorldMatrix(CMapFile::Compute_WorldMatrix(Entry));
+
+		shared_ptr<CNavigation> pNavivation;
+		pCloneObject->Get_Component(pNavivation);
+		if (nullptr != pNavivation)
+			pNavivation->Reset_CurrentCell(pCloneObject->Get_Transform()->Get_State(STATE::POSITION));
+
+		if (FAILED(CGameInstance::Get().Add_GameObject(iLevelIndex, strLayerTag, PrototypeTag + to_wstring(iNumObject), pCloneObject)))
+			return false;
+		else
+			return true;
 	}
 
 };

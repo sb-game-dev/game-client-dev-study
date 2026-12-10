@@ -208,6 +208,11 @@ void CGameInstance::Set_LayerActive(uint32_t iLayerLevelIndex, const wstring_t& 
 	m_pObject_Manager->Set_LayerActive(iLayerLevelIndex, strLayerTag, bActive);
 }
 
+void CGameInstance::Get_PartObjects(uint32_t iLayerLevelIndex, const wstring_t& strLayerTag, const wstring_t& strPartObjectTag, vector<shared_ptr<CGameObject>>& OutParts)
+{
+	m_pObject_Manager->Get_PartObjects(iLayerLevelIndex, strLayerTag, strPartObjectTag, OutParts);
+}
+
 #pragma endregion
 
 #pragma region CAMERA_MANAGER

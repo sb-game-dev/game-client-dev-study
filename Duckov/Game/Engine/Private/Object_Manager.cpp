@@ -121,6 +121,14 @@ const map<const wstring_t, shared_ptr<CGameObject>>* CObject_Manager::Get_GameOb
 	return &pLayer->Get_GameObjects();
 }
 
+void CObject_Manager::Get_PartObjects(uint32_t iLayerLevelIndex, const wstring_t& strLayerTag, const wstring_t& strPartObjectTag, vector<shared_ptr<CGameObject>>& OutParts)
+{
+	auto pLayer = Find_Layer(iLayerLevelIndex, strLayerTag);
+	if (nullptr == pLayer)
+		return;
+	pLayer->Get_PartObjects(strPartObjectTag, OutParts);
+}
+
 shared_ptr<CLayer> CObject_Manager::Find_Layer(uint32_t iLayerLevelIndex, const wstring_t& strLayerTag)
 {
 	auto iter = m_pLayers[iLayerLevelIndex].find(strLayerTag);

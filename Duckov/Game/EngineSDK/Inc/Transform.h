@@ -69,6 +69,8 @@ public:
 	void				LookAt(fvector_t vAt);
 	void				LookAtSmooth(fvector_t vAt, f32_t fDeltaTime);
 
+	bool_t				Rotate_Around(fvector_t vCenter, f32_t fDir, f32_t fDeltaTime, shared_ptr<CNavigation> pNavigation = nullptr);
+
 private:
 	float4x4_t		m_WorldMatrix = {};
 	f32_t			m_fSpeedPerSec = {};

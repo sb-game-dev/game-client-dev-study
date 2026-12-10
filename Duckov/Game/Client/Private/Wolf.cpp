@@ -95,7 +95,10 @@ void CWolf::Late_Update(f32_t fDeltaTime)
         return;
     
     if (Is_InFrustum())
+    {
         CGameInstance::Get().Add_RenderGroup(RENDERID::PLAYER, dynamic_pointer_cast<CGameObject>(shared_from_this()));
+        CGameInstance::Get().Add_RenderGroup(RENDERID::OCCLUDEDPLAYER, dynamic_pointer_cast<CGameObject>(shared_from_this()));
+    }
 }
 
 HRESULT CWolf::Render()
@@ -103,6 +106,13 @@ HRESULT CWolf::Render()
     if (FAILED(__super::Render()))
         return E_FAIL;
     return Render_Mesh(m_pTransformCom->Get_World(), m_pPSCom);
+}
+
+HRESULT CWolf::Render_Occluded()
+{
+    if (FAILED(__super::Render()))
+        return E_FAIL;
+    return Render_Mesh(m_pTransformCom->Get_World(), m_pPS_Occluded);
 }
 
 void CWolf::TriggerEnter(shared_ptr<class CCollider> pOtherCollider)
@@ -148,9 +158,16 @@ HRESULT CWolf::Ready_Components()
     m_pModelCom->Set_Animation_Loop(ETOUI(WOLF_ANIM::IDLE_A));
     m_pModelCom->Set_Animation_Loop(ETOUI(WOLF_ANIM::ATTACK));
 
-    if (FAILED(__super::Add_Component(ETOUI(m_iLevelIndex), Proto::Base1_Navigation,
-        TEXT("Com_Navigation"), m_pNavigationCom)))
-        return E_FAIL;
+    if (m_iLevelIndex == ETOUI(LEVEL::BASE))
+    {
+        if (FAILED(__super::Add_Component(m_iLevelIndex, Proto::Base1_Navigation, TEXT("Com_Navigation"), m_pNavigationCom)))
+            return E_FAIL;
+    }
+    else if (m_iLevelIndex == ETOUI(LEVEL::ZEROZONE))
+    {
+        if (FAILED(__super::Add_Component(m_iLevelIndex, Proto::ZeroZone_Navigation, TEXT("Com_Navigation"), m_pNavigationCom)))
+            return E_FAIL;
+    }
 
     if (FAILED(__super::Add_Component(ETOUI(LEVEL::STATIC), Proto::Cube_Collider, TEXT("Com_Cube_Collider"), m_pCube_Collider)))
         return E_FAIL;
@@ -166,6 +183,10 @@ HRESULT CWolf::Ready_Components()
 
     if (FAILED(__super::Add_Component(ETOUI(LEVEL::STATIC), Proto::PS_MODEL,
         TEXT("Com_PS"), m_pPSCom)))
+        return E_FAIL;
+
+    if (FAILED(__super::Add_Component(ETOUI(LEVEL::STATIC), Proto::PS_VTXCOL_OCCLUDED_ENEMY,
+        TEXT("Com_PS_OCCLUDED"), m_pPS_Occluded)))
         return E_FAIL;
 
     return S_OK;

@@ -56,8 +56,8 @@ private:
 	shared_ptr<CPixelShader>		m_pPS_Shadow = { nullptr };
 	shared_ptr<CPixelShader>		m_pPS_Occluded = { nullptr };
 
-	const wchar_t* m_pModelTag = { nullptr };
-	LEVEL	m_eBodyLevel = {};
+	const wchar_t*	m_pModelTag = { nullptr };
+	LEVEL			m_eBodyLevel = {};
 
 private:
 	PLAYER_ANIM						m_eLowerAnimState = { PLAYER_ANIM::END };

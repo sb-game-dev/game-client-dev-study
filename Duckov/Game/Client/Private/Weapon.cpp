@@ -250,9 +250,11 @@ HRESULT CWeapon::Ready_Components()
     if (FAILED(__super::Add_Component(ETOUI(LEVEL::STATIC), Proto::Cube_Collider,
         TEXT("Com_Cube_Collider"), m_pCube_Collider)))
         return E_FAIL;
+
     m_pCube_Collider->Set_OBBSize(m_pModelCom->GetBoundingBox());
     m_pCube_Collider->Set_Active(false);
     m_pCube_Collider->Set_Offset(m_pModelCom->GetBoundingBox().Center);
+
     return S_OK;
 }
 

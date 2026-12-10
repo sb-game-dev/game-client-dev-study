@@ -23,7 +23,7 @@ namespace
     // - MapProps 밖의 폴더를 넣으면 Panel_Inspector의 "mapprops/" 필터도 같이 고친다
     constexpr MODEL_FOLDER s_ModelFolders[] = {
         // 베이스1 (05_Base_SceneV2)       
-        //{ L"../../../Resource/MapProps/Base/Main",   false },
+        { L"../../../Resource/MapProps/Base/Main",   false },
 
         // 베이스2 (06_Base_SceneV2_Sub_01)
         // { L"../../../Resource/MapProps/Base/Sub_01", false },

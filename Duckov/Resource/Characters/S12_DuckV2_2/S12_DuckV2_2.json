@@ -73,12 +73,13 @@
    "retarget_from": "0_CharacterModel_Custom_Template Armature|Walk_Backward"
   },
   {
-   "name": "Duck_Armature|Roll",
+   "name": "Duck_Armature|CT_RollQuick",
    "fps": 60.0,
-   "frames": 73,
-   "seconds": 1.2,
+   "frames": 27,
+   "seconds": 0.4333,
    "loop": false,
-   "unbound_paths": 10
+   "unbound_paths": 0,
+   "retarget_from": "0_CharacterModel_Custom_Template Armature|DodgeRoll_Forward"
   },
   {
    "name": "Duck_Armature|Duck_Attack",

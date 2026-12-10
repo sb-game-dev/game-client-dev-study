@@ -138,14 +138,18 @@ HRESULT CBody_Player::Render_Mesh(const matrix_t& matWorld, shared_ptr<CPixelSha
         if (FAILED(m_pModelCom->Bind_Material(i, ModelFile::TEXTURE_TYPE::DIFFUSE, 0, 0)))
             return E_FAIL;
 
+        if (FAILED(m_pModelCom->Bind_Material(i, ModelFile::TEXTURE_TYPE::EMISSIVE, 0, 6)))
+            return E_FAIL;
+
         //if (FAILED(m_pModelCom->Bind_Material(i, aiTextureType_NORMALS, 0, 1)))
         //    return E_FAIL;
 
         if (FAILED(m_pModelCom->Render(i)))
             return E_FAIL;
     }
-
     __super::Unbind_HitRatio();
+    ID3D11ShaderResourceView* pNull = {};
+    m_pContext->PSSetShaderResources(6, 1, &pNull);
     return S_OK;
 }
 
@@ -211,18 +215,26 @@ HRESULT CBody_Player::Ready_Components()
         TEXT("Com_VS"), m_pVSCom)))
         return E_FAIL;
 
-    if (FAILED(__super::Add_Component(ETOUI(LEVEL::STATIC), Proto::PS_MODEL,
-        TEXT("Com_PS"), m_pPSCom)))
+    const wchar_t* pPSTag = (m_pModelTag == Proto::Model_LittleDuck) ? Proto::PS_MODEL_EMBER : Proto::PS_MODEL;
+    if (FAILED(__super::Add_Component(ETOUI(LEVEL::STATIC), pPSTag, TEXT("Com_PS"), m_pPSCom)))
         return E_FAIL;
 
     if (FAILED(__super::Add_Component(ETOUI(LEVEL::STATIC), Proto::PS_VTXCOL_SHADOW,
         TEXT("Com_PS_SHADOW"), m_pPS_Shadow)))
         return E_FAIL;
 
-    if (FAILED(__super::Add_Component(ETOUI(LEVEL::STATIC), Proto::PS_VTXCOL_OCCLUDED,
-        TEXT("Com_PS_OCCLUDED"), m_pPS_Occluded)))
-        return E_FAIL;
-
+    if (m_pModelTag == TEXT("Characters/S12_DuckV2_2/S12_DuckV2_2.bin"))
+    {
+        if (FAILED(__super::Add_Component(ETOUI(LEVEL::STATIC), Proto::PS_VTXCOL_OCCLUDED,
+            TEXT("Com_PS_OCCLUDED"), m_pPS_Occluded)))
+            return E_FAIL;
+    }
+    else
+    {
+        if (FAILED(__super::Add_Component(ETOUI(LEVEL::STATIC), Proto::PS_VTXCOL_OCCLUDED_ENEMY,
+            TEXT("Com_PS_OCCLUDED"), m_pPS_Occluded)))
+            return E_FAIL;
+    }
     return S_OK;
 }
 

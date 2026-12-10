@@ -287,6 +287,28 @@ void CTransform::LookAtSmooth(fvector_t vAt, f32_t fDeltaTime)
 	Set_State(STATE::LOOK, XMVector3TransformNormal(vLook, RotationMatrix));
 }
 
+bool_t CTransform::Rotate_Around(fvector_t vCenter, f32_t fDir, f32_t fDeltaTime, shared_ptr<CNavigation> pNavigation)
+{
+	vector_t vPos = Get_State(STATE::POSITION);
+
+	vector_t vOffset = vPos - vCenter;
+	vOffset = XMVectorSetY(vOffset, 0.f);
+	f32_t fRadius = XMVectorGetX(XMVector3Length(vOffset));
+	if (fRadius < 0.001f)
+		return false;
+
+	f32_t	 fAngle = fDir * m_fSpeedPerSec * fDeltaTime / fRadius * 0.5f;
+	vOffset = XMVector3TransformNormal(vOffset, XMMatrixRotationY(fAngle));
+
+	vector_t vNewPos = vCenter + vOffset;
+	vNewPos = XMVectorSetY(vNewPos, XMVectorGetY(vPos));
+	if (nullptr != pNavigation && false == pNavigation->Can_Move(vNewPos))
+		return false;
+
+	Set_State(STATE::POSITION, vNewPos);
+	return true;
+}
+
 
 
 shared_ptr<CTransform> CTransform::Create(ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11DeviceContext> pContext)

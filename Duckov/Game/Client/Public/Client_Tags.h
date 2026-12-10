@@ -50,6 +50,7 @@ namespace Client
 		inline constexpr const wchar_t* PS_VTXCOL_SCOPE = L"Prototype_Component_PS_VTXCOL_SCOPE";
 		inline constexpr const wchar_t* PS_VTXCOL_SHADOW = L"Prototype_Component_PS_VTXCOL_SHADOW";
 		inline constexpr const wchar_t* PS_VTXCOL_OCCLUDED = L"Prototype_Component_PS_VTXCOL_OCCLUDEDPLAYER";
+		inline constexpr const wchar_t* PS_VTXCOL_OCCLUDED_ENEMY = L"Prototype_Component_PS_VTXCOL_OCCLUDEDENEMY";
 
 		// ---------- Shader : Terrain / UI ----------
 		inline constexpr const wchar_t* VS_TERRAIN = L"Prototype_Component_VS_TERRAIN";
@@ -65,6 +66,7 @@ namespace Client
 		inline constexpr const wchar_t* VS_MODEL_INSTANCE = L"Prototype_Component_VS_MODEL_INSTANCE";
 		inline constexpr const wchar_t* PS_MODEL = L"Prototype_Component_PS_MODEL";
 		inline constexpr const wchar_t* PS_CHARACTER = L"Prototype_Component_PS_CHARACTER";
+		inline constexpr const wchar_t* PS_MODEL_EMBER = L"Prototype_Component_PS_Model_Ember";
 
 		// ---------- Model ----------
 		// 값은 Normalize_AssetPath()를 거친 경로(소문자, Resource 루트 제외) 그대로 둔다.
@@ -110,11 +112,11 @@ namespace Client
 		inline constexpr const wchar_t* Model_BaseTerrain2 = L"levels/05_base_scenev2/05_base_scenev2_map.bin";
 
 		inline constexpr const wchar_t* Model_Wolf = L"mapprops/zerozone/0_charactermodel_beast_template.bin";
-		inline constexpr const wchar_t* Model_LittleDuck = L"characters/charactermodel_duck_boss_1/charactermodel_duck_boss_1.bin";
-		inline constexpr const wchar_t* Model_LightMan = L"characters/charactermodel_duck_boss_1/charactermodel_duck_boss_1.bin";
-		inline constexpr const wchar_t* Model_Scav = L"characters/charactermodel_duck_scav/charactermodel_duck_scav.bin";
-		inline constexpr const wchar_t* Model_ScavRage = L"characters/charactermodel_duck_scavrage/charactermodel_duck_scavrage.bin";
-		inline constexpr const wchar_t* Model_Usec = L"characters/charactermodel_duck_usec/charactermodel_duck_usec.bin";
+		inline constexpr const wchar_t* Model_LittleDuck = L"mapprops/zerozone/charactermodel_duck_boss_1.bin";
+		inline constexpr const wchar_t* Model_LightMan = L"mapprops/zerozone/charactermodel_duck_lightman.bin";
+		inline constexpr const wchar_t* Model_Scav = L"mapprops/zerozone/charactermodel_duck_scav.bin";
+		inline constexpr const wchar_t* Model_ScavRage = L"mapprops/zerozone/charactermodel_duck_scavrage.bin";
+		inline constexpr const wchar_t* Model_Usec = L"mapprops/zerozone/charactermodel_duck_usec.bin";
 
 
 		inline constexpr const wchar_t* Model_BBQ = L"prefabs/lootboxes/lootbox_enemydie_template.bin";

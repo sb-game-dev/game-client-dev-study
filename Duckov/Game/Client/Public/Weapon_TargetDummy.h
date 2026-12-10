@@ -13,6 +13,7 @@ public:
 		const float4x4_t* pSocketMatrix = { nullptr };
 		const wchar_t* pWeaponTag = { nullptr };
 		ITEM_TYPE		eWeaponType = {};
+		float3_t		vWeaponOffset = {};
 	}Weapon_TargetDummy_DESC;
 private:
 	CWeapon_TargetDummy(ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11DeviceContext> pContext);
@@ -44,15 +45,15 @@ private:
 	shared_ptr<CCube_Collider>				m_pCube_Collider = { nullptr };
 
 	weak_ptr<class CBullet_Manager>			m_pBullet_Manager;
-
 	const wchar_t* m_pModelTag;
 
 private:
-	const float4x4_t* m_pSocketMatrix = { nullptr };
+	const float4x4_t*	m_pSocketMatrix = { nullptr };
+	float3_t			m_vWeaponOffset = {};
 
 private:
 	f32_t		m_fFireTimer = { 0.f };
-	f32_t		m_fFireinterval = { 0.1f };
+	f32_t		m_fFireinterval = { 0.5f };
 	uint32_t	m_iFireCnt = {};
 	bool_t		m_bFire = { false };
 	ITEM_TYPE	m_eWeaponType = {ITEM_TYPE::GUN};

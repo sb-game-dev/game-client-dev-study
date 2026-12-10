@@ -39,10 +39,6 @@ private:
 	shared_ptr<CPixelShader>		m_pPS_Shadow = { nullptr };
 
 private:
-	PLAYER_ANIM						m_eLowerAnimState = { PLAYER_ANIM::END };
-	PLAYER_ANIM						m_eUpperAnimState = { PLAYER_ANIM::END };
-
-private:
 	HRESULT Ready_Components();
 
 	HRESULT Bind_Shader(shared_ptr<CVertexShader> pVS = nullptr, shared_ptr<CPixelShader> pPS = nullptr);

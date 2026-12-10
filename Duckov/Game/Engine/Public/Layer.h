@@ -19,6 +19,8 @@ public:
 	void		Set_Active(bool_t bActive);
 	shared_ptr<CGameObject>	Find_GameObject(const wstring_t& strGameObjectTag);
 	const map<const wstring_t, shared_ptr<CGameObject>>& Get_GameObjects() const { return m_GameObjects; }
+	void  Get_PartObjects(const wstring_t& strPartObjectTag, vector<shared_ptr<CGameObject>>& OutParts);
+
 private:
 	map<const wstring_t, shared_ptr<CGameObject>>		m_GameObjects;
 

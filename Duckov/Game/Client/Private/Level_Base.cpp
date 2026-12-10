@@ -91,55 +91,20 @@ HRESULT CLevel_Base::Render()
 }
 bool_t CLevel_Base::Spawn_Special(const MAPFILE_ENTRY& Entry, uint32_t iLevelIndex, const wstring_t& strLayerTag)
 {
+    auto pPlayer = CGameInstance::Get().Find_GameObject(ETOUI(LEVEL::STATIC), TEXT("Layer_Static"), GO::Player);
+    shared_ptr<CNavigation> pPlayerNavigation = { nullptr };
+    pPlayer->Get_Component(pPlayerNavigation);
+    auto pPlayerTransform = pPlayer->Get_Transform();
+
     const wstring_t strPath = Entry.strModelPath;
     if (wstring_t::npos != strPath.find(Proto::Model_SandBag))
     {        
-        uint32_t iNumObject = {};
-        while (CGameInstance::Get().Find_GameObject(ETOUI(LEVEL::BASE), strLayerTag, GO::SandBag + to_wstring(iNumObject)))
-        {
-            ++iNumObject;
-        }
-        auto pCloneObject = dynamic_pointer_cast<CGameObject>(CGameInstance::Get().Clone_Prototype(ETOUI(LEVEL::BASE), Proto::Obj_SandBag));
-        pCloneObject->Get_Transform()->Set_WorldMatrix(CMapFile::Compute_WorldMatrix(Entry));
-        if (FAILED(CGameInstance::Get().Add_GameObject(ETOUI(LEVEL::BASE),strLayerTag, GO::SandBag + to_wstring(iNumObject), pCloneObject)))
-            return false;
-        else
-            return true;
-    }
-    else if (wstring_t::npos != strPath.find(Proto::Model_Wolf))
-    {
-        uint32_t iNumObject = {};
-        while (CGameInstance::Get().Find_GameObject(ETOUI(LEVEL::BASE), strLayerTag, GO::Wolf + to_wstring(iNumObject)))
-        {
-            ++iNumObject;
-        }
-        auto pPlayer = CGameInstance::Get().Find_GameObject(ETOUI(LEVEL::STATIC), TEXT("Layer_Static"), GO::Player);
-        shared_ptr<CNavigation> pPlayerNavigation = { nullptr };
-        pPlayer->Get_Component(pPlayerNavigation);
-        auto pPlayerTransform = pPlayer->Get_Transform();
-
-        
-
-        CWolf::WOLF_DESC Desc{};
-        Desc.fSpeedPerSec = 3.f;
-        Desc.fDegreeRotPerSec = 180.f;
-        Desc.pTargetNavigation = pPlayerNavigation;
-        Desc.pTargetTransform = pPlayerTransform;
-
-        auto pCloneObject = dynamic_pointer_cast<CGameObject>(CGameInstance::Get().Clone_Prototype(ETOUI(LEVEL::BASE), Proto::Obj_Wolf, &Desc));
-        pCloneObject->Get_Transform()->Set_WorldMatrix(CMapFile::Compute_WorldMatrix(Entry));
-        
-        shared_ptr<CNavigation> pWolfNav;
-        pCloneObject->Get_Component(pWolfNav);
-        pWolfNav->Reset_CurrentCell(pCloneObject->Get_Transform()->Get_State(STATE::POSITION));
-
-        if (FAILED(CGameInstance::Get().Add_GameObject(ETOUI(LEVEL::BASE),strLayerTag, GO::Wolf + to_wstring(iNumObject), pCloneObject)))
-            return false;
-        else
-            return true;
+        return Spawn_Monster(Entry, iLevelIndex, strLayerTag, Proto::Model_SandBag, Proto::Obj_SandBag);
     }
     return false;
 }
+
+
 HRESULT CLevel_Base::Ready_Layer_BackGround(const tchar_t* pLayerTag)
 {
     if (FAILED(CGameInstance::Get().Add_GameObject(ETOUI(LEVEL::BASE), Proto::Obj_BaseTerrain1,
@@ -185,22 +150,6 @@ HRESULT CLevel_Base::Ready_Layer_GameObject(const tchar_t* pLayerTag)
     shared_ptr<CNavigation> pPlayerNavigation = { nullptr };
     pPlayer->Get_Component(pPlayerNavigation);
     auto pPlayerTransform = pPlayer->Get_Transform();
-
-    CLittle_Duck::LITTLEDUCK_DESC LittleDuck_Desc{};
-    LittleDuck_Desc.iLevelIndex = ETOUI(LEVEL::BASE);
-    LittleDuck_Desc.vPosition = { -4.96f, 0.038f, -87.38f };
-    LittleDuck_Desc.pArmorTag = Proto::Model_Armor_LV3;
-    LittleDuck_Desc.pBodyTag = Proto::Model_LittleDuck;
-    LittleDuck_Desc.pWeaponTag = Proto::Model_Weapon_AK47;
-    LittleDuck_Desc.fDegreeRotPerSec = 180.f;
-    LittleDuck_Desc.fSpeedPerSec = 5.f;
-    LittleDuck_Desc.pTargetNavigation = pPlayerNavigation;
-    LittleDuck_Desc.pTargetTransform = pPlayerTransform;
-    LittleDuck_Desc.pName = TEXT("²¿¸¶´ö");
-
-    if (FAILED(CGameInstance::Get().Add_GameObject(ETOUI(LEVEL::BASE), Proto::Obj_LittleDuck,
-        ETOUI(LEVEL::BASE), pLayerTag, GO::LittleDuck, &LittleDuck_Desc)))
-        return E_FAIL;
 
     auto pPlayer_PointLight = CPlayer_PointLight::Create(m_pDevice, m_pContext);
     pPlayer_PointLight->SetPlayer(pPlayer);

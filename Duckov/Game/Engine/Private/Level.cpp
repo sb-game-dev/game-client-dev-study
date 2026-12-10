@@ -114,8 +114,6 @@ void CLevel::Process_Collision(const vector<shared_ptr<class CGameObject>>& vecO
                         CGameInstance::Get().Collision(DstCollider, SrcCollider);
                 }
             }
-
-
         }
     }
 }

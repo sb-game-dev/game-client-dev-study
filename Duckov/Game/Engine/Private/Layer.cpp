@@ -1,6 +1,8 @@
 #include "Layer.h"
 #include "GameObject.h"
 #include "GameInstance.h"
+#include "PartObject.h"
+#include "ContainerObject.h"
 CLayer::CLayer()
 {
 
@@ -67,6 +69,19 @@ shared_ptr<CGameObject> CLayer::Find_GameObject(const wstring_t& strGameObjectTa
         return nullptr;
     return iter->second;
 }
+void CLayer::Get_PartObjects(const wstring_t& strPartObjectTag, vector<shared_ptr<CGameObject>>& OutParts)
+{
+    for (const auto [strTag, pObject] : m_GameObjects)
+    {
+        if (auto pContainerObject = dynamic_pointer_cast<CContainerObject>(pObject))
+        {
+            auto pPartObject = pContainerObject->Find_PartObect(strPartObjectTag);
+            if (nullptr != pPartObject)
+                OutParts.push_back(pPartObject);
+        }
+    }
+}
+
 shared_ptr<CLayer>	CLayer::Create()
 {
     return shared_ptr<CLayer>(new CLayer());

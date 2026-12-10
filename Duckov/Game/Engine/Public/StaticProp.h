@@ -27,6 +27,7 @@ public:
 private:
     shared_ptr<CModel>              m_pModelCom;
     shared_ptr<CVertexShader>       m_pVS;
+    shared_ptr<CVertexShader>       m_pVSAnim;
     shared_ptr<CPixelShader>        m_pPS;
 
 private:

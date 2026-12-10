@@ -113,40 +113,11 @@ HRESULT CBody_TargetDummy::Render_Mesh(const matrix_t& matWorld, shared_ptr<CPix
     return S_OK;
 }
 
-void CBody_TargetDummy::Change_Animation(PLAYER_ANIM eMoveState, bool_t bUpper, f32_t fAnimPlaySpeed, f32_t fBlendDuration)
-{
-    if (m_pModelCom->Get_ModelType() == MODEL::NONANIM)
-        return;
-    m_pModelCom->SetAnimPlaySpeed(fAnimPlaySpeed, bUpper);
-    if (bUpper)
-    {
-        m_eUpperAnimState = eMoveState;
-        m_pModelCom->Set_UpperAnimationIndex(ETOUI(m_eUpperAnimState), true, fBlendDuration);
-    }
-    else
-    {
-        m_eLowerAnimState = eMoveState;
-        m_pModelCom->Set_LowerAnimationIndex(ETOUI(m_eLowerAnimState), fBlendDuration);
-    }
-}
-
 HRESULT CBody_TargetDummy::Ready_Components()
 {
     if (FAILED(__super::Add_Component(ETOUI(m_iLevelIndex), Proto::Model_TargetDummy,
         TEXT("Com_Model"), m_pModelCom)))
         return E_FAIL;
-
-    if (m_pModelCom->Get_ModelType() == MODEL::ANIM)
-    {
-        m_pModelCom->Set_Animation_Loop(ETOUI(PLAYER_ANIM::WALK_FORWARD));
-        m_pModelCom->Set_Animation_Loop(ETOUI(PLAYER_ANIM::WALK_FORWARD_RH));
-        m_pModelCom->Set_Animation_Loop(ETOUI(PLAYER_ANIM::WALK_BACKWARD));
-        m_pModelCom->Set_Animation_Loop(ETOUI(PLAYER_ANIM::WALK_BACKWARD_RH));
-        m_pModelCom->Set_Animation_Loop(ETOUI(PLAYER_ANIM::WALK_LEFT));
-        m_pModelCom->Set_Animation_Loop(ETOUI(PLAYER_ANIM::WALK_LEFT_RH_OUT));
-        m_pModelCom->Set_Animation_Loop(ETOUI(PLAYER_ANIM::IDLE));
-        m_pModelCom->Set_Animation_Loop(ETOUI(PLAYER_ANIM::IDLE_RH));
-    }
 
     if (FAILED(__super::Add_Component(ETOUI(LEVEL::STATIC), Proto::VS_MODEL,
         TEXT("Com_VS"), m_pVSCom)))

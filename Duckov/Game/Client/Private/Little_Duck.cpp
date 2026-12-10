@@ -28,6 +28,9 @@ HRESULT CLittle_Duck::Initialize(void* pArg)
 		m_pHelmetTag = pDesc->pHelmetTag;
 		m_pWeaponTag = pDesc->pWeaponTag;
 		m_pName = pDesc->pName;
+		m_vWeaponOffset = pDesc->vWeaponOffset;
+		m_pHandBone = pDesc->pHandBone;
+		m_eWeaponType = pDesc->eWeaponType;
 	}
 
 	if (FAILED(Ready_PartObjects(m_pName)))
@@ -40,10 +43,10 @@ HRESULT CLittle_Duck::Initialize(void* pArg)
 
 void CLittle_Duck::Priority_Update(f32_t fDeltaTime)
 {
-	__super::Priority_Update(fDeltaTime);
-
 	Update_State(fDeltaTime);
 	m_fRollCoolTime = max(m_fRollCoolTime - fDeltaTime, 0.f);
+
+	__super::Priority_Update(fDeltaTime);
 }
 
 void CLittle_Duck::Update(f32_t fDeltaTime)
@@ -105,17 +108,19 @@ HRESULT CLittle_Duck::Ready_PartObjects(const wchar_t* pName)
 		ArmorDesc.pParentTransformCom = m_pTransformCom;
 		ArmorDesc.pSocketMatrix = m_pBody_LittleDuck->Get_SocketMatrix("Spine.001");
 		ArmorDesc.pArmorTag = m_pArmorTag;
-		ArmorDesc.vModelScale = float3_t{ 1.2f,1.2f,1.2f };
+		//ArmorDesc.vModelScale = float3_t{ 1.2f,1.2f,1.2f };
 		if (FAILED(__super::Add_PartObject(ETOUI(m_iLevelIndex), Proto::Obj_Armor_TargetDummy,
 			TEXT("Part_Armor"), &ArmorDesc)))
 			return E_FAIL;
 	}
-	if (nullptr != m_pWeaponTag)
+	if (nullptr != m_pWeaponTag && nullptr != m_pHandBone)
 	{
 		CWeapon_TargetDummy::Weapon_TargetDummy_DESC        WeaponDesc{};
 		WeaponDesc.pParentTransformCom = m_pTransformCom;
-		WeaponDesc.pSocketMatrix = m_pBody_LittleDuck->Get_SocketMatrix("Hand.R");
+		WeaponDesc.pSocketMatrix = m_pBody_LittleDuck->Get_SocketMatrix(m_pHandBone);
 		WeaponDesc.pWeaponTag = m_pWeaponTag;
+		WeaponDesc.eWeaponType = m_eWeaponType;
+		WeaponDesc.vWeaponOffset = m_vWeaponOffset;
 		if (FAILED(__super::Add_PartObject(ETOUI(m_iLevelIndex), Proto::Obj_Weapon_TargetDummy,
 			TEXT("Part_Weapon"), &WeaponDesc)))
 			return E_FAIL;
@@ -151,7 +156,7 @@ void CLittle_Duck::Update_State(f32_t fDeltaTime)
 	switch (m_eMonster_State)
 	{
 	case MONSTER_STATE::IDLE:           Update_State_Idle(fDeltaTime);          break;
-	case MONSTER_STATE::MOVE:           Update_State_Walk(fDeltaTime);          break;
+	case MONSTER_STATE::MOVE:           Update_State_Move(fDeltaTime);          break;
 	case MONSTER_STATE::ATTACK:         Update_State_Attack(fDeltaTime);        break;
 	case MONSTER_STATE::ROLL:           Update_State_Roll(fDeltaTime);          break;
 	}
@@ -166,17 +171,26 @@ void CLittle_Duck::Initialize_State(MONSTER_STATE eNext)
 		m_pWeapon_LittleDuck->Set_Fire(false);
 		break;
 	case MONSTER_STATE::MOVE:
+		m_pTransformCom->Set_Speed(2.5f);
+
 		m_pWeapon_LittleDuck->Set_Fire(false);
 		break;
 	case MONSTER_STATE::ATTACK:
-		m_pWeapon_LittleDuck->Set_Fire(true);
+		m_pTransformCom->Set_Speed(2.5f);
+
+		m_fOrbitDir = (0 == rand() % 2 ? 1.f : -1.f);
+		if(m_eWeaponType == ITEM_TYPE::GUN) m_pWeapon_LittleDuck->Set_Fire(true);
 		break;
 	case MONSTER_STATE::ROLL:
+		m_pTransformCom->Set_Speed(5.0f);
+
 		m_pWeapon_LittleDuck->Set_Fire(false);
 		m_fRollCoolTime = m_fRollInterval;
+
 		vector_t vPos = m_pTransformCom->Get_State(STATE::POSITION);
 		vector_t vRight = m_pTransformCom->Get_State(STATE::RIGHT);
 		vPos += (0 == rand() % 2 ? 1.f : -1.f) *vRight * 0.3f;
+		m_pCube_Collider->Set_Active(false);
 		m_pTransformCom->LookAt(vPos);
 		break;
 	}
@@ -199,7 +213,7 @@ void CLittle_Duck::Update_State_Idle(f32_t fDeltaTime)
 	Change_Animation(PLAYER_ANIM::IDLE);
 }
 
-void CLittle_Duck::Update_State_Walk(f32_t fDeltaTime)
+void CLittle_Duck::Update_State_Move(f32_t fDeltaTime)
 {
 	auto pTargetNavigation = m_pTargetNavigation.lock();
 	auto pTargetTransform = m_pTargetTransform.lock();
@@ -238,6 +252,7 @@ void CLittle_Duck::Update_State_Roll(f32_t fDeltaTime)
 	if (m_pBody_LittleDuck->Is_Animation_Finished())
 	{
 		Initialize_State(MONSTER_STATE::MOVE);
+		m_pCube_Collider->Set_Active(true);
 		return;
 	}
 
@@ -247,23 +262,75 @@ void CLittle_Duck::Update_State_Roll(f32_t fDeltaTime)
 
 void CLittle_Duck::Update_State_Attack(f32_t fDeltaTime)
 {
+	if (m_eWeaponType == ITEM_TYPE::GUN)		
+		Update_State_GunAttack(fDeltaTime);
+	else
+		Update_State_MeleeAttack(fDeltaTime);	
+}
+
+void CLittle_Duck::Update_State_GunAttack(f32_t fDeltaTime)
+{
 	auto pTargetNavigation = m_pTargetNavigation.lock();
 	auto pTargetTransform = m_pTargetTransform.lock();
 	if (nullptr == pTargetNavigation || nullptr == pTargetTransform)
 		return;
 
 	vector_t vPos = m_pTransformCom->Get_State(STATE::POSITION);
+	vector_t vRight = m_pTransformCom->Get_State(STATE::RIGHT);
 	vector_t vPlayerPos = pTargetTransform->Get_State(STATE::POSITION);
 
 	int32_t iCellIndex = m_pNavigationCom->Get_CurrentCellIndex();
 	int32_t iPlayerCellIndex = pTargetNavigation->Get_CurrentCellIndex();
-	if(false == m_pNavigationCom->Raycast(vPos, vPlayerPos, iCellIndex, iPlayerCellIndex))
+	if (false == m_pNavigationCom->Raycast(vPos, vPlayerPos, iCellIndex, iPlayerCellIndex))
 	{
 		Initialize_State(MONSTER_STATE::MOVE);	return;
 	}
+	if (m_eWeaponType == ITEM_TYPE::GUN)
+	{
+		if (false == m_pTransformCom->Rotate_Around(vPlayerPos, m_fOrbitDir, fDeltaTime, m_pNavigationCom))
+		{
+			m_fOrbitDir *= -1.f;
+			if (false == m_pTransformCom->Rotate_Around(vPlayerPos, m_fOrbitDir, fDeltaTime, m_pNavigationCom))
+			{
+				Initialize_State(MONSTER_STATE::MOVE);	return;
+			}
+		}
+	}
+	f32_t	fDistance = XMVectorGetX(XMVector3Length(vPlayerPos - vPos));
+	m_pTransformCom->LookAt(XMVectorSetY(vPlayerPos, XMVectorGetY(vPos)));
 
-	m_pTransformCom->LookAt(vPlayerPos);
-	Change_Animation(PLAYER_ANIM::IDLE_RH);
+	if (fDistance > m_fCloseRage)
+	{
+		m_pTransformCom->Go_Straight(fDeltaTime, m_pNavigationCom);
+		Change_Animation(PLAYER_ANIM::WALK_LEFT_RH_OUT);
+	}
+}
+
+void CLittle_Duck::Update_State_MeleeAttack(f32_t fDeltaTime)
+{
+	auto pTargetNavigation = m_pTargetNavigation.lock();
+	auto pTargetTransform = m_pTargetTransform.lock();
+	if (nullptr == pTargetNavigation || nullptr == pTargetTransform)
+		return;
+
+	vector_t vPos = m_pTransformCom->Get_State(STATE::POSITION);
+	vector_t vRight = m_pTransformCom->Get_State(STATE::RIGHT);
+	vector_t vPlayerPos = pTargetTransform->Get_State(STATE::POSITION);
+
+	m_pTransformCom->LookAt(XMVectorSetY(vPlayerPos, XMVectorGetY(vPos)));
+
+	f32_t	fDistance = XMVectorGetX(XMVector3Length(vPlayerPos - vPos));
+	if (fDistance > 1.f)
+	{
+		Change_Animation(PLAYER_ANIM::WALK_FORWARD_RH);
+		m_pTransformCom->Go_Straight(fDeltaTime, m_pNavigationCom);
+	}
+	else
+	{
+		Change_Animation(PLAYER_ANIM::ATTACK_L2R);
+		if (m_pBody_LittleDuck->Is_Animation_Finished())
+			Change_Animation(PLAYER_ANIM::WALK_FORWARD_RH);
+	}
 }
 
 void CLittle_Duck::Change_Animation(PLAYER_ANIM eMoveState, bool_t bUpper, f32_t fAnimPlaySpeed, f32_t fBlendDuration)

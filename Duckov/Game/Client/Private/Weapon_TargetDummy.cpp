@@ -27,6 +27,7 @@ HRESULT CWeapon_TargetDummy::Initialize(void* pArg)
         m_pSocketMatrix = pDesc->pSocketMatrix;
         m_pModelTag = pDesc->pWeaponTag;
         m_eWeaponType = pDesc->eWeaponType;
+        m_vWeaponOffset = pDesc->vWeaponOffset;
     }
 
     /* 백그라운드 사본객체를 생성할때 원형이 읽어놓은 정보를 사본객체에게 채워준다. */
@@ -68,9 +69,10 @@ void CWeapon_TargetDummy::Update(f32_t fDeltaTime)
     __super::Update(fDeltaTime);
 
     if (m_eWeaponType == ITEM_TYPE::GUN)
+    {
         Update_GunAttack(fDeltaTime);
-
-    Play_FireAnim(fDeltaTime);
+        Play_FireAnim(fDeltaTime);
+    }
 
     matrix_t        SocketMatrix = XMLoadFloat4x4(m_pSocketMatrix);
     matrix_t        ChildMatrix;
@@ -78,16 +80,17 @@ void CWeapon_TargetDummy::Update(f32_t fDeltaTime)
     if (m_eWeaponType == ITEM_TYPE::MELEE)
     {
         ChildMatrix = XMLoadFloat4x4(m_pTransformCom->Get_WorldMatrixPtr()) * SocketMatrix; 
-        Update_MeleeAttack();
     }
     else if(m_eWeaponType == ITEM_TYPE::GUN)
     {
-        matrix_t SocketMatrixOnlyPos = XMMatrixTranslationFromVector(SocketMatrix.r[3]);
+        vector_t vHandPos = XMVector3TransformCoord(XMLoadFloat3(&m_vWeaponOffset), SocketMatrix);
+        matrix_t SocketMatrixOnlyPos = XMMatrixTranslationFromVector(vHandPos);
         matrix_t Recoil = XMMatrixTranslation(0.f, 0.f, -m_fRecoilOffset);
         ChildMatrix = Recoil * SocketMatrixOnlyPos;
     }
     __super::Update_CombinedWorldMatrix(ChildMatrix);
-                                                  
+    if(m_eWeaponType == ITEM_TYPE::MELEE)
+        Update_MeleeAttack();
 }
 
 
@@ -118,6 +121,9 @@ HRESULT CWeapon_TargetDummy::Render()
     }
 
     __super::Unbind_HitRatio();
+#ifdef _DEBUG
+    m_pCube_Collider->Render_Collider({ 0.f,1.f,0.f,1.f });
+#endif
     return S_OK;
 }
 
@@ -148,12 +154,12 @@ void CWeapon_TargetDummy::Play_FireAnim(const f32_t fDeltaTime)
 void CWeapon_TargetDummy::Update_MeleeAttack()
 {
     auto pBody = static_pointer_cast<CLittle_Duck>(m_pParent.lock())->Get_Body();
-    if (PLAYER_ANIM::ATTACK_L2R != pBody->Get_UpperAnimState())
+    if (PLAYER_ANIM::ATTACK_L2R != pBody->Get_LowerAnimState())
     {
         m_pCube_Collider->Set_Active(false);
         return;
     }
-    f32_t fRatio = pBody->Get_CurrentTrackPosition(true) / pBody->Get_Duration(true);
+    f32_t fRatio = pBody->Get_CurrentTrackPosition(false) / pBody->Get_Duration(false);
     if (fRatio > 0.5f && fRatio < 0.8f)
     {
         m_pCube_Collider->Set_Active(true);
@@ -161,6 +167,7 @@ void CWeapon_TargetDummy::Update_MeleeAttack()
     else
     {
         m_pCube_Collider->Set_Active(false);
+        Clear_Hit_Targets();
     }
 }
 
@@ -194,7 +201,7 @@ HRESULT CWeapon_TargetDummy::Ready_Components()
         return E_FAIL;
 
     if (m_pModelTag == Proto::Model_Weapon_AK47)
-        m_fFireinterval = 0.5f;
+        m_fFireinterval = 0.35f;
 
     if (FAILED(__super::Add_Component(ETOUI(LEVEL::STATIC), Proto::VS_MODEL,
         TEXT("Com_VS"), m_pVSCom)))
@@ -207,8 +214,10 @@ HRESULT CWeapon_TargetDummy::Ready_Components()
     if (FAILED(__super::Add_Component(ETOUI(LEVEL::STATIC), Proto::Cube_Collider,
         TEXT("Com_Cube_Collider"), m_pCube_Collider)))
         return E_FAIL;
+
     m_pCube_Collider->Set_OBBSize(m_pModelCom->GetBoundingBox());
     m_pCube_Collider->Set_Active(false);
+    m_pCube_Collider->Set_Offset(m_pModelCom->GetBoundingBox().Center);
     return S_OK;
 }
 

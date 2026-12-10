@@ -13,6 +13,7 @@
 #include "TargetDummy.h"
 #include "Little_Duck.h"
 #include "Bullet_Manager.h"
+#include "Wolf.h"
 
 CLevel_ZeroZone::CLevel_ZeroZone(ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11DeviceContext> pContext)
     :CLevel{ pDevice,pContext }
@@ -61,6 +62,9 @@ void CLevel_ZeroZone::Update(f32_t fDeltaTime)
     auto Weapon = dynamic_pointer_cast<CPlayer>(Player)->Get_Weapon();
     auto GamePlayLevelObjects = CGameInstance::Get().Get_GameObjects(ETOUI(LEVEL::ZEROZONE), TEXT("Layer_GameObject"));
 
+    vector<shared_ptr<CGameObject>> Weapons;
+    CGameInstance::Get().Get_PartObjects(ETOUI(LEVEL::ZEROZONE), TEXT("Layer_GameObject"), TEXT("Part_Weapon"), Weapons);
+
     shared_ptr<CCollider> pCollider;
     vector<shared_ptr<CGameObject>> Objects;
 
@@ -71,6 +75,12 @@ void CLevel_ZeroZone::Update(f32_t fDeltaTime)
     }
     Objects.push_back(Player);
     pBulletManager->Check_Collision(Objects);
+
+    for (const auto& pWeapon : Weapons)
+    {
+        if (SUCCEEDED(pWeapon->Get_Component(pCollider)))
+            Objects.push_back(pWeapon);
+    }
 
     Objects.push_back(Weapon);
     Process_Collision(Objects);
@@ -84,6 +94,118 @@ HRESULT CLevel_ZeroZone::Render()
         return E_FAIL;
     return S_OK;
 }
+bool_t CLevel_ZeroZone::Spawn_Special(const MAPFILE_ENTRY& Entry, uint32_t iLevelIndex, const wstring_t& strLayerTag)
+{
+    auto pPlayer = CGameInstance::Get().Find_GameObject(ETOUI(LEVEL::STATIC), TEXT("Layer_Static"), GO::Player);
+    shared_ptr<CNavigation> pPlayerNavigation = { nullptr };
+    pPlayer->Get_Component(pPlayerNavigation);
+    auto pPlayerTransform = pPlayer->Get_Transform();
+
+    const wstring_t strPath = Entry.strModelPath;
+
+    if (wstring_t::npos != strPath.find(Proto::Model_SandBag))
+    {
+        return Spawn_Monster(Entry, iLevelIndex, strLayerTag, Proto::Model_SandBag, Proto::Obj_SandBag);
+    }
+    else if (wstring_t::npos != strPath.find(Proto::Model_Wolf))
+    {
+        CWolf::WOLF_DESC Desc{};
+        Desc.fSpeedPerSec = 3.f;
+        Desc.fDegreeRotPerSec = 180.f;
+        Desc.pTargetNavigation = pPlayerNavigation;
+        Desc.pTargetTransform = pPlayerTransform;
+
+        return Spawn_Monster(Entry, iLevelIndex, strLayerTag, Proto::Model_Wolf, Proto::Obj_Wolf, &Desc);
+    }
+    else if (wstring_t::npos != strPath.find(Proto::Model_LittleDuck))
+    {
+        CLittle_Duck::LITTLEDUCK_DESC Desc{};
+        Desc.iLevelIndex = iLevelIndex;
+        Desc.pBodyTag = Proto::Model_LittleDuck;
+        Desc.pArmorTag = Proto::Model_Armor_LV3;
+        Desc.pWeaponTag = Proto::Model_Weapon_AK47;
+        Desc.pHandBone = "Hand.R";
+        Desc.fDegreeRotPerSec = 180.f;
+        Desc.fSpeedPerSec = 5.f;
+        Desc.pTargetNavigation = pPlayerNavigation;
+        Desc.pTargetTransform = pPlayerTransform;
+        Desc.pName = TEXT("²¿¸¶´ö");
+
+        return Spawn_Monster(Entry, iLevelIndex, strLayerTag, Proto::Model_LittleDuck, Proto::Obj_LittleDuck, &Desc);
+    }
+    else if (wstring_t::npos != strPath.find(Proto::Model_Scav))
+    {
+        CLittle_Duck::LITTLEDUCK_DESC Desc{};
+        Desc.iLevelIndex = iLevelIndex;
+        Desc.pBodyTag = Proto::Model_Scav;
+        Desc.pWeaponTag = Proto::Model_Weapon_PM;
+        Desc.pHandBone = "CF_wingR_Wings.L_1";
+        Desc.vWeaponOffset = { -0.0107f, 0.3619f, -0.2599f };
+        Desc.fDegreeRotPerSec = 180.f;
+        Desc.fSpeedPerSec = 5.f;
+        Desc.pTargetNavigation = pPlayerNavigation;
+        Desc.pTargetTransform = pPlayerTransform;
+        Desc.pName = TEXT("³Õ¸¶²Û");
+
+        return Spawn_Monster(Entry, iLevelIndex, strLayerTag, Proto::Model_Scav, Proto::Obj_LittleDuck, &Desc);
+    }
+    else if (wstring_t::npos != strPath.find(Proto::Model_LightMan))
+    {
+        CLittle_Duck::LITTLEDUCK_DESC Desc{};
+        Desc.iLevelIndex = iLevelIndex;
+        Desc.pBodyTag = Proto::Model_LightMan;
+        Desc.pWeaponTag = Proto::Model_Weapon_Axe;
+        Desc.eWeaponType = ITEM_TYPE::MELEE;
+        Desc.pHandBone = "CF_wingR_Wings.L_1";
+        Desc.vWeaponOffset = { -0.0107f, 0.3619f, -0.2599f };
+        Desc.fDegreeRotPerSec = 180.f;
+        Desc.fSpeedPerSec = 5.f;
+        Desc.pTargetNavigation = pPlayerNavigation;
+        Desc.pTargetTransform = pPlayerTransform;
+        Desc.pName = TEXT("¶óÀÌÆ®¸Ç");
+
+        return Spawn_Monster(Entry, iLevelIndex, strLayerTag, Proto::Model_LightMan, Proto::Obj_LittleDuck, &Desc);
+    }
+
+    else if (wstring_t::npos != strPath.find(Proto::Model_ScavRage))
+    {
+        CLittle_Duck::LITTLEDUCK_DESC Desc{};
+        Desc.iLevelIndex = iLevelIndex;
+        Desc.pBodyTag = Proto::Model_ScavRage;
+        Desc.pWeaponTag = Proto::Model_Weapon_Axe;
+        Desc.eWeaponType = ITEM_TYPE::MELEE;
+        Desc.pHandBone = "CF_wingR_Wings.L_1";
+        Desc.vWeaponOffset = { -0.0107f, 0.3619f, -0.2599f };
+        Desc.fDegreeRotPerSec = 180.f;
+        Desc.fSpeedPerSec = 5.f;
+        Desc.pTargetNavigation = pPlayerNavigation;
+        Desc.pTargetTransform = pPlayerTransform;
+        Desc.pName = TEXT("ÆøÁÖ ³Õ¸¶²Û");
+
+        return Spawn_Monster(Entry, iLevelIndex, strLayerTag, Proto::Model_ScavRage, Proto::Obj_LittleDuck, &Desc);
+    }
+
+    else if (wstring_t::npos != strPath.find(Proto::Model_Usec))
+    {
+        CLittle_Duck::LITTLEDUCK_DESC Desc{};
+        Desc.iLevelIndex = iLevelIndex;
+        Desc.pBodyTag = Proto::Model_Usec;
+        Desc.pArmorTag = Proto::Model_Armor_LV2;
+        Desc.pWeaponTag = Proto::Model_Weapon_M700;
+        Desc.pHandBone = "CF_wingR_DuckGlove";
+        Desc.vWeaponOffset = { 0.1286f, 0.0109f, 0.0248f };
+        Desc.fDegreeRotPerSec = 180.f;
+        Desc.fSpeedPerSec = 5.f;
+        Desc.pTargetNavigation = pPlayerNavigation;
+        Desc.pTargetTransform = pPlayerTransform;
+        Desc.pName = TEXT("¿ëº´");
+
+        return Spawn_Monster(Entry, iLevelIndex, strLayerTag, Proto::Model_Usec, Proto::Obj_LittleDuck, &Desc);
+    }
+    return false;
+}
+
+
 HRESULT CLevel_ZeroZone::Ready_Layer_BackGround(const tchar_t* pLayerTag)
 {
     if (FAILED(CGameInstance::Get().Add_GameObject(ETOUI(LEVEL::ZEROZONE), Proto::Obj_SkyBox,
@@ -119,26 +241,6 @@ HRESULT CLevel_ZeroZone::Ready_Layer_GameObject(const tchar_t* pLayerTag)
     //auto pMirror = CGameInstance::Get().Find_GameObject(ETOUI(LEVEL::ZEROZONE), pLayerTag, GO::Mirror);
     //CGameInstance::Get().Set_Mirror(pMirror);    
     auto pPlayer = CGameInstance::Get().Find_GameObject(ETOUI(LEVEL::STATIC), TEXT("Layer_Static"), GO::Player);
-
-    shared_ptr<CNavigation> pPlayerNavigation = { nullptr };
-    pPlayer->Get_Component(pPlayerNavigation);
-    auto pPlayerTransform = pPlayer->Get_Transform();
-    
-    CLittle_Duck::LITTLEDUCK_DESC LittleDuck_Desc{};
-    LittleDuck_Desc.iLevelIndex = ETOUI(LEVEL::ZEROZONE);
-    LittleDuck_Desc.vPosition = { 56.f, 0.f, -216.f };
-    LittleDuck_Desc.pArmorTag = Proto::Model_Armor_LV3;
-    LittleDuck_Desc.pBodyTag = Proto::Model_LittleDuck;
-    LittleDuck_Desc.pWeaponTag = Proto::Model_Weapon_AK47;
-    LittleDuck_Desc.fDegreeRotPerSec = 180.f;
-    LittleDuck_Desc.fSpeedPerSec = 5.f;
-    LittleDuck_Desc.pTargetNavigation = pPlayerNavigation;
-    LittleDuck_Desc.pTargetTransform = pPlayerTransform;
-    LittleDuck_Desc.pName = TEXT("²¿¸¶´ö");
-
-    if (FAILED(CGameInstance::Get().Add_GameObject(ETOUI(LEVEL::ZEROZONE), Proto::Obj_LittleDuck,
-        ETOUI(LEVEL::ZEROZONE), pLayerTag, GO::LittleDuck, &LittleDuck_Desc)))
-        return E_FAIL;
 
     auto pPlayer_PointLight = CPlayer_PointLight::Create(m_pDevice, m_pContext);
     pPlayer_PointLight->SetPlayer(pPlayer);

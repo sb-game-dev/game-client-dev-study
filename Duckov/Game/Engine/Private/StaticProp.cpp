@@ -68,6 +68,9 @@ HRESULT CStaticProp::Change_Model(const wstring_t& strModelPath)
     if (FAILED(__super::Add_Component(m_iLevelIndex, strModelTag, TEXT("Com_Model"), m_pModelCom)))
         return E_FAIL;
 
+    if (MODEL::ANIM == m_pModelCom->Get_ModelType())
+        m_pModelCom->PlayAnimation(0.f);
+
     m_strModelPath = strModelTag;
     return S_OK;
 }
@@ -75,6 +78,10 @@ HRESULT CStaticProp::Change_Model(const wstring_t& strModelPath)
 HRESULT CStaticProp ::Ready_Components()
 {
     if (FAILED(Ready_Model()))
+        return E_FAIL;
+
+    if (FAILED(__super::Add_Component(0, L"Prototype_Component_VS_ANIM_MODEL",
+        TEXT("Com_VSAnim"), m_pVSAnim)))
         return E_FAIL;
 
     if (FAILED(__super::Add_Component(0, L"Prototype_Component_VS_MODEL",
@@ -147,12 +154,17 @@ HRESULT CStaticProp::Render_Mesh(const XMMATRIX& matWorld, shared_ptr<CPixelShad
     if (FAILED(Bind_ShaderResources(matWorld)))
         return E_FAIL;
 
-    if (FAILED(Bind_Shader(m_pVS, pPS)))
+    const bool_t isAnim = (MODEL::ANIM == m_pModelCom->Get_ModelType());
+
+    if (FAILED(Bind_Shader(isAnim ? m_pVSAnim : m_pVS, pPS)))
         return E_FAIL;
 
     uint32_t iNumMeshes = m_pModelCom->Get_NumMeshes();
     for (uint32_t i = 0; i < iNumMeshes; ++i)
     {
+        if (isAnim && FAILED(m_pModelCom->Bind_BoneMatrix(i, 2)))
+            return E_FAIL;
+
         if (FAILED(m_pModelCom->Bind_Material(i, ModelFile::TEXTURE_TYPE::DIFFUSE, 0, 0)))
             return E_FAIL;
 

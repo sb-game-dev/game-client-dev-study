@@ -287,7 +287,8 @@ void CPlayer::Initialize_State(PLAYER_STATE eNext)
             }
             m_bSlowTrun = true;
             m_bRolling = true;
-            m_pTransformCom->Set_Speed(20.f);
+            m_pTransformCom->Set_Speed(12.f);
+            m_pCube_Collider->Set_Active(false);
 
             XMStoreFloat4(&m_vRollStartMoveDir, Has_MoveInput() ? Calc_MoveDir() : m_pTransformCom->Get_State(STATE::LOOK));
         }
@@ -365,13 +366,14 @@ void CPlayer::Update_State_Roll(f32_t fDeltaTime)
         m_pTransformCom->LookAt(m_pTransformCom->Get_State(STATE::POSITION) + XMLoadFloat4(&m_vRollStartMoveDir));
 
     // 구르기 속도 설정
-    m_pTransformCom->Set_Speed(m_pTransformCom->Get_Speed() * 0.95f);
+    m_pTransformCom->Set_Speed(m_pTransformCom->Get_Speed());
     // 구르기 이동
     m_pTransformCom->Move_Position(XMLoadFloat4(&m_vRollStartMoveDir), fDeltaTime, m_pNavigationCom);
 
     // 구르기가 끝났다면 IDLE상태
     if (m_pBodyPlayer->Is_Animation_Finished())
     {
+        m_pCube_Collider->Set_Active(true);
         m_bRolling = false;
         m_bCanAttack = true;
         Initialize_State(PLAYER_STATE::IDLE);

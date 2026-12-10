@@ -9,7 +9,7 @@ Texture2D g_LayerMap0 : register(t2); // 잔디     (blend.r)
 Texture2D g_LayerMap1 : register(t3); // 흙       (blend.g)
 Texture2D g_LayerMap2 : register(t4); // 아스팔트 (blend.b)
 Texture2D g_BlendMap : register(t5);
-
+Texture2D g_EmissiveTex : register(t6);
 
 cbuffer cbPointLight : register(b2)
 {
@@ -146,7 +146,40 @@ float4 PS_MAIN_MODEL(PS_IN_MODEL In) : SV_TARGET //몇 번째 렌더타겟에 색을 쓸지
     return vColor;
 }
 
+float4 PS_MAIN_EMBER(PS_IN_MODEL In) : SV_TARGET
+{
+    float4 vDiffuse = g_DiffuseTex.Sample(g_LinearSampler, In.vTexCoord);
+    float4 vEmi = g_EmissiveTex.Sample(g_LinearSampler, In.vTexCoord);
+    
+    // 알파 테스트에 해당 알파값이 0.1이하인 경우 픽셀을 탈락시킴
+    clip(vDiffuse.a - 0.1f);
+    
+    float3 vNormal = normalize(In.vNormalW);             // 표면이 바라보는 방향
+    float3 vPixelToCam = normalize(g_vEye.xyz - In.vPosW);   // 픽셀 -> 카메라 방향
+    float3 vDirLight = normalize(g_DirLight.Direction);    // 빛이 진행하는 방향
+    
+    float fShade = max(dot(-vDirLight, vNormal), 0.f) + (g_DirLight.Ambient * 1.f); 
+    float3 vColor = g_DirLight.Diffuse.rgb * vDiffuse.rgb * fShade; // 스페큘러X (불씨에는 반짝임이 안어울림)
 
+    // 림 라이트 -> 카메라에서 볼 때 물체의 가장자리일 수록 1
+    // 픽셀 to Cam 벡터와 법선벡터를 내적했을 때 의 결과를 0 ~ 1로 자르고(saturate)
+    // 내적의 결과는 픽셀이물체의 가장자리로 갈 수록 법선과 픽셀 to Cam의  각도가 90도가 된다.
+    // 이 후 1에서 빼기 때문에 물체의 가장자리로 갈수록 fRim은 1이된다.
+    float fRim = pow(1.f - saturate(dot(vNormal, vPixelToCam)), 2.f);
+    
+    // 위에서 구한 fRim값에 따라 보간한 vRimColor(그라데이션)
+    // 외곽으로 갈 수록 색이 밝은 색이 된다.
+    float3 vRimColor = lerp(float3(1.f, 0.35f, 0.05f), float3(1.f, 0.75f, 0.3f), fRim);
+    
+    // vRimColor에 fRim을 곱하여 중심은 적용하지 않고 외곽만 설정한다.
+    // 디퓨즈 컬러에 더해준다.
+    vColor += vRimColor * fRim * vEmi.a * 2.f;
+
+    vColor += vEmi.rgb * 1.5f;
+
+    vColor = vColor + (1.f - vColor) * g_vHitRatio.rgb;
+    return float4(vColor, 1.f);
+}
 
 float4 PS_MAIN_NOLIGHT(PS_IN In) : SV_TARGET
 {
@@ -247,6 +280,23 @@ float4 PS_OCCLUDEDPLAYER(PS_IN_MODEL In) : SV_TARGET
     float fAlpha = (0.2f + fLine * 0.5f);
     
     return float4(float3(0.3f, 0.75f, 1.0f), saturate(fAlpha)); 
+}
+
+float4 PS_OCCLUDEDENEMY(PS_IN_MODEL In) : SV_TARGET
+{
+    float4 vTex = g_DiffuseTex.Sample(g_LinearSampler, In.vTexCoord);
+    clip(vTex.a - 0.1f);
+    
+    // 화면 픽셀 가져오기
+    float2 vPix = In.vPosition.xy;
+    
+    // 격자선 -> 알파값으로 구현
+    float2 vCell = frac(vPix / 6.f); // 6픽셀 격자 -> 나머지 가져오기
+    float fLine = (vCell.x < 0.4f || vCell.y < 0.4f) ? 1.f : 0.f; // 선 두께 0.4
+    
+    float fAlpha = (0.2f + fLine * 0.5f);
+    
+    return float4(float3(1.0f, 0.3f, 0.25f), saturate(fAlpha));
 }
 
 float4 PS_MAIN_CHARACTER(PS_IN_MODEL In) : SV_TARGET

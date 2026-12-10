@@ -23,6 +23,7 @@ public:
 	virtual	void	Update(f32_t fDeltaTime) override;
 	virtual	void	Late_Update(f32_t fDeltaTime) override;
 	virtual HRESULT	Render() override;
+	virtual HRESULT	Render_Occluded() override;
 
 public:
 	virtual void	TriggerEnter(shared_ptr<class CCollider> pOtherCollider)override;
@@ -33,6 +34,7 @@ protected:
 	shared_ptr<CModel>				m_pModelCom = { nullptr };
 	shared_ptr<CVertexShader>		m_pVSCom = { nullptr };
 	shared_ptr<CPixelShader>		m_pPSCom = { nullptr };
+	shared_ptr<CPixelShader>		m_pPS_Occluded = { nullptr };
 	shared_ptr<CNavigation>			m_pNavigationCom = { nullptr };
 
 protected:

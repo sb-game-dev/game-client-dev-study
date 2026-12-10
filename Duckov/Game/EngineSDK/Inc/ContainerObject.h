@@ -23,12 +23,12 @@ public:
 	virtual void		Update(f32_t fDeltaTime)override;
 	virtual void		Late_Update(f32_t fDeltaTime)override;
 	virtual HRESULT		Render()override;
+	shared_ptr<class CPartObject>	Find_PartObect(const wstring_t& strPartObjectTag);
 
 protected:
 	map<const wstring_t, shared_ptr<class CPartObject>>		m_PartObjects;
 
 protected:
-	shared_ptr<class CPartObject>	Find_PartObect(const wstring_t& strPartObjectTag);
 	HRESULT Add_PartObject(uint32_t iPrototypeLevelIndex, const wstring_t& strPrototypeTag, const wstring_t& strPartTag, void* pArg);
 
 public:
