@@ -9,6 +9,8 @@ namespace Client
 	{
 		// ---------- Texture ----------
 		inline constexpr const wchar_t* Texture_BackGround = L"Prototype_Component_Texture_BackGround";
+		inline constexpr const wchar_t* Texture_InteractBigCircle = L"Prototype_Component_Texture_InteractBigCircle";
+		inline constexpr const wchar_t* Texture_InteractSmallCircle = L"Prototype_Component_Texture_InteractSmallCircle";
 		inline constexpr const wchar_t* Texture_Mouse = L"Prototype_Component_Texture_Mouse";
 		inline constexpr const wchar_t* Texture_ItemIcons = L"Prototype_Component_Texture_ItemIcons";
 		inline constexpr const wchar_t* Texture_HUDIcons = L"Prototype_Component_Texture_HUDIcons";

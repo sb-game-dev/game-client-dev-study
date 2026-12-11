@@ -114,8 +114,6 @@ HRESULT CLoader::Loading_For_LogoLV()
         uint32_t iData = 10;
 
     lstrcpy(m_szLoadingText, TEXT("객체원형 준비중입니다."));
-    //CGameInstance::Get().Add_Prototype(ETOUI(m_eNextLevelID), TEXT("Prototype_GameObject_BackGround"),
-    //    CBackGround::Create(m_pDevice, m_pContext));
 
     lstrcpy(m_szLoadingText, TEXT("로딩이 완료되었습니다."));
 
@@ -125,6 +123,14 @@ HRESULT CLoader::Loading_For_LogoLV()
 HRESULT CLoader::Loading_For_BaseLV()
 {
     lstrcpy(m_szLoadingText, TEXT("텍스쳐를 준비중입니다."));
+
+    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(LEVEL::LOADING), Proto::Texture_InteractBigCircle,
+        CTexture::Create(m_pDevice, m_pContext, TEXT("../../../Resource/UI/Interact/Joysticks_Ring.png"), 1))))
+        return E_FAIL;
+
+    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(LEVEL::LOADING), Proto::Texture_InteractSmallCircle,
+        CTexture::Create(m_pDevice, m_pContext, TEXT("../../../Resource/UI/Interact/Knob.png"), 1))))
+        return E_FAIL;
 
     lstrcpy(m_szLoadingText, TEXT("모델을 준비중입니다."));
 

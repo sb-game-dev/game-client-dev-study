@@ -175,6 +175,7 @@
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">false</ExcludedFromBuild>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">false</ExcludedFromBuild>
     </ClInclude>
+    <ClInclude Include="..\public\InteractBigCircle.h" />
     <ClInclude Include="..\public\LevelTrigger.h" />
     <ClInclude Include="..\public\Level_Base.h" />
     <ClInclude Include="..\Public\Level_ZeroZone.h" />
@@ -235,6 +236,7 @@
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">false</ExcludedFromBuild>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">false</ExcludedFromBuild>
     </ClCompile>
+    <ClCompile Include="..\private\InteractBigCircle.cpp" />
     <ClCompile Include="..\private\LevelTrigger.cpp" />
     <ClCompile Include="..\private\Level_Base.cpp" />
     <ClCompile Include="..\Private\Level_ZeroZone.cpp" />
