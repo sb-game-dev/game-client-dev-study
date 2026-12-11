@@ -14,9 +14,15 @@ HRESULT CInteractBigCircle::Initialize_Prototype()
 
 HRESULT CInteractBigCircle::Initialize(void* pArg)
 {
-    CInteractBigCircle::INTERATCBIGCIRCLE_DESC        InteractBigCircleDesc{};
-    if (FAILED(__super::Initialize(&InteractBigCircleDesc)))
+    if (FAILED(__super::Initialize(pArg)))
         return E_FAIL;
+    auto InteractBigCircleDesc = static_cast<INTERATCBIGCIRCLE_DESC*>(pArg);
+
+    if (nullptr != pArg)
+    {
+        m_pPlayerTransform = InteractBigCircleDesc->pPlayerTransform;
+    }
+    
 
     if (FAILED(Ready_Components()))
         return E_FAIL;
@@ -37,7 +43,32 @@ void CInteractBigCircle::Update(f32_t fDeltaTime)
 void CInteractBigCircle::Late_Update(f32_t fDeltaTime)
 {
     __super::Late_Update(fDeltaTime);
-    CGameInstance::Get().Add_RenderGroup(RENDERID::NONALPHA_UI, dynamic_pointer_cast<CGameObject>(shared_from_this()));
+    vector_t vPos = m_pParentTransformCom->Get_State(STATE::POSITION);
+
+    auto pPlayerTransform = m_pPlayerTransform.lock();
+    if (nullptr != pPlayerTransform)
+    {
+        auto vPlayerPos = pPlayerTransform->Get_State(STATE::POSITION);
+        if (XMVectorGetX(XMVector3Length(vPlayerPos - vPos)) > 20.f)
+            return;
+        matrix_t matVP = CGameInstance::Get().Get_Perspective_Transform(D3DTS::VIEW) * CGameInstance::Get().Get_Perspective_Transform(D3DTS::PROJ);
+        vector_t vNDC = XMVector3TransformCoord(vPos, matVP);
+
+        f32_t x = XMVectorGetX(vNDC) * g_iWinSizeX * 0.5f;
+        f32_t y = XMVectorGetY(vNDC) * g_iWinSizeY * 0.5f;
+
+        m_pTransformCom->Set_State(STATE::POSITION, XMVectorSet(x, y, 0.5f, 1.f));
+        
+        m_fTime += fDeltaTime;
+
+        f32_t t = sinf(m_fTime * m_fScaleSpeed) * 0.5f + 0.5f;
+        f32_t fDiameter = m_fMaxRadius + (m_fMinRadius - m_fMaxRadius) * t;
+
+        m_pTransformCom->Set_Scale(fDiameter, fDiameter, 1.f);
+        
+        CGameInstance::Get().Add_RenderGroup(RENDERID::ALPHA_UI, dynamic_pointer_cast<CGameObject>(shared_from_this()));
+    }
+
 }
 HRESULT CInteractBigCircle::Render()
 {
@@ -60,7 +91,7 @@ HRESULT CInteractBigCircle::Render()
 }
 HRESULT CInteractBigCircle::Ready_Components()
 {
-    if (FAILED(__super::Add_Component(ETOUI(LEVEL::LOADING), Proto::Texture_InteractBigCircle,
+    if (FAILED(__super::Add_Component(m_iLevelIndex, Proto::Texture_InteractBigCircle,
         TEXT("Com_Texture"), m_pTextureCom)))
         return E_FAIL;
 

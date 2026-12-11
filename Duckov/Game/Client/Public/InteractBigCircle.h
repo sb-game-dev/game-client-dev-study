@@ -9,7 +9,7 @@ class CInteractBigCircle : public CPartObject
 public:
 	typedef struct tagInteractBigCircleDesc : public CPartObject::PARTOBJECT_DESC
 	{
-
+		shared_ptr<CTransform>	pPlayerTransform = { nullptr };
 	}INTERATCBIGCIRCLE_DESC;
 private:
 	CInteractBigCircle(ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11DeviceContext> pContext);
@@ -29,6 +29,14 @@ private:
 	shared_ptr<CVIBuffer_Rect>		m_pBufferCom = { nullptr };
 	shared_ptr<CVertexShader>		m_pVS = { nullptr };
 	shared_ptr<CPixelShader>		m_pPS = { nullptr };
+
+	weak_ptr<CTransform>			m_pPlayerTransform;
+
+private:
+	f32_t   m_fTime = { 0.f };
+	f32_t   m_fMinRadius = { 36.f };
+	f32_t   m_fMaxRadius = { 44.f };
+	f32_t   m_fScaleSpeed = { 6.f };
 
 private:
 	HRESULT Ready_Components();

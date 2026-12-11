@@ -146,6 +146,8 @@ namespace Client
 		inline constexpr const wchar_t* Obj_Body_Player = L"Prototype_GameObject_Player_Body";
 		inline constexpr const wchar_t* Obj_Body_TargetDummy = L"Prototype_GameObject_Body_TargetDummy";
 		inline constexpr const wchar_t* Obj_LevelTrigger = L"Prototype_GameObject_LevelTrigger";
+		inline constexpr const wchar_t* Obj_InteractBigCircle = L"Prototype_GameObject_InteractBigCircle";
+		inline constexpr const wchar_t* Obj_InteractSmallCircle = L"Prototype_GameObject_InteractSmallCircle";
 		inline constexpr const wchar_t* Obj_Helmet_TargetDummy = L"Prototype_GameObject_HelmetTargetDummy";
 		inline constexpr const wchar_t* Obj_Armor_TargetDummy = L"Prototype_GameObject_ArmorTargetDummy";
 		inline constexpr const wchar_t* Obj_Weapon_TargetDummy = L"Prototype_GameObject_WeaponTargetDummy";

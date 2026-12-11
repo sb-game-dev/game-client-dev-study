@@ -21,6 +21,7 @@
 #include "Wolf.h"
 #include "Little_Duck.h"
 #include "DeadBox.h"
+#include "InteractBigCircle.h"
 
 CLoader::CLoader(ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11DeviceContext> pContext)
     : m_pDevice{pDevice}
@@ -199,6 +200,10 @@ HRESULT CLoader::Loading_For_BaseLV()
 
     if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(m_eNextLevelID), Proto::Obj_LevelTrigger,
         CLevelTrigger::Create(m_pDevice, m_pContext))))
+        return E_FAIL;
+
+    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(m_eNextLevelID), Proto::Obj_InteractBigCircle,
+        CInteractBigCircle::Create(m_pDevice, m_pContext))))
         return E_FAIL;
 
     lstrcpy(m_szLoadingText, TEXT("로딩이 완료되었습니다."));

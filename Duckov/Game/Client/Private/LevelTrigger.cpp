@@ -1,10 +1,10 @@
 #include "LevelTrigger.h"
 #include "Level_Loading.h"
 #include "Player.h"
-#include "Weapon.h"
+#include "InteractBigCircle.h"
 
 CLevelTrigger::CLevelTrigger(ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11DeviceContext> pContext)
-	:CGameObject{ pDevice, pContext }
+	:CContainerObject{ pDevice, pContext }
 {
 }
 
@@ -27,6 +27,8 @@ HRESULT CLevelTrigger::Initialize(void* pArg)
 	}
 
 	if (FAILED(Ready_Components()))
+		return E_FAIL;
+	if (FAILED(Ready_PartObjects()))
 		return E_FAIL;
 	return S_OK;
 }
@@ -77,6 +79,19 @@ HRESULT CLevelTrigger::Ready_Components()
 		TEXT("Com_Cube_Collider"), m_pCube_Collider)))
 		return E_FAIL;
 	m_pCube_Collider->Set_Extents(float3_t{ 1.f,1.f,1.f });
+	return S_OK;
+}
+
+HRESULT CLevelTrigger::Ready_PartObjects()
+{
+	auto pPlayerTransform = CGameInstance::Get().Find_GameObject(ETOUI(LEVEL::STATIC), TEXT("Layer_Static"), GO::Player)->Get_Transform();
+	CInteractBigCircle::INTERATCBIGCIRCLE_DESC     BCDesc{};
+	BCDesc.pParentTransformCom = m_pTransformCom;
+	BCDesc.pPlayerTransform = pPlayerTransform;
+
+	if (FAILED(__super::Add_PartObject(m_iLevelIndex, Proto::Obj_InteractBigCircle,
+		TEXT("Part_BigCircle"), &BCDesc)))
+		return E_FAIL;
 	return S_OK;
 }
 

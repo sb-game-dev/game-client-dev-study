@@ -1,11 +1,11 @@
 #pragma once
 #include "Client_Defines.h"
-#include "GameObject.h"
+#include "ContainerObject.h"
 NS_BEGIN(Client)
-class CLevelTrigger : public CGameObject
+class CLevelTrigger : public CContainerObject
 {
 public:
-	typedef struct tagLevelTriggerDesc : public CGameObject::GAMEOBJECT_DESC
+	typedef struct tagLevelTriggerDesc : public CContainerObject::CONTAINEROBJECT_DESC
 	{
 		LEVEL		eNextLevel = { LEVEL::END };
 		float3_t	vNextPlayerPos = {};
@@ -32,6 +32,7 @@ private:
 	float3_t						m_vNextPlayer_Pos = {};
 private:
 	HRESULT		Ready_Components();
+	HRESULT		Ready_PartObjects();
 public:
 	static shared_ptr<CLevelTrigger>Create(ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11DeviceContext> pContext);
 	shared_ptr<CPrototype> Clone(void* pArg) override;

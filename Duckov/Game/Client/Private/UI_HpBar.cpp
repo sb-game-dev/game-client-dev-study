@@ -194,7 +194,7 @@ void CUI_HpBar::Build_Instances()
 			f32_t fScreenY = (1 - XMVectorGetY(vNDC)) * 0.5f * g_iWinSizeY;
 
 			m_fNamePosX = fScreenX - vSize.x * 0.5f;
-			m_fNamePosY = fScreenY - HP_SLIDER_HEIGHT * 0.5f - vSize.y - 2.f; 
+			m_fNamePosY = fScreenY - HP_SLIDER_HEIGHT * 0.5f - vSize.y - 2.f;
 		}
 	}
 }
