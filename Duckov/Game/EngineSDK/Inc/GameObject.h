@@ -27,6 +27,7 @@ public:
 	virtual HRESULT		Render_Reflection(const XMMATRIX& matReflect) { return S_OK; }
 	virtual HRESULT		Render_Shadow() { return S_OK; }
 	virtual HRESULT		Render_Occluded() { return S_OK; }
+	virtual HRESULT		Render_Debug() { return S_OK; }
 
 
 public:
@@ -76,6 +77,7 @@ public:
 		}
 	}
 
+	bool_t					Is_Static() { return m_bStatic; }
 
 	virtual	void			TriggerEnter(shared_ptr<class CCollider> pOtherCollider) {};
 	virtual	void			TriggerExit(shared_ptr<class CCollider> pOtherCollider) {};
@@ -102,6 +104,8 @@ protected:
 
 	f32_t				m_fHP = { 100.f };
 	f32_t				m_fMaxHP = { 100.f };
+
+	bool_t				m_bStatic = { false };
 
 protected:
 	virtual		bool_t		Is_InFrustum();

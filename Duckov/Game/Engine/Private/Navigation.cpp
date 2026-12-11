@@ -149,6 +149,25 @@ HRESULT CNavigation::Render()
 #endif
 
 
+void CNavigation::Set_CellActive(bool_t bActive, int32_t iCellIndex)
+{
+	if (0 <= iCellIndex && iCellIndex < ETOI(m_Cells.size()))
+		m_Cells[iCellIndex]->SetActive(bActive);
+}
+
+void CNavigation::Get_CollisionCellIndices(BoundingOrientedBox& OBB, vector<int32_t>& OutIndices) const
+{
+	OutIndices.clear();
+	for (const auto& pCell : m_Cells)
+	{
+		auto A = pCell->Get_Point(CCell::POINT::A);
+		auto B = pCell->Get_Point(CCell::POINT::B);
+		auto C = pCell->Get_Point(CCell::POINT::C);
+
+		if (OBB.Intersects(A, B, C))
+			OutIndices.push_back(ETOUI(pCell->Get_Index()));
+	}
+}
 
 bool_t CNavigation::Can_Move(fvector_t vResultPos)
 {
@@ -223,7 +242,7 @@ bool_t CNavigation::Raycast(fvector_t vStart, fvector_t vEnd, int32_t iStartCell
 			int32_t iNeighborIndex = -1;
 
 			// 현재 셀 안에 있으면 다음 샘플로
-			if (true == m_Cells[iCurIndex]->isIn(vSamplePos, &iNeighborIndex))
+			if (true == m_Cells[iCurIndex]->isInWithoutActive(vSamplePos, &iNeighborIndex))
 				break;
 
 			// 밖으로 나갔는데 그 변에 이웃이 없음 = 벽
@@ -321,7 +340,7 @@ bool_t CNavigation::Make_Route(int32_t iGoalIndex, fvector_t vStartPos, fvector_
 			int32_t iNeighborIndex = m_Cells[iCurIndex]->Get_NeighborIndex(i);
 
 			// 이웃이 없다 or 이미 방문한 이웃이라면 건너뛰기
-			if (-1 == iNeighborIndex || true == m_Visited[iNeighborIndex])
+			if (-1 == iNeighborIndex || true == m_Visited[iNeighborIndex] || false == m_Cells[iNeighborIndex]->Get_Active())
 				continue;
 
 			// 시작점에서 현재 셀까지 걸어온 거리 + 현재 셀과 이웃 셀 한 칸의 거리

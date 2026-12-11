@@ -43,6 +43,7 @@ void CRenderer::Render_GameObject()
 	Render_Shadow();
 	Render_Mirror();
 	Render_Alpha();
+	Render_Debug();
 
 	m_pContext->OMSetRenderTargets(1, pOldRTV.GetAddressOf(), pOldDSV.Get());
 
@@ -239,6 +240,20 @@ void CRenderer::Render_Alpha()
 
 	// 복구
 	CGameInstance::Get().Bind_BlendState(g_strBS_Default);
+	CGameInstance::Get().Bind_DepthStencilState(g_strDSS_Default);
+}
+
+void CRenderer::Render_Debug()
+{
+	CGameInstance::Get().Bind_DepthStencilState(g_strDSS_NonZ);
+	for (auto& pObj : m_RenderGroup[ETOUI(RENDERID::DEBUG)])
+	{
+		if (nullptr != pObj)
+			pObj->Render_Debug();
+	}
+	m_RenderGroup[ETOUI(RENDERID::DEBUG)].clear();
+
+	// 복구
 	CGameInstance::Get().Bind_DepthStencilState(g_strDSS_Default);
 }
 

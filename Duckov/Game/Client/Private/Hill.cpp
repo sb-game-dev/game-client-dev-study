@@ -41,6 +41,11 @@ void CHill::Late_Update(f32_t fDeltaTime)
 {
     __super::Late_Update(fDeltaTime);
     CGameInstance::Get().Add_RenderGroup(RENDERID::NONALPHA, dynamic_pointer_cast<CGameObject>(shared_from_this()));
+
+#ifdef _DEBUG
+    CGameInstance::Get().Add_RenderGroup(RENDERID::DEBUG, dynamic_pointer_cast<CGameObject>(shared_from_this()));
+#endif // _DEBUG
+
 }
 
 HRESULT CHill::Render()
@@ -56,12 +61,15 @@ HRESULT CHill::Render()
 
     if (FAILED(m_pBufferCom->Render()))
         return E_FAIL;
-#ifdef _DEBUG
-    m_pNavigationCom->Render();
-#endif
     return S_OK;
 }
-
+#ifdef _DEBUG
+HRESULT CHill::Render_Debug()
+{
+    m_pNavigationCom->Render();
+    return S_OK;
+}
+#endif // _DEBUG
 f32_t CHill::GetHeight(f32_t x, f32_t z)
 {
     // 로컬로 변환하여 높이를 구한 뒤 다시 월드로 변환하여 y값을 구한다.

@@ -118,7 +118,8 @@ void CQuarterView_Cam::Update(f32_t fDeltaTime)
 		f32_t fDistance = XMVectorGetX(XMVector3Length(vDir));
 		if (fDistance > 1.f)
 		{
-			vAt += XMVector3Normalize(vDir) * 50.f * fDeltaTime;
+			f32_t fStep = min(50.f * fDeltaTime, fDistance);
+			vAt += XMVector3Normalize(vDir) * fStep;
 			XMStoreFloat4(&m_vAt, vAt);
 		}
 		else

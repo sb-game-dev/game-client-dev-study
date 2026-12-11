@@ -90,30 +90,22 @@ HRESULT CLevel::Load_Scene_Instanced(const wstring& strPath, uint32_t iLevelInde
 
 void CLevel::Process_Collision(const vector<shared_ptr<class CGameObject>>& vecObjects)
 {
-    for (auto& DstObject : vecObjects)
+    vector<vector<shared_ptr<CCollider>>> Colliders(vecObjects.size());
+    for (size_t i = 0; i < vecObjects.size(); ++i)
+        if (vecObjects[i] && !vecObjects[i]->Is_Dead() && vecObjects[i]->Is_Active())
+            vecObjects[i]->Get_Components(Colliders[i]);
+    for (size_t i = 0; i < vecObjects.size(); ++i)
     {
-        for (auto& SrcObject : vecObjects)
+        for (size_t j = i + 1; j < vecObjects.size(); ++j)
         {
-            if (nullptr == DstObject || nullptr == SrcObject            // nullptr 검사
-                || DstObject == SrcObject                               // 같은 오브젝트 검사
-                || DstObject->Is_Dead() || SrcObject->Is_Dead()         // 죽은 오브젝트 검사
-                || !DstObject->Is_Active() || !SrcObject->Is_Active())  // 바활성화 오브젝트 검사
-                continue;
             
-            vector<shared_ptr<CCollider>> DstColliders;
-            DstObject->Get_Components(DstColliders);
+            if (vecObjects[i]->Is_Static() && vecObjects[j]->Is_Static())
+                continue;
 
-            vector<shared_ptr<CCollider>> SrcColliders;
-            SrcObject->Get_Components(SrcColliders);
-
-            for (auto& DstCollider : DstColliders)
-            {
-                for (auto& SrcCollider : SrcColliders)
-                {
-                    if (DstCollider->Get_Active() && SrcCollider->Get_Active())
-                        CGameInstance::Get().Collision(DstCollider, SrcCollider);
-                }
-            }
+            for (auto& Dst : Colliders[i])
+                for (auto& Src : Colliders[j])
+                    if (Dst->Get_Active() && Src->Get_Active())
+                        CGameInstance::Get().Collision(Dst, Src);
         }
     }
 }

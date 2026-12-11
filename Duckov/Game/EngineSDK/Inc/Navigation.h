@@ -28,7 +28,6 @@ public:
 	// Set_Owner는 Initialize() 함수 호출 뒤에 하기 때문에 소유자의 Transform을 Initialize에서 받을 수 없음
 	// 따라서 Set_Owner() 함수 호출시 현재 위치를 받아와서 현재 셀을 찾게 만든다.
 	virtual void	Set_Owner(shared_ptr<class CGameObject> pGameObject)override;
-
 #ifdef _DEBUG
 public:
 	void	Add_Cell(float3_t* vPoints);
@@ -37,6 +36,7 @@ public:
 	const vector<shared_ptr<class CCell>>& Get_Cells() { return m_Cells; }
 	const shared_ptr<class CCell>& Get_CurCell() { return m_Cells[m_iCurrentCellIndex]; }
 	HRESULT Render();
+	
 #endif
 
 public:
@@ -44,6 +44,8 @@ public:
 	bool_t		Can_Move(fvector_t vResultPos);
 	vector_t	On_Navigation(fvector_t vPosition);
 	bool_t		Raycast(fvector_t vStart, fvector_t vEnd, int32_t iStartCell, int32_t iTargetCell)const;
+	void		Set_CellActive(bool_t bActive, int32_t iCellIndex);
+	void		Get_CollisionCellIndices(BoundingOrientedBox& OBB, vector<int32_t>& OutIndices)const;
 
 public:
 	int32_t				Get_CurrentCellIndex() const { return m_iCurrentCellIndex; }

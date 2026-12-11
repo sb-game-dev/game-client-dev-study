@@ -26,6 +26,7 @@ HRESULT CStaticProp::Initialize(void* pArg)
     if (FAILED(Ready_ConstantBuffer()))
         return E_FAIL;
 
+    m_bStatic = true;
     return S_OK;
 }
 

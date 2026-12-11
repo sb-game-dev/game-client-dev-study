@@ -47,10 +47,12 @@ HRESULT CCell::Initialize(const float3_t* pPoints, uint32_t iIndex)
 #ifdef _DEBUG
 HRESULT CCell::Render()
 {
-	m_pVIBuffer->Bind_Resources();
+	if (true == Is_Active)
+	{
+		m_pVIBuffer->Bind_Resources();
 
-	m_pVIBuffer->Render();
-
+		m_pVIBuffer->Render();
+	}
 	return S_OK;
 }
 vector_t CCell::Get_Center() const
@@ -78,12 +80,31 @@ vector_t CCell::Get_SlideDir(fvector_t vResultPos, fvector_t vDir)
 }
 bool_t CCell::isIn(fvector_t vResultPos, int32_t* pNeighborIndex)
 {
+	if (false == Is_Active)
+	{
+		*pNeighborIndex = -1;
+		return false;
+	}
+
 	for (uint32_t i = 0; i < ETOUI(LINE::END); ++i)
 	{
 		vector_t vResult = vResultPos - XMLoadFloat3(&m_vPoints[i]);
 		if (0 < XMVectorGetX(XMVector3Dot(vResult, XMLoadFloat3(&m_vNormals[i]))))
 		{
 			*pNeighborIndex = m_iNeighborIndices[i]; 
+			return false;
+		}
+	}
+	return true;
+}
+bool_t CCell::isInWithoutActive(fvector_t vResultPos, int32_t* pNeighborIndex)
+{
+	for (uint32_t i = 0; i < ETOUI(LINE::END); ++i)
+	{
+		vector_t vResult = vResultPos - XMLoadFloat3(&m_vPoints[i]);
+		if (0 < XMVectorGetX(XMVector3Dot(vResult, XMLoadFloat3(&m_vNormals[i]))))
+		{
+			*pNeighborIndex = m_iNeighborIndices[i];
 			return false;
 		}
 	}

@@ -5,6 +5,7 @@
 #include "Armor.h"
 #include "Hill.h"
 #include "UI_HpBar.h"
+#include "Player.h"
 
 CSandBag::CSandBag(ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11DeviceContext> pContext)
     :CGameObject(pDevice, pContext)
@@ -34,12 +35,22 @@ HRESULT CSandBag::Initialize(void* pArg)
     if (FAILED(Ready_ConstantBuffer()))
         return E_FAIL;
 
+    m_bStatic = true;
+
     return S_OK;
 }
 
 void CSandBag::Priority_Update(f32_t fDeltaTime)
 {
     __super::Priority_Update(fDeltaTime);
+    if (false == m_bCheckActiveNavCell)
+    {
+        m_bCheckActiveNavCell = true;
+        m_pNavigationCom->Get_CollisionCellIndices(m_pCube_Collider->Get_Info(), m_DeactiveCellIndices);
+
+        for (const auto& CellIndex : m_DeactiveCellIndices)
+            m_pNavigationCom->Set_CellActive(false, CellIndex);
+    }
 }
 
 void CSandBag::Update(f32_t fDeltaTime)
@@ -50,6 +61,8 @@ void CSandBag::Update(f32_t fDeltaTime)
         m_pModelCom->PlayAnimation(fDeltaTime);
         if (m_pModelCom->Is_Animation_Finished())
         {
+            for (const auto& CellIndex : m_DeactiveCellIndices)
+                m_pNavigationCom->Set_CellActive(true, CellIndex);
             Set_Dead();
         }
     }
@@ -58,25 +71,37 @@ void CSandBag::Late_Update(f32_t fDeltaTime)
 {
     __super::Late_Update(fDeltaTime);
 
-    //vector_t vCam = CGameInstance::Get().Get_CamPosition();
-    //vector_t vPos = m_pTransformCom->Get_State(STATE::POSITION);
-    //if (XMVectorGetX(XMVector3LengthSq(vPos - vCam)) > 100.f * 100.f)
-    //    return;
-    //
-    //if (Is_InFrustum())
-    CGameInstance::Get().Add_RenderGroup(RENDERID::NONALPHA, dynamic_pointer_cast<CGameObject>(shared_from_this()));
+    vector_t vCam = CGameInstance::Get().Get_CamPosition();
+    vector_t vPos = m_pTransformCom->Get_State(STATE::POSITION);
+    if (XMVectorGetX(XMVector3LengthSq(vPos - vCam)) > 100.f * 100.f)
+        return;
+    
+    if (Is_InFrustum())
+        CGameInstance::Get().Add_RenderGroup(RENDERID::NONALPHA, dynamic_pointer_cast<CGameObject>(shared_from_this()));
 }
 
 HRESULT CSandBag::Render()
 {
     if (FAILED(__super::Render()))
         return E_FAIL;
-    return Render_Mesh(m_pTransformCom->Get_World(), m_pPSCom);
+    if (true == m_bTouched)
+    {
+        CGameInstance::Get().Bind_RasterizerState(g_strRS_Cull_Front);
+        if (FAILED(Render_Mesh(m_pTransformCom->Get_World(), m_pVSTouchedCom, m_pPSTouchedCom)))
+            return E_FAIL;
+        CGameInstance::Get().Bind_RasterizerState(g_strRS_Default);
+        m_bTouched = false;
+    }
+    return Render_Mesh(m_pTransformCom->Get_World(), m_pVSCom, m_pPSCom);
 }
 
-void CSandBag::TriggerEnter(shared_ptr<class CCollider> pOtherCollider)
-{
 
+
+void CSandBag::CollisionEnter(shared_ptr<class CCollider> pOtherCollider)
+{
+    auto pOtherObject = pOtherCollider->Get_Owner().lock();
+    if(false == m_bTouched && dynamic_pointer_cast<CPlayer>(pOtherObject))
+        m_bTouched = true;
 }
 
 void CSandBag::Take_Damage(const DAMAGE_DESC& Desc)
@@ -94,6 +119,17 @@ void CSandBag::Take_Damage(const DAMAGE_DESC& Desc)
 
 HRESULT CSandBag::Ready_Components()
 {
+    if (m_iLevelIndex == ETOUI(LEVEL::BASE))
+    {
+        if (FAILED(__super::Add_Component(m_iLevelIndex, Proto::Base1_Navigation, TEXT("Com_Navigation"), m_pNavigationCom)))
+            return E_FAIL;
+    }
+    else if (m_iLevelIndex == ETOUI(LEVEL::ZEROZONE))
+    {
+        if (FAILED(__super::Add_Component(m_iLevelIndex, Proto::ZeroZone_Navigation, TEXT("Com_Navigation"), m_pNavigationCom)))
+            return E_FAIL;
+    }
+
     if (FAILED(__super::Add_Component(ETOUI(m_iLevelIndex), Proto::Model_SandBag,
         TEXT("Com_Model"), m_pModelCom)))
         return E_FAIL;
@@ -111,9 +147,16 @@ HRESULT CSandBag::Ready_Components()
     if (FAILED(__super::Add_Component(ETOUI(LEVEL::STATIC), Proto::VS_ANIM_MODEL,
         TEXT("Com_VS"), m_pVSCom)))
         return E_FAIL;
+    if (FAILED(__super::Add_Component(ETOUI(LEVEL::STATIC), Proto::VS_ANIM_MODEL_OUTLINE,
+        TEXT("Com_VSTouched"), m_pVSTouchedCom)))
+        return E_FAIL;
 
     if (FAILED(__super::Add_Component(ETOUI(LEVEL::STATIC), Proto::PS_MODEL,
         TEXT("Com_PS"), m_pPSCom)))
+        return E_FAIL;
+
+    if (FAILED(__super::Add_Component(ETOUI(LEVEL::STATIC), Proto::PS_MODEL_SANDBAG,
+        TEXT("Com_PSTouched"), m_pPSTouchedCom)))
         return E_FAIL;
 
     return S_OK;
@@ -145,9 +188,9 @@ void CSandBag::Update_ConstantBuffer()
     XMStoreFloat4x4(&m_tCBData.mat_WorldInvTranspose, matWorldInvTranspos);
 }
 
-HRESULT CSandBag::Bind_Shader(shared_ptr<CPixelShader> pPS)
+HRESULT CSandBag::Bind_Shader(shared_ptr<CVertexShader> pVS, shared_ptr<CPixelShader> pPS)
 {
-    if (FAILED(m_pVSCom->Begin()))
+    if (FAILED(pVS->Begin()))
         return E_FAIL;
 
     if (FAILED(pPS->Begin()))
@@ -166,12 +209,12 @@ HRESULT CSandBag::Bind_ShaderResources(const matrix_t& matWorld)
     return S_OK;
 }
 
-HRESULT CSandBag::Render_Mesh(const XMMATRIX& matWorld, shared_ptr<CPixelShader> pPS)
+HRESULT CSandBag::Render_Mesh(const XMMATRIX& matWorld, shared_ptr<CVertexShader> pVS, shared_ptr<CPixelShader> pPS)
 {
     if (FAILED(Bind_ShaderResources(matWorld)))
         return E_FAIL;
 
-    if (FAILED(Bind_Shader(pPS)))
+    if (FAILED(Bind_Shader(pVS, pPS)))
         return E_FAIL;
 
     uint32_t iNumMeshes = m_pModelCom->Get_NumMeshes();
@@ -186,6 +229,11 @@ HRESULT CSandBag::Render_Mesh(const XMMATRIX& matWorld, shared_ptr<CPixelShader>
         if (FAILED(m_pModelCom->Render(i)))
             return E_FAIL;
     }
+
+#ifdef _DEBUG
+    m_pCube_Collider->Render_Collider(float4_t(0.f, 1.f, 0.f, 1.f));
+#endif // _DEBUG
+
 
     return S_OK;
 }

@@ -66,6 +66,10 @@ void CLevel_Base::Update(f32_t fDeltaTime)
     auto Weapon = dynamic_pointer_cast<CPlayer>(Player)->Get_Weapon();
     auto BaseLevelObjects = CGameInstance::Get().Get_GameObjects(ETOUI(LEVEL::BASE), TEXT("Layer_GameObject"));
 
+
+    vector<shared_ptr<CGameObject>> Weapons;
+    CGameInstance::Get().Get_PartObjects(ETOUI(LEVEL::ZEROZONE), TEXT("Layer_GameObject"), TEXT("Part_Weapon"), Weapons);
+
     shared_ptr<CCollider> pCollider;
     vector<shared_ptr<CGameObject>> Objects;
 
@@ -75,11 +79,20 @@ void CLevel_Base::Update(f32_t fDeltaTime)
             Objects.push_back(GamePlayLevelObject);
     }
     Objects.push_back(Player);
-    pBulletManager->Check_Collision(Objects);
 
+    uint32_t iWeaponCnt = { 1 };
+    for (const auto& pWeapon : Weapons)
+    {
+        if (SUCCEEDED(pWeapon->Get_Component(pCollider)))
+        {
+            iWeaponCnt++;
+            Objects.push_back(pWeapon);
+        }
+    }
     Objects.push_back(Weapon);
     Process_Collision(Objects);
 
+    pBulletManager->Check_Collision(Objects);
     //Process_Collision(*StaticObjects,*BaseLevelObjects);
 }
 

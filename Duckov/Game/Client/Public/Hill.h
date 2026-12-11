@@ -22,6 +22,7 @@ public:
 	virtual	void		Update(f32_t fDeltaTime) override;
 	virtual	void		Late_Update(f32_t fDeltaTime) override;
 	virtual HRESULT		Render() override;
+	virtual HRESULT		Render_Debug()override;
 
 	virtual f32_t		GetHeight(f32_t x, f32_t z);
 	virtual float4_t	GetPlane(f32_t x, f32_t z);

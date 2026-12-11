@@ -74,16 +74,24 @@ void CLevel_ZeroZone::Update(f32_t fDeltaTime)
             Objects.push_back(GamePlayLevelObject);
     }
     Objects.push_back(Player);
-    pBulletManager->Check_Collision(Objects);
 
+    uint32_t iWeaponCnt = {1};
     for (const auto& pWeapon : Weapons)
     {
         if (SUCCEEDED(pWeapon->Get_Component(pCollider)))
+        {
+            iWeaponCnt++;
             Objects.push_back(pWeapon);
+        }
     }
 
     Objects.push_back(Weapon);
     Process_Collision(Objects);
+    
+    for(uint32_t i=0;i<iWeaponCnt;++i)
+        Objects.pop_back();
+
+    pBulletManager->Check_Collision(Objects);
 
     //Process_Collision(*StaticObjects,*GamePlayLevelObjects);
 }

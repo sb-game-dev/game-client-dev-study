@@ -44,6 +44,9 @@ HRESULT CPlayer::Initialize(void* pArg)
     if (FAILED(Ready_Components()))
         return E_FAIL;
 
+    m_fHP = 1000.f;
+    m_fMaxHP = m_fHP;
+
     return S_OK;
 }
 

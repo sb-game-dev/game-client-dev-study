@@ -64,80 +64,8 @@
     <Filter Include="02. GameObjects\99. UI\01. HUD">
       <UniqueIdentifier>{7eef2ffd-7f6f-42b2-9c6c-f5289a0ad6a2}</UniqueIdentifier>
     </Filter>
-    <Filter Include="02. GameObjects\05. Mirror">
-      <UniqueIdentifier>{788bfbd8-e4e5-4f98-a2f0-8e20abd27620}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="02. GameObjects\06. SkyBox">
-      <UniqueIdentifier>{79520db3-dd7f-4e7e-b02d-01177eb9b79d}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="02. GameObjects\07. Tree">
-      <UniqueIdentifier>{0d112b3a-b7ed-49f9-9d50-244024cfb7e6}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="02. GameObjects\08. Client_Mouse">
-      <UniqueIdentifier>{68c60908-b3db-4738-827d-a84f277c4667}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="02. GameObjects\09. Scope">
-      <UniqueIdentifier>{4d64e3f2-2c3c-4663-88bf-2d6648a7c34f}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="02. GameObjects\01. Player\00. Body">
-      <UniqueIdentifier>{27657172-ef29-42d4-9f6b-7b11840faa86}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="02. GameObjects\01. Player\01. Weapon">
-      <UniqueIdentifier>{d31e4331-4cbd-4ff9-8193-2fd6e82d027d}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="02. GameObjects\01. Player\98. UI">
-      <UniqueIdentifier>{555f40b0-2126-4582-aee2-dd2c87f13b62}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="02. GameObjects\01. Player\99. Effect">
-      <UniqueIdentifier>{158d68cd-7664-4ecc-8956-b7f575c598ba}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="02. GameObjects\01. Player\03. Armor">
-      <UniqueIdentifier>{490abf84-b63e-4092-bb8c-a35aebd41a98}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="02. GameObjects\01. Player\02. Helmet">
-      <UniqueIdentifier>{03bb6157-69e8-4c21-bdca-404c2805fc1f}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="02. GameObjects\01. Player\04. FaceMask">
-      <UniqueIdentifier>{488d8f78-f884-4b06-b1f6-bbd67719c285}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="02. GameObjects\01. Player\05. Headset">
-      <UniqueIdentifier>{786ecbce-8e61-40e3-b131-cbc0edb3aa16}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="02. GameObjects\01. Player\06. BackPack">
-      <UniqueIdentifier>{db0ec47a-a843-4e5b-86b3-798c32a50e63}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="02. GameObjects\01. Player\01. Weapon\Bullet">
-      <UniqueIdentifier>{d7a393c8-f4c6-4401-81ed-de075e6f3b59}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="02. GameObjects\01. Player\97. Sound">
-      <UniqueIdentifier>{2513f23b-9056-4ecc-bab6-f32d147f1aeb}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="02. GameObjects\01. Player\98. UI\00. HP_Bar">
-      <UniqueIdentifier>{4f9c212e-732e-411b-9388-1f8936a05a78}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="02. GameObjects\01. Player\98. UI\01. Stamina_Ring">
-      <UniqueIdentifier>{a26d4477-d631-4f54-bde8-bcce19b01173}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="02. GameObjects\10. Cube">
-      <UniqueIdentifier>{1a69be1f-56b7-46d0-a631-ec595b59bd35}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="02. GameObjects\10. Cube\Cube_Instanced">
-      <UniqueIdentifier>{3c96a574-3c38-4cd8-ba09-c267ec673173}</UniqueIdentifier>
-    </Filter>
     <Filter Include="02. GameObjects\02. Enemy">
       <UniqueIdentifier>{e3dc846f-df8a-46db-ad46-32b0a90d61b8}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="02. GameObjects\02. Enemy\00. TargetDummy">
-      <UniqueIdentifier>{710c4a56-ca53-48db-a990-a6d5782ffd6f}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="02. GameObjects\02. Enemy\01. Monster">
-      <UniqueIdentifier>{7a631cd3-9fef-491c-b5d8-28415882fc5d}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="02. GameObjects\02. Enemy\00. TargetDummy\00. Body_TargetDummy">
-      <UniqueIdentifier>{cc5986c3-edeb-4646-81f5-87720d2a0d9b}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="02. GameObjects\01. Player\01. Weapon\Bullet\Manager">
-      <UniqueIdentifier>{475306a4-630a-44d4-9a22-37663679f434}</UniqueIdentifier>
     </Filter>
     <Filter Include="01. Levels\03. ZeroZone">
       <UniqueIdentifier>{6ff54d3d-4429-461c-8678-12fe828cf7ed}</UniqueIdentifier>
@@ -145,29 +73,8 @@
     <Filter Include="01. Levels\02. Base">
       <UniqueIdentifier>{c14f79fd-e2cd-43df-9a13-e91e3d379327}</UniqueIdentifier>
     </Filter>
-    <Filter Include="02. GameObjects\02. Enemy\00. TargetDummy\01. Helmet_TargetDummy">
-      <UniqueIdentifier>{fb353be0-89d8-4832-a5f5-79ed81dcee5f}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="02. GameObjects\02. Enemy\00. TargetDummy\02. Armor_TargetDummy">
-      <UniqueIdentifier>{4dd3d7a4-9e42-44e2-a1bc-0d1dbd2285d8}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="02. GameObjects\11. LevelTrigger">
-      <UniqueIdentifier>{31e2037b-4991-435f-afb3-5599b8ffcae6}</UniqueIdentifier>
-    </Filter>
     <Filter Include="97. ShaderFiles\Helper">
       <UniqueIdentifier>{ab8bb955-4cb8-46f8-bedc-5de170a5471e}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="02. GameObjects\02. Enemy\02. SandBag">
-      <UniqueIdentifier>{50a180fc-4223-4825-b5a5-33266626ad66}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="02. GameObjects\02. Enemy\01. Monster\00. Wolf">
-      <UniqueIdentifier>{426796bb-09aa-4ec7-81df-0ce25bd3e0b9}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="02. GameObjects\02. Enemy\03. Little_Duck">
-      <UniqueIdentifier>{cab66fbc-e7bf-43aa-8887-8e302a444b49}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="02. GameObjects\02. Enemy\00. TargetDummy\03. Weapon_TargetDummy">
-      <UniqueIdentifier>{673b5904-6af1-4e4f-8298-75ebef5044be}</UniqueIdentifier>
     </Filter>
     <Filter Include="02. GameObjects\03. DeadBox">
       <UniqueIdentifier>{c6c70148-803e-4567-8dfc-bb17732ac857}</UniqueIdentifier>
@@ -187,8 +94,107 @@
     <Filter Include="02. GameObjects\04. Terrains\03. Lab2_Terrain">
       <UniqueIdentifier>{8f7ffcce-5ede-49bb-82a1-e720dd04c42c}</UniqueIdentifier>
     </Filter>
-    <Filter Include="02. GameObjects\98. Fog">
+    <Filter Include="02. GameObjects\99. UI\02. HP_Bar">
+      <UniqueIdentifier>{4f9c212e-732e-411b-9388-1f8936a05a78}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02. GameObjects\99. UI\03. Stamina_Ring">
+      <UniqueIdentifier>{a26d4477-d631-4f54-bde8-bcce19b01173}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02. GameObjects\02. Enemy\01. TargetDummy">
+      <UniqueIdentifier>{710c4a56-ca53-48db-a990-a6d5782ffd6f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02. GameObjects\02. Enemy\02. SandBag">
+      <UniqueIdentifier>{50a180fc-4223-4825-b5a5-33266626ad66}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02. GameObjects\02. Enemy\03. Wolf">
+      <UniqueIdentifier>{426796bb-09aa-4ec7-81df-0ce25bd3e0b9}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02. GameObjects\02. Enemy\04. Little_Duck">
+      <UniqueIdentifier>{cab66fbc-e7bf-43aa-8887-8e302a444b49}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02. GameObjects\98. PartObject">
+      <UniqueIdentifier>{3efd7336-ea3d-4740-84f4-42a38022bb54}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02. GameObjects\97. Fog">
       <UniqueIdentifier>{68a9e740-f4a5-40d5-8f40-e3dca27baea9}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02. GameObjects\98. PartObject\02. EnemyPart">
+      <UniqueIdentifier>{9789373e-3df7-47a5-ade8-4a209482387c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02. GameObjects\98. PartObject\02. EnemyPart\03. Weapon_TargetDummy">
+      <UniqueIdentifier>{673b5904-6af1-4e4f-8298-75ebef5044be}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02. GameObjects\98. PartObject\02. EnemyPart\01. Helmet_TargetDummy">
+      <UniqueIdentifier>{fb353be0-89d8-4832-a5f5-79ed81dcee5f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02. GameObjects\98. PartObject\02. EnemyPart\02. Armor_TargetDummy">
+      <UniqueIdentifier>{4dd3d7a4-9e42-44e2-a1bc-0d1dbd2285d8}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02. GameObjects\98. PartObject\00. Body">
+      <UniqueIdentifier>{111d92cd-05a5-4a35-aec2-51154aacfc6b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02. GameObjects\98. PartObject\00. Body\00. Body_Player">
+      <UniqueIdentifier>{27657172-ef29-42d4-9f6b-7b11840faa86}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02. GameObjects\98. PartObject\00. Body\00. Body_TargetDummy">
+      <UniqueIdentifier>{cc5986c3-edeb-4646-81f5-87720d2a0d9b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02. GameObjects\98. PartObject\01. PlayerPart">
+      <UniqueIdentifier>{c4045305-09c7-48b2-a0a3-fd4c2160687b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02. GameObjects\98. PartObject\01. PlayerPart\06. BackPack">
+      <UniqueIdentifier>{db0ec47a-a843-4e5b-86b3-798c32a50e63}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02. GameObjects\98. PartObject\01. PlayerPart\01. Weapon">
+      <UniqueIdentifier>{d31e4331-4cbd-4ff9-8193-2fd6e82d027d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02. GameObjects\98. PartObject\01. PlayerPart\01. Weapon\Bullet">
+      <UniqueIdentifier>{d7a393c8-f4c6-4401-81ed-de075e6f3b59}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02. GameObjects\98. PartObject\01. PlayerPart\01. Weapon\Bullet\Manager">
+      <UniqueIdentifier>{475306a4-630a-44d4-9a22-37663679f434}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02. GameObjects\98. PartObject\01. PlayerPart\02. Helmet">
+      <UniqueIdentifier>{03bb6157-69e8-4c21-bdca-404c2805fc1f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02. GameObjects\98. PartObject\01. PlayerPart\03. Armor">
+      <UniqueIdentifier>{490abf84-b63e-4092-bb8c-a35aebd41a98}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02. GameObjects\98. PartObject\01. PlayerPart\04. FaceMask">
+      <UniqueIdentifier>{488d8f78-f884-4b06-b1f6-bbd67719c285}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02. GameObjects\98. PartObject\01. PlayerPart\05. Headset">
+      <UniqueIdentifier>{786ecbce-8e61-40e3-b131-cbc0edb3aa16}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02. GameObjects\05. SkyBox">
+      <UniqueIdentifier>{79520db3-dd7f-4e7e-b02d-01177eb9b79d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02. GameObjects\07. Client_Mouse">
+      <UniqueIdentifier>{68c60908-b3db-4738-827d-a84f277c4667}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02. GameObjects\08. Scope">
+      <UniqueIdentifier>{4d64e3f2-2c3c-4663-88bf-2d6648a7c34f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02. GameObjects\09. LevelTrigger">
+      <UniqueIdentifier>{31e2037b-4991-435f-afb3-5599b8ffcae6}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="NoUse">
+      <UniqueIdentifier>{f42415e4-e2fa-435e-9969-d409f9bd6efe}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="NoUse\Object">
+      <UniqueIdentifier>{fecabdf3-83b8-42a9-b594-88e8cd86f61b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="NoUse\Object\Mirror">
+      <UniqueIdentifier>{788bfbd8-e4e5-4f98-a2f0-8e20abd27620}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="NoUse\Object\Cube">
+      <UniqueIdentifier>{1a69be1f-56b7-46d0-a631-ec595b59bd35}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="NoUse\Object\Cube\Cube_Instanced">
+      <UniqueIdentifier>{3c96a574-3c38-4cd8-ba09-c267ec673173}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="NoUse\Object\Tree">
+      <UniqueIdentifier>{0d112b3a-b7ed-49f9-9d50-244024cfb7e6}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -226,7 +232,7 @@
       <Filter>01. Levels\00. Loding</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\Cube.h">
-      <Filter>02. GameObjects\10. Cube</Filter>
+      <Filter>NoUse\Object\Cube</Filter>
     </ClInclude>
     <ClInclude Include="..\public\Player.h">
       <Filter>02. GameObjects\01. Player</Filter>
@@ -250,22 +256,22 @@
       <Filter>03. Camera\00. QuaterView_Cam</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\Fog.h">
-      <Filter>02. GameObjects\98. Fog</Filter>
+      <Filter>02. GameObjects\97. Fog</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\Mirror.h">
-      <Filter>02. GameObjects\05. Mirror</Filter>
+      <Filter>NoUse\Object\Mirror</Filter>
     </ClInclude>
     <ClInclude Include="..\public\SkyBox.h">
-      <Filter>02. GameObjects\06. SkyBox</Filter>
+      <Filter>02. GameObjects\05. SkyBox</Filter>
     </ClInclude>
     <ClInclude Include="..\public\Cube_Instance.h">
-      <Filter>02. GameObjects\10. Cube\Cube_Instanced</Filter>
+      <Filter>NoUse\Object\Cube\Cube_Instanced</Filter>
     </ClInclude>
     <ClInclude Include="..\public\Client_Mouse.h">
-      <Filter>02. GameObjects\08. Client_Mouse</Filter>
+      <Filter>02. GameObjects\07. Client_Mouse</Filter>
     </ClInclude>
     <ClInclude Include="..\public\Scope.h">
-      <Filter>02. GameObjects\09. Scope</Filter>
+      <Filter>02. GameObjects\08. Scope</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\Client_Tags.h">
       <Filter>99. Define</Filter>
@@ -277,49 +283,49 @@
       <Filter>02. GameObjects\99. UI\01. HUD</Filter>
     </ClInclude>
     <ClInclude Include="..\public\Tree_Instance.h">
-      <Filter>02. GameObjects\07. Tree</Filter>
+      <Filter>NoUse\Object\Tree</Filter>
     </ClInclude>
     <ClInclude Include="..\public\Body_Player.h">
-      <Filter>02. GameObjects\01. Player\00. Body</Filter>
+      <Filter>02. GameObjects\98. PartObject\00. Body\00. Body_Player</Filter>
     </ClInclude>
     <ClInclude Include="..\public\Weapon.h">
-      <Filter>02. GameObjects\01. Player\01. Weapon</Filter>
+      <Filter>02. GameObjects\98. PartObject\01. PlayerPart\01. Weapon</Filter>
     </ClInclude>
     <ClInclude Include="..\public\Helmet.h">
-      <Filter>02. GameObjects\01. Player\02. Helmet</Filter>
+      <Filter>02. GameObjects\98. PartObject\01. PlayerPart\02. Helmet</Filter>
     </ClInclude>
     <ClInclude Include="..\public\Armor.h">
-      <Filter>02. GameObjects\01. Player\03. Armor</Filter>
+      <Filter>02. GameObjects\98. PartObject\01. PlayerPart\03. Armor</Filter>
     </ClInclude>
     <ClInclude Include="..\public\BackPack.h">
-      <Filter>02. GameObjects\01. Player\06. BackPack</Filter>
+      <Filter>02. GameObjects\98. PartObject\01. PlayerPart\06. BackPack</Filter>
     </ClInclude>
     <ClInclude Include="..\public\Headset.h">
-      <Filter>02. GameObjects\01. Player\05. Headset</Filter>
+      <Filter>02. GameObjects\98. PartObject\01. PlayerPart\05. Headset</Filter>
     </ClInclude>
     <ClInclude Include="..\public\FaceMask.h">
-      <Filter>02. GameObjects\01. Player\04. FaceMask</Filter>
+      <Filter>02. GameObjects\98. PartObject\01. PlayerPart\04. FaceMask</Filter>
     </ClInclude>
     <ClInclude Include="..\public\Bullet.h">
-      <Filter>02. GameObjects\01. Player\01. Weapon\Bullet</Filter>
+      <Filter>02. GameObjects\98. PartObject\01. PlayerPart\01. Weapon\Bullet</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\Level_ZeroZone.h">
       <Filter>01. Levels\03. ZeroZone</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\UI_StaminaRing.h">
-      <Filter>02. GameObjects\01. Player\98. UI\01. Stamina_Ring</Filter>
+      <Filter>02. GameObjects\99. UI\03. Stamina_Ring</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\UI_HpBar.h">
-      <Filter>02. GameObjects\01. Player\98. UI\00. HP_Bar</Filter>
+      <Filter>02. GameObjects\99. UI\02. HP_Bar</Filter>
     </ClInclude>
     <ClInclude Include="..\public\TargetDummy.h">
-      <Filter>02. GameObjects\02. Enemy\00. TargetDummy</Filter>
+      <Filter>02. GameObjects\02. Enemy\01. TargetDummy</Filter>
     </ClInclude>
     <ClInclude Include="..\public\Body_TargetDummy.h">
-      <Filter>02. GameObjects\02. Enemy\00. TargetDummy\00. Body_TargetDummy</Filter>
+      <Filter>02. GameObjects\98. PartObject\00. Body\00. Body_TargetDummy</Filter>
     </ClInclude>
     <ClInclude Include="..\public\Bullet_Manager.h">
-      <Filter>02. GameObjects\01. Player\01. Weapon\Bullet\Manager</Filter>
+      <Filter>02. GameObjects\98. PartObject\01. PlayerPart\01. Weapon\Bullet\Manager</Filter>
     </ClInclude>
     <ClInclude Include="..\public\Level_Base.h">
       <Filter>01. Levels\02. Base</Filter>
@@ -331,28 +337,28 @@
       <Filter>02. GameObjects\04. Terrains\00. Base_Terrain</Filter>
     </ClInclude>
     <ClInclude Include="..\public\Helmet_TargetDummy.h">
-      <Filter>02. GameObjects\02. Enemy\00. TargetDummy\01. Helmet_TargetDummy</Filter>
+      <Filter>02. GameObjects\98. PartObject\02. EnemyPart\01. Helmet_TargetDummy</Filter>
     </ClInclude>
     <ClInclude Include="..\public\Armor_TargetDummy.h">
-      <Filter>02. GameObjects\02. Enemy\00. TargetDummy\02. Armor_TargetDummy</Filter>
+      <Filter>02. GameObjects\98. PartObject\02. EnemyPart\02. Armor_TargetDummy</Filter>
     </ClInclude>
     <ClInclude Include="..\public\LevelTrigger.h">
-      <Filter>02. GameObjects\11. LevelTrigger</Filter>
+      <Filter>02. GameObjects\09. LevelTrigger</Filter>
     </ClInclude>
     <ClInclude Include="..\public\SandBag.h">
       <Filter>02. GameObjects\02. Enemy\02. SandBag</Filter>
     </ClInclude>
     <ClInclude Include="..\public\Wolf.h">
-      <Filter>02. GameObjects\02. Enemy\01. Monster\00. Wolf</Filter>
+      <Filter>02. GameObjects\02. Enemy\03. Wolf</Filter>
     </ClInclude>
     <ClInclude Include="..\public\Enemy.h">
       <Filter>02. GameObjects\02. Enemy</Filter>
     </ClInclude>
     <ClInclude Include="..\public\Little_Duck.h">
-      <Filter>02. GameObjects\02. Enemy\03. Little_Duck</Filter>
+      <Filter>02. GameObjects\02. Enemy\04. Little_Duck</Filter>
     </ClInclude>
     <ClInclude Include="..\public\Weapon_TargetDummy.h">
-      <Filter>02. GameObjects\02. Enemy\00. TargetDummy\03. Weapon_TargetDummy</Filter>
+      <Filter>02. GameObjects\98. PartObject\02. EnemyPart\03. Weapon_TargetDummy</Filter>
     </ClInclude>
     <ClInclude Include="..\public\DeadBox.h">
       <Filter>02. GameObjects\03. DeadBox</Filter>
@@ -388,7 +394,7 @@
       <Filter>01. Levels\00. Loding</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\Cube.cpp">
-      <Filter>02. GameObjects\10. Cube</Filter>
+      <Filter>NoUse\Object\Cube</Filter>
     </ClCompile>
     <ClCompile Include="..\private\Player.cpp">
       <Filter>02. GameObjects\01. Player</Filter>
@@ -412,22 +418,22 @@
       <Filter>03. Camera\00. QuaterView_Cam</Filter>
     </ClCompile>
     <ClCompile Include="..\private\Fog.cpp">
-      <Filter>02. GameObjects\98. Fog</Filter>
+      <Filter>02. GameObjects\97. Fog</Filter>
     </ClCompile>
     <ClCompile Include="..\private\Mirror.cpp">
-      <Filter>02. GameObjects\05. Mirror</Filter>
+      <Filter>NoUse\Object\Mirror</Filter>
     </ClCompile>
     <ClCompile Include="..\private\SkyBox.cpp">
-      <Filter>02. GameObjects\06. SkyBox</Filter>
+      <Filter>02. GameObjects\05. SkyBox</Filter>
     </ClCompile>
     <ClCompile Include="..\private\Cube_Instance.cpp">
-      <Filter>02. GameObjects\10. Cube\Cube_Instanced</Filter>
+      <Filter>NoUse\Object\Cube\Cube_Instanced</Filter>
     </ClCompile>
     <ClCompile Include="..\private\Client_Mouse.cpp">
-      <Filter>02. GameObjects\08. Client_Mouse</Filter>
+      <Filter>02. GameObjects\07. Client_Mouse</Filter>
     </ClCompile>
     <ClCompile Include="..\private\Scope.cpp">
-      <Filter>02. GameObjects\09. Scope</Filter>
+      <Filter>02. GameObjects\08. Scope</Filter>
     </ClCompile>
     <ClCompile Include="..\private\Free_Cam.cpp">
       <Filter>03. Camera\01. Free_Cam</Filter>
@@ -436,49 +442,49 @@
       <Filter>02. GameObjects\99. UI\01. HUD</Filter>
     </ClCompile>
     <ClCompile Include="..\private\Tree_Instance.cpp">
-      <Filter>02. GameObjects\07. Tree</Filter>
+      <Filter>NoUse\Object\Tree</Filter>
     </ClCompile>
     <ClCompile Include="..\private\Body_Player.cpp">
-      <Filter>02. GameObjects\01. Player\00. Body</Filter>
+      <Filter>02. GameObjects\98. PartObject\00. Body\00. Body_Player</Filter>
     </ClCompile>
     <ClCompile Include="..\private\Weapon.cpp">
-      <Filter>02. GameObjects\01. Player\01. Weapon</Filter>
+      <Filter>02. GameObjects\98. PartObject\01. PlayerPart\01. Weapon</Filter>
     </ClCompile>
     <ClCompile Include="..\private\Helmet.cpp">
-      <Filter>02. GameObjects\01. Player\02. Helmet</Filter>
+      <Filter>02. GameObjects\98. PartObject\01. PlayerPart\02. Helmet</Filter>
     </ClCompile>
     <ClCompile Include="..\private\Armor.cpp">
-      <Filter>02. GameObjects\01. Player\03. Armor</Filter>
+      <Filter>02. GameObjects\98. PartObject\01. PlayerPart\03. Armor</Filter>
     </ClCompile>
     <ClCompile Include="..\private\BackPack.cpp">
-      <Filter>02. GameObjects\01. Player\06. BackPack</Filter>
+      <Filter>02. GameObjects\98. PartObject\01. PlayerPart\06. BackPack</Filter>
     </ClCompile>
     <ClCompile Include="..\private\Headset.cpp">
-      <Filter>02. GameObjects\01. Player\05. Headset</Filter>
+      <Filter>02. GameObjects\98. PartObject\01. PlayerPart\05. Headset</Filter>
     </ClCompile>
     <ClCompile Include="..\private\FaceMask.cpp">
-      <Filter>02. GameObjects\01. Player\04. FaceMask</Filter>
+      <Filter>02. GameObjects\98. PartObject\01. PlayerPart\04. FaceMask</Filter>
     </ClCompile>
     <ClCompile Include="..\private\Bullet.cpp">
-      <Filter>02. GameObjects\01. Player\01. Weapon\Bullet</Filter>
+      <Filter>02. GameObjects\98. PartObject\01. PlayerPart\01. Weapon\Bullet</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\Level_ZeroZone.cpp">
       <Filter>01. Levels\03. ZeroZone</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\UI_StaminaRing.cpp">
-      <Filter>02. GameObjects\01. Player\98. UI\01. Stamina_Ring</Filter>
+      <Filter>02. GameObjects\99. UI\03. Stamina_Ring</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\UI_HpBar.cpp">
-      <Filter>02. GameObjects\01. Player\98. UI\00. HP_Bar</Filter>
+      <Filter>02. GameObjects\99. UI\02. HP_Bar</Filter>
     </ClCompile>
     <ClCompile Include="..\private\TargetDummy.cpp">
-      <Filter>02. GameObjects\02. Enemy\00. TargetDummy</Filter>
+      <Filter>02. GameObjects\02. Enemy\01. TargetDummy</Filter>
     </ClCompile>
     <ClCompile Include="..\private\Body_TargetDummy.cpp">
-      <Filter>02. GameObjects\02. Enemy\00. TargetDummy\00. Body_TargetDummy</Filter>
+      <Filter>02. GameObjects\98. PartObject\00. Body\00. Body_TargetDummy</Filter>
     </ClCompile>
     <ClCompile Include="..\private\Bullet_Manager.cpp">
-      <Filter>02. GameObjects\01. Player\01. Weapon\Bullet\Manager</Filter>
+      <Filter>02. GameObjects\98. PartObject\01. PlayerPart\01. Weapon\Bullet\Manager</Filter>
     </ClCompile>
     <ClCompile Include="..\private\Level_Base.cpp">
       <Filter>01. Levels\02. Base</Filter>
@@ -490,28 +496,28 @@
       <Filter>02. GameObjects\04. Terrains\00. Base_Terrain</Filter>
     </ClCompile>
     <ClCompile Include="..\private\Helmet_TargetDummy.cpp">
-      <Filter>02. GameObjects\02. Enemy\00. TargetDummy\01. Helmet_TargetDummy</Filter>
+      <Filter>02. GameObjects\98. PartObject\02. EnemyPart\01. Helmet_TargetDummy</Filter>
     </ClCompile>
     <ClCompile Include="..\private\Armor_TargetDummy.cpp">
-      <Filter>02. GameObjects\02. Enemy\00. TargetDummy\02. Armor_TargetDummy</Filter>
+      <Filter>02. GameObjects\98. PartObject\02. EnemyPart\02. Armor_TargetDummy</Filter>
     </ClCompile>
     <ClCompile Include="..\private\LevelTrigger.cpp">
-      <Filter>02. GameObjects\11. LevelTrigger</Filter>
+      <Filter>02. GameObjects\09. LevelTrigger</Filter>
     </ClCompile>
     <ClCompile Include="..\private\SandBag.cpp">
       <Filter>02. GameObjects\02. Enemy\02. SandBag</Filter>
     </ClCompile>
     <ClCompile Include="..\private\Wolf.cpp">
-      <Filter>02. GameObjects\02. Enemy\01. Monster\00. Wolf</Filter>
+      <Filter>02. GameObjects\02. Enemy\03. Wolf</Filter>
     </ClCompile>
     <ClCompile Include="..\private\Enemy.cpp">
       <Filter>02. GameObjects\02. Enemy</Filter>
     </ClCompile>
     <ClCompile Include="..\private\Little_Duck.cpp">
-      <Filter>02. GameObjects\02. Enemy\03. Little_Duck</Filter>
+      <Filter>02. GameObjects\02. Enemy\04. Little_Duck</Filter>
     </ClCompile>
     <ClCompile Include="..\private\Weapon_TargetDummy.cpp">
-      <Filter>02. GameObjects\02. Enemy\00. TargetDummy\03. Weapon_TargetDummy</Filter>
+      <Filter>02. GameObjects\98. PartObject\02. EnemyPart\03. Weapon_TargetDummy</Filter>
     </ClCompile>
     <ClCompile Include="..\private\DeadBox.cpp">
       <Filter>02. GameObjects\03. DeadBox</Filter>

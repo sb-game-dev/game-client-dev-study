@@ -63,10 +63,12 @@ namespace Client
 		// ---------- Shader : Model ----------
 		inline constexpr const wchar_t* VS_MODEL = L"Prototype_Component_VS_MODEL";
 		inline constexpr const wchar_t* VS_ANIM_MODEL = L"Prototype_Component_VS_ANIM_MODEL";
+		inline constexpr const wchar_t* VS_ANIM_MODEL_OUTLINE = L"Prototype_Component_VS_ANIM_MODEL_OUTLINE";
 		inline constexpr const wchar_t* VS_MODEL_INSTANCE = L"Prototype_Component_VS_MODEL_INSTANCE";
 		inline constexpr const wchar_t* PS_MODEL = L"Prototype_Component_PS_MODEL";
 		inline constexpr const wchar_t* PS_CHARACTER = L"Prototype_Component_PS_CHARACTER";
 		inline constexpr const wchar_t* PS_MODEL_EMBER = L"Prototype_Component_PS_Model_Ember";
+		inline constexpr const wchar_t* PS_MODEL_SANDBAG= L"Prototype_Component_PS_Model_SandBag";
 
 		// ---------- Model ----------
 		// 값은 Normalize_AssetPath()를 거친 경로(소문자, Resource 루트 제외) 그대로 둔다.

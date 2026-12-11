@@ -139,11 +139,14 @@ float4 PS_MAIN_MODEL(PS_IN_MODEL In) : SV_TARGET //몇 번째 렌더타겟에 색을 쓸지
     float4 vColor = g_DirLight.Diffuse * vMtrlDiffuse * vShade +
         (g_DirLight.Specular * g_Material.Specular) * fSpecular;
     
-    vColor.r = vColor.r + (1 - vColor.r) * g_vHitRatio.r;
-    vColor.g = vColor.g + (1 - vColor.g) * g_vHitRatio.g;
-    vColor.b = vColor.b + (1 - vColor.b) * g_vHitRatio.b;
+    vColor.rgb = vColor.rgb + (1.f - vColor.rgb) * g_vHitRatio.rgb;
     
     return vColor;
+}
+
+float4 PS_MAIN_SANDBAG(PS_IN_MODEL In) : SV_TARGET
+{    
+    return float4(1.f, 1.f, 1.f, 1.f);
 }
 
 float4 PS_MAIN_EMBER(PS_IN_MODEL In) : SV_TARGET

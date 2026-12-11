@@ -3,7 +3,7 @@
 
 // 지형 전체에 레이어를 반복할 횟수 (지형 크기 : 320(정점 수) * 2(간격) / 잔디 크기 tileSize 4m)
 static const float2 g_vTexScale = float2(160.f, 160.f);
-
+static const float g_fOutlineThickness = 0.15f;
 struct VS_IN
 {
     float3 vPosition : POSITION;
@@ -128,6 +128,35 @@ VS_OUT_MODEL VS_MAIN_ANIM_MODEL(VS_IN_ANIM_MODEL In)
     Out.vBinormal = vector(In.vBinormal, 0.f);
     Out.vPosition = mul(mul(vPosW, g_ViewMatrix), g_ProjMatrix);
     Out.vTexCoord = In.vTexCoord;
+    return Out;
+}
+
+VS_OUT_MODEL VS_MAIN_ANIM_MODEL_OUTLINE(VS_IN_ANIM_MODEL In)
+{
+    VS_OUT_MODEL Out;
+
+    float fWeight = 1.f - (In.vBlendWeight.x + In.vBlendWeight.y + In.vBlendWeight.z);
+    
+    float4x4 BoneMatrix = g_BoneMatrices[In.vBlendIndex.x] * In.vBlendWeight.x +
+                          g_BoneMatrices[In.vBlendIndex.y] * In.vBlendWeight.y +
+                          g_BoneMatrices[In.vBlendIndex.z] * In.vBlendWeight.z +
+                          g_BoneMatrices[In.vBlendIndex.w] * fWeight;
+    
+    float4 vPosW = mul(float4(In.vPosition, 1.f), BoneMatrix);
+    vPosW = mul(vPosW, g_matWorld);
+    
+    float3 vNormalW = normalize(mul(mul(In.vNormal, (float3x3) BoneMatrix), (float3x3) g_matWorldInvTranspose));
+    vPosW.xyz += vNormalW * g_fOutlineThickness;
+    vPosW.y += 0.05;
+    
+    Out.vPosW = vPosW.xyz;
+    Out.vNormalW = mul(mul(In.vNormal, (float3x3) BoneMatrix), (float3x3) g_matWorldInvTranspose);
+    Out.vTangent = vector(In.vTangent, 0.f);
+    Out.vBinormal = vector(In.vBinormal, 0.f);
+    Out.vPosition = mul(mul(vPosW, g_ViewMatrix), g_ProjMatrix);
+    Out.vTexCoord = In.vTexCoord;
+    
+    
     return Out;
 }
 

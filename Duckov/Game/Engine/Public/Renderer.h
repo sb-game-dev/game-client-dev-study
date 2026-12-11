@@ -46,6 +46,7 @@ private:
 	void	Render_Mirror();
 	void	Render_Shadow();
 	void	Render_Alpha();
+	void	Render_Debug();
 	void	Render_FullScreen();
 	void	Render_NonAlpha_UI();
 	void	Render_Alpha_UI();

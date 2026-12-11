@@ -202,6 +202,10 @@ HRESULT CWeapon_TargetDummy::Ready_Components()
 
     if (m_pModelTag == Proto::Model_Weapon_AK47)
         m_fFireinterval = 0.35f;
+    if (m_pModelTag == Proto::Model_Weapon_M700)
+        m_fFireinterval = 0.6f;
+    if (m_pModelTag == Proto::Model_Weapon_PM)
+        m_fFireinterval = 0.4f;
 
     if (FAILED(__super::Add_Component(ETOUI(LEVEL::STATIC), Proto::VS_MODEL,
         TEXT("Com_VS"), m_pVSCom)))
@@ -270,7 +274,16 @@ void CWeapon_TargetDummy::Fire(const float3_t vPos, const float3_t& vDir, f32_t 
     auto pBullet_Manager = m_pBullet_Manager.lock();
     if (nullptr == pBullet_Manager)
         return;
-    pBullet_Manager->Bullet_Active(vPos, vDir, fSpeed, static_pointer_cast<CGameObject>(m_pParent.lock()), 1.f);
+
+    f32_t fBulletDamage = { 5.f };
+    if (m_pModelTag == Proto::Model_Weapon_AK47)
+        fBulletDamage += 15.f;
+    else if (m_pModelTag == Proto::Model_Weapon_M700)
+        fBulletDamage += 20.f;
+    else if (m_pModelTag == Proto::Model_Weapon_PM)
+        fBulletDamage += 5.f;
+
+    pBullet_Manager->Bullet_Active(vPos, vDir, fSpeed, static_pointer_cast<CGameObject>(m_pParent.lock()), fBulletDamage);
 }
 
 shared_ptr<CWeapon_TargetDummy> CWeapon_TargetDummy::Create(ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11DeviceContext> pContext)
