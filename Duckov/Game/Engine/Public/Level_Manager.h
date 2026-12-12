@@ -14,10 +14,16 @@ public:
 	HRESULT			Render();
 
 	int32_t			Get_CurrentLevelIndex() { return m_iCurrentLevelIndex; }
+	void			ReserveChangeLevel(int32_t iNextLevelIndex, shared_ptr<CLevel> pNextLevel);
 
 private:
 	int32_t						m_iCurrentLevelIndex = { -1 };
+	
+	int32_t						m_iNextLevelIndex = { -1 };
+	bool_t						m_bReserveChangeLevel = { false };
+
 	shared_ptr<CLevel>			m_pCurrentLevel = { nullptr };
+	shared_ptr<CLevel>			m_pNextLevel = { nullptr };
 
 public:
 	static unique_ptr<CLevel_Manager>	Create();

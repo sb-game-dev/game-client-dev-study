@@ -298,7 +298,11 @@ void CRenderer::Render_Alpha_UI()
 	for (auto& pObj : m_RenderGroup[ETOUI(RENDERID::ALPHA_UI)])
 	{
 		if (nullptr != pObj)
+		{
+			CGameInstance::Get().Bind_BlendState(g_strBS_AlphaBlend); 
+			CGameInstance::Get().Bind_DepthStencilState(g_strDSS_Alpha);
 			pObj->Render();
+		}
 	}
 	m_RenderGroup[ETOUI(RENDERID::ALPHA_UI)].clear();
 

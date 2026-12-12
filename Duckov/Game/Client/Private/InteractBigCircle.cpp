@@ -16,10 +16,10 @@ HRESULT CInteractBigCircle::Initialize(void* pArg)
 {
     if (FAILED(__super::Initialize(pArg)))
         return E_FAIL;
-    auto InteractBigCircleDesc = static_cast<INTERATCBIGCIRCLE_DESC*>(pArg);
 
     if (nullptr != pArg)
     {
+        auto InteractBigCircleDesc = static_cast<INTERATCBIGCIRCLE_DESC*>(pArg);
         m_pPlayerTransform = InteractBigCircleDesc->pPlayerTransform;
     }
     
@@ -68,7 +68,7 @@ void CInteractBigCircle::Late_Update(f32_t fDeltaTime)
         
         CGameInstance::Get().Add_RenderGroup(RENDERID::ALPHA_UI, dynamic_pointer_cast<CGameObject>(shared_from_this()));
     }
-
+        
 }
 HRESULT CInteractBigCircle::Render()
 {
@@ -91,7 +91,7 @@ HRESULT CInteractBigCircle::Render()
 }
 HRESULT CInteractBigCircle::Ready_Components()
 {
-    if (FAILED(__super::Add_Component(m_iLevelIndex, Proto::Texture_InteractBigCircle,
+    if (FAILED(__super::Add_Component(ETOUI(LEVEL::STATIC), Proto::Texture_InteractBigCircle,
         TEXT("Com_Texture"), m_pTextureCom)))
         return E_FAIL;
 
@@ -120,13 +120,10 @@ HRESULT CInteractBigCircle::Bind_Shader(shared_ptr<CVertexShader> pVS, shared_pt
 }
 HRESULT CInteractBigCircle::Bind_ShaderResources()
 {
-    if (FAILED(m_pCB->Bind_Vertex_ShaderResource(0, &m_tCBData)))
-        return E_FAIL;
-
-    if (FAILED(m_pCB->Bind_Pixel_ShaderResource(0, &m_tCBData)))
-        return E_FAIL;
-
     if (FAILED(m_pTextureCom->Bind_Pixel_ShaderResource(0, 0)))
+        return E_FAIL;
+
+    if (FAILED(__super::Bind_Vertex_ShaderResource(0, m_pTransformCom->Get_World())))
         return E_FAIL;
 
     if (FAILED(CGameInstance::Get().Bind_Sampler_Pixel_Shader(g_strSampler_Linear, 0)))

@@ -155,6 +155,7 @@ HRESULT CLevel_Base::Ready_Layer_GameObject(const tchar_t* pLayerTag)
     LevelTrigger_Desc.vNextPlayerPos = { 56.f,0.f,-216.f };
     LevelTrigger_Desc.fPosX = { -4.89f };
     LevelTrigger_Desc.fPosZ = { -40.220f };
+    LevelTrigger_Desc.strOptionName = TEXT("º¡Ä¿ ³ª°¡±â");
     if (FAILED(CGameInstance::Get().Add_GameObject(ETOUI(LEVEL::BASE), Proto::Obj_LevelTrigger,
         ETOUI(LEVEL::BASE), pLayerTag, GO::LevelTrigger, &LevelTrigger_Desc)))
         return E_FAIL;

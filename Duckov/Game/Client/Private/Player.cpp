@@ -210,8 +210,6 @@ void CPlayer::TriggerEnter(shared_ptr<class CCollider> pOtherCollider)
         return;
     auto pOtherObject = pOtherCollider->Get_Owner().lock();
 
-    if (dynamic_pointer_cast<CLevelTrigger>(pOtherObject))
-        m_pCube_Collider->Set_Active(false);
 }
 
 void CPlayer::Take_Damage(const DAMAGE_DESC& Desc)

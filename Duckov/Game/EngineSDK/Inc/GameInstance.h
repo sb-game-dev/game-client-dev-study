@@ -87,6 +87,7 @@ public:
 public:
 	HRESULT			Change_Level(int32_t iNewLevelIndex, shared_ptr<CLevel> pNewLevel);
 	int32_t			Get_CurrentLevelIndex();
+	void			ReserveChangeLevel(int32_t iNextLevelIndex, shared_ptr<CLevel> pNextLevel);
 #pragma endregion
 
 #pragma region TIMER_MANAGER

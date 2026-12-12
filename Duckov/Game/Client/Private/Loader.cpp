@@ -22,6 +22,9 @@
 #include "Little_Duck.h"
 #include "DeadBox.h"
 #include "InteractBigCircle.h"
+#include "InteractSmallCircle.h"
+#include "SelectOption.h"
+
 
 CLoader::CLoader(ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11DeviceContext> pContext)
     : m_pDevice{pDevice}
@@ -125,14 +128,6 @@ HRESULT CLoader::Loading_For_BaseLV()
 {
     lstrcpy(m_szLoadingText, TEXT("텍스쳐를 준비중입니다."));
 
-    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(LEVEL::LOADING), Proto::Texture_InteractBigCircle,
-        CTexture::Create(m_pDevice, m_pContext, TEXT("../../../Resource/UI/Interact/Joysticks_Ring.png"), 1))))
-        return E_FAIL;
-
-    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(LEVEL::LOADING), Proto::Texture_InteractSmallCircle,
-        CTexture::Create(m_pDevice, m_pContext, TEXT("../../../Resource/UI/Interact/Knob.png"), 1))))
-        return E_FAIL;
-
     lstrcpy(m_szLoadingText, TEXT("모델을 준비중입니다."));
 
     matrix_t PreTransformMatrix = XMMatrixRotationY(90.f);
@@ -204,6 +199,14 @@ HRESULT CLoader::Loading_For_BaseLV()
 
     if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(m_eNextLevelID), Proto::Obj_InteractBigCircle,
         CInteractBigCircle::Create(m_pDevice, m_pContext))))
+        return E_FAIL;
+
+    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(m_eNextLevelID), Proto::Obj_InteractSmallCircle,
+        CInteractSmallCircle::Create(m_pDevice, m_pContext))))
+        return E_FAIL;
+
+    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(m_eNextLevelID), Proto::Obj_SelectOption,
+        CSelectOption::Create(m_pDevice, m_pContext))))
         return E_FAIL;
 
     lstrcpy(m_szLoadingText, TEXT("로딩이 완료되었습니다."));

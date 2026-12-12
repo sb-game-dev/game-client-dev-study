@@ -205,6 +205,9 @@
     <Filter Include="02. GameObjects\98. PartObjects\03. UI\03. InteractSmallCircle">
       <UniqueIdentifier>{3ba23005-f50b-4e2f-9dac-9957c65c7e1f}</UniqueIdentifier>
     </Filter>
+    <Filter Include="02. GameObjects\98. PartObjects\03. UI\04. SelectOption">
+      <UniqueIdentifier>{a7ce13e1-838f-4118-a887-662bfd82f5f1}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Client.h">
@@ -375,6 +378,12 @@
     <ClInclude Include="..\public\InteractBigCircle.h">
       <Filter>02. GameObjects\98. PartObjects\03. UI\02. InteractBigCircle</Filter>
     </ClInclude>
+    <ClInclude Include="..\public\InteractSmallCircle.h">
+      <Filter>02. GameObjects\98. PartObjects\03. UI\03. InteractSmallCircle</Filter>
+    </ClInclude>
+    <ClInclude Include="..\public\SelectOption.h">
+      <Filter>02. GameObjects\98. PartObjects\03. UI\04. SelectOption</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Image Include="Client.ico">
@@ -536,6 +545,12 @@
     </ClCompile>
     <ClCompile Include="..\private\InteractBigCircle.cpp">
       <Filter>02. GameObjects\98. PartObjects\03. UI\02. InteractBigCircle</Filter>
+    </ClCompile>
+    <ClCompile Include="..\private\InteractSmallCircle.cpp">
+      <Filter>02. GameObjects\98. PartObjects\03. UI\03. InteractSmallCircle</Filter>
+    </ClCompile>
+    <ClCompile Include="..\private\SelectOption.cpp">
+      <Filter>02. GameObjects\98. PartObjects\03. UI\04. SelectOption</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

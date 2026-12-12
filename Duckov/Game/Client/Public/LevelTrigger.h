@@ -9,6 +9,7 @@ public:
 	{
 		LEVEL		eNextLevel = { LEVEL::END };
 		float3_t	vNextPlayerPos = {};
+		wstring_t	strOptionName = {};
 	}LEVELTRIGGER_DESC;
 private:
 	CLevelTrigger(ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11DeviceContext> pContext);
@@ -23,13 +24,15 @@ public:
 	virtual	void	Late_Update(f32_t fDeltaTime) override;
 	virtual HRESULT	Render() override;
 
-public:
-	virtual void	TriggerEnter(shared_ptr<class CCollider> pOtherCollider)override;
 
 private:
-	shared_ptr<CCube_Collider>		m_pCube_Collider = { nullptr };
 	LEVEL							m_eNextLevelID = { LEVEL::END };
 	float3_t						m_vNextPlayer_Pos = {};
+	wstring_t						m_strOptionName = {};
+	int32_t							m_iSelectIndex = {};
+
+	weak_ptr<class CSelectOption>	m_pSelecOption;
+
 private:
 	HRESULT		Ready_Components();
 	HRESULT		Ready_PartObjects();

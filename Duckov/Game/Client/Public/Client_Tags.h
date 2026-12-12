@@ -13,6 +13,7 @@ namespace Client
 		inline constexpr const wchar_t* Texture_InteractSmallCircle = L"Prototype_Component_Texture_InteractSmallCircle";
 		inline constexpr const wchar_t* Texture_Mouse = L"Prototype_Component_Texture_Mouse";
 		inline constexpr const wchar_t* Texture_ItemIcons = L"Prototype_Component_Texture_ItemIcons";
+		inline constexpr const wchar_t* Texture_SelectOptionArrow = L"Prototype_Component_Texture_SelectOptionArrow";
 		inline constexpr const wchar_t* Texture_HUDIcons = L"Prototype_Component_Texture_HUDIcons";
 		inline constexpr const wchar_t* Texture_Cube = L"Prototype_Component_Texture_Cube";
 		inline constexpr const wchar_t* Texture_Hill = L"Prototype_Component_Texture_Hill";
@@ -148,6 +149,7 @@ namespace Client
 		inline constexpr const wchar_t* Obj_LevelTrigger = L"Prototype_GameObject_LevelTrigger";
 		inline constexpr const wchar_t* Obj_InteractBigCircle = L"Prototype_GameObject_InteractBigCircle";
 		inline constexpr const wchar_t* Obj_InteractSmallCircle = L"Prototype_GameObject_InteractSmallCircle";
+		inline constexpr const wchar_t* Obj_SelectOption = L"Prototype_GameObject_SelectOption";
 		inline constexpr const wchar_t* Obj_Helmet_TargetDummy = L"Prototype_GameObject_HelmetTargetDummy";
 		inline constexpr const wchar_t* Obj_Armor_TargetDummy = L"Prototype_GameObject_ArmorTargetDummy";
 		inline constexpr const wchar_t* Obj_Weapon_TargetDummy = L"Prototype_GameObject_WeaponTargetDummy";

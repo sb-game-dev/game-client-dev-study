@@ -32,7 +32,6 @@ HRESULT CLevel_ZeroZone::Initialize(void* pArg)
         auto pPlayer = static_pointer_cast<CPlayer>(CGameInstance::Get().Find_GameObject(ETOUI(LEVEL::STATIC), L"Layer_Static", GO::Player));
         pPlayer->Get_Transform()->Set_State(STATE::POSITION, XMVectorSet(pDesc->vPlayerStartPos.x, 0.f, pDesc->vPlayerStartPos.z, 1.f));
         pPlayer->Change_Navigation(LEVEL::ZEROZONE, Proto::ZeroZone_Navigation);
-        pPlayer->Set_Collider(true);
     }
     
 

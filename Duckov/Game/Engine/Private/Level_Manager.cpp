@@ -22,6 +22,13 @@ void CLevel_Manager::Update(f32_t fDeltaTime)
 {
 	if (nullptr != m_pCurrentLevel)
 		m_pCurrentLevel->Update(fDeltaTime);
+
+	if (true == m_bReserveChangeLevel)
+	{
+		Change_Level(m_iNextLevelIndex, m_pNextLevel);
+		m_bReserveChangeLevel = false;
+		m_pNextLevel.reset();
+	}
 }
 
 HRESULT CLevel_Manager::Render()
@@ -29,6 +36,12 @@ HRESULT CLevel_Manager::Render()
 	if (nullptr != m_pCurrentLevel)
 		m_pCurrentLevel->Render();
 	return S_OK;
+}
+void CLevel_Manager::ReserveChangeLevel(int32_t iNextLevelIndex, shared_ptr<CLevel> pNextLevel)
+{
+	m_bReserveChangeLevel = true;
+	m_iNextLevelIndex = iNextLevelIndex;
+	m_pNextLevel = pNextLevel;
 }
 unique_ptr<CLevel_Manager>	CLevel_Manager::Create()
 {

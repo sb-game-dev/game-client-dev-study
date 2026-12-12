@@ -132,6 +132,11 @@ int32_t CGameInstance::Get_CurrentLevelIndex()
 	return m_pLevel_Manager->Get_CurrentLevelIndex();
 }
 
+void CGameInstance::ReserveChangeLevel(int32_t iNextLevelIndex, shared_ptr<CLevel> pNextLevel)
+{
+	return m_pLevel_Manager->ReserveChangeLevel(iNextLevelIndex, pNextLevel);
+}
+
 #pragma endregion
 
 #pragma region TIMER_MANAGER

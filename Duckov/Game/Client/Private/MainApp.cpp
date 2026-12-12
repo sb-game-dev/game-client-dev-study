@@ -143,6 +143,19 @@ HRESULT CMainApp::Start_Level(LEVEL eStartLevelID)
 
 HRESULT CMainApp::Ready_Prototype_For_StaticLV()
 {
+    //================== 텍스처 ==================
+    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(LEVEL::STATIC), Proto::Texture_InteractBigCircle,
+        CTexture::Create(m_pDevice, m_pContext, TEXT("../../../Resource/UI/Interact/Joysticks_Ring.png"), 1))))
+        return E_FAIL;
+
+    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(LEVEL::STATIC), Proto::Texture_InteractSmallCircle,
+        CTexture::Create(m_pDevice, m_pContext, TEXT("../../../Resource/UI/Interact/Knob.png"), 1))))
+        return E_FAIL;
+
+    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(LEVEL::STATIC), Proto::Texture_SelectOptionArrow,
+        CTexture::Create(m_pDevice, m_pContext, TEXT("../../../Resource/UI/Interact/interact_arrows.dds"), 1))))
+        return E_FAIL;
+
     //================== 셰이더 ==================
     if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(LEVEL::STATIC), Proto::VS_UI,
         CVertexShader::Create(m_pDevice, m_pContext, L"../Bin/Shader/Shader_Inventory.hlsl",
