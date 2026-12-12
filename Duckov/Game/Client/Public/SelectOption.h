@@ -32,9 +32,9 @@ class CSelectOption : public CPartObject
 public:
 	typedef struct tagSelectOptionDesc : public CPartObject::PARTOBJECT_DESC
 	{
-		shared_ptr<CTransform>	pPlayerTransform = { nullptr };
-		vector<wstring_t>		Options;
-		int32_t*				pSelectIndex = { nullptr };
+		shared_ptr<CTransform>		pPlayerTransform = { nullptr };
+		shared_ptr<class CInven>	pInven = { nullptr };
+		vector<wstring_t>			Options;
 	}SELECTOPTION_DESC;
 
 private:
@@ -68,7 +68,8 @@ private:
 	static constexpr uint32_t		m_iMaxInstance = 1024;
 	vector<VTXUI_INSTANCE>			m_Instances;
 
-
+private:
+	weak_ptr<class CInven>			m_pInven;
 	bool_t							m_bPlayerClose = { false };
 
 	weak_ptr<CTransform>			m_pPlayerTransform;
@@ -80,7 +81,11 @@ private:
 	float2_t						m_fFBox_Position = {};
 
 	f32_t							m_fArrow_OffsetY = {};
-	f32_t							m_fArrowTime = { 0.f };
+	f32_t							m_fArrowTime = {};
+
+	f32_t							m_fOptionPopUpTime = {};
+	f32_t							m_fOptionPopUpScale = { 1.f };
+	bool_t							m_bChangeOption = { false };
 
 private:
 	HRESULT					Ready_Components();

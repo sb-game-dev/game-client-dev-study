@@ -89,6 +89,9 @@ public:
 	virtual		HRESULT		Render() override;
 
 	const		bool_t&		Is_Open() { return m_bOpen; }
+	const		void		Set_Open() { m_bOpen = true; }
+	const		void		Set_Close() { m_bOpen = false; }
+
 	const shared_ptr<ITEM>& GetEquipSlot(EQUIP_SLOT eSlot) const
 	{
 		return m_pEquipSlots[ETOUI(eSlot)];

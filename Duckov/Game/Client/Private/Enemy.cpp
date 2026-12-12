@@ -30,6 +30,8 @@ HRESULT CEnemy::Initialize(void* pArg)
 
         m_pTargetNavigation = pDesc->pTargetNavigation;
         m_pTargetTransform = pDesc->pTargetTransform;
+        m_pInven = pDesc->pInven;
+        m_eDeadBox_Type = pDesc->eDeadBox_Type;
     }
 
     return S_OK;
@@ -116,7 +118,9 @@ HRESULT CEnemy::Ready_PartObjects(const wchar_t* pName)
 void CEnemy::Create_DeadBox()
 {
     CDeadBox::DEADBOX_DESC pDesc = {};
-    pDesc.eDeadBox_Type = CDeadBox::DEADBOX_TYPE::BBQ;
+    pDesc.eDeadBox_Type = m_eDeadBox_Type;
+    pDesc.pInven = m_pInven.lock();
+
     float3_t vPos = {};
     XMStoreFloat3(&vPos, m_pTransformCom->Get_State(STATE::POSITION));
     pDesc.fPosX = vPos.x;

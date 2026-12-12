@@ -1,4 +1,5 @@
 #include "InteractSmallCircle.h"
+#include "Inven.h"
 
 CInteractSmallCircle::CInteractSmallCircle(ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11DeviceContext> pContext)
     :CPartObject{ pDevice,pContext }
@@ -21,6 +22,7 @@ HRESULT CInteractSmallCircle::Initialize(void* pArg)
     {
         auto InteractSmallCircleDesc = static_cast<INTERATCSMALLCIRCLE_DESC*>(pArg);
         m_pPlayerTransform = InteractSmallCircleDesc->pPlayerTransform;
+        m_pInven = InteractSmallCircleDesc->pInven;
     }
 
 
@@ -42,6 +44,8 @@ void CInteractSmallCircle::Update(f32_t fDeltaTime)
 
 void CInteractSmallCircle::Late_Update(f32_t fDeltaTime)
 {
+    if (true == m_pInven.lock()->Is_Open())
+        return;
     __super::Late_Update(fDeltaTime);
     vector_t vPos = m_pParentTransformCom->Get_State(STATE::POSITION);
 

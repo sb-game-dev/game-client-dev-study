@@ -14,6 +14,8 @@
 #include "Little_Duck.h"
 #include "Bullet_Manager.h"
 #include "Wolf.h"
+#include "DeadBox.h"
+#include "Inven.h"
 
 CLevel_ZeroZone::CLevel_ZeroZone(ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11DeviceContext> pContext)
     :CLevel{ pDevice,pContext }
@@ -108,6 +110,8 @@ bool_t CLevel_ZeroZone::Spawn_Special(const MAPFILE_ENTRY& Entry, uint32_t iLeve
     pPlayer->Get_Component(pPlayerNavigation);
     auto pPlayerTransform = pPlayer->Get_Transform();
 
+    auto pInven = dynamic_pointer_cast<CInven>(CGameInstance::Get().Find_GameObject(ETOUI(LEVEL::STATIC), TEXT("Layer_Static"), GO::Inven));
+
     const wstring_t strPath = Entry.strModelPath;
 
     if (wstring_t::npos != strPath.find(Proto::Model_SandBag))
@@ -121,13 +125,13 @@ bool_t CLevel_ZeroZone::Spawn_Special(const MAPFILE_ENTRY& Entry, uint32_t iLeve
         Desc.fDegreeRotPerSec = 180.f;
         Desc.pTargetNavigation = pPlayerNavigation;
         Desc.pTargetTransform = pPlayerTransform;
+        Desc.pInven = pInven;
 
         return Spawn_Monster(Entry, iLevelIndex, strLayerTag, Proto::Model_Wolf, Proto::Obj_Wolf, &Desc);
     }
     else if (wstring_t::npos != strPath.find(Proto::Model_LittleDuck))
     {
         CLittle_Duck::LITTLEDUCK_DESC Desc{};
-        Desc.iLevelIndex = iLevelIndex;
         Desc.pBodyTag = Proto::Model_LittleDuck;
         Desc.pArmorTag = Proto::Model_Armor_LV3;
         Desc.pWeaponTag = Proto::Model_Weapon_AK47;
@@ -137,13 +141,14 @@ bool_t CLevel_ZeroZone::Spawn_Special(const MAPFILE_ENTRY& Entry, uint32_t iLeve
         Desc.pTargetNavigation = pPlayerNavigation;
         Desc.pTargetTransform = pPlayerTransform;
         Desc.pName = TEXT("²¿¸¶´ö");
+        Desc.eDeadBox_Type = CDeadBox::DEADBOX_TYPE::BOX;
+        Desc.pInven = pInven;
 
         return Spawn_Monster(Entry, iLevelIndex, strLayerTag, Proto::Model_LittleDuck, Proto::Obj_LittleDuck, &Desc);
     }
     else if (wstring_t::npos != strPath.find(Proto::Model_Scav))
     {
         CLittle_Duck::LITTLEDUCK_DESC Desc{};
-        Desc.iLevelIndex = iLevelIndex;
         Desc.pBodyTag = Proto::Model_Scav;
         Desc.pWeaponTag = Proto::Model_Weapon_PM;
         Desc.pHandBone = "CF_wingR_Wings.L_1";
@@ -153,13 +158,13 @@ bool_t CLevel_ZeroZone::Spawn_Special(const MAPFILE_ENTRY& Entry, uint32_t iLeve
         Desc.pTargetNavigation = pPlayerNavigation;
         Desc.pTargetTransform = pPlayerTransform;
         Desc.pName = TEXT("³Õ¸¶²Û");
+        Desc.pInven = pInven;
 
         return Spawn_Monster(Entry, iLevelIndex, strLayerTag, Proto::Model_Scav, Proto::Obj_LittleDuck, &Desc);
     }
     else if (wstring_t::npos != strPath.find(Proto::Model_LightMan))
     {
         CLittle_Duck::LITTLEDUCK_DESC Desc{};
-        Desc.iLevelIndex = iLevelIndex;
         Desc.pBodyTag = Proto::Model_LightMan;
         Desc.pWeaponTag = Proto::Model_Weapon_Axe;
         Desc.eWeaponType = ITEM_TYPE::MELEE;
@@ -170,6 +175,8 @@ bool_t CLevel_ZeroZone::Spawn_Special(const MAPFILE_ENTRY& Entry, uint32_t iLeve
         Desc.pTargetNavigation = pPlayerNavigation;
         Desc.pTargetTransform = pPlayerTransform;
         Desc.pName = TEXT("¶óÀÌÆ®¸Ç");
+        Desc.eDeadBox_Type = CDeadBox::DEADBOX_TYPE::BOX;
+        Desc.pInven = pInven;
 
         return Spawn_Monster(Entry, iLevelIndex, strLayerTag, Proto::Model_LightMan, Proto::Obj_LittleDuck, &Desc);
     }
@@ -177,7 +184,6 @@ bool_t CLevel_ZeroZone::Spawn_Special(const MAPFILE_ENTRY& Entry, uint32_t iLeve
     else if (wstring_t::npos != strPath.find(Proto::Model_ScavRage))
     {
         CLittle_Duck::LITTLEDUCK_DESC Desc{};
-        Desc.iLevelIndex = iLevelIndex;
         Desc.pBodyTag = Proto::Model_ScavRage;
         Desc.pWeaponTag = Proto::Model_Weapon_Axe;
         Desc.eWeaponType = ITEM_TYPE::MELEE;
@@ -188,6 +194,7 @@ bool_t CLevel_ZeroZone::Spawn_Special(const MAPFILE_ENTRY& Entry, uint32_t iLeve
         Desc.pTargetNavigation = pPlayerNavigation;
         Desc.pTargetTransform = pPlayerTransform;
         Desc.pName = TEXT("ÆøÁÖ ³Õ¸¶²Û");
+        Desc.pInven = pInven;
 
         return Spawn_Monster(Entry, iLevelIndex, strLayerTag, Proto::Model_ScavRage, Proto::Obj_LittleDuck, &Desc);
     }
@@ -195,7 +202,6 @@ bool_t CLevel_ZeroZone::Spawn_Special(const MAPFILE_ENTRY& Entry, uint32_t iLeve
     else if (wstring_t::npos != strPath.find(Proto::Model_Usec))
     {
         CLittle_Duck::LITTLEDUCK_DESC Desc{};
-        Desc.iLevelIndex = iLevelIndex;
         Desc.pBodyTag = Proto::Model_Usec;
         Desc.pArmorTag = Proto::Model_Armor_LV2;
         Desc.pWeaponTag = Proto::Model_Weapon_M700;
@@ -206,6 +212,8 @@ bool_t CLevel_ZeroZone::Spawn_Special(const MAPFILE_ENTRY& Entry, uint32_t iLeve
         Desc.pTargetNavigation = pPlayerNavigation;
         Desc.pTargetTransform = pPlayerTransform;
         Desc.pName = TEXT("¿ëº´");
+        Desc.eDeadBox_Type = CDeadBox::DEADBOX_TYPE::BOX;
+        Desc.pInven = pInven;
 
         return Spawn_Monster(Entry, iLevelIndex, strLayerTag, Proto::Model_Usec, Proto::Obj_LittleDuck, &Desc);
     }

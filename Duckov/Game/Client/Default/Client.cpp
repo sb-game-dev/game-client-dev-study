@@ -198,15 +198,6 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
             return TRUE;                  // 기본 처리 막기 (안 막으면 다시 화살표로 바뀜)
         }
         break;
-    case WM_KEYDOWN:
-
-        switch (wParam)
-        {
-        case VK_ESCAPE:
-            DestroyWindow(g_hWnd);
-            break;
-        }
-        break;
     case WM_DESTROY:
         PostQuitMessage(0);
         break;

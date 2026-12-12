@@ -1,8 +1,11 @@
 #include "DeadBox.h"
-#include "UI_HpBar.h"
+#include "InteractBigCircle.h"
+#include "InteractSmallCircle.h"
+#include "SelectOption.h"
+#include "Inven.h"
 
 CDeadBox::CDeadBox(ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11DeviceContext> pContext)
-    :CGameObject(pDevice, pContext)
+    :CContainerObject(pDevice, pContext)
 {
 }
 
@@ -22,7 +25,11 @@ HRESULT CDeadBox::Initialize(void* pArg)
     {
         auto        pDesc = static_cast<CDeadBox::DEADBOX_DESC*>(pArg);
         m_eDeadBox_Type = pDesc->eDeadBox_Type;
+        m_pInven = pDesc->pInven;
     }
+
+    if (FAILED(Ready_PartObjects()))
+        return E_FAIL;
 
     if (FAILED(Ready_Components()))
         return E_FAIL;
@@ -40,10 +47,27 @@ void CDeadBox::Priority_Update(f32_t fDeltaTime)
 void CDeadBox::Update(f32_t fDeltaTime)
 {
     __super::Update(fDeltaTime);
+
 }
 void CDeadBox::Late_Update(f32_t fDeltaTime)
 {
     __super::Late_Update(fDeltaTime);
+
+    auto pSelectOption = m_pSelecOption.lock();
+    auto pInven = m_pInven.lock();
+    if (nullptr == pSelectOption || nullptr == pInven)
+        return;
+    switch (pSelectOption->Get_ConfirmedIndex())
+    {
+    case 0: // 전리품
+        if(false == pInven->Is_Open()) 
+            pInven->Set_Open();
+        break;
+    case 1: //  들기
+        break;
+    default:
+        break;
+    }
 
     CGameInstance::Get().Add_RenderGroup(RENDERID::PLAYER, static_pointer_cast<CGameObject>(shared_from_this()));
 }
@@ -102,6 +126,45 @@ HRESULT CDeadBox::Ready_Components()
         TEXT("Com_PS"), m_pPSCom)))
         return E_FAIL;
 
+    return S_OK;
+}
+
+HRESULT CDeadBox::Ready_PartObjects()
+{
+    auto pPlayerTransform = CGameInstance::Get().Find_GameObject(ETOUI(LEVEL::STATIC), TEXT("Layer_Static"), GO::Player)->Get_Transform();
+
+    CInteractBigCircle::INTERATCBIGCIRCLE_DESC     BCDesc{};
+    BCDesc.pParentTransformCom = m_pTransformCom;
+    BCDesc.pPlayerTransform = pPlayerTransform;
+    BCDesc.pInven = m_pInven.lock();
+
+    if (FAILED(__super::Add_PartObject(m_iLevelIndex, Proto::Obj_InteractBigCircle,
+        TEXT("Part_BigCircle"), &BCDesc)))
+        return E_FAIL;
+
+    CInteractSmallCircle::INTERATCSMALLCIRCLE_DESC     SCDesc{};
+    SCDesc.pParentTransformCom = m_pTransformCom;
+    SCDesc.pPlayerTransform = pPlayerTransform;
+    SCDesc.pInven = m_pInven.lock();
+
+    if (FAILED(__super::Add_PartObject(m_iLevelIndex, Proto::Obj_InteractSmallCircle,
+        TEXT("Part_SmallCircle"), &SCDesc)))
+        return E_FAIL;
+
+    vector<wstring_t> Options;
+    Options.push_back(TEXT("전리품"));
+    Options.push_back(TEXT("들기"));
+
+    CSelectOption::SELECTOPTION_DESC     SelectOption_Desc{};
+    SelectOption_Desc.pParentTransformCom = m_pTransformCom;
+    SelectOption_Desc.pPlayerTransform = pPlayerTransform;
+    SelectOption_Desc.Options = Options;
+    SelectOption_Desc.pInven = m_pInven.lock();
+
+    if (FAILED(__super::Add_PartObject(m_iLevelIndex, Proto::Obj_SelectOption,
+        TEXT("Part_SelectOption"), &SelectOption_Desc)))
+        return E_FAIL;
+    m_pSelecOption = static_pointer_cast<CSelectOption>(Find_PartObect(TEXT("Part_SelectOption")));
     return S_OK;
 }
 

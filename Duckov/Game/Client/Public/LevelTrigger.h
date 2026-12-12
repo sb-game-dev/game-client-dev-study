@@ -29,7 +29,6 @@ private:
 	LEVEL							m_eNextLevelID = { LEVEL::END };
 	float3_t						m_vNextPlayer_Pos = {};
 	wstring_t						m_strOptionName = {};
-	int32_t							m_iSelectIndex = {};
 
 	weak_ptr<class CSelectOption>	m_pSelecOption;
 

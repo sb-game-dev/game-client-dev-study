@@ -1,4 +1,5 @@
 #include "InteractBigCircle.h"
+#include "Inven.h"
 
 CInteractBigCircle::CInteractBigCircle(ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11DeviceContext> pContext)
     :CPartObject{ pDevice,pContext }
@@ -21,6 +22,7 @@ HRESULT CInteractBigCircle::Initialize(void* pArg)
     {
         auto InteractBigCircleDesc = static_cast<INTERATCBIGCIRCLE_DESC*>(pArg);
         m_pPlayerTransform = InteractBigCircleDesc->pPlayerTransform;
+        m_pInven = InteractBigCircleDesc->pInven;
     }
     
 
@@ -42,6 +44,8 @@ void CInteractBigCircle::Update(f32_t fDeltaTime)
 
 void CInteractBigCircle::Late_Update(f32_t fDeltaTime)
 {
+    if (true == m_pInven.lock()->Is_Open())
+        return;
     __super::Late_Update(fDeltaTime);
     vector_t vPos = m_pParentTransformCom->Get_State(STATE::POSITION);
 

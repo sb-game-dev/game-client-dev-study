@@ -201,6 +201,8 @@
     <ClCompile Include="..\..\Client\Private\Helmet_TargetDummy.cpp" />
     <ClCompile Include="..\..\Client\Private\Hill.cpp" />
     <ClCompile Include="..\..\Client\Private\HUD.cpp" />
+    <ClCompile Include="..\..\Client\Private\InteractBigCircle.cpp" />
+    <ClCompile Include="..\..\Client\Private\InteractSmallCircle.cpp" />
     <ClCompile Include="..\..\Client\Private\Inven.cpp" />
     <ClCompile Include="..\..\Client\Private\LevelTrigger.cpp" />
     <ClCompile Include="..\..\Client\Private\Level_Base.cpp" />
@@ -217,6 +219,7 @@
     <ClCompile Include="..\..\Client\Private\QuarterView_Cam.cpp" />
     <ClCompile Include="..\..\Client\Private\SandBag.cpp" />
     <ClCompile Include="..\..\Client\Private\Scope.cpp" />
+    <ClCompile Include="..\..\Client\Private\SelectOption.cpp" />
     <ClCompile Include="..\..\Client\Private\SkyBox.cpp" />
     <ClCompile Include="..\..\Client\Private\SunLight.cpp" />
     <ClCompile Include="..\..\Client\Private\TargetDummy.cpp" />

@@ -30,6 +30,7 @@ HRESULT CWolf::Initialize(void* pArg)
 
         m_pTargetNavigation = pDesc->pTargetNavigation;
         m_pTargetTransform  = pDesc->pTargetTransform;
+        m_pInven = pDesc->pInven;
     }
 
     if (FAILED(Ready_Components()))
@@ -195,6 +196,8 @@ void CWolf::Create_DeadBox()
 {
     CDeadBox::DEADBOX_DESC pDesc = {};
     pDesc.eDeadBox_Type = CDeadBox::DEADBOX_TYPE::BBQ;
+    pDesc.pInven = m_pInven.lock();
+
     float3_t vPos = {};
     XMStoreFloat3(&vPos, m_pTransformCom->Get_State(STATE::POSITION));
     pDesc.fPosX = vPos.x;

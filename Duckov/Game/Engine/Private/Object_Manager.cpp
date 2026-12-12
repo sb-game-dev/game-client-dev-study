@@ -25,7 +25,6 @@ HRESULT CObject_Manager::Add_GameObject(uint32_t iLayerLevelIndex, const wstring
 {	
 	if (nullptr == pGameObject)
 		return E_FAIL;
-	pGameObject->Set_LevelIndex(CGameInstance::Get().Get_CurrentLevelIndex());
 	// 생성한 복제본을 넣을 레이어를 검색
 	auto pLayer = Find_Layer(iLayerLevelIndex, strLayerTag);
 

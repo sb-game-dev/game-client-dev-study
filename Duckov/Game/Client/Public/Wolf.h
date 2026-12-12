@@ -10,6 +10,7 @@ public:
 	{
 		shared_ptr<CNavigation>		pTargetNavigation;
 		shared_ptr<CTransform>		pTargetTransform;
+		shared_ptr<class CInven>	pInven;
 	}WOLF_DESC;
 private:
 	CWolf(ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11DeviceContext> pContext);
@@ -36,6 +37,8 @@ protected:
 	shared_ptr<CPixelShader>		m_pPSCom = { nullptr };
 	shared_ptr<CPixelShader>		m_pPS_Occluded = { nullptr };
 	shared_ptr<CNavigation>			m_pNavigationCom = { nullptr };
+
+	weak_ptr<class CInven>			m_pInven;
 
 protected:
 	weak_ptr<CNavigation>			m_pTargetNavigation;

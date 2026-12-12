@@ -1,6 +1,7 @@
 #pragma once
 #include "Client_Defines.h"
 #include "ContainerObject.h"
+#include "DeadBox.h"
 
 NS_BEGIN(Client)
 class CEnemy : public CContainerObject
@@ -10,6 +11,9 @@ public:
 	{
 		shared_ptr<CNavigation>		pTargetNavigation;
 		shared_ptr<CTransform>		pTargetTransform;
+		shared_ptr<class CInven>	pInven;
+		CDeadBox::DEADBOX_TYPE		eDeadBox_Type = { CDeadBox::DEADBOX_TYPE::BBQ };
+
 	}ENEMY_DESC;
 protected:
 	CEnemy(ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11DeviceContext> pContext);
@@ -37,7 +41,9 @@ protected:
 protected:
 	weak_ptr<CNavigation>			m_pTargetNavigation;
 	weak_ptr<CTransform>			m_pTargetTransform;
+	weak_ptr<class CInven>			m_pInven;
 	shared_ptr<class CUI_HpBar>		m_pHpBar = { nullptr };
+	CDeadBox::DEADBOX_TYPE			m_eDeadBox_Type = { CDeadBox::DEADBOX_TYPE::BBQ };
 
 protected:
 	vector<weak_ptr<CGameObject>>	m_Hit_Targets;

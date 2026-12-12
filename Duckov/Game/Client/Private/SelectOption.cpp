@@ -1,4 +1,5 @@
 #include "SelectOption.h"
+#include "Inven.h"
 using namespace SelectOption_UI;
 
 
@@ -59,10 +60,10 @@ HRESULT CSelectOption::Initialize(void* pArg)
 
 	if (nullptr != pArg)
 	{
-		auto Desc = static_cast<SELECTOPTION_DESC*>(pArg);
-		m_pPlayerTransform = Desc->pPlayerTransform;
-		m_Options = Desc->Options;
-		m_iSelectedIndex = *Desc->pSelectIndex;
+		auto pDesc = static_cast<SELECTOPTION_DESC*>(pArg);
+		m_pPlayerTransform = pDesc->pPlayerTransform;
+		m_Options = pDesc->Options;
+		m_pInven = pDesc->pInven;
 	}
 
 
@@ -107,21 +108,31 @@ void CSelectOption::Update(f32_t fDeltaTime)
 
 	// 마우스 휠 or 키보드 위아래 방향키 입력
 	// F키 입력 -> 선택한 옵션의 인덱스 반환
-	if (CGameInstance::Get().Key_Down(DIK_UP))
-	{
-		--m_iSelectedIndex;
-		if (m_iSelectedIndex < 0)
-			m_iSelectedIndex = ETOI(m_Options.size()) - 1;
-	}
-	else if (CGameInstance::Get().Key_Down(DIK_DOWN))
-	{
-		m_iSelectedIndex = (m_iSelectedIndex + 1) % ETOI(m_Options.size());
-	}
 
+	int32_t iWheel = CGameInstance::Get().Get_DIMouseMove(DIMM::WHEEL);
+	bool_t bUp = CGameInstance::Get().Key_Down(DIK_UP) || iWheel > 0;
+	bool_t bDown = CGameInstance::Get().Key_Down(DIK_DOWN) || iWheel < 0;
+	int32_t iCount = ETOI(m_Options.size());
+
+	if (bUp)
+		m_iSelectedIndex = (m_iSelectedIndex - 1 + iCount) % iCount;
+	else if (bDown)
+		m_iSelectedIndex = (m_iSelectedIndex + 1) % iCount;
 
 	m_fArrowTime += fDeltaTime;
 	m_fArrow_OffsetY = ARROW_BOB * sinf(m_fArrowTime * 15.f);
 
+	//if (m_bChangeOption == true && m_fOptionPopUpTime < XM_PI)
+	//{
+	//	m_fOptionPopUpTime += fDeltaTime * 50.f;
+	//	m_fOptionPopUpScale = 0.2f * sinf(m_fOptionPopUpTime) + 1.f;
+	//}
+	//else
+	//{
+	//	m_fOptionPopUpTime = 0.f;
+	//	m_fOptionPopUpScale = 1.f;
+	//	m_bChangeOption = false;
+	//}
 
 }
 
@@ -131,7 +142,8 @@ void CSelectOption::Late_Update(f32_t fDeltaTime)
 		return;
 	__super::Late_Update(fDeltaTime);
 	
-
+	if (true == m_pInven.lock()->Is_Open())
+		return;
 	CGameInstance::Get().Add_RenderGroup(RENDERID::ALPHA_UI, dynamic_pointer_cast<CGameObject>(shared_from_this()));
 }
 
@@ -216,10 +228,10 @@ void CSelectOption::Build_Instances()
 
 		if (m_iSelectedIndex == i)
 		{
-			Push_Rect(fStartX, fStartY, 
-				vSize.x + FBOX_SIZE * 3.f, OPTION_HEIGHT, 
-				COLOR_SELECT, OPTION_RADIUS);
 
+			Push_Rect(fStartX, fStartY, 
+				(vSize.x + FBOX_SIZE * 3.f) * m_fOptionPopUpScale, OPTION_HEIGHT * m_fOptionPopUpScale,
+				COLOR_SELECT, OPTION_RADIUS);
 
 			fStartX += FBOX_SIZE * 0.5f;
 			if (m_Options.size() > 1)

@@ -4,6 +4,7 @@
 #include "InteractBigCircle.h"
 #include "InteractSmallCircle.h"
 #include "SelectOption.h"
+#include "Inven.h"
 
 CLevelTrigger::CLevelTrigger(ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11DeviceContext> pContext)
 	:CContainerObject{ pDevice, pContext }
@@ -69,10 +70,12 @@ HRESULT CLevelTrigger::Ready_Components()
 HRESULT CLevelTrigger::Ready_PartObjects()
 {
 	auto pPlayerTransform = CGameInstance::Get().Find_GameObject(ETOUI(LEVEL::STATIC), TEXT("Layer_Static"), GO::Player)->Get_Transform();
+	auto pInven = dynamic_pointer_cast<CInven>(CGameInstance::Get().Find_GameObject(ETOUI(LEVEL::STATIC), TEXT("Layer_Static"), GO::Inven));
 
 	CInteractBigCircle::INTERATCBIGCIRCLE_DESC     BCDesc{};
 	BCDesc.pParentTransformCom = m_pTransformCom;
 	BCDesc.pPlayerTransform = pPlayerTransform;
+	BCDesc.pInven = pInven;
 
 	if (FAILED(__super::Add_PartObject(m_iLevelIndex, Proto::Obj_InteractBigCircle,
 		TEXT("Part_BigCircle"), &BCDesc)))
@@ -81,6 +84,7 @@ HRESULT CLevelTrigger::Ready_PartObjects()
 	CInteractSmallCircle::INTERATCSMALLCIRCLE_DESC     SCDesc{};
 	SCDesc.pParentTransformCom = m_pTransformCom;
 	SCDesc.pPlayerTransform = pPlayerTransform;
+	SCDesc.pInven = pInven;
 
 	if (FAILED(__super::Add_PartObject(m_iLevelIndex, Proto::Obj_InteractSmallCircle,
 		TEXT("Part_SmallCircle"), &SCDesc)))
@@ -88,13 +92,12 @@ HRESULT CLevelTrigger::Ready_PartObjects()
 
 	vector<wstring_t> Options;
 	Options.push_back(m_strOptionName);
-	Options.push_back(TEXT("테스트입니다 abcdefg"));
 
 	CSelectOption::SELECTOPTION_DESC     SelectOption_Desc{};
 	SelectOption_Desc.pParentTransformCom = m_pTransformCom;
 	SelectOption_Desc.pPlayerTransform = pPlayerTransform;
 	SelectOption_Desc.Options = Options;
-	SelectOption_Desc.pSelectIndex = &m_iSelectIndex;
+	SelectOption_Desc.pInven = pInven;
 
 	if (FAILED(__super::Add_PartObject(m_iLevelIndex, Proto::Obj_SelectOption,
 		TEXT("Part_SelectOption"), &SelectOption_Desc)))

@@ -1,16 +1,18 @@
 #pragma once
 #include "Client_Defines.h"
-#include "GameObject.h"
+#include "ContainerObject.h"
 
 NS_BEGIN(Client)
-class CDeadBox : public CGameObject
+class CDeadBox : public CContainerObject
 {
 public:
 	enum class DEADBOX_TYPE { BBQ, BOX, END };
+
 public:
-	typedef struct tagDeadBoxDesc : public CGameObject::GAMEOBJECT_DESC
+	typedef struct tagDeadBoxDesc : public CContainerObject::CONTAINEROBJECT_DESC
 	{
 		DEADBOX_TYPE eDeadBox_Type = { DEADBOX_TYPE::BBQ };
+		shared_ptr<class CInven> pInven = { nullptr };
 	}DEADBOX_DESC;
 private:
 	CDeadBox(ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11DeviceContext> pContext);
@@ -34,8 +36,13 @@ private:
 	shared_ptr<CPixelShader>				m_pPSCom = { nullptr };
 	shared_ptr<CModel>						m_pModelCom = { nullptr };
 
+
+	weak_ptr<class CSelectOption>	m_pSelecOption;
+	weak_ptr<class CInven>			m_pInven;
+
 private:
 	HRESULT			Ready_Components();
+	HRESULT			Ready_PartObjects();
 	HRESULT			Ready_ConstantBuffer();
 	HRESULT			Update_ConstantBuffer();
 

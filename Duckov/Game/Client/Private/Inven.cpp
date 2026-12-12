@@ -119,7 +119,7 @@ void CInven::Priority_Update(f32_t fDeltaTime)
 void CInven::Update(f32_t fDeltaTime)
 {
 	__super::Update(fDeltaTime);  
-	if (CGameInstance::Get().Key_Down(DIK_TAB))
+	if (CGameInstance::Get().Key_Down(DIK_TAB) || CGameInstance::Get().Key_Down(DIK_ESCAPE))
 	{
 		m_bOpen = !m_bOpen;
 		m_eDragState = DRAG_STATE::IDLE;
