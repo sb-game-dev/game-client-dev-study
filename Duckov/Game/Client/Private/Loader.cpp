@@ -21,9 +21,11 @@
 #include "Wolf.h"
 #include "Little_Duck.h"
 #include "DeadBox.h"
+#include "DeadBox_Manager.h"
 #include "InteractBigCircle.h"
 #include "InteractSmallCircle.h"
 #include "SelectOption.h"
+#include "LootBox.h"
 
 
 CLoader::CLoader(ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11DeviceContext> pContext)
@@ -348,6 +350,14 @@ HRESULT CLoader::Loading_For_ZeroZoneLV()
 
     if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(m_eNextLevelID), Proto::Obj_SelectOption,
         CSelectOption::Create(m_pDevice, m_pContext))))
+        return E_FAIL;
+
+    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(m_eNextLevelID), Proto::Obj_DeadBox_Manager,
+        CDeadBox_Manager::Create(m_pDevice, m_pContext))))
+        return E_FAIL;
+
+    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(m_eNextLevelID), Proto::Obj_LootBox,
+        CLootBox::Create(m_pDevice, m_pContext))))
         return E_FAIL;
 
     lstrcpy(m_szLoadingText, TEXT("로딩이 완료되었습니다."));

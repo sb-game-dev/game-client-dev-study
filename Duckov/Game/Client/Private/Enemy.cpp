@@ -7,6 +7,7 @@
 #include "UI_HpBar.h"
 #include "DeadBox.h"
 #include "Inven.h"
+#include "DeadBox_Manager.h"
 
 CEnemy::CEnemy(ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11DeviceContext> pContext)
     :CContainerObject(pDevice, pContext)
@@ -217,14 +218,20 @@ void CEnemy::Create_DeadBox()
     pDesc.fPosZ = vPos.z;
     pDesc.LootItmes = LootItems;
     uint32_t iNumDeadBox = {};
-    while (CGameInstance::Get().Find_GameObject(ETOUI(m_iLevelIndex), TEXT("Layer_GameObject"), GO::Dead_Box + to_wstring(iNumDeadBox)))
+    while (CGameInstance::Get().Find_GameObject(m_iLevelIndex, TEXT("Layer_GameObject"), GO::DeadBox + to_wstring(iNumDeadBox)))
     {
         ++iNumDeadBox;
     }
-
-    if (FAILED(CGameInstance::Get().Add_GameObject(ETOUI(m_iLevelIndex), Proto::Obj_DeadBox,
-        ETOUI(m_iLevelIndex), TEXT("Layer_GameObject"), GO::Dead_Box + to_wstring(iNumDeadBox), &pDesc)))
+    auto pDeadBox = dynamic_pointer_cast<CDeadBox>(CGameInstance::Get().Clone_Prototype(ETOUI(m_iLevelIndex), Proto::Obj_DeadBox, &pDesc));
+    if (nullptr == pDeadBox)
         return;
+    pDeadBox->Set_InteractiveUIActive(false);
+    CGameInstance::Get().Add_GameObject(m_iLevelIndex, TEXT("Layer_GameObject"), GO::DeadBox + to_wstring(iNumDeadBox), pDeadBox);
+
+    auto pDeadBox_Manager = CGameInstance::Get().Find_GameObject(m_iLevelIndex, TEXT("Layer_GameObject"), GO::DeadBox_Manager);
+    if (nullptr == pDeadBox_Manager)
+        return;
+    static_pointer_cast<CDeadBox_Manager>(pDeadBox_Manager)->Add_DeadBox(pDeadBox);
 }
 
 shared_ptr<CPrototype> CEnemy::Clone(void* pArg)

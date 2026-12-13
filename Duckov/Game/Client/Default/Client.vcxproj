@@ -164,6 +164,7 @@
     <ClInclude Include="..\Public\Cube.h" />
     <ClInclude Include="..\public\Cube_Instance.h" />
     <ClInclude Include="..\public\DeadBox.h" />
+    <ClInclude Include="..\public\DeadBox_Manager.h" />
     <ClInclude Include="..\public\Enemy.h" />
     <ClInclude Include="..\public\FaceMask.h" />
     <ClInclude Include="..\Public\Fog.h" />
@@ -181,6 +182,7 @@
     <ClInclude Include="..\public\Level_Base.h" />
     <ClInclude Include="..\Public\Level_ZeroZone.h" />
     <ClInclude Include="..\public\Little_Duck.h" />
+    <ClInclude Include="..\public\LootBox.h" />
     <ClInclude Include="..\Public\Mirror.h" />
     <ClInclude Include="..\public\Client_Mouse.h" />
     <ClInclude Include="..\public\Body_Player.h">
@@ -227,6 +229,7 @@
     <ClCompile Include="..\private\Bullet_Manager.cpp" />
     <ClCompile Include="..\private\Cube_Instance.cpp" />
     <ClCompile Include="..\private\DeadBox.cpp" />
+    <ClCompile Include="..\private\DeadBox_Manager.cpp" />
     <ClCompile Include="..\private\Enemy.cpp" />
     <ClCompile Include="..\private\FaceMask.cpp" />
     <ClCompile Include="..\private\Fog.cpp" />
@@ -244,6 +247,7 @@
     <ClCompile Include="..\private\Level_Base.cpp" />
     <ClCompile Include="..\Private\Level_ZeroZone.cpp" />
     <ClCompile Include="..\private\Little_Duck.cpp" />
+    <ClCompile Include="..\private\LootBox.cpp" />
     <ClCompile Include="..\private\Mirror.cpp" />
     <ClCompile Include="..\private\Client_Mouse.cpp" />
     <ClCompile Include="..\private\Body_Player.cpp">

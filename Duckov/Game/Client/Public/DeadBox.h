@@ -28,6 +28,8 @@ public:
 	virtual	void	Late_Update(f32_t fDeltaTime) override;
 	virtual HRESULT	Render() override;
 
+public:
+	void	Set_InteractiveUIActive(bool_t bFlag);
 
 private:
 	DEADBOX_TYPE m_eDeadBox_Type = { DEADBOX_TYPE::BBQ };

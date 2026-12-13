@@ -125,6 +125,7 @@ void CInven::Update(f32_t fDeltaTime)
 		{
 			m_bLootOpen = false;
 			m_bStorageOpen = false;
+			m_pLootItems.reset();
 		}
 		m_eDragState = DRAG_STATE::IDLE;
 	}
@@ -180,14 +181,26 @@ HRESULT CInven::Render()
 		return E_FAIL;
 
 	m_pContext->DrawIndexedInstanced(m_iIndexCnt, iCount, 0, 0, 0);
+
+	if (FAILED(Render_Font()))
+		return E_FAIL;
 	return S_OK;
 }
 
-const void CInven::Set_LootOpen(shared_ptr<vector<shared_ptr<ITEM>>> pLootItems)
+HRESULT CInven::Render_Font()
+{
+	// 장비
+	CGameInstance::Get().Draw_Font(TEXT("Font_12"), TEXT("장비"), XMVectorSet(TEXT_EQUIP_TITLE_X, TEXT_EQUIP_TITLE_Y, 0.f, 0.f), XMVectorSet(1.f, 1.f, 1.f, 1.f));
+
+	return S_OK;
+}
+
+const void CInven::Set_LootOpen(shared_ptr<vector<shared_ptr<ITEM>>> pLootItems, wstring_t strLootTag)
 {
 	m_bOpen = true; 
 	m_bLootOpen = true;
 	m_pLootItems = pLootItems;
+	m_strLootTag = strLootTag;
 }
 
 void CInven::Set_ActiveSlot(EQUIP_SLOT eSlot)
@@ -235,7 +248,7 @@ shared_ptr<ITEM>& CInven::Get_SlotItem(const SLOT_POS& t)
 		return m_vecBackPack[t.iIndex];
 	else if (t.eArea == INVEN_AREA::QUICK)
 		return m_pQuickSlots[t.iIndex];
-	else if (t.eArea == INVEN_AREA::LOOT)
+	else if (t.eArea == INVEN_AREA::LOOT && t.iIndex < m_pLootItems.lock()->size())
 		return (*m_pLootItems.lock())[t.iIndex];
 
 	static shared_ptr<ITEM> pEmpty;
@@ -252,16 +265,22 @@ void CInven::Build_Instances()
 	Push_Rect(PANEL_LEFT, PANEL_TOP, PANEL_WIDTH, PANEL_HEIGHT, COLOR_PANEL, RADIUS);
 	// 블러 셰이더는 픽셀 좌표(좌상단 원점)로 판정하므로 다시 변환해서 넘김
 	CGameInstance::Get().AddBlurField(PANEL_LEFT + g_iWinSizeX * 0.5f, g_iWinSizeY * 0.5f - PANEL_TOP, PANEL_WIDTH, PANEL_HEIGHT);
+	
+	// 장비칸 제목 패널 그리기
+	Push_Rect(EQUIP_TITLE_LEFT, EQUIP_TITLE_TOP, EQUIP_TITLE_WIDTH, EQUIP_TITLE_HEIGHT, COLOR_TITLEBAR, RADIUS);
 
 	// 장비칸 그리기
 	for (int32_t i = 0; i < ETOI(EQUIP_SLOT::END); ++i)        
 		Push_Slot({ INVEN_AREA::EQUIP, i });
-	
+
+	// 가방칸 제목 패널 그리기
+	Push_Rect(BAG_HEADER_LEFT, BAG_HEADER_TOP, BAG_HEADER_WIDTH, BAG_HEADER_HEIGHT, COLOR_TITLEBAR, RADIUS);
+
 	// 가방칸 그리기
 	for (int32_t i = 0; i < (int32_t)m_vecBackPack.size(); ++i) 
 		Push_Slot({ INVEN_AREA::BAG, i });
 
-	//// 퀵슬롯 패널 그리기
+	// 퀵슬롯 패널 그리기
 	Push_Rect(QUICK_PANEL_LEFT, QUICK_PANEL_TOP, QUICK_PANEL_WIDTH, QUICK_PANEL_HEIGHT, COLOR_PANEL, RADIUS);
 	CGameInstance::Get().AddBlurField(QUICK_PANEL_LEFT + g_iWinSizeX * 0.5f, g_iWinSizeY * 0.5f - QUICK_PANEL_TOP, QUICK_PANEL_WIDTH, QUICK_PANEL_HEIGHT);
 
@@ -271,14 +290,17 @@ void CInven::Build_Instances()
 
 	// 루팅
 	auto pLootItems = m_pLootItems.lock();
-	if (m_bLootOpen && nullptr != pLootItems)
+	if (m_bLootOpen && nullptr != pLootItems && pLootItems->size() > 0)
 	{
 		// 루팅 패널 그리기
 		Push_Rect(LOOT_PANEL_LEFT, LOOT_PANEL_TOP, LOOT_PANEL_WIDTH, 61 + LOOT_STEP * ((pLootItems->size()) / 5 + 1), COLOR_PANEL, RADIUS);
 		CGameInstance::Get().AddBlurField(LOOT_PANEL_LEFT + g_iWinSizeX * 0.5f, g_iWinSizeY * 0.5f - LOOT_PANEL_TOP, LOOT_PANEL_WIDTH, LOOT_STEP * ((pLootItems->size()) / 5 + 1));
 		
+		// 루팅 제목 패널 그리기
+		Push_Rect(LOOT_HEADER_LEFT, LOOT_HEADER_TOP, LOOT_HEADER_WIDTH, LOOT_HEADER_HEIGHT, COLOR_TITLEBAR, RADIUS);
+
 		// 루팅 슬롯 그리기
-		for (int32_t i = 0; i < ETOI(pLootItems->size()); ++i)
+		for (int32_t i = 0; i < ((ETOI(pLootItems->size()) - 1) / 5 + 1) * 5; ++i)
 		{
 			Push_Slot({ INVEN_AREA::LOOT, i });
 		}
@@ -297,8 +319,6 @@ void CInven::Build_Instances()
 		float4_t r = Get_SlotRect(m_tHoveredSlot);
 		Push_Rect(r.x, r.y, r.z, r.w, COLOR_HOVER, RADIUS);
 	}
-
-
 
 	// 드래그 중인경우
 	// 1. 마우스에 아이콘을 그린다.
@@ -435,10 +455,13 @@ CInven::SLOT_POS CInven::Find_CollidedSlot(POINT pt)
 			return { INVEN_AREA::QUICK, i };
 	}
 	auto pLootItems = m_pLootItems.lock();
-	for (int32_t i = 0; i < ETOI(pLootItems->size()); ++i)
+	if (nullptr != pLootItems)
 	{
-		if (Is_InRect(pt, Get_SlotRect({ INVEN_AREA::LOOT, i })))
-			return { INVEN_AREA::LOOT, i };
+		for (int32_t i = 0; i < ETOI(pLootItems->size()); ++i)
+		{
+			if (Is_InRect(pt, Get_SlotRect({ INVEN_AREA::LOOT, i })))
+				return { INVEN_AREA::LOOT, i };
+		}
 	}
 	if (Is_InRect(pt, { PANEL_LEFT, PANEL_TOP, PANEL_WIDTH, PANEL_HEIGHT }))
 	{

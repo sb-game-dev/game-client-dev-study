@@ -146,6 +146,22 @@ f32_t CCell::Compute_Height(fvector_t vPosition)
 	return (m_vPlane.x * vPos.x + m_vPlane.z * vPos.z + m_vPlane.w) / -m_vPlane.y;
 }
 
+void CCell::Add_DeActiveCnt()
+{ 
+	++m_iDeActiveCnt;
+	Is_Active = false;
+}
+
+void CCell::Subtract_DeActiveCnt()
+{
+	if (m_iDeActiveCnt <= 0)
+		return;
+
+	--m_iDeActiveCnt;
+	if (m_iDeActiveCnt == 0)
+		Is_Active = true;
+}
+
 
 shared_ptr<CCell> CCell::Create(ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11DeviceContext> pContext, const float3_t* pPoints, uint32_t iIndex)
 {

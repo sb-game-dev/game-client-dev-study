@@ -57,6 +57,8 @@ void CDeadBox::Late_Update(f32_t fDeltaTime)
 {
     __super::Late_Update(fDeltaTime);
 
+    CGameInstance::Get().Add_RenderGroup(RENDERID::PLAYER, static_pointer_cast<CGameObject>(shared_from_this()));
+
     auto pSelectOption = m_pSelecOption.lock();
     auto pInven = m_pInven.lock();
     if (nullptr == pSelectOption || nullptr == pInven)
@@ -65,7 +67,7 @@ void CDeadBox::Late_Update(f32_t fDeltaTime)
     {
     case 0: // 傈府前
         if(false == pInven->Is_Open()) 
-            pInven->Set_LootOpen(m_pLootItems);
+            pInven->Set_LootOpen(m_pLootItems, TEXT("傈府前"));
         break;
     case 1: //  甸扁
         break;
@@ -73,7 +75,6 @@ void CDeadBox::Late_Update(f32_t fDeltaTime)
         break;
     }
 
-    CGameInstance::Get().Add_RenderGroup(RENDERID::PLAYER, static_pointer_cast<CGameObject>(shared_from_this()));
 }
 
 HRESULT CDeadBox::Render()
@@ -101,6 +102,13 @@ HRESULT CDeadBox::Render()
     }
 
     return S_OK;
+}
+
+void CDeadBox::Set_InteractiveUIActive(bool_t bFlag)
+{
+    auto pSelecOption = m_pSelecOption.lock();
+    if(nullptr != pSelecOption)
+        pSelecOption->Set_Active(bFlag);
 }
 
 

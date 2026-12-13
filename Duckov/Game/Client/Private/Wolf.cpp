@@ -204,13 +204,13 @@ void CWolf::Create_DeadBox()
     pDesc.fPosY = vPos.y;
     pDesc.fPosZ = vPos.z;
     uint32_t iNumBBQ = {};
-    while (CGameInstance::Get().Find_GameObject(ETOUI(m_iLevelIndex), TEXT("Layer_GameObject"), GO::Dead_Box + to_wstring(iNumBBQ)))
+    while (CGameInstance::Get().Find_GameObject(ETOUI(m_iLevelIndex), TEXT("Layer_GameObject"), GO::DeadBox + to_wstring(iNumBBQ)))
     {
         ++iNumBBQ;
     }
 
     if (FAILED(CGameInstance::Get().Add_GameObject(ETOUI(m_iLevelIndex), Proto::Obj_DeadBox,
-        ETOUI(m_iLevelIndex), TEXT("Layer_GameObject"), GO::Dead_Box + to_wstring(iNumBBQ), &pDesc)))
+        ETOUI(m_iLevelIndex), TEXT("Layer_GameObject"), GO::DeadBox + to_wstring(iNumBBQ), &pDesc)))
         return;
 }
 

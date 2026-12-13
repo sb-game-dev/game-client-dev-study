@@ -193,6 +193,7 @@
     <ClCompile Include="..\..\Client\Private\Cube.cpp" />
     <ClCompile Include="..\..\Client\Private\Cube_Instance.cpp" />
     <ClCompile Include="..\..\Client\Private\DeadBox.cpp" />
+    <ClCompile Include="..\..\Client\Private\DeadBox_Manager.cpp" />
     <ClCompile Include="..\..\Client\Private\Enemy.cpp" />
     <ClCompile Include="..\..\Client\Private\FaceMask.cpp" />
     <ClCompile Include="..\..\Client\Private\Fog.cpp" />
@@ -212,6 +213,7 @@
     <ClCompile Include="..\..\Client\Private\Level_ZeroZone.cpp" />
     <ClCompile Include="..\..\Client\Private\Little_Duck.cpp" />
     <ClCompile Include="..\..\Client\Private\Loader.cpp" />
+    <ClCompile Include="..\..\Client\Private\LootBox.cpp" />
     <ClCompile Include="..\..\Client\Private\MainApp.cpp" />
     <ClCompile Include="..\..\Client\Private\Mirror.cpp" />
     <ClCompile Include="..\..\Client\Private\Player.cpp" />

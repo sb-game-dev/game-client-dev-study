@@ -23,7 +23,6 @@ constexpr int32_t BAG_COLS = 5;
 // 장비 제목바 "장비" : 패널 안쪽 맨 위
 constexpr f32_t EQUIP_TITLE_LEFT = -593.5f, EQUIP_TITLE_TOP = 239.f;
 constexpr f32_t EQUIP_TITLE_WIDTH = 312.f, EQUIP_TITLE_HEIGHT = 22.4f;
-constexpr f32_t EQUIP_TITLE_TEXT_PAD_X = 10.f, EQUIP_TITLE_TEXT_PAD_Y = 2.5f;	// 글자 : 왼쪽 위 정렬
 
 // 장비 칸 이름 "총기", "머리" ... : 아이콘 바로 아래, 너비는 EQUIP_WIDTH, 글자는 가운데(가로) / 위(세로) 정렬
 constexpr f32_t EQUIP_LABEL_OFFSET_Y = 44.25f;	// 칸 top 에서 라벨 top 까지 (아이콘 43.25 + 간격 1)
@@ -32,16 +31,14 @@ constexpr f32_t EQUIP_LABEL_HEIGHT = 15.75f;
 // 가방 헤더 "가방 (20/73)" : 장비 칸 아래, 가방 칸 바로 위
 constexpr f32_t BAG_HEADER_LEFT = -593.5f, BAG_HEADER_TOP = 77.6f;
 constexpr f32_t BAG_HEADER_WIDTH = 312.f, BAG_HEADER_HEIGHT = 40.f;
-constexpr f32_t BAG_HEADER_TEXT_PAD_X = 8.f;	// 글자 : 왼쪽 정렬, 세로 가운데
 constexpr f32_t BAG_HEADER_TEXT_GAP = 4.f;		// "가방" 과 "(20/73)" 사이
 
 // 가방 헤더 버튼 : 정리 (항상), 전부 창고에 보관 (창고 열렸을 때만)
 constexpr f32_t BAG_SORT_LEFT = -364.5f, BAG_STORE_ALL_LEFT = -443.5f, BAG_BUTTON_TOP = 69.6f;
 constexpr f32_t BAG_BUTTON_WIDTH = 75.f, BAG_BUTTON_HEIGHT = 24.f, BAG_BUTTON_RADIUS = 6.f;
 
-// 아이템 이름표 "콜라" : 칸 오른쪽 아래에 붙음. 너비 = 글자 너비 + 좌우 여백 (최대 칸 너비, 넘치면 ...)
+// 아이템 이름표 "콜라" : 칸 오른쪽 아래에 붙음. 너비 = 글자 너비 + 4 (최대 칸 너비, 넘치면 ...)
 constexpr f32_t ITEM_NAME_HEIGHT = 11.6f;
-constexpr f32_t ITEM_NAME_PAD_X = 2.f;
 constexpr f32_t ITEM_NAME_RADIUS = 2.f;
 
 // 글자 크기
@@ -63,7 +60,7 @@ constexpr float4_t COLOR_PLACEABLE_LINE = { 1.f, 1.f, 1.f, 0.9f };			// 놓을 수 
 
 constexpr float4_t COLOR_DURABILITY_BG = { 0.251f, 0.251f, 0.251f, 1.f };			// 내구도 배경
 constexpr float4_t COLOR_DURABILITY_FILL = { 0.310f, 0.596f, 0.725f, 1.f };			// 내구도 채움
-constexpr float4_t COLOR_TITLEBAR = { 0.f, 0.f, 0.f, 0.62f };				// 제목바, 헤더 (원작 0.54 + 0.18 두 겹)
+constexpr float4_t COLOR_TITLEBAR = { 0.f, 0.f, 0.f, 0.3f };				// 제목바, 헤더 (원작 0.62 는 불투명 남색 패널 기준이라 반투명 패널에 맞춰 낮춤)
 constexpr float4_t COLOR_BUTTON = { 0.882f, 0.959f, 1.f, 1.f };				// 정리 / 전부 보관 버튼
 constexpr float4_t COLOR_ITEM_NAME_BG = { 0.f, 0.f, 0.f, 0.75f };			// 아이템 이름표 바탕
 
@@ -140,6 +137,19 @@ constexpr int32_t STORAGE_PAGE_PER_COL = 16;
 // W / S 키 안내 (중심)
 constexpr f32_t STORAGE_KEY_X = 209.f, STORAGE_KEY_W_Y = 174.f, STORAGE_KEY_S_Y = 151.5f;
 
+// ==================== 글자 위치 (윈도우 좌표 : 왼쪽 위 원점, y 아래로 +, Draw_Font 에 바로 사용) ====================
+// 왼쪽 위 기준. 세로 가운데 정렬인 헤더 글자는 글자 높이 12px 기준으로 계산
+constexpr f32_t TEXT_EQUIP_TITLE_X = 56.5f, TEXT_EQUIP_TITLE_Y = 126.5f;			// "장비"
+constexpr f32_t TEXT_BAG_HEADER_X = 54.5f, TEXT_BAG_HEADER_Y = 296.4f;			// "가방" ("(20/73)" 은 X + 글자 너비 + BAG_HEADER_TEXT_GAP)
+constexpr f32_t TEXT_LOOT_TITLE_X = 922.5f, TEXT_LOOT_TITLE_Y = 81.f;			// 큰 제목 "모금함" / "창고" (25px 기준, 세로 가운데 93.5)
+constexpr f32_t TEXT_LOOT_HEADER_X = 929.5f, TEXT_LOOT_HEADER_Y = 140.f;		// 루팅 헤더 바 "모금함 (2/4)"
+constexpr f32_t TEXT_STORAGE_HEADER_X = 929.5f, TEXT_STORAGE_HEADER_Y = 176.f;	// 창고 헤더 바 "창고 (410/910)"
+
+// 가운데 기준 (그릴 때 X - 글자 너비 / 2, Y - 글자 높이 / 2)
+constexpr f32_t TEXT_EQUIP_LABEL_CX = 87.5f, TEXT_EQUIP_LABEL_Y = 195.25f;		// 장비 칸 이름 0행 0열 (Y 는 위 기준), 열마다 + EQUIP_STEP_X, 행마다 + EQUIP_STEP_Y
+constexpr f32_t TEXT_BAG_SORT_CX = 313.f, TEXT_BAG_STORE_ALL_CX = 234.f, TEXT_BAG_BUTTON_CY = 302.4f;	// 가방 "정리", "전부 창고에 보관"
+constexpr f32_t TEXT_STORAGE_SORT_CX = 1188.f, TEXT_STORAGE_SORT_CY = 182.f;	// 창고 "정리"
+
 NS_END
 
 NS_BEGIN(Client)
@@ -165,16 +175,17 @@ public:
 	~CInven() = default;
 
 public:
-	virtual		HRESULT		Initialize_Prototype() override;
-	virtual		HRESULT		Initialize(void* pArg) override;
-	virtual		void		Priority_Update(f32_t fDeltaTime)override;
-	virtual		void		Update(f32_t fDeltaTime)override;
-	virtual		void		Late_Update(f32_t fDeltaTime)override;
-	virtual		HRESULT		Render() override;
+	HRESULT		Initialize_Prototype() override;
+	HRESULT		Initialize(void* pArg) override;
+	void		Priority_Update(f32_t fDeltaTime)override;
+	void		Update(f32_t fDeltaTime)override;
+	void		Late_Update(f32_t fDeltaTime)override;
+	HRESULT		Render() override;
+	HRESULT		Render_Font();
 
 	const		bool_t&		Is_Open() { return m_bOpen; }
 	const		void		Set_LootOpen() { m_bOpen = true; m_bLootOpen = true; }
-	const		void		Set_LootOpen(shared_ptr<vector<shared_ptr<ITEM>>> pLootItems);
+	const		void		Set_LootOpen(shared_ptr<vector<shared_ptr<ITEM>>> pLootItems, wstring_t strLootTag);
 	const		void		Set_Open() { m_bOpen = true; }
 	const		void		Set_Close() { m_bOpen = false; m_bLootOpen = false; }
 
@@ -214,6 +225,9 @@ private:
 	vector<shared_ptr<ITEM>>				m_vecBackPack;
 	vector<shared_ptr<ITEM>>				m_vecStorage;
 	weak_ptr<vector<shared_ptr<ITEM>>>		m_pLootItems;
+
+	wstring_t								m_strLootTag = {};
+
 
 	EQUIP_SLOT					m_eActiveSlot = EQUIP_SLOT::GUN_1;
 

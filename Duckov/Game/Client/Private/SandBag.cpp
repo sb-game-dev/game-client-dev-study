@@ -49,7 +49,7 @@ void CSandBag::Priority_Update(f32_t fDeltaTime)
         m_pNavigationCom->Get_CollisionCellIndices(m_pCube_Collider->Get_Info(), m_DeactiveCellIndices);
 
         for (const auto& CellIndex : m_DeactiveCellIndices)
-            m_pNavigationCom->Set_CellActive(false, CellIndex);
+            m_pNavigationCom->Add_DeActiveCnt(CellIndex);
     }
 }
 
@@ -110,7 +110,7 @@ void CSandBag::Take_Damage(const DAMAGE_DESC& Desc)
     if (m_fHP <= 0.f)
     {
         for (const auto& CellIndex : m_DeactiveCellIndices)
-            m_pNavigationCom->Set_CellActive(true, CellIndex);
+            m_pNavigationCom->Subtract_DeActiveCnt(CellIndex);
         m_pCube_Collider->Set_Active(false);
         m_bBreak = true;
     }

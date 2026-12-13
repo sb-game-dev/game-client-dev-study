@@ -52,6 +52,8 @@ public:
 	f32_t	Compute_Height(fvector_t vPosition);
 	void	SetActive(bool_t bActive) { Is_Active = bActive; }
 	bool_t	Get_Active() { return Is_Active; }
+	void	Add_DeActiveCnt();
+	void	Subtract_DeActiveCnt();
 
 private:
 	ComPtr<ID3D11Device>			m_pDevice = { nullptr };
@@ -65,6 +67,7 @@ private:
 	float4_t	m_vPlane = {};
 	
 	bool_t		Is_Active = { true };
+	uint32_t	m_iDeActiveCnt = {};
 
 #ifdef _DEBUG
 private:

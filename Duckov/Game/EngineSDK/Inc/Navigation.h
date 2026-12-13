@@ -46,6 +46,8 @@ public:
 	bool_t		Raycast(fvector_t vStart, fvector_t vEnd, int32_t iStartCell, int32_t iTargetCell)const;
 	void		Set_CellActive(bool_t bActive, int32_t iCellIndex);
 	void		Get_CollisionCellIndices(BoundingOrientedBox& OBB, vector<int32_t>& OutIndices)const;
+	void		Add_DeActiveCnt(int32_t iCellIndex);
+	void		Subtract_DeActiveCnt(int32_t iCellIndex);
 
 public:
 	int32_t				Get_CurrentCellIndex() const { return m_iCurrentCellIndex; }

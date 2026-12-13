@@ -15,6 +15,8 @@
 #include "Bullet_Manager.h"
 #include "Wolf.h"
 #include "DeadBox.h"
+#include "LootBox.h"
+#include "DeadBox_Manager.h"
 #include "Inven.h"
 
 CLevel_ZeroZone::CLevel_ZeroZone(ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11DeviceContext> pContext)
@@ -103,6 +105,7 @@ HRESULT CLevel_ZeroZone::Render()
         return E_FAIL;
     return S_OK;
 }
+
 bool_t CLevel_ZeroZone::Spawn_Special(const MAPFILE_ENTRY& Entry, uint32_t iLevelIndex, const wstring_t& strLayerTag)
 {
     auto pPlayer = CGameInstance::Get().Find_GameObject(ETOUI(LEVEL::STATIC), TEXT("Layer_Static"), GO::Player);
@@ -217,6 +220,30 @@ bool_t CLevel_ZeroZone::Spawn_Special(const MAPFILE_ENTRY& Entry, uint32_t iLeve
 
         return Spawn_Monster(Entry, iLevelIndex, strLayerTag, Proto::Model_Usec, Proto::Obj_LittleDuck, &Desc);
     }
+
+    else if (wstring_t::npos != strPath.find(Proto::Model_LootBox_Crate))
+    {
+        vector<shared_ptr<ITEM>> LootItems;        
+        LootItems.push_back(CInven::Make_Item(make_shared<GUN>(), ITEM_TYPE::GUN, Proto::Model_Weapon_PM, ITEM_ID::PST_PM_NORMAL, 1, 1, 1, 100, 45));
+        LootItems.push_back(CInven::Make_Item(make_shared<ITEM>(), ITEM_TYPE::BULLET, L"S-일반 탄환", ITEM_ID::BULLET_SMG_NORMAL, 2, 20, 320));
+
+        CLootBox::LOOTBOX_DESC pDesc = {};
+        pDesc.strOptionTag = TEXT("상자");
+        pDesc.LootItems = LootItems;
+        pDesc.pInven = pInven;
+        pDesc.fPosX = Entry.vPosition.x;
+        pDesc.fPosY = Entry.vPosition.y;
+        pDesc.fPosZ = Entry.vPosition.z;
+
+        uint32_t iNumObject = {};
+
+        while (CGameInstance::Get().Find_GameObject(iLevelIndex, strLayerTag, Proto::Obj_LootBox + to_wstring(iNumObject)))
+            ++iNumObject;
+
+        CGameInstance::Get().Add_GameObject(iLevelIndex, Proto::Obj_LootBox, 
+            iLevelIndex, strLayerTag, Proto::Obj_LootBox + to_wstring(iNumObject), &pDesc);
+        return false;
+    }
     return false;
 }
 
@@ -231,6 +258,8 @@ HRESULT CLevel_ZeroZone::Ready_Layer_BackGround(const tchar_t* pLayerTag)
 
 HRESULT CLevel_ZeroZone::Ready_Layer_GameObject(const tchar_t* pLayerTag)
 {
+    auto pPlayer = static_pointer_cast<CPlayer>(CGameInstance::Get().Find_GameObject(ETOUI(LEVEL::STATIC), TEXT("Layer_Static"), GO::Player));
+
     CHill::HILL_DESC Hill_Desc{};
     Hill_Desc.iLevelIndex = ETOUI(LEVEL::ZEROZONE);
     Hill_Desc.strModelPath = TEXT("Duckov_Extract/Terrain/Terrain_GroundZero_Crop/height_321x321_16bit.raw");  // 지형 버퍼 + 높이맵
@@ -244,6 +273,12 @@ HRESULT CLevel_ZeroZone::Ready_Layer_GameObject(const tchar_t* pLayerTag)
         ETOUI(LEVEL::ZEROZONE), pLayerTag, GO::Fog)))
         return E_FAIL;
 
+    CDeadBox_Manager::DEADBOXMANAGER_DESC pDeadBoxManagerDESC = {};
+    pDeadBoxManagerDESC.pPlayerTransform = pPlayer->Get_Transform();
+    if (FAILED(CGameInstance::Get().Add_GameObject(ETOUI(LEVEL::ZEROZONE), Proto::Obj_DeadBox_Manager,
+        ETOUI(LEVEL::ZEROZONE), pLayerTag, GO::DeadBox_Manager,&pDeadBoxManagerDESC)))
+        return E_FAIL;
+
     //CMirror::MIRROR_DESC Mirror_Desc{};
     //Mirror_Desc.fPosX = 50.2f;
     //Mirror_Desc.fPosY = 0.f;
@@ -255,7 +290,6 @@ HRESULT CLevel_ZeroZone::Ready_Layer_GameObject(const tchar_t* pLayerTag)
     //
     //auto pMirror = CGameInstance::Get().Find_GameObject(ETOUI(LEVEL::ZEROZONE), pLayerTag, GO::Mirror);
     //CGameInstance::Get().Set_Mirror(pMirror);    
-    auto pPlayer = CGameInstance::Get().Find_GameObject(ETOUI(LEVEL::STATIC), TEXT("Layer_Static"), GO::Player);
 
     auto pPlayer_PointLight = CPlayer_PointLight::Create(m_pDevice, m_pContext);
     pPlayer_PointLight->SetPlayer(pPlayer);

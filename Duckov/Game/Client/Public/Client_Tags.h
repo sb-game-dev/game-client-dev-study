@@ -127,6 +127,19 @@ namespace Client
 		inline constexpr const wchar_t* Model_BBQ = L"prefabs/lootboxes/lootbox_enemydie_template.bin";
 		inline constexpr const wchar_t* Model_DeadBox = L"prefabs/lootboxes/lootbox_enemydie_box.bin";
 
+		// ---------- LootBox 모델 (ZeroZone 맵 로딩 때 자동 등록됨) ----------
+		inline constexpr const wchar_t* Model_LootBox_Food = L"mapprops/zerozone/box_bulletbox_c.bin";          // 음식 상자
+		inline constexpr const wchar_t* Model_LootBox_Ammo = L"mapprops/zerozone/box_bulletbox_b.bin";          // 탄약 상자
+		inline constexpr const wchar_t* Model_LootBox_Weapon = L"mapprops/zerozone/box_lootbox_b.bin";          // 무기 상자
+		inline constexpr const wchar_t* Model_LootBox_WeaponCrate = L"mapprops/zerozone/prop_weapons_b.bin";    // 무기 상자 (큰 것)
+		inline constexpr const wchar_t* Model_LootBox_Toolbox = L"mapprops/zerozone/box_toolbox_c.bin";         // 공구함
+		inline constexpr const wchar_t* Model_LootBox_Crate = L"mapprops/zerozone/prop_starter.bin";            // 상자
+		inline constexpr const wchar_t* Model_LootBox_Medical = L"mapprops/zerozone/box_medicalbag_a.bin";      // 약품 상자
+		inline constexpr const wchar_t* Model_LootBox_Tactical = L"mapprops/zerozone/box_technicalsuppliesbox_b.bin"; // 전술 물자 상자
+		inline constexpr const wchar_t* Model_LootBox_Cabinet = L"mapprops/zerozone/furniture_locker_b.bin";    // 캐비닛
+		inline constexpr const wchar_t* Model_LootBox_Safe_A = L"mapprops/zerozone/box_safe_a.bin";             // 금고
+		inline constexpr const wchar_t* Model_LootBox_Safe_B = L"mapprops/zerozone/box_safe_b.bin";             // 금고
+
 		// ---------- Collider ----------
 		inline constexpr const wchar_t* Cube_Collider = L"Prototype_Component_Cube_Collider";
 
@@ -144,6 +157,8 @@ namespace Client
 		inline constexpr const wchar_t* Obj_TargetDummy = L"Prototype_GameObject_TargetDummy";
 		inline constexpr const wchar_t* Obj_LittleDuck = L"Prototype_GameObject_LittleDuck";
 		inline constexpr const wchar_t* Obj_DeadBox = L"Prototype_GameObject_DeadBox";
+		inline constexpr const wchar_t* Obj_DeadBox_Manager = L"Prototype_GameObject_DeadBox_Manager";
+		inline constexpr const wchar_t* Obj_LootBox = L"Prototype_GameObject_LootBox";
 		inline constexpr const wchar_t* Obj_Body_Player = L"Prototype_GameObject_Player_Body";
 		inline constexpr const wchar_t* Obj_Body_TargetDummy = L"Prototype_GameObject_Body_TargetDummy";
 		inline constexpr const wchar_t* Obj_LevelTrigger = L"Prototype_GameObject_LevelTrigger";
@@ -219,7 +234,8 @@ namespace Client
 		inline constexpr const wchar_t* BaseTerrain1 = L"GameObject_BaseTerrain1";
 		inline constexpr const wchar_t* SandBag = L"GameObject_SandBag";
 		inline constexpr const wchar_t* Wolf = L"GameObject_Wolf";
-		inline constexpr const wchar_t* Dead_Box = L"GameObject_DeadBox";
+		inline constexpr const wchar_t* DeadBox = L"GameObject_DeadBox";
+		inline constexpr const wchar_t* DeadBox_Manager = L"GameObject_DeadBox_Manager";
 	}
 
 	/* =========================================================

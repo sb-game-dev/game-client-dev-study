@@ -28,7 +28,7 @@ void CContainerObject::Priority_Update(f32_t fDeltaTime)
 	__super::Priority_Update(fDeltaTime);
 	for (auto& pPart : m_PartObjects)
 	{
-		if (nullptr != pPart.second && !pPart.second->Is_Dead())
+		if (nullptr != pPart.second && !pPart.second->Is_Dead() && pPart.second->Is_Active())
 			pPart.second->Priority_Update(fDeltaTime);
 	}
 }
@@ -38,7 +38,7 @@ void CContainerObject::Update(f32_t fDeltaTime)
 	__super::Update(fDeltaTime);
 	for (auto& pPart : m_PartObjects)
 	{
-		if (nullptr != pPart.second && !pPart.second->Is_Dead())
+		if (nullptr != pPart.second && !pPart.second->Is_Dead() && pPart.second->Is_Active())
 			pPart.second->Update(fDeltaTime);
 	}
 }
@@ -48,7 +48,7 @@ void CContainerObject::Late_Update(f32_t fDeltaTime)
 	__super::Late_Update(fDeltaTime);
 	for (auto& pPart : m_PartObjects)
 	{
-		if (nullptr != pPart.second && !pPart.second->Is_Dead())
+		if (nullptr != pPart.second && !pPart.second->Is_Dead() && pPart.second->Is_Active())
 			pPart.second->Late_Update(fDeltaTime);
 	}
 }

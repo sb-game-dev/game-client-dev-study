@@ -169,6 +169,16 @@ void CNavigation::Get_CollisionCellIndices(BoundingOrientedBox& OBB, vector<int3
 	}
 }
 
+void CNavigation::Add_DeActiveCnt(int32_t iCellIndex)
+{
+	m_Cells[iCellIndex]->Add_DeActiveCnt();
+}
+
+void CNavigation::Subtract_DeActiveCnt(int32_t iCellIndex)
+{
+	m_Cells[iCellIndex]->Subtract_DeActiveCnt();
+}
+
 bool_t CNavigation::Can_Move(fvector_t vResultPos)
 {
 	if (-1 == m_iCurrentCellIndex)
