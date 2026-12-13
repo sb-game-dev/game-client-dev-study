@@ -61,8 +61,6 @@ void CSandBag::Update(f32_t fDeltaTime)
         m_pModelCom->PlayAnimation(fDeltaTime);
         if (m_pModelCom->Is_Animation_Finished())
         {
-            for (const auto& CellIndex : m_DeactiveCellIndices)
-                m_pNavigationCom->Set_CellActive(true, CellIndex);
             Set_Dead();
         }
     }
@@ -111,6 +109,8 @@ void CSandBag::Take_Damage(const DAMAGE_DESC& Desc)
     m_fHP -= Desc.fDamage;
     if (m_fHP <= 0.f)
     {
+        for (const auto& CellIndex : m_DeactiveCellIndices)
+            m_pNavigationCom->Set_CellActive(true, CellIndex);
         m_pCube_Collider->Set_Active(false);
         m_bBreak = true;
     }

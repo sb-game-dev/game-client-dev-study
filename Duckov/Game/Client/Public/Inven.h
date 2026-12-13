@@ -20,6 +20,35 @@ constexpr f32_t BAG_SIZE = 56.f;
 constexpr f32_t BAG_STEP = 60.f;
 constexpr int32_t BAG_COLS = 5;
 
+// 장비 제목바 "장비" : 패널 안쪽 맨 위
+constexpr f32_t EQUIP_TITLE_LEFT = -593.5f, EQUIP_TITLE_TOP = 239.f;
+constexpr f32_t EQUIP_TITLE_WIDTH = 312.f, EQUIP_TITLE_HEIGHT = 22.4f;
+constexpr f32_t EQUIP_TITLE_TEXT_PAD_X = 10.f, EQUIP_TITLE_TEXT_PAD_Y = 2.5f;	// 글자 : 왼쪽 위 정렬
+
+// 장비 칸 이름 "총기", "머리" ... : 아이콘 바로 아래, 너비는 EQUIP_WIDTH, 글자는 가운데(가로) / 위(세로) 정렬
+constexpr f32_t EQUIP_LABEL_OFFSET_Y = 44.25f;	// 칸 top 에서 라벨 top 까지 (아이콘 43.25 + 간격 1)
+constexpr f32_t EQUIP_LABEL_HEIGHT = 15.75f;
+
+// 가방 헤더 "가방 (20/73)" : 장비 칸 아래, 가방 칸 바로 위
+constexpr f32_t BAG_HEADER_LEFT = -593.5f, BAG_HEADER_TOP = 77.6f;
+constexpr f32_t BAG_HEADER_WIDTH = 312.f, BAG_HEADER_HEIGHT = 40.f;
+constexpr f32_t BAG_HEADER_TEXT_PAD_X = 8.f;	// 글자 : 왼쪽 정렬, 세로 가운데
+constexpr f32_t BAG_HEADER_TEXT_GAP = 4.f;		// "가방" 과 "(20/73)" 사이
+
+// 가방 헤더 버튼 : 정리 (항상), 전부 창고에 보관 (창고 열렸을 때만)
+constexpr f32_t BAG_SORT_LEFT = -364.5f, BAG_STORE_ALL_LEFT = -443.5f, BAG_BUTTON_TOP = 69.6f;
+constexpr f32_t BAG_BUTTON_WIDTH = 75.f, BAG_BUTTON_HEIGHT = 24.f, BAG_BUTTON_RADIUS = 6.f;
+
+// 아이템 이름표 "콜라" : 칸 오른쪽 아래에 붙음. 너비 = 글자 너비 + 좌우 여백 (최대 칸 너비, 넘치면 ...)
+constexpr f32_t ITEM_NAME_HEIGHT = 11.6f;
+constexpr f32_t ITEM_NAME_PAD_X = 2.f;
+constexpr f32_t ITEM_NAME_RADIUS = 2.f;
+
+// 글자 크기
+constexpr f32_t FONT_TITLE = 12.f;			// "장비", "가방", "(20/73)"
+constexpr f32_t FONT_EQUIP_LABEL = 10.f;	// "총기" (원작은 자동 크기 6 ~ 10)
+constexpr f32_t FONT_ITEM_NAME = 8.f;		// "콜라"
+
 // 모서리를 둥글게 깎는 반지름
 constexpr f32_t RADIUS = 8.f;
 
@@ -34,6 +63,9 @@ constexpr float4_t COLOR_PLACEABLE_LINE = { 1.f, 1.f, 1.f, 0.9f };			// 놓을 수 
 
 constexpr float4_t COLOR_DURABILITY_BG = { 0.251f, 0.251f, 0.251f, 1.f };			// 내구도 배경
 constexpr float4_t COLOR_DURABILITY_FILL = { 0.310f, 0.596f, 0.725f, 1.f };			// 내구도 채움
+constexpr float4_t COLOR_TITLEBAR = { 0.f, 0.f, 0.f, 0.62f };				// 제목바, 헤더 (원작 0.54 + 0.18 두 겹)
+constexpr float4_t COLOR_BUTTON = { 0.882f, 0.959f, 1.f, 1.f };				// 정리 / 전부 보관 버튼
+constexpr float4_t COLOR_ITEM_NAME_BG = { 0.f, 0.f, 0.f, 0.75f };			// 아이템 이름표 바탕
 
 // 테두리 두께 
 constexpr f32_t BORDER_FRAME = 1.f;			// 칸 테두리     
@@ -56,6 +88,58 @@ constexpr int32_t QUICK_COLS = 6;
 
 // 번호 배지
 constexpr f32_t QUICK_BADGE_SIZE = 16.f;
+
+// ==================== 루팅 ====================
+// 패널 : 왼쪽 패널과 좌우 대칭
+constexpr f32_t LOOT_PANEL_LEFT = 277.5f, LOOT_PANEL_TOP = 243.f, LOOT_PANEL_WIDTH = 320.f;
+constexpr f32_t LOOT_PANEL_HEIGHT = 121.f;	// 5칸 1행 고정 : 61 (여백 + 헤더) + LOOT_STEP
+
+// 큰 제목 "모금함"
+constexpr f32_t LOOT_TITLE_LEFT = 282.5f, LOOT_TITLE_CENTER_Y = 266.5f;
+
+// 헤더 바
+constexpr f32_t LOOT_HEADER_LEFT = 281.5f, LOOT_HEADER_TOP = 234.f;
+constexpr f32_t LOOT_HEADER_WIDTH = 312.f, LOOT_HEADER_HEIGHT = 40.f;
+
+// 칸 : 5칸 1행 고정
+constexpr f32_t LOOT_SLOT_LEFT = 289.5f;
+constexpr f32_t LOOT_SLOT_TOP = 188.f;
+constexpr f32_t LOOT_SIZE = 56.f, LOOT_STEP = 60.f;
+constexpr int32_t LOOT_COLS = 5;
+
+// ==================== 창고 ====================
+// 패널 : 루팅과 같은 위치, 같은 너비
+constexpr f32_t STORAGE_PANEL_LEFT = 277.5f, STORAGE_PANEL_TOP = 243.f;
+constexpr f32_t STORAGE_PANEL_WIDTH = 320.f, STORAGE_PANEL_HEIGHT = 517.f;   // 아래 끝 -274
+
+// 큰 제목 "창고 (410/910)"
+constexpr f32_t STORAGE_TITLE_LEFT = 282.5f, STORAGE_TITLE_CENTER_Y = 266.5f;
+
+// 카테고리 탭 9개 : 너비 31.1, 간격 4
+constexpr f32_t STORAGE_TAB_LEFT = 281.5f, STORAGE_TAB_TOP = 239.f;
+constexpr f32_t STORAGE_TAB_WIDTH = 31.1f, STORAGE_TAB_HEIGHT = 32.f, STORAGE_TAB_STEP = 35.1f;
+constexpr int32_t STORAGE_TAB_COUNT = 9;
+
+// 헤더 바와 정리 버튼
+constexpr f32_t STORAGE_HEADER_LEFT = 281.5f, STORAGE_HEADER_TOP = 198.f;
+constexpr f32_t STORAGE_HEADER_WIDTH = 312.f, STORAGE_HEADER_HEIGHT = 40.f;
+constexpr f32_t STORAGE_SORT_LEFT = 510.5f, STORAGE_SORT_TOP = 190.f;
+constexpr f32_t STORAGE_SORT_WIDTH = 75.f, STORAGE_SORT_HEIGHT = 24.f;
+
+// 칸 : 5열 x 7행 = 한 페이지 35칸
+constexpr f32_t STORAGE_LEFT = 289.5f, STORAGE_TOP = 152.f;
+constexpr f32_t STORAGE_SIZE = 56.f, STORAGE_STEP = 60.f;
+constexpr int32_t STORAGE_COLS = 5, STORAGE_ROWS = 7;
+
+// 페이지 버튼 : 오른쪽 열 0~15, 왼쪽 열 16~25 (좌표는 버튼 중심)
+constexpr f32_t STORAGE_PAGE_RIGHT_X = 263.5f, STORAGE_PAGE_LEFT_X = 235.5f;
+constexpr f32_t STORAGE_PAGE_TOP_Y = 191.f;     // 0번과 16번 버튼의 중심
+constexpr f32_t STORAGE_PAGE_SIZE = 24.f, STORAGE_PAGE_STEP = 28.f;
+constexpr int32_t STORAGE_PAGE_PER_COL = 16;
+
+// W / S 키 안내 (중심)
+constexpr f32_t STORAGE_KEY_X = 209.f, STORAGE_KEY_W_Y = 174.f, STORAGE_KEY_S_Y = 151.5f;
+
 NS_END
 
 NS_BEGIN(Client)
@@ -63,7 +147,7 @@ NS_BEGIN(Client)
 class CInven : public CGameObject
 {
 public:
-	enum class INVEN_AREA { EQUIP, BAG, QUICK, OUTSIDE, END };
+	enum class INVEN_AREA { EQUIP, BAG, QUICK, LOOT, OUTSIDE, END };
 	enum class DRAG_STATE { IDLE, PRESSED, DRAGGING, END };
 	struct SLOT_POS // 칸 하나를 {영역, 번호} 쌍으로 설정. ex) {EQUIP, 2} -> 장비 3번째 칸 == 근접무기
 	{
@@ -89,8 +173,10 @@ public:
 	virtual		HRESULT		Render() override;
 
 	const		bool_t&		Is_Open() { return m_bOpen; }
+	const		void		Set_LootOpen() { m_bOpen = true; m_bLootOpen = true; }
+	const		void		Set_LootOpen(shared_ptr<vector<shared_ptr<ITEM>>> pLootItems);
 	const		void		Set_Open() { m_bOpen = true; }
-	const		void		Set_Close() { m_bOpen = false; }
+	const		void		Set_Close() { m_bOpen = false; m_bLootOpen = false; }
 
 	const shared_ptr<ITEM>& GetEquipSlot(EQUIP_SLOT eSlot) const
 	{
@@ -120,11 +206,14 @@ private:
 	vector<VTXUI_INSTANCE>      m_Instances;
 
 	bool_t						m_bOpen = { false };
+	bool_t						m_bLootOpen = { false };
+	bool_t						m_bStorageOpen = { false };
 
-	shared_ptr<ITEM>			m_pEquipSlots[ETOUI(EQUIP_SLOT::END)];
-	shared_ptr<ITEM>			m_pQuickSlots[ETOUI(QUICK_SLOT::END)];
-	vector<shared_ptr<ITEM>>	m_vecBackPack;
-	vector<shared_ptr<ITEM>>	m_vecStorage;
+	shared_ptr<ITEM>						m_pEquipSlots[ETOUI(EQUIP_SLOT::END)];
+	shared_ptr<ITEM>						m_pQuickSlots[ETOUI(QUICK_SLOT::END)];
+	vector<shared_ptr<ITEM>>				m_vecBackPack;
+	vector<shared_ptr<ITEM>>				m_vecStorage;
+	weak_ptr<vector<shared_ptr<ITEM>>>		m_pLootItems;
 
 	EQUIP_SLOT					m_eActiveSlot = EQUIP_SLOT::GUN_1;
 
@@ -158,7 +247,8 @@ private:
 
 	bool_t						CanPlace(const shared_ptr<ITEM>& pItem, const SLOT_POS& tDstSlot);
 
-	static shared_ptr<ITEM> Init_TestItem(shared_ptr<ITEM> pItem, ITEM_TYPE eType, const wchar_t* pName,
+public:
+	static shared_ptr<ITEM> Make_Item(shared_ptr<ITEM> pItem, ITEM_TYPE eType, const wchar_t* pName,
 		ITEM_ID eID, int32_t iQuality,
 		int32_t iCount = 1, int32_t iMaxStack = 1,
 		f32_t fMaxDurability = 0.f, f32_t fDurability = -1.f)

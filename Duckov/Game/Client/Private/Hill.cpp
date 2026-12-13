@@ -66,7 +66,7 @@ HRESULT CHill::Render()
 #ifdef _DEBUG
 HRESULT CHill::Render_Debug()
 {
-    m_pNavigationCom->Render();
+    //m_pNavigationCom->Render();
     return S_OK;
 }
 #endif // _DEBUG

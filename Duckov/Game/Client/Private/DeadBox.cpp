@@ -21,11 +21,15 @@ HRESULT CDeadBox::Initialize(void* pArg)
     if (FAILED(__super::Initialize(pArg)))
         return E_FAIL;
 
+    m_pLootItems = make_shared<vector<shared_ptr<ITEM>>>();
+
     if (nullptr != pArg)
     {
         auto        pDesc = static_cast<CDeadBox::DEADBOX_DESC*>(pArg);
         m_eDeadBox_Type = pDesc->eDeadBox_Type;
         m_pInven = pDesc->pInven;
+        for (const auto& pItem : pDesc->LootItmes)
+            m_pLootItems->push_back(pItem);
     }
 
     if (FAILED(Ready_PartObjects()))
@@ -61,7 +65,7 @@ void CDeadBox::Late_Update(f32_t fDeltaTime)
     {
     case 0: // 전리품
         if(false == pInven->Is_Open()) 
-            pInven->Set_Open();
+            pInven->Set_LootOpen(m_pLootItems);
         break;
     case 1: //  들기
         break;

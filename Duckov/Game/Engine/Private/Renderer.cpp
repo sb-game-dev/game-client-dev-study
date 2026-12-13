@@ -245,7 +245,7 @@ void CRenderer::Render_Alpha()
 
 void CRenderer::Render_Debug()
 {
-	CGameInstance::Get().Bind_DepthStencilState(g_strDSS_NonZ);
+	//CGameInstance::Get().Bind_DepthStencilState(g_strDSS_NonZ);
 	for (auto& pObj : m_RenderGroup[ETOUI(RENDERID::DEBUG)])
 	{
 		if (nullptr != pObj)

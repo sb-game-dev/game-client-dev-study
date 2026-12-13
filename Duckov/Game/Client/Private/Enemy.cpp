@@ -6,6 +6,7 @@
 #include "Hill.h"
 #include "UI_HpBar.h"
 #include "DeadBox.h"
+#include "Inven.h"
 
 CEnemy::CEnemy(ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11DeviceContext> pContext)
     :CContainerObject(pDevice, pContext)
@@ -32,6 +33,7 @@ HRESULT CEnemy::Initialize(void* pArg)
         m_pTargetTransform = pDesc->pTargetTransform;
         m_pInven = pDesc->pInven;
         m_eDeadBox_Type = pDesc->eDeadBox_Type;
+        m_pBodyTag = pDesc->pBodyTag;
     }
 
     return S_OK;
@@ -103,6 +105,90 @@ void CEnemy::Take_Damage(const DAMAGE_DESC& Desc)
     }
 }
 
+void CEnemy::Make_DeadBoxItem(vector<shared_ptr<ITEM>>& LootItems)
+{
+    if (wcscmp(m_pBodyTag, Proto::Model_LittleDuck) == 0)
+    {
+        auto pGun = make_shared<GUN>();
+        CInven::Make_Item(pGun, ITEM_TYPE::GUN, Proto::Model_Weapon_AK47, ITEM_ID::S_AK74_LV_2, 2, 1, 1, 100, 45);
+        LootItems.push_back(pGun);
+
+        auto pArmor = make_shared<ARMOR>();
+        pArmor->eSlot = ARMOR_SLOT::BODY;
+        CInven::Make_Item(pArmor, ITEM_TYPE::ARMOR, Proto::Model_Armor_LV2, ITEM_ID::ARMORLV2, 2, 1, 1, 100, 45);
+        LootItems.push_back(pArmor);
+
+        auto pArmor2 = make_shared<ARMOR>();
+        pArmor2->eSlot = ARMOR_SLOT::HEAD;
+        CInven::Make_Item(pArmor2, ITEM_TYPE::ARMOR, Proto::Model_Helmet_LV3, ITEM_ID::HELMATLV3, 2, 100, 50);
+        LootItems.push_back(pArmor2);
+    }
+    else if (wcscmp(m_pBodyTag, Proto::Model_Scav) == 0)
+    {
+        auto pGun = make_shared<GUN>();
+        CInven::Make_Item(pGun, ITEM_TYPE::GUN, Proto::Model_Weapon_AK47, ITEM_ID::S_AK74_LV_2, 2, 1, 1, 100, 45);
+        LootItems.push_back(pGun);
+
+        auto pArmor = make_shared<ARMOR>();
+        pArmor->eSlot = ARMOR_SLOT::BODY;
+        CInven::Make_Item(pArmor, ITEM_TYPE::ARMOR, Proto::Model_Armor_LV2, ITEM_ID::ARMORLV2, 2, 1, 1, 100, 45);
+        LootItems.push_back(pArmor);
+
+        auto pArmor2 = make_shared<ARMOR>();
+        pArmor2->eSlot = ARMOR_SLOT::HEAD;
+        CInven::Make_Item(pArmor2, ITEM_TYPE::ARMOR, Proto::Model_Helmet_LV3, ITEM_ID::HELMATLV3, 2, 100, 50);
+        LootItems.push_back(pArmor2);
+    }
+    else if (wcscmp(m_pBodyTag, Proto::Model_ScavRage) == 0)
+    {
+        auto pGun = make_shared<GUN>();
+        CInven::Make_Item(pGun, ITEM_TYPE::GUN, Proto::Model_Weapon_AK47, ITEM_ID::S_AK74_LV_2, 2, 1, 1, 100, 45);
+        LootItems.push_back(pGun);
+
+        auto pArmor = make_shared<ARMOR>();
+        pArmor->eSlot = ARMOR_SLOT::BODY;
+        CInven::Make_Item(pArmor, ITEM_TYPE::ARMOR, Proto::Model_Armor_LV2, ITEM_ID::ARMORLV2, 2, 1, 1, 100, 45);
+        LootItems.push_back(pArmor);
+
+        auto pArmor2 = make_shared<ARMOR>();
+        pArmor2->eSlot = ARMOR_SLOT::HEAD;
+        CInven::Make_Item(pArmor2, ITEM_TYPE::ARMOR, Proto::Model_Helmet_LV3, ITEM_ID::HELMATLV3, 2, 100, 50);
+        LootItems.push_back(pArmor2);
+    }
+    else if (wcscmp(m_pBodyTag, Proto::Model_LightMan) == 0)
+    {
+        auto pGun = make_shared<GUN>();
+        CInven::Make_Item(pGun, ITEM_TYPE::GUN, Proto::Model_Weapon_AK47, ITEM_ID::S_AK74_LV_2, 2, 1, 1, 100, 45);
+        LootItems.push_back(pGun);
+
+        auto pArmor = make_shared<ARMOR>();
+        pArmor->eSlot = ARMOR_SLOT::BODY;
+        CInven::Make_Item(pArmor, ITEM_TYPE::ARMOR, Proto::Model_Armor_LV2, ITEM_ID::ARMORLV2, 2, 1, 1, 100, 45);
+        LootItems.push_back(pArmor);
+
+        auto pArmor2 = make_shared<ARMOR>();
+        pArmor2->eSlot = ARMOR_SLOT::HEAD;
+        CInven::Make_Item(pArmor2, ITEM_TYPE::ARMOR, Proto::Model_Helmet_LV3, ITEM_ID::HELMATLV3, 2, 100, 50);
+        LootItems.push_back(pArmor2);
+    }
+    else if (wcscmp(m_pBodyTag, Proto::Model_Usec) == 0)
+    {
+        auto pGun = make_shared<GUN>();
+        CInven::Make_Item(pGun, ITEM_TYPE::GUN, Proto::Model_Weapon_AK47, ITEM_ID::S_AK74_LV_2, 2, 1, 1, 100, 45);
+        LootItems.push_back(pGun);
+
+        auto pArmor = make_shared<ARMOR>();
+        pArmor->eSlot = ARMOR_SLOT::BODY;
+        CInven::Make_Item(pArmor, ITEM_TYPE::ARMOR, Proto::Model_Armor_LV2, ITEM_ID::ARMORLV2, 2, 1, 1, 100, 45);
+        LootItems.push_back(pArmor);
+
+        auto pArmor2 = make_shared<ARMOR>();
+        pArmor2->eSlot = ARMOR_SLOT::HEAD;
+        CInven::Make_Item(pArmor2, ITEM_TYPE::ARMOR, Proto::Model_Helmet_LV3, ITEM_ID::HELMATLV3, 2, 100, 50);
+        LootItems.push_back(pArmor2);
+    }
+}
+
 HRESULT CEnemy::Ready_PartObjects(const wchar_t* pName)
 {
     CUI_HpBar::UIHPBAR_DESC    UI_HpBarDesc{};
@@ -121,19 +207,23 @@ void CEnemy::Create_DeadBox()
     pDesc.eDeadBox_Type = m_eDeadBox_Type;
     pDesc.pInven = m_pInven.lock();
 
+    vector<shared_ptr<ITEM>> LootItems;
+    Make_DeadBoxItem(LootItems);
+
     float3_t vPos = {};
     XMStoreFloat3(&vPos, m_pTransformCom->Get_State(STATE::POSITION));
     pDesc.fPosX = vPos.x;
     pDesc.fPosY = vPos.y;
     pDesc.fPosZ = vPos.z;
-    uint32_t iNumBBQ = {};
-    while (CGameInstance::Get().Find_GameObject(ETOUI(m_iLevelIndex), TEXT("Layer_GameObject"), GO::Dead_Box + to_wstring(iNumBBQ)))
+    pDesc.LootItmes = LootItems;
+    uint32_t iNumDeadBox = {};
+    while (CGameInstance::Get().Find_GameObject(ETOUI(m_iLevelIndex), TEXT("Layer_GameObject"), GO::Dead_Box + to_wstring(iNumDeadBox)))
     {
-        ++iNumBBQ;
+        ++iNumDeadBox;
     }
 
     if (FAILED(CGameInstance::Get().Add_GameObject(ETOUI(m_iLevelIndex), Proto::Obj_DeadBox,
-        ETOUI(m_iLevelIndex), TEXT("Layer_GameObject"), GO::Dead_Box + to_wstring(iNumBBQ), &pDesc)))
+        ETOUI(m_iLevelIndex), TEXT("Layer_GameObject"), GO::Dead_Box + to_wstring(iNumDeadBox), &pDesc)))
         return;
 }
 

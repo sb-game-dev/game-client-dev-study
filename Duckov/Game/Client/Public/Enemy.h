@@ -14,6 +14,8 @@ public:
 		shared_ptr<class CInven>	pInven;
 		CDeadBox::DEADBOX_TYPE		eDeadBox_Type = { CDeadBox::DEADBOX_TYPE::BBQ };
 
+		const wchar_t* pBodyTag = { nullptr };
+
 	}ENEMY_DESC;
 protected:
 	CEnemy(ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11DeviceContext> pContext);
@@ -32,8 +34,7 @@ public:
 	virtual void	TriggerEnter(shared_ptr<class CCollider> pOtherCollider)override;
 	virtual void	Take_Damage(const DAMAGE_DESC& Desc)override;
 
-	virtual HRESULT Change_Dead_Model() { return S_OK; }
-
+	void			Make_DeadBoxItem(vector<shared_ptr<ITEM>>& LootItems);
 protected:
 	shared_ptr<CCube_Collider>		m_pCube_Collider = { nullptr };
 	shared_ptr<CNavigation>			m_pNavigationCom = { nullptr };
@@ -49,6 +50,7 @@ protected:
 	vector<weak_ptr<CGameObject>>	m_Hit_Targets;
 	DAMAGE_DESC						m_tDamageDesc = {};
 
+
 protected:
 	float4_t m_vGroundPlane = { 0.f, 1.f, 0.f, 0.f };
 
@@ -59,6 +61,9 @@ protected:
 
 protected:
 	virtual HRESULT			Ready_PartObjects(const wchar_t* pName);
+
+private:
+	const wchar_t*			m_pBodyTag = {};
 
 private:
 	void					Create_DeadBox();

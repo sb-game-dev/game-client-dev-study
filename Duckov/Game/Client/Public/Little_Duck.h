@@ -7,7 +7,6 @@ class CLittle_Duck : public CEnemy
 public:
 	typedef struct tagLittleDuck_Desc : public CEnemy::ENEMY_DESC
 	{
-		const wchar_t* pBodyTag = { nullptr };
 		const wchar_t* pHelmetTag = { nullptr };
 		const wchar_t* pArmorTag = { nullptr };
 		const wchar_t* pWeaponTag = { nullptr };

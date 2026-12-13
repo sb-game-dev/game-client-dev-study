@@ -12,6 +12,7 @@ public:
 	typedef struct tagDeadBoxDesc : public CContainerObject::CONTAINEROBJECT_DESC
 	{
 		DEADBOX_TYPE eDeadBox_Type = { DEADBOX_TYPE::BBQ };
+		vector<shared_ptr<ITEM>> LootItmes;
 		shared_ptr<class CInven> pInven = { nullptr };
 	}DEADBOX_DESC;
 private:
@@ -30,6 +31,8 @@ public:
 
 private:
 	DEADBOX_TYPE m_eDeadBox_Type = { DEADBOX_TYPE::BBQ };
+
+	shared_ptr<vector<shared_ptr<ITEM>>>		m_pLootItems;
 
 private:
 	shared_ptr<CVertexShader>				m_pVSCom = { nullptr };

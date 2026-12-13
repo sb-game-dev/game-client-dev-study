@@ -66,47 +66,46 @@ HRESULT CInven::Initialize(void* pArg)
 	
 	// 테스트용
 	// 가방
-	m_vecBackPack[0] = Init_TestItem(make_shared<ITEM>(), ITEM_TYPE::BULLET, L"S-일반 탄환", ITEM_ID::BULLET_SMG_NORMAL, 2, 20, 320);
-	m_vecBackPack[1] = Init_TestItem(make_shared<ITEM>(), ITEM_TYPE::MEDICAL, L"소형 구급상자", ITEM_ID::FIRSTAIDKIT_S, 2);
-	m_vecBackPack[2] = Init_TestItem(make_shared<ITEM>(), ITEM_TYPE::FOOD, L"생수", ITEM_ID::WATER, 2);
-	m_vecBackPack[3] = Init_TestItem(make_shared<ITEM>(), ITEM_TYPE::BULLET, L"S-일반 탄환", ITEM_ID::BULLET_SMG_NORMAL, 2, 300, 320);
-	m_vecBackPack[3] = Init_TestItem(make_shared<ITEM>(), ITEM_TYPE::BULLET, L"S-일반 탄환", ITEM_ID::BULLET_SMG_NORMAL, 2, 300, 320);
-	m_vecBackPack[4] = Init_TestItem(make_shared<ITEM>(), ITEM_TYPE::MEDICAL, L"지혈 붕대", ITEM_ID::BANDAGE, 1, 2, 3);
+	m_vecBackPack[0] = Make_Item(make_shared<ITEM>(), ITEM_TYPE::BULLET, L"S-일반 탄환", ITEM_ID::BULLET_SMG_NORMAL, 2, 20, 320);
+	m_vecBackPack[1] = Make_Item(make_shared<ITEM>(), ITEM_TYPE::MEDICAL, L"소형 구급상자", ITEM_ID::FIRSTAIDKIT_S, 2);
+	m_vecBackPack[2] = Make_Item(make_shared<ITEM>(), ITEM_TYPE::FOOD, L"생수", ITEM_ID::WATER, 2);
+	m_vecBackPack[3] = Make_Item(make_shared<ITEM>(), ITEM_TYPE::BULLET, L"S-일반 탄환", ITEM_ID::BULLET_SMG_NORMAL, 2, 300, 320);
+	m_vecBackPack[3] = Make_Item(make_shared<ITEM>(), ITEM_TYPE::BULLET, L"S-일반 탄환", ITEM_ID::BULLET_SMG_NORMAL, 2, 300, 320);
+	m_vecBackPack[4] = Make_Item(make_shared<ITEM>(), ITEM_TYPE::MEDICAL, L"지혈 붕대", ITEM_ID::BANDAGE, 1, 2, 3);
 
 	auto pHelmet = make_shared<ARMOR>();
 	pHelmet->eSlot = ARMOR_SLOT::HEAD;
-	m_vecBackPack[5] = Init_TestItem(pHelmet, ITEM_TYPE::ARMOR, Proto::Model_Helmet_LV2, ITEM_ID::HELMATLV2, 2, 100, 50);
+	m_vecBackPack[5] = Make_Item(pHelmet, ITEM_TYPE::ARMOR, Proto::Model_Helmet_LV2, ITEM_ID::HELMATLV2, 2, 100, 50);
 
 
 	auto pVest = make_shared<ARMOR>();
 	pVest->eSlot = ARMOR_SLOT::BODY;
-	m_vecBackPack[6] = Init_TestItem(pVest, ITEM_TYPE::ARMOR, Proto::Model_Armor_LV2, ITEM_ID::ARMORLV2, 2,1,1,100,45);
+	m_vecBackPack[6] = Make_Item(pVest, ITEM_TYPE::ARMOR, Proto::Model_Armor_LV2, ITEM_ID::ARMORLV2, 2,1,1,100,45);
 
-	m_vecBackPack[7] = Init_TestItem(make_shared<GUN>(), ITEM_TYPE::GUN, Proto::Model_Weapon_PM, ITEM_ID::PST_PM_NORMAL, 1,1, 1, 100, 45);
-	m_vecBackPack[8] = Init_TestItem(make_shared<ITEM>(), ITEM_TYPE::TOTEM, L"토템: 갑옷 Ⅰ", ITEM_ID::TOTEM_ARMOR, 1, 1, 1);
+	m_vecBackPack[7] = Make_Item(make_shared<GUN>(), ITEM_TYPE::GUN, Proto::Model_Weapon_PM, ITEM_ID::PST_PM_NORMAL, 1,1, 1, 100, 45);
+	m_vecBackPack[8] = Make_Item(make_shared<ITEM>(), ITEM_TYPE::TOTEM, L"토템: 갑옷 Ⅰ", ITEM_ID::TOTEM_ARMOR, 1, 1, 1);
 
-	m_vecBackPack[9] = Init_TestItem(make_shared<GUN>(), ITEM_TYPE::GUN, Proto::Model_Weapon_M700, ITEM_ID::SNIPER_M700_NORMAL, 1, 1, 1, 100, 45);
-	m_vecBackPack[10] = Init_TestItem(make_shared<ITEM>(), ITEM_TYPE::MELEE, Proto::Model_Weapon_Axe, ITEM_ID::AXE, 1, 1, 1, 100, 45);
+	m_vecBackPack[9] = Make_Item(make_shared<GUN>(), ITEM_TYPE::GUN, Proto::Model_Weapon_M700, ITEM_ID::SNIPER_M700_NORMAL, 1, 1, 1, 100, 45);
+	m_vecBackPack[10] = Make_Item(make_shared<ITEM>(), ITEM_TYPE::MELEE, Proto::Model_Weapon_Axe, ITEM_ID::AXE, 1, 1, 1, 100, 45);
 
 	auto pHelmet2 = make_shared<ARMOR>();
 	pHelmet2->eSlot = ARMOR_SLOT::HEAD;
-	m_vecBackPack[11] = Init_TestItem(pHelmet2, ITEM_TYPE::ARMOR, Proto::Model_Helmet_LV3, ITEM_ID::HELMATLV3, 2, 100, 50);
+	m_vecBackPack[11] = Make_Item(pHelmet2, ITEM_TYPE::ARMOR, Proto::Model_Helmet_LV3, ITEM_ID::HELMATLV3, 2, 100, 50);
 
 	auto pVest2 = make_shared<ARMOR>();
 	pVest2->eSlot = ARMOR_SLOT::BODY;
-	m_vecBackPack[12] = Init_TestItem(pVest2, ITEM_TYPE::ARMOR, Proto::Model_Armor_LV3, ITEM_ID::ARMORLV3, 2,1,1,100,45);
+	m_vecBackPack[12] = Make_Item(pVest2, ITEM_TYPE::ARMOR, Proto::Model_Armor_LV3, ITEM_ID::ARMORLV3, 2,1,1,100,45);
 
-	m_vecBackPack[13] = Init_TestItem(make_shared<ITEM>(), ITEM_TYPE::HEADSET, Proto::Model_Headset_LV0, ITEM_ID::HEADSETLV1, 1);
-	m_vecBackPack[14] = Init_TestItem(make_shared<ITEM>(), ITEM_TYPE::HEADSET, Proto::Model_Headset_LV1, ITEM_ID::HEADSETLV2, 1);
+	m_vecBackPack[13] = Make_Item(make_shared<ITEM>(), ITEM_TYPE::HEADSET, Proto::Model_Headset_LV0, ITEM_ID::HEADSETLV1, 1);
+	m_vecBackPack[14] = Make_Item(make_shared<ITEM>(), ITEM_TYPE::HEADSET, Proto::Model_Headset_LV1, ITEM_ID::HEADSETLV2, 1);
 
-	m_vecBackPack[15] = Init_TestItem(make_shared<ITEM>(), ITEM_TYPE::FACEMASK, Proto::Model_FaceMask_FlyMask, ITEM_ID::FACEMASK_FLY_EYE, 1);
-	m_vecBackPack[16] = Init_TestItem(make_shared<ITEM>(), ITEM_TYPE::FACEMASK, Proto::Model_FaceMask_GasMask, ITEM_ID::GASMASK_01, 1);
-	m_vecBackPack[17] = Init_TestItem(make_shared<ITEM>(), ITEM_TYPE::FACEMASK, Proto::Model_FaceMask_NightVision, ITEM_ID::NIGHTVISIONGOGGLES, 1);
-
+	m_vecBackPack[15] = Make_Item(make_shared<ITEM>(), ITEM_TYPE::FACEMASK, Proto::Model_FaceMask_FlyMask, ITEM_ID::FACEMASK_FLY_EYE, 1);
+	m_vecBackPack[16] = Make_Item(make_shared<ITEM>(), ITEM_TYPE::FACEMASK, Proto::Model_FaceMask_GasMask, ITEM_ID::GASMASK_01, 1);
+	m_vecBackPack[17] = Make_Item(make_shared<ITEM>(), ITEM_TYPE::FACEMASK, Proto::Model_FaceMask_NightVision, ITEM_ID::NIGHTVISIONGOGGLES, 1);
 
 	// 장비 칸
-	m_pEquipSlots[ETOI(EQUIP_SLOT::GUN_1)] = Init_TestItem(make_shared<GUN>(), ITEM_TYPE::GUN, Proto::Model_Weapon_AK47, ITEM_ID::S_AK74_LV_2, 2, 1, 1, 100, 45);
-	m_pEquipSlots[ETOI(EQUIP_SLOT::BACKPACK)] = Init_TestItem(make_shared<BACKPACK>(), ITEM_TYPE::BACKPACK, Proto::Model_BackPack_LV3, ITEM_ID::BACKPACKLV3, 3);
+	m_pEquipSlots[ETOI(EQUIP_SLOT::GUN_1)] = Make_Item(make_shared<GUN>(), ITEM_TYPE::GUN, Proto::Model_Weapon_AK47, ITEM_ID::S_AK74_LV_2, 2, 1, 1, 100, 45);
+	m_pEquipSlots[ETOI(EQUIP_SLOT::BACKPACK)] = Make_Item(make_shared<BACKPACK>(), ITEM_TYPE::BACKPACK, Proto::Model_BackPack_LV3, ITEM_ID::BACKPACKLV3, 3);
 
 	return S_OK;
 }
@@ -122,6 +121,11 @@ void CInven::Update(f32_t fDeltaTime)
 	if (CGameInstance::Get().Key_Down(DIK_TAB) || CGameInstance::Get().Key_Down(DIK_ESCAPE))
 	{
 		m_bOpen = !m_bOpen;
+		if (false  == m_bOpen)
+		{
+			m_bLootOpen = false;
+			m_bStorageOpen = false;
+		}
 		m_eDragState = DRAG_STATE::IDLE;
 	}
 	if (false == m_bOpen)
@@ -179,6 +183,13 @@ HRESULT CInven::Render()
 	return S_OK;
 }
 
+const void CInven::Set_LootOpen(shared_ptr<vector<shared_ptr<ITEM>>> pLootItems)
+{
+	m_bOpen = true; 
+	m_bLootOpen = true;
+	m_pLootItems = pLootItems;
+}
+
 void CInven::Set_ActiveSlot(EQUIP_SLOT eSlot)
 {
 	if (eSlot <= EQUIP_SLOT::MELEE)
@@ -207,6 +218,12 @@ float4_t CInven::Get_SlotRect(const SLOT_POS& t)
 				 QUICK_SIZE,
 				 QUICK_SIZE };
 
+	if (t.eArea == INVEN_AREA::LOOT)
+		return { LOOT_SLOT_LEFT + (t.iIndex % LOOT_COLS) * LOOT_STEP,
+				 LOOT_SLOT_TOP,
+				 LOOT_SIZE,
+				 LOOT_SIZE };
+
 	return float4_t();
 }
 
@@ -218,6 +235,8 @@ shared_ptr<ITEM>& CInven::Get_SlotItem(const SLOT_POS& t)
 		return m_vecBackPack[t.iIndex];
 	else if (t.eArea == INVEN_AREA::QUICK)
 		return m_pQuickSlots[t.iIndex];
+	else if (t.eArea == INVEN_AREA::LOOT)
+		return (*m_pLootItems.lock())[t.iIndex];
 
 	static shared_ptr<ITEM> pEmpty;
 	pEmpty.reset();
@@ -250,6 +269,21 @@ void CInven::Build_Instances()
 	for (int32_t i = 0; i < 6; ++i)
 		Push_Slot({ INVEN_AREA::QUICK, i });
 
+	// 루팅
+	auto pLootItems = m_pLootItems.lock();
+	if (m_bLootOpen && nullptr != pLootItems)
+	{
+		// 루팅 패널 그리기
+		Push_Rect(LOOT_PANEL_LEFT, LOOT_PANEL_TOP, LOOT_PANEL_WIDTH, 61 + LOOT_STEP * ((pLootItems->size()) / 5 + 1), COLOR_PANEL, RADIUS);
+		CGameInstance::Get().AddBlurField(LOOT_PANEL_LEFT + g_iWinSizeX * 0.5f, g_iWinSizeY * 0.5f - LOOT_PANEL_TOP, LOOT_PANEL_WIDTH, LOOT_STEP * ((pLootItems->size()) / 5 + 1));
+		
+		// 루팅 슬롯 그리기
+		for (int32_t i = 0; i < ETOI(pLootItems->size()); ++i)
+		{
+			Push_Slot({ INVEN_AREA::LOOT, i });
+		}
+	}
+
 	// 선택된 칸 주황 테두리 강조
 	if (Is_Slot(m_tSelectedSlot))
 	{
@@ -263,6 +297,8 @@ void CInven::Build_Instances()
 		float4_t r = Get_SlotRect(m_tHoveredSlot);
 		Push_Rect(r.x, r.y, r.z, r.w, COLOR_HOVER, RADIUS);
 	}
+
+
 
 	// 드래그 중인경우
 	// 1. 마우스에 아이콘을 그린다.
@@ -392,11 +428,17 @@ CInven::SLOT_POS CInven::Find_CollidedSlot(POINT pt)
 	{
 		if (Is_InRect(pt, Get_SlotRect({ INVEN_AREA::BAG, i })))
 			return { INVEN_AREA::BAG, i };
-	}	
+	}
 	for (int32_t i = ETOI(QUICK_SLOT::QUICK_3); i < ETOI(QUICK_SLOT::END); ++i)
 	{
 		if (Is_InRect(pt, Get_SlotRect({ INVEN_AREA::QUICK, i })))
 			return { INVEN_AREA::QUICK, i };
+	}
+	auto pLootItems = m_pLootItems.lock();
+	for (int32_t i = 0; i < ETOI(pLootItems->size()); ++i)
+	{
+		if (Is_InRect(pt, Get_SlotRect({ INVEN_AREA::LOOT, i })))
+			return { INVEN_AREA::LOOT, i };
 	}
 	if (Is_InRect(pt, { PANEL_LEFT, PANEL_TOP, PANEL_WIDTH, PANEL_HEIGHT }))
 	{
@@ -413,7 +455,7 @@ bool_t CInven::Is_InRect(POINT pt, const float4_t& vRect)
 
 bool_t CInven::Is_Slot(const SLOT_POS& t)
 {
-	return t.eArea == INVEN_AREA::EQUIP || t.eArea == INVEN_AREA::BAG || t.eArea == INVEN_AREA::QUICK;
+	return t.eArea == INVEN_AREA::EQUIP || t.eArea == INVEN_AREA::BAG || t.eArea == INVEN_AREA::QUICK || t.eArea == INVEN_AREA::LOOT;
 }
 
 void CInven::Update_DragState()
@@ -547,7 +589,7 @@ bool_t CInven::CanPlace(const shared_ptr<ITEM>& pItem, const SLOT_POS& tDstSlot)
 	if (nullptr == pItem)                      // 빈 슬롯은 어디든 놓을 수 있음
 		return true;
 
-	if (tDstSlot.eArea == INVEN_AREA::BAG)     // 가방 칸에는 뭐든 들어감
+	if (tDstSlot.eArea == INVEN_AREA::BAG || tDstSlot.eArea == INVEN_AREA::LOOT)     // 가방, 루팅 칸에는 뭐든 들어감
 		return true;
 
 	if (tDstSlot.eArea == INVEN_AREA::QUICK)   // 퀵슬롯에는 사용 아이템만 들어감
