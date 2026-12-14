@@ -68,7 +68,7 @@ HRESULT CInven::Initialize(void* pArg)
 	// 테스트용
 	// 가방
 	m_vecBackPack[0] = Make_Item(make_shared<ITEM>(), ITEM_TYPE::BULLET, L"S-일반 탄환", ITEM_ID::BULLET_SMG_NORMAL, 2, 20, 320);
-	m_vecBackPack[1] = Make_Item(make_shared<ITEM>(), ITEM_TYPE::MEDICAL, L"소형 구급상자", ITEM_ID::FIRSTAIDKIT_S, 2);
+	m_vecBackPack[1] = Make_Item(make_shared<ITEM>(), ITEM_TYPE::MEDICAL, L"소형 구급상자", ITEM_ID::FIRSTAIDKIT_S, 2,1,1,10,10);
 	m_vecBackPack[2] = Make_Item(make_shared<ITEM>(), ITEM_TYPE::FOOD, L"생수", ITEM_ID::WATER, 2);
 	m_vecBackPack[3] = Make_Item(make_shared<ITEM>(), ITEM_TYPE::BULLET, L"S-일반 탄환", ITEM_ID::BULLET_SMG_NORMAL, 2, 300, 320);
 	m_vecBackPack[3] = Make_Item(make_shared<ITEM>(), ITEM_TYPE::BULLET, L"S-일반 탄환", ITEM_ID::BULLET_SMG_NORMAL, 2, 300, 320);
@@ -76,37 +76,58 @@ HRESULT CInven::Initialize(void* pArg)
 
 	auto pHelmet = make_shared<ARMOR>();
 	pHelmet->eSlot = ARMOR_SLOT::HEAD;
-	m_vecBackPack[5] = Make_Item(pHelmet, ITEM_TYPE::ARMOR, Proto::Model_Helmet_LV2, ITEM_ID::HELMATLV2, 2, 100, 50);
+	m_vecBackPack[5] = Make_Item(pHelmet, ITEM_TYPE::ARMOR, TEXT("구식 철모"), ITEM_ID::HELMATLV2, 2, 1, 1, 100, 50);
+	m_vecBackPack[5]->strModelPath = Proto::Model_Helmet_LV2;
 
 
 	auto pVest = make_shared<ARMOR>();
 	pVest->eSlot = ARMOR_SLOT::BODY;
-	m_vecBackPack[6] = Make_Item(pVest, ITEM_TYPE::ARMOR, Proto::Model_Armor_LV2, ITEM_ID::ARMORLV2, 2,1,1,100,45);
+	m_vecBackPack[6] = Make_Item(pVest, ITEM_TYPE::ARMOR, TEXT("Lv.2 방탄복"), ITEM_ID::ARMORLV2, 2, 1, 1, 100, 100);
+	m_vecBackPack[6]->strModelPath = Proto::Model_Armor_LV2;
 
-	m_vecBackPack[7] = Make_Item(make_shared<GUN>(), ITEM_TYPE::GUN, Proto::Model_Weapon_PM, ITEM_ID::PST_PM_NORMAL, 1,1, 1, 100, 45);
+	m_vecBackPack[7] = Make_Item(make_shared<GUN>(), ITEM_TYPE::GUN, TEXT("PM"), ITEM_ID::PST_PM_NORMAL, 1, 1, 1, 100, 100);
+	m_vecBackPack[7]->strModelPath = Proto::Model_Weapon_PM;
+
 	m_vecBackPack[8] = Make_Item(make_shared<ITEM>(), ITEM_TYPE::TOTEM, L"토템: 갑옷 Ⅰ", ITEM_ID::TOTEM_ARMOR, 1, 1, 1);
 
-	m_vecBackPack[9] = Make_Item(make_shared<GUN>(), ITEM_TYPE::GUN, Proto::Model_Weapon_M700, ITEM_ID::SNIPER_M700_NORMAL, 1, 1, 1, 100, 45);
-	m_vecBackPack[10] = Make_Item(make_shared<ITEM>(), ITEM_TYPE::MELEE, Proto::Model_Weapon_Axe, ITEM_ID::AXE, 1, 1, 1, 100, 45);
+	m_vecBackPack[9] = Make_Item(make_shared<GUN>(), ITEM_TYPE::GUN, TEXT("M700"), ITEM_ID::SNIPER_M700_NORMAL, 1, 1, 1, 100, 45);
+	m_vecBackPack[9]->strModelPath = Proto::Model_Weapon_M700;
+
+	m_vecBackPack[10] = Make_Item(make_shared<ITEM>(), ITEM_TYPE::MELEE, TEXT("전투 도끼"), ITEM_ID::AXE, 1, 1, 1, 100, 45);
+	m_vecBackPack[10]->strModelPath = Proto::Model_Weapon_Axe;
 
 	auto pHelmet2 = make_shared<ARMOR>();
 	pHelmet2->eSlot = ARMOR_SLOT::HEAD;
-	m_vecBackPack[11] = Make_Item(pHelmet2, ITEM_TYPE::ARMOR, Proto::Model_Helmet_LV3, ITEM_ID::HELMATLV3, 2, 100, 50);
+	m_vecBackPack[11] = Make_Item(pHelmet2, ITEM_TYPE::ARMOR, TEXT("특공대 헬멧"), ITEM_ID::HELMATLV3, 2, 1, 1, 100, 50);
+	m_vecBackPack[11]->strModelPath = Proto::Model_Helmet_LV3;
 
 	auto pVest2 = make_shared<ARMOR>();
 	pVest2->eSlot = ARMOR_SLOT::BODY;
-	m_vecBackPack[12] = Make_Item(pVest2, ITEM_TYPE::ARMOR, Proto::Model_Armor_LV3, ITEM_ID::ARMORLV3, 2,1,1,100,45);
+	m_vecBackPack[12] = Make_Item(pVest2, ITEM_TYPE::ARMOR, TEXT("Lv.3 방탄복"), ITEM_ID::ARMORLV3, 2, 1, 1, 100, 45);
+	m_vecBackPack[12]->strModelPath = Proto::Model_Armor_LV3;
 
-	m_vecBackPack[13] = Make_Item(make_shared<ITEM>(), ITEM_TYPE::HEADSET, Proto::Model_Headset_LV0, ITEM_ID::HEADSETLV1, 1);
-	m_vecBackPack[14] = Make_Item(make_shared<ITEM>(), ITEM_TYPE::HEADSET, Proto::Model_Headset_LV1, ITEM_ID::HEADSETLV2, 1);
+	m_vecBackPack[13] = Make_Item(make_shared<ITEM>(), ITEM_TYPE::HEADSET, TEXT("헤드셋 Lv1"), ITEM_ID::HEADSETLV1, 1);
+	m_vecBackPack[13]->strModelPath = Proto::Model_Headset_LV0;
 
-	m_vecBackPack[15] = Make_Item(make_shared<ITEM>(), ITEM_TYPE::FACEMASK, Proto::Model_FaceMask_FlyMask, ITEM_ID::FACEMASK_FLY_EYE, 1);
-	m_vecBackPack[16] = Make_Item(make_shared<ITEM>(), ITEM_TYPE::FACEMASK, Proto::Model_FaceMask_GasMask, ITEM_ID::GASMASK_01, 1);
-	m_vecBackPack[17] = Make_Item(make_shared<ITEM>(), ITEM_TYPE::FACEMASK, Proto::Model_FaceMask_NightVision, ITEM_ID::NIGHTVISIONGOGGLES, 1);
+	m_vecBackPack[14] = Make_Item(make_shared<ITEM>(), ITEM_TYPE::HEADSET, TEXT("헤드셋 Lv2"), ITEM_ID::HEADSETLV2, 1);
+	m_vecBackPack[14]->strModelPath = Proto::Model_Headset_LV1;
+
+	m_vecBackPack[15] = Make_Item(make_shared<ITEM>(), ITEM_TYPE::FACEMASK, TEXT("파리 안경"), ITEM_ID::FACEMASK_FLY_EYE, 1);
+	m_vecBackPack[15]->strModelPath = Proto::Model_FaceMask_FlyMask;
+
+	m_vecBackPack[16] = Make_Item(make_shared<ITEM>(), ITEM_TYPE::FACEMASK, TEXT("방독 마스크"), ITEM_ID::GASMASK_01, 1);
+	m_vecBackPack[16]->strModelPath = Proto::Model_FaceMask_GasMask;
+
+	m_vecBackPack[17] = Make_Item(make_shared<ITEM>(), ITEM_TYPE::FACEMASK, TEXT("T-7 열화상 조준경"), ITEM_ID::THERMALVISIONGOGGLES, 1);
+	m_vecBackPack[17]->strModelPath = Proto::Model_FaceMask_NightVision;
+
 
 	// 장비 칸
-	m_pEquipSlots[ETOI(EQUIP_SLOT::GUN_1)] = Make_Item(make_shared<GUN>(), ITEM_TYPE::GUN, Proto::Model_Weapon_AK47, ITEM_ID::S_AK74_LV_2, 2, 1, 1, 100, 45);
-	m_pEquipSlots[ETOI(EQUIP_SLOT::BACKPACK)] = Make_Item(make_shared<BACKPACK>(), ITEM_TYPE::BACKPACK, Proto::Model_BackPack_LV3, ITEM_ID::BACKPACKLV3, 3);
+	m_pEquipSlots[ETOI(EQUIP_SLOT::GUN_1)] = Make_Item(make_shared<GUN>(), ITEM_TYPE::GUN, TEXT("AK-74U"), ITEM_ID::S_AK74_LV_2, 2, 1, 1, 100, 45);
+	m_pEquipSlots[ETOI(EQUIP_SLOT::GUN_1)]->strModelPath = Proto::Model_Weapon_AK47;
+
+	m_pEquipSlots[ETOI(EQUIP_SLOT::BACKPACK)] = Make_Item(make_shared<BACKPACK>(), ITEM_TYPE::BACKPACK, TEXT("여행 가방"), ITEM_ID::BACKPACKLV3, 3);
+	m_pEquipSlots[ETOI(EQUIP_SLOT::BACKPACK)]->strModelPath = Proto::Model_BackPack_LV3;
 
 	return S_OK;
 }
@@ -147,7 +168,7 @@ void CInven::Update(f32_t fDeltaTime)
 
 void CInven::Late_Update(f32_t fDeltaTime)
 {
-	__super::Late_Update(fDeltaTime); 
+	__super::Late_Update(fDeltaTime);
 	if (m_bOpen)
 		CGameInstance::Get().Add_RenderGroup(RENDERID::ALPHA_UI, dynamic_pointer_cast<CGameObject>(shared_from_this()));
 }
@@ -193,6 +214,60 @@ HRESULT CInven::Render_Font()
 {
 	// 장비
 	CGameInstance::Get().Draw_Font(TEXT("Font_12"), TEXT("장비"), XMVectorSet(TEXT_EQUIP_TITLE_X, TEXT_EQUIP_TITLE_Y, 0.f, 0.f), XMVectorSet(1.f, 1.f, 1.f, 1.f));
+
+	// 가방( 20 / 73 )
+	CGameInstance::Get().Draw_Font(TEXT("Font_12"), TEXT("가방"), XMVectorSet(TEXT_BAG_HEADER_X, TEXT_BAG_HEADER_Y, 0.f, 0.f), XMVectorSet(1.f, 1.f, 1.f, 1.f));
+
+	// 퀵슬롯 설명 
+	auto QuickSize = CGameInstance::Get().Measure_Font(TEXT("Font_12"), TEXT("아이템을 슬롯으로 드래그하여 퀵슬롯을 설정하세요"));
+	CGameInstance::Get().Draw_Font(TEXT("Font_12"), TEXT("아이템을 슬롯으로 드래그하여 퀵슬롯을 설정하세요"), XMVectorSet((g_iWinSizeX - QuickSize.x) * 0.5f, 578.f, 0.f, 0.f), XMVectorSet(1.f, 1.f, 1.f, 1.f));
+
+	// 퀵슬롯 번호
+	f32_t    fStartX = 478.f;
+	for (int32_t i = 0; i < 6; ++i)
+		CGameInstance::Get().Draw_Font(TEXT("Font_12"), to_wstring(i + 3).c_str(), XMVectorSet(fStartX + QUICK_STEP * i, 650.f, 0.f, 0.f), XMVectorSet(0.f, 0.f, 0.f, 1.f));
+
+	// 슬롯 폰트(아이템 이름)
+	for(const auto& Font_Desc : m_ItemNameFontDesc )
+		CGameInstance::Get().Draw_Font(TEXT("Font_6"), Font_Desc.strNameItem.c_str(), XMLoadFloat4(&Font_Desc.FontPos), XMVectorSet(1.f, 1.f, 1.f, 1.f));
+
+	// 슬롯 폰트(아이템 개수)
+	for(const auto& Font_Desc : m_ItemNumFontDesc )
+		CGameInstance::Get().Draw_Font(TEXT("Font_8"), to_wstring(Font_Desc.iNumItem).c_str(), XMLoadFloat4(&Font_Desc.FontPos), XMVectorSet(1.f, 1.f, 1.f, 1.f));
+
+	const tchar_t* szLabel[10] = { TEXT("총기"),TEXT("총기"),TEXT("근접 무기"),TEXT("머리"),TEXT("신체"),TEXT("얼굴") ,TEXT("헤드폰") ,TEXT("가방") ,TEXT("토템"), TEXT("토템") };
+	f32_t fStartY = 200.f;
+	// 장비창 폰트(라벨)
+	for (uint32_t i = 0; i < 10; ++i)
+	{
+		auto fSize = CGameInstance::Get().Measure_Font(TEXT("Font_12"), szLabel[i]);
+		
+		CGameInstance::Get().Draw_Font(TEXT("Font_12"), szLabel[i], XMVectorSet(g_iWinSizeX * 0.5f + EQUIP_LEFT + EQUIP_WIDTH * 0.5f + EQUIP_STEP_X * (i % 5) - fSize.x * 0.5f,
+			fStartY + EQUIP_STEP_Y * (i / 5), 0.f, 1.f), XMVectorSet(1.f, 1.f, 1.f, 1.f));
+	}
+	
+
+
+	auto pLootItems = m_pLootItems.lock();
+	if (nullptr != pLootItems)
+	{
+		// 루팅 큰 제목
+		CGameInstance::Get().Draw_Font(TEXT("Font_30"), m_strLootTag.c_str(), XMVectorSet(TEXT_LOOT_TITLE_X, TEXT_LOOT_TITLE_Y, 0.f, 0.f), XMVectorSet(1.f, 1.f, 1.f, 1.f));
+
+		// 루팅 개수
+		auto LootTitleSize = CGameInstance::Get().Measure_Font(TEXT("Font_30"), m_strLootTag.c_str());
+		auto iNumLootItems = pLootItems->size();
+		wstring str = L"(" + to_wstring(iNumLootItems) + L"/" + to_wstring(((ETOI(iNumLootItems) - 1) / 5 + 1) * 5) + L")";
+		CGameInstance::Get().Draw_Font(TEXT("Font_12"), str.c_str(), XMVectorSet(TEXT_LOOT_TITLE_X + LootTitleSize.x, TEXT_LOOT_TITLE_Y + LootTitleSize.y * 0.5f - 6.f, 0.f, 0.f), XMVectorSet(1.f, 1.f, 1.f, 1.f));
+
+		// 루팅 헤더
+		CGameInstance::Get().Draw_Font(TEXT("Font_12"), m_strLootTag.c_str(), XMVectorSet(TEXT_LOOT_HEADER_X, TEXT_LOOT_HEADER_Y, 0.f, 0.f), XMVectorSet(1.f, 1.f, 1.f, 1.f));
+
+		// 루팅 개수
+		LootTitleSize = CGameInstance::Get().Measure_Font(TEXT("Font_12"), m_strLootTag.c_str());
+		str = L"(" + to_wstring(iNumLootItems) + L"/" + to_wstring(((ETOI(iNumLootItems) - 1) / 5 + 1) * 5) + L")";
+		CGameInstance::Get().Draw_Font(TEXT("Font_12"), str.c_str(), XMVectorSet(TEXT_LOOT_HEADER_X + LootTitleSize.x, TEXT_LOOT_HEADER_Y, 0.f, 0.f), XMVectorSet(1.f, 1.f, 1.f, 1.f));
+	}
 
 	return S_OK;
 }
@@ -262,6 +337,10 @@ void CInven::Build_Instances()
 {
 	// 인스턴스 초기화
 	m_Instances.clear();
+	
+	// 폰트 벡터 클리어
+	m_ItemNumFontDesc.clear();
+	m_ItemNameFontDesc.clear();
 
 	//// 패널 그리기
 	Push_Rect(PANEL_LEFT, PANEL_TOP, PANEL_WIDTH, PANEL_HEIGHT, COLOR_PANEL, RADIUS);
@@ -290,13 +369,18 @@ void CInven::Build_Instances()
 	for (int32_t i = 0; i < 6; ++i)
 		Push_Slot({ INVEN_AREA::QUICK, i });
 
+	// 퀵슬롯 번호칸 그리기
+	const f32_t    fStartX = -164.f;
+	for (int32_t i = 0; i < 6; ++i)
+		Push_Rect(fStartX + i * QUICK_STEP, -288.f, 14.f, 14.f, float4_t{ 1.f,1.f,1.f,1.f }, 3.f);
+
 	// 루팅
 	auto pLootItems = m_pLootItems.lock();
 	if (m_bLootOpen && nullptr != pLootItems && pLootItems->size() > 0)
 	{
 		// 루팅 패널 그리기
-		Push_Rect(LOOT_PANEL_LEFT, LOOT_PANEL_TOP, LOOT_PANEL_WIDTH, 61 + LOOT_STEP * ((pLootItems->size()) / 5 + 1), COLOR_PANEL, RADIUS);
-		CGameInstance::Get().AddBlurField(LOOT_PANEL_LEFT + g_iWinSizeX * 0.5f, g_iWinSizeY * 0.5f - LOOT_PANEL_TOP, LOOT_PANEL_WIDTH, LOOT_STEP * ((pLootItems->size()) / 5 + 1));
+		Push_Rect(LOOT_PANEL_LEFT, LOOT_PANEL_TOP, LOOT_PANEL_WIDTH, 61 + LOOT_STEP * ((ETOI(pLootItems->size()) - 1) / 5 + 1), COLOR_PANEL, RADIUS);
+		CGameInstance::Get().AddBlurField(LOOT_PANEL_LEFT + g_iWinSizeX * 0.5f, g_iWinSizeY * 0.5f - LOOT_PANEL_TOP, LOOT_PANEL_WIDTH, 61 + LOOT_STEP * ((ETOI(pLootItems->size()) - 1) / 5 + 1));
 		
 		// 루팅 제목 패널 그리기
 		Push_Rect(LOOT_HEADER_LEFT, LOOT_HEADER_TOP, LOOT_HEADER_WIDTH, LOOT_HEADER_HEIGHT, COLOR_TITLEBAR, RADIUS);
@@ -418,24 +502,58 @@ void CInven::Push_Slot(const SLOT_POS& t)
 	Push_Rect(r.x, r.y, r.z, r.w, COLOR_SLOT_BG, RADIUS);			// 어두운 배경
 	Push_Rect(r.x, r.y, r.z, r.w, COLOR_SLOT_FRAME, RADIUS, BORDER_FRAME);	// 밝은 흰색 테두리
 
-	// 아이템 그리기
+	// 아이템 아이콘 그리기
 	// 드래그를 한 상태이고 현재 위치가 드래그를 시작한 위치라면 알파값을 0.3으로 설정하여 살짝 투명하게 그림
 	// 드래그를 한 상태가 아니라면 현재 위치에 있는 아이템을 알파값 1로 설정하여 그린다.
 	bool_t bDragSource = (m_eDragState == DRAG_STATE::DRAGGING && t == m_tDraggedItemSlot);
 	auto pItem = Get_SlotItem(t);
 	Push_ItemIcon(r, pItem, bDragSource ? ALPHA_DRAG_SOURCE : 1.f);
 
-	          
+	// 아이템 이름 그리기
+	if (pItem)
+	{
+		float2_t fFontSize = CGameInstance::Get().Measure_Font(TEXT("Font_6"), pItem->strItemName.c_str());
+		f32_t fRightMargin = 2.f;
+		f32_t fBarW = fFontSize.x + 0.5f;
+		f32_t fBarH = fFontSize.y + 0.5f;
+		f32_t fBarL = r.x + r.z - fBarW - fRightMargin;
+		f32_t fBarT = r.y - r.w + ITEM_NAME_HEIGHT;
+		Push_Rect(fBarL, fBarT, fBarW, fBarH, COLOR_DURABILITY_BG, fBarH * 0.5f);
+
+		ITEMNAMEFONTS_DESC Desc = {};
+		Desc.FontPos = float4_t(fBarL + g_iWinSizeX * 0.5f, g_iWinSizeY * 0.5f - fBarT + 2.f, 0.f, 1.f);
+		Desc.strNameItem = pItem->strItemName.c_str();
+		m_ItemNameFontDesc.push_back(Desc);
+	}
+
+	// 내구도 바 그리기
 	if (pItem && pItem->fMaxDurability > 0.f)
 	{
 		f32_t fBarW = r.z / 3.f;
 		f32_t fBarH = r.w * 0.09f;
 		f32_t fRightMargin = 2.f;
-		Push_Bar(r.x + r.z - fBarW - fRightMargin,
-			r.y - r.w * 0.72f,
-			fBarW, fBarH,
+		f32_t fBarL = r.x + r.z - fBarW - fRightMargin;
+		f32_t fBarT = r.y - r.w + ITEM_NAME_HEIGHT + fBarH;
+		Push_Bar(fBarL, fBarT, fBarW, fBarH,
 			pItem->fDurability / pItem->fMaxDurability,
 			COLOR_DURABILITY_BG, COLOR_DURABILITY_FILL, fBarH * 0.5f);
+	}
+	// 아이템 개수 그리기
+	else if (pItem && pItem->iMaxStack > 1)
+	{
+		auto iNumItem = pItem->iCount;
+		float2_t fFontSize = CGameInstance::Get().Measure_Font(TEXT("Font_8"), to_wstring(iNumItem).c_str());
+		f32_t fRightMargin = 2.f;
+		f32_t fBarW = fFontSize.x + 2.f;
+		f32_t fBarH = fFontSize.y + 0.5f;
+		f32_t fBarL = r.x + r.z - fBarW - fRightMargin;
+		f32_t fBarT = r.y - r.w + ITEM_NAME_HEIGHT + fBarH;
+		Push_Rect(fBarL, fBarT, fBarW, fBarH, COLOR_DURABILITY_BG, fBarH * 0.5f);
+
+		ITEMNUMFONTS_DESC Desc = {};
+		Desc.FontPos = float4_t(fBarL + g_iWinSizeX * 0.5f, g_iWinSizeY * 0.5f - fBarT + 2.f, 0.f, 1.f);
+		Desc.iNumItem = iNumItem;
+		m_ItemNumFontDesc.push_back(Desc);
 	}
 }
 

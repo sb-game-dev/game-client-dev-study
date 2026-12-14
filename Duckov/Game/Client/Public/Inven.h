@@ -11,7 +11,7 @@ constexpr f32_t PANEL_LEFT = -598.f, PANEL_TOP = 243.f, PANEL_WIDTH = 320.f, PAN
 // 장비 10칸 (2행 x 5열)
 constexpr f32_t EQUIP_LEFT = -575.f, EQUIP_TOP = 209.f;         
 constexpr f32_t EQUIP_WIDTH = 45.f, EQUIP_HEIGHT = 43.f;      
-constexpr f32_t EQUIP_STEP_X = 58.f, EQUIP_STEP_Y = 64.f;     
+constexpr f32_t EQUIP_STEP_X = 58.f, EQUIP_STEP_Y = 64.f;
 constexpr int32_t EQUIP_COLS = 5;
 
 // 가방 그리드
@@ -24,20 +24,15 @@ constexpr int32_t BAG_COLS = 5;
 constexpr f32_t EQUIP_TITLE_LEFT = -593.5f, EQUIP_TITLE_TOP = 239.f;
 constexpr f32_t EQUIP_TITLE_WIDTH = 312.f, EQUIP_TITLE_HEIGHT = 22.4f;
 
-// 장비 칸 이름 "총기", "머리" ... : 아이콘 바로 아래, 너비는 EQUIP_WIDTH, 글자는 가운데(가로) / 위(세로) 정렬
-constexpr f32_t EQUIP_LABEL_OFFSET_Y = 44.25f;	// 칸 top 에서 라벨 top 까지 (아이콘 43.25 + 간격 1)
-constexpr f32_t EQUIP_LABEL_HEIGHT = 15.75f;
-
 // 가방 헤더 "가방 (20/73)" : 장비 칸 아래, 가방 칸 바로 위
 constexpr f32_t BAG_HEADER_LEFT = -593.5f, BAG_HEADER_TOP = 77.6f;
 constexpr f32_t BAG_HEADER_WIDTH = 312.f, BAG_HEADER_HEIGHT = 40.f;
 constexpr f32_t BAG_HEADER_TEXT_GAP = 4.f;		// "가방" 과 "(20/73)" 사이
 
-// 가방 헤더 버튼 : 정리 (항상), 전부 창고에 보관 (창고 열렸을 때만)
+// 가방 헤더 버튼 : 정리 (항상), 전부 창고에 보관
 constexpr f32_t BAG_SORT_LEFT = -364.5f, BAG_STORE_ALL_LEFT = -443.5f, BAG_BUTTON_TOP = 69.6f;
 constexpr f32_t BAG_BUTTON_WIDTH = 75.f, BAG_BUTTON_HEIGHT = 24.f, BAG_BUTTON_RADIUS = 6.f;
 
-// 아이템 이름표 "콜라" : 칸 오른쪽 아래에 붙음. 너비 = 글자 너비 + 4 (최대 칸 너비, 넘치면 ...)
 constexpr f32_t ITEM_NAME_HEIGHT = 11.6f;
 constexpr f32_t ITEM_NAME_RADIUS = 2.f;
 
@@ -60,7 +55,7 @@ constexpr float4_t COLOR_PLACEABLE_LINE = { 1.f, 1.f, 1.f, 0.9f };			// 놓을 수 
 
 constexpr float4_t COLOR_DURABILITY_BG = { 0.251f, 0.251f, 0.251f, 1.f };			// 내구도 배경
 constexpr float4_t COLOR_DURABILITY_FILL = { 0.310f, 0.596f, 0.725f, 1.f };			// 내구도 채움
-constexpr float4_t COLOR_TITLEBAR = { 0.f, 0.f, 0.f, 0.3f };				// 제목바, 헤더 (원작 0.62 는 불투명 남색 패널 기준이라 반투명 패널에 맞춰 낮춤)
+constexpr float4_t COLOR_TITLEBAR = { 0.f, 0.f, 0.f, 0.3f };				// 제목바, 헤더
 constexpr float4_t COLOR_BUTTON = { 0.882f, 0.959f, 1.f, 1.f };				// 정리 / 전부 보관 버튼
 constexpr float4_t COLOR_ITEM_NAME_BG = { 0.f, 0.f, 0.f, 0.75f };			// 아이템 이름표 바탕
 
@@ -89,7 +84,7 @@ constexpr f32_t QUICK_BADGE_SIZE = 16.f;
 // ==================== 루팅 ====================
 // 패널 : 왼쪽 패널과 좌우 대칭
 constexpr f32_t LOOT_PANEL_LEFT = 277.5f, LOOT_PANEL_TOP = 243.f, LOOT_PANEL_WIDTH = 320.f;
-constexpr f32_t LOOT_PANEL_HEIGHT = 121.f;	// 5칸 1행 고정 : 61 (여백 + 헤더) + LOOT_STEP
+constexpr f32_t LOOT_PANEL_HEIGHT = 121.f;
 
 // 큰 제목 "모금함"
 constexpr f32_t LOOT_TITLE_LEFT = 282.5f, LOOT_TITLE_CENTER_Y = 266.5f;
@@ -228,6 +223,17 @@ private:
 
 	wstring_t								m_strLootTag = {};
 
+	typedef struct tagItemNumFonts {
+		uint32_t		iNumItem;
+		float4_t		FontPos;
+	}ITEMNUMFONTS_DESC;
+	typedef struct tagItemNameFonts {
+		wstring			strNameItem;
+		float4_t		FontPos;
+	}ITEMNAMEFONTS_DESC;
+
+	vector<ITEMNUMFONTS_DESC>						m_ItemNumFontDesc;
+	vector<ITEMNAMEFONTS_DESC>						m_ItemNameFontDesc;
 
 	EQUIP_SLOT						m_eActiveSlot = EQUIP_SLOT::GUN_1;
 

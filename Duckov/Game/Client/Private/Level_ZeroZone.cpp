@@ -231,8 +231,7 @@ bool_t CLevel_ZeroZone::Spawn_Special(const MAPFILE_ENTRY& Entry, uint32_t iLeve
     else if (wstring_t::npos != strPath.find(Proto::Model_LootBox_Crate))
     {
         vector<shared_ptr<ITEM>> LootItems;        
-        LootItems.push_back(Make_Item(make_shared<GUN>(), ITEM_TYPE::GUN, Proto::Model_Weapon_PM, ITEM_ID::PST_PM_NORMAL, 1, 1, 1, 100, 45));
-        LootItems.push_back(Make_Item(make_shared<ITEM>(), ITEM_TYPE::BULLET, L"S-일반 탄환", ITEM_ID::BULLET_SMG_NORMAL, 2, 20, 320));
+        Make_Cratebox(LootItems);
 
         CLootBox::LOOTBOX_DESC Desc = {};
         Desc.strOptionTag = TEXT("상자");

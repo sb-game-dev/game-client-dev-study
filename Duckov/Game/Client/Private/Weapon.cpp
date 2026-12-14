@@ -89,7 +89,7 @@ void CWeapon::Update(f32_t fDeltaTime)
     auto pPlayer = static_pointer_cast<CPlayer>(m_pParent.lock());
     if (nullptr == pInven || nullptr == pInven->Get_ActiveItem())
         return;
-    Change_Model(pInven->Get_ActiveItem()->strItemName);
+    Change_Model(pInven->Get_ActiveItem()->strModelPath);
     const bool_t bMelee = (EQUIP_SLOT::MELEE == pInven->Get_ActiveSlot());
 
     if (false == bMelee)

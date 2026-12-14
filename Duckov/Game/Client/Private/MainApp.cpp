@@ -33,18 +33,18 @@ CMainApp::~CMainApp()
 HRESULT CMainApp::Initialize()
 {
     /* 엔진 프로젝트에 대한 준비 */
-//#ifdef _DEBUG
-//
-//    if (::AllocConsole() == TRUE)
-//    {
-//        FILE* nfp[3];
-//        freopen_s(nfp + 0, "CONOUT$", "rb", stdin);
-//        freopen_s(nfp + 1, "CONOUT$", "wb", stdout);
-//        freopen_s(nfp + 2, "CONOUT$", "wb", stderr);
-//        std::ios::sync_with_stdio();
-//    }
-//
-//#endif // _DEBUG
+#ifdef _DEBUG
+
+    if (::AllocConsole() == TRUE)
+    {
+        FILE* nfp[3];
+        freopen_s(nfp + 0, "CONOUT$", "rb", stdin);
+        freopen_s(nfp + 1, "CONOUT$", "wb", stdout);
+        freopen_s(nfp + 2, "CONOUT$", "wb", stderr);
+        std::ios::sync_with_stdio();
+    }
+
+#endif // _DEBUG
 
 
     ENGINE_DESC EngineDesc{};
@@ -117,8 +117,12 @@ HRESULT CMainApp::Render()
 HRESULT CMainApp::Ready_DefaultSetting()
 {
     /*
-    MakeSpriteFont "Jua 보통" /FontSize:20 /FastPack /CharacterRegion:0x0020-0x00FF /CharacterRegion:0x3131-0x3163 /CharacterRegion:0xAC00-0xD800 /DefaultCharacter:0xAC00 165ex.spritefont
+    MakeSpriteFont "Jua" /FontSize:6 /FastPack /CharacterRegion:0x0020-0x00FF /CharacterRegion:0x3131-0x3163 /CharacterRegion:0xAC00-0xD800 /DefaultCharacter:0xAC00 Jua_6px.spritefont
     */
+    if (FAILED(CGameInstance::Get().Add_Font(TEXT("Font_6"), TEXT("../../../Resource/Fonts/Jua_6px.spritefont"))))
+        return E_FAIL;
+    if (FAILED(CGameInstance::Get().Add_Font(TEXT("Font_8"), TEXT("../../../Resource/Fonts/Jua_8px.spritefont"))))
+        return E_FAIL;
     if (FAILED(CGameInstance::Get().Add_Font(TEXT("Font_12"), TEXT("../../../Resource/Fonts/Jua_12px.spritefont"))))
         return E_FAIL;
     if (FAILED(CGameInstance::Get().Add_Font(TEXT("Font_18"), TEXT("../../../Resource/Fonts/Jua_18px.spritefont"))))
@@ -467,7 +471,7 @@ HRESULT CMainApp::Ready_Prototype_For_StaticLV()
     if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(LEVEL::STATIC),
         Proto::Model_FaceMask_NightVision,
         CModel::Create(m_pDevice, m_pContext, MODEL::NONANIM,
-            "../../../Resource/prefabs/equipment/facemask/IG_fackmask_nightvision.bin"))))
+            "../../../Resource/prefabs/equipment/facemask/IG_fackmask_thermal.bin"))))
         return E_FAIL;
 
     // 버텍스 인덱스 버퍼

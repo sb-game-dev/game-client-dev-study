@@ -95,10 +95,10 @@ void CPlayer::Priority_Update(f32_t fDeltaTime)
 
 void CPlayer::Update(f32_t fDeltaTime)
 {
-//#ifdef _DEBUG
-//    auto vPos = m_pTransformCom->Get_State(STATE::POSITION);
-//    cout << XMVectorGetX(vPos) << "\t" << XMVectorGetZ(vPos) << endl;
-//#endif // _DEBUG
+#ifdef _DEBUG
+    auto vPos = m_pTransformCom->Get_State(STATE::POSITION);
+    cout << XMVectorGetX(vPos) << "\t" << XMVectorGetZ(vPos) << endl;
+#endif // _DEBUG
     __super::Update(fDeltaTime);
     m_pCube_Collider->Update_Info();
 }

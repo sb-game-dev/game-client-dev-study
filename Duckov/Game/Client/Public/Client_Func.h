@@ -21,6 +21,66 @@ namespace Client
 		return pItem;
 	}
 
+	inline void Make_DeadBox_Scav(vector<shared_ptr<ITEM>>& Items, LEVEL eLevel = LEVEL::ZEROZONE)
+	{
+		Items.clear();
+
+		switch (eLevel)
+		{
+		case Client::LEVEL::ZEROZONE:
+			Items.push_back(Make_Item(make_shared<GUN>(), ITEM_TYPE::GUN, TEXT("PM"), ITEM_ID::PST_PM_NORMAL, 2, 1, 1, 100, 45));
+			Items.back()->strModelPath = Proto::Model_Weapon_PM;
+
+			if (rand() % 2 == 0) Items.push_back(Make_Item(make_shared<ITEM>(), ITEM_TYPE::MISC, L"콜드 코어 조각", ITEM_ID::COLDCORE, 1, 1, 99));
+			if (rand() % 2 == 0) Items.push_back(Make_Item(make_shared<ITEM>(), ITEM_TYPE::MISC, L"깃털", ITEM_ID::FEATHER, 1, 1, 99));
+			if (rand() % 2 == 0) Items.push_back(Make_Item(make_shared<ITEM>(), ITEM_TYPE::MISC, L"너트", ITEM_ID::NUT, 1, 1, 99));
+			if (rand() % 2 == 0) Items.push_back(Make_Item(make_shared<ITEM>(), ITEM_TYPE::MISC, L"배터리", ITEM_ID::BATTERYR6, 1, 1, 99));
+			if (rand() % 2 == 0) Items.push_back(Make_Item(make_shared<ITEM>(), ITEM_TYPE::MEDICAL, L"지혈 붕대", ITEM_ID::BANDAGE, 1, 2, 3));
+			if (rand() % 2 == 0) Items.push_back(Make_Item(make_shared<ITEM>(), ITEM_TYPE::MISC, L"현금", ITEM_ID::CASH, 1, rand() % 200 + 100, INT_MAX));
+			break;
+		case Client::LEVEL::LAB_1:
+			break;
+		case Client::LEVEL::LAB_2:
+			break;
+		default:
+			break;
+		}
+	}
+
+	inline void Make_DeadBox_LittleDuck(vector<shared_ptr<ITEM>>& Items)
+	{
+		Items.clear();
+		Items.push_back(Make_Item(make_shared<GUN>(), ITEM_TYPE::GUN, TEXT("AK-74U"), ITEM_ID::S_AK74_LV_2, 2, 1, 1, 100, 45));
+		Items.back()->strModelPath = Proto::Model_Weapon_AK47;
+		
+		auto pArmor = make_shared<ARMOR>();
+		pArmor->eSlot = ARMOR_SLOT::BODY;
+		Make_Item(pArmor, ITEM_TYPE::ARMOR, TEXT("Lv.2 방탄복"), ITEM_ID::ARMORLV2, 2, 1, 1, 100, 45);
+		pArmor->strModelPath = Proto::Model_Armor_LV2;
+		Items.push_back(pArmor);
+
+		auto pArmor2 = make_shared<ARMOR>();
+		pArmor2->eSlot = ARMOR_SLOT::HEAD;
+		Make_Item(pArmor2, ITEM_TYPE::ARMOR, Proto::Model_Helmet_LV3, ITEM_ID::HELMATLV3, 2, 100, 50);
+		Items.push_back(pArmor2);
+
+		if (rand() % 2 == 0) Items.push_back(Make_Item(make_shared<ITEM>(), ITEM_TYPE::MISC, L"레드 코어 조각", ITEM_ID::FLAMINGCORE, 1, rand() % 2 + 1, 99));
+		if (rand() % 2 == 0) Items.push_back(Make_Item(make_shared<ITEM>(), ITEM_TYPE::MEDICAL, L"지혈 붕대", ITEM_ID::BANDAGE, 1, 2, 3));
+		if (rand() % 2 == 0) Items.push_back(Make_Item(make_shared<ITEM>(), ITEM_TYPE::MISC, L"현금", ITEM_ID::CASH, 1, rand() % 200 + 500, INT_MAX));
+	}
+
+	inline void Make_DeadBox_Wolf(vector<shared_ptr<ITEM>>& Items, LEVEL eLevel = LEVEL::ZEROZONE)
+	{
+		Items.clear();
+
+		if (rand() % 5 < 1)  Items.push_back(Make_Item(make_shared<GUN>(), ITEM_TYPE::FOOD, L"호박", ITEM_ID::PUMPKIN, 3, 1, 1));
+		
+		Items.push_back(Make_Item(make_shared<ITEM>(), ITEM_TYPE::FOOD, L"감자", ITEM_ID::POTATO, 1, 1, 99));
+		if (rand() % 2 == 0) Items.push_back(Make_Item(make_shared<ITEM>(), ITEM_TYPE::FOOD, L"오리알", ITEM_ID::EGG, 1, 1, 99));
+		if (rand() % 2 == 0) Items.push_back(Make_Item(make_shared<ITEM>(), ITEM_TYPE::FOOD, L"만두", ITEM_ID::DUMPLING, 1, 1, 99));
+		if (rand() % 2 == 0) Items.push_back(Make_Item(make_shared<ITEM>(), ITEM_TYPE::FOOD, L"구운 콩 통조림", ITEM_ID::BEANCAN, 1, 1));
+	}
+
 	inline void Make_Toolbox(vector<shared_ptr<ITEM>>& Items, LEVEL eLevel = LEVEL::ZEROZONE)
 	{
 		Items.clear();
@@ -34,6 +94,25 @@ namespace Client
 			if (rand() % 2 == 0) Items.push_back(Make_Item(make_shared<ITEM>(), ITEM_TYPE::MISC, L"못", ITEM_ID::HAMMERS, 1, 1, 99));
 			if (rand() % 2 == 0) Items.push_back(Make_Item(make_shared<ITEM>(), ITEM_TYPE::MISC, L"무기 부품", ITEM_ID::WEAPONPARTS, 1, 1, 99));
 			if (rand() % 2 == 0) Items.push_back(Make_Item(make_shared<ITEM>(), ITEM_TYPE::MISC, L"로프", ITEM_ID::ROPE, 1, 1, 99));
+			break;
+		case Client::LEVEL::LAB_1:
+			break;
+		case Client::LEVEL::LAB_2:
+			break;
+		default:
+			break;
+		}
+	}
+
+	inline void Make_Cratebox(vector<shared_ptr<ITEM>>& Items, LEVEL eLevel = LEVEL::ZEROZONE)
+	{
+		Items.clear();
+		switch (eLevel)
+		{
+		case Client::LEVEL::ZEROZONE:
+			Items.push_back(Make_Item(make_shared<GUN>(), ITEM_TYPE::GUN, TEXT("PM"), ITEM_ID::PST_PM_NORMAL, 1, 1, 1, 100, 45));
+			Items.back()->strModelPath = Proto::Model_Weapon_PM;
+			Items.push_back(Make_Item(make_shared<ITEM>(), ITEM_TYPE::BULLET, L"S-일반 탄환", ITEM_ID::BULLET_SMG_NORMAL, 2, 20, 320));
 			break;
 		case Client::LEVEL::LAB_1:
 			break;

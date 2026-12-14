@@ -64,7 +64,7 @@ void CArmor::Update(f32_t fDeltaTime)
     auto pInven = m_pInven.lock();
     if (nullptr == pInven || nullptr == pInven->GetEquipSlot(EQUIP_SLOT::BODY))
         return;
-    Change_Model(pInven->GetEquipSlot(EQUIP_SLOT::BODY)->strItemName);
+    Change_Model(pInven->GetEquipSlot(EQUIP_SLOT::BODY)->strModelPath);
     matrix_t        SocketMatrix = XMLoadFloat4x4(m_pSocketMatrix);
     //for (uint32_t i = 0; i < 3; i++)
     //    SocketMatrix.r[i] = XMVector3Normalize(SocketMatrix.r[i]);

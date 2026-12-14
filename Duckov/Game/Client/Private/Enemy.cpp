@@ -110,37 +110,11 @@ void CEnemy::Take_Damage(const DAMAGE_DESC& Desc)
 void CEnemy::Make_DeadBoxItem(vector<shared_ptr<ITEM>>& LootItems)
 {
     if (wcscmp(m_pBodyTag, Proto::Model_LittleDuck) == 0)
-    {
-        auto pGun = make_shared<GUN>();
-        Make_Item(pGun, ITEM_TYPE::GUN, Proto::Model_Weapon_AK47, ITEM_ID::S_AK74_LV_2, 2, 1, 1, 100, 45);
-        LootItems.push_back(pGun);
+        Make_DeadBox_LittleDuck(LootItems);
 
-        auto pArmor = make_shared<ARMOR>();
-        pArmor->eSlot = ARMOR_SLOT::BODY;
-        Make_Item(pArmor, ITEM_TYPE::ARMOR, Proto::Model_Armor_LV2, ITEM_ID::ARMORLV2, 2, 1, 1, 100, 45);
-        LootItems.push_back(pArmor);
-
-        auto pArmor2 = make_shared<ARMOR>();
-        pArmor2->eSlot = ARMOR_SLOT::HEAD;
-        Make_Item(pArmor2, ITEM_TYPE::ARMOR, Proto::Model_Helmet_LV3, ITEM_ID::HELMATLV3, 2, 100, 50);
-        LootItems.push_back(pArmor2);
-    }
     else if (wcscmp(m_pBodyTag, Proto::Model_Scav) == 0)
-    {
-        auto pGun = make_shared<GUN>();
-        Make_Item(pGun, ITEM_TYPE::GUN, Proto::Model_Weapon_AK47, ITEM_ID::S_AK74_LV_2, 2, 1, 1, 100, 45);
-        LootItems.push_back(pGun);
+        Make_DeadBox_Scav(LootItems);
 
-        auto pArmor = make_shared<ARMOR>();
-        pArmor->eSlot = ARMOR_SLOT::BODY;
-        Make_Item(pArmor, ITEM_TYPE::ARMOR, Proto::Model_Armor_LV2, ITEM_ID::ARMORLV2, 2, 1, 1, 100, 45);
-        LootItems.push_back(pArmor);
-
-        auto pArmor2 = make_shared<ARMOR>();
-        pArmor2->eSlot = ARMOR_SLOT::HEAD;
-        Make_Item(pArmor2, ITEM_TYPE::ARMOR, Proto::Model_Helmet_LV3, ITEM_ID::HELMATLV3, 2, 100, 50);
-        LootItems.push_back(pArmor2);
-    }
     else if (wcscmp(m_pBodyTag, Proto::Model_ScavRage) == 0)
     {
         auto pGun = make_shared<GUN>();

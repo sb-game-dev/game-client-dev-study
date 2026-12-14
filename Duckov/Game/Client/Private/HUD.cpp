@@ -217,8 +217,8 @@ void CHUD::Build_Instances()
 	
 	// 라벨 배경 박스 (1, 2, V, 3 ~ 8)
 	Push_Rect(-134.5f, -339.f, 14.f, 14.f, float4_t{ 1.f,1.f,1.f,1.f }, 3.f);   // 1
-	Push_Rect(-60.5f, -339.f, 14.f, 14.f, float4_t{ 1.f,1.f,1.f,1.f }, 3.f);   // 2
-	Push_Rect(1.5f, -339.f, 14.f, 14.f, float4_t{ 1.f,1.f,1.f,1.f }, 3.f);   // V
+	Push_Rect(-60.5f, -339.f, 14.f, 14.f, float4_t{ 1.f,1.f,1.f,1.f }, 3.f);	// 2
+	Push_Rect(1.5f, -339.f, 14.f, 14.f, float4_t{ 1.f,1.f,1.f,1.f }, 3.f);		// V
 	for (int32_t i = 0; i < 6; ++i)
 		Push_Rect(55.5f + i * 60.f, -339.f, 14.f, 14.f, float4_t{ 1.f,1.f,1.f,1.f }, 3.f);
 

@@ -7,6 +7,7 @@
 #include "UI_HpBar.h"
 #include "DeadBox.h"
 #include "DeadBox_Manager.h"
+#include "Client_Func.h"
 
 CWolf::CWolf(ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11DeviceContext> pContext)
     :CContainerObject(pDevice, pContext)
@@ -201,11 +202,16 @@ void CWolf::Create_DeadBox()
     pDesc.eDeadBox_Type = CDeadBox::DEADBOX_TYPE::BBQ;
     pDesc.pInven = m_pInven.lock();
 
+    vector<shared_ptr<ITEM>> LootItems;
+    Make_DeadBox_Wolf(LootItems);
+
     float3_t vPos = {};
     XMStoreFloat3(&vPos, m_pTransformCom->Get_State(STATE::POSITION));
     pDesc.fPosX = vPos.x;
     pDesc.fPosY = vPos.y;
     pDesc.fPosZ = vPos.z;
+    pDesc.LootItmes = LootItems;
+
     uint32_t iNumDeadBox = {};
     while (CGameInstance::Get().Find_GameObject(ETOUI(m_iLevelIndex), TEXT("Layer_GameObject"), GO::DeadBox + to_wstring(iNumDeadBox)))
     {
