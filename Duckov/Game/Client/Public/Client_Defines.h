@@ -76,6 +76,18 @@ namespace Client
 			return true;
 	}
 
+	inline bool_t Spawn_LootBox(const MAPFILE_ENTRY& Entry, uint32_t iLevelIndex, const wstring_t& strLayerTag, void* pArg = nullptr)
+	{
+		uint32_t iNumObject = {};
+
+		while (CGameInstance::Get().Find_GameObject(iLevelIndex, strLayerTag, Proto::Obj_LootBox + to_wstring(iNumObject)))
+			++iNumObject;
+
+		CGameInstance::Get().Add_GameObject(iLevelIndex, Proto::Obj_LootBox,
+			iLevelIndex, strLayerTag, Proto::Obj_LootBox + to_wstring(iNumObject), pArg);
+		return false;
+	}
+
 };
 
 using namespace std;

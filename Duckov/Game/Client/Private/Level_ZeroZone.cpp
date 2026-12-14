@@ -227,22 +227,32 @@ bool_t CLevel_ZeroZone::Spawn_Special(const MAPFILE_ENTRY& Entry, uint32_t iLeve
         LootItems.push_back(CInven::Make_Item(make_shared<GUN>(), ITEM_TYPE::GUN, Proto::Model_Weapon_PM, ITEM_ID::PST_PM_NORMAL, 1, 1, 1, 100, 45));
         LootItems.push_back(CInven::Make_Item(make_shared<ITEM>(), ITEM_TYPE::BULLET, L"S-일반 탄환", ITEM_ID::BULLET_SMG_NORMAL, 2, 20, 320));
 
-        CLootBox::LOOTBOX_DESC pDesc = {};
-        pDesc.strOptionTag = TEXT("상자");
-        pDesc.LootItems = LootItems;
-        pDesc.pInven = pInven;
-        pDesc.fPosX = Entry.vPosition.x;
-        pDesc.fPosY = Entry.vPosition.y;
-        pDesc.fPosZ = Entry.vPosition.z;
+        CLootBox::LOOTBOX_DESC Desc = {};
+        Desc.strOptionTag = TEXT("상자");
+        Desc.LootItems = LootItems;
+        Desc.pInven = pInven;
+        Desc.fPosX = Entry.vPosition.x;
+        Desc.fPosY = Entry.vPosition.y;
+        Desc.fPosZ = Entry.vPosition.z;
 
-        uint32_t iNumObject = {};
+        return Spawn_LootBox(Entry, iLevelIndex, strLayerTag, &Desc);
+    }
 
-        while (CGameInstance::Get().Find_GameObject(iLevelIndex, strLayerTag, Proto::Obj_LootBox + to_wstring(iNumObject)))
-            ++iNumObject;
+    else if (wstring_t::npos != strPath.find(Proto::Model_LootBox_Toolbox))
+    {
+        vector<shared_ptr<ITEM>> LootItems;        
+        LootItems.push_back(CInven::Make_Item(make_shared<ITEM>(), ITEM_TYPE::MISC, L"금속조각", ITEM_ID::METALSLICE, 1, 1, 99));
+        LootItems.push_back(CInven::Make_Item(make_shared<ITEM>(), ITEM_TYPE::MISC, L"볼트", ITEM_ID::BOLT, 1, 1, 99));
 
-        CGameInstance::Get().Add_GameObject(iLevelIndex, Proto::Obj_LootBox, 
-            iLevelIndex, strLayerTag, Proto::Obj_LootBox + to_wstring(iNumObject), &pDesc);
-        return false;
+        CLootBox::LOOTBOX_DESC Desc = {};
+        Desc.strOptionTag = TEXT("공구함");
+        Desc.LootItems = LootItems;
+        Desc.pInven = pInven;
+        Desc.fPosX = Entry.vPosition.x;
+        Desc.fPosY = Entry.vPosition.y;
+        Desc.fPosZ = Entry.vPosition.z;
+
+        return Spawn_LootBox(Entry, iLevelIndex, strLayerTag, &Desc);
     }
     return false;
 }
