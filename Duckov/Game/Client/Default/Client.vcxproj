@@ -160,6 +160,7 @@
     <ClInclude Include="..\public\Bullet.h" />
     <ClInclude Include="..\public\Bullet_Manager.h" />
     <ClInclude Include="..\Public\Client_Defines.h" />
+    <ClInclude Include="..\Public\Client_Func.h" />
     <ClInclude Include="..\Public\Client_Tags.h" />
     <ClInclude Include="..\Public\Cube.h" />
     <ClInclude Include="..\public\Cube_Instance.h" />

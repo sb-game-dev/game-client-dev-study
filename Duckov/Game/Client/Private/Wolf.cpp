@@ -6,6 +6,7 @@
 #include "Hill.h"
 #include "UI_HpBar.h"
 #include "DeadBox.h"
+#include "DeadBox_Manager.h"
 
 CWolf::CWolf(ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11DeviceContext> pContext)
     :CContainerObject(pDevice, pContext)
@@ -85,6 +86,8 @@ void CWolf::Update(f32_t fDeltaTime)
     m_pModelCom->PlayAnimation(fDeltaTime);
 
     m_fHitTimeRemaining = max(0.f, m_fHitTimeRemaining - fDeltaTime);
+
+    m_pCube_Collider->Update_Info();
 }
 void CWolf::Late_Update(f32_t fDeltaTime)
 {
@@ -203,15 +206,21 @@ void CWolf::Create_DeadBox()
     pDesc.fPosX = vPos.x;
     pDesc.fPosY = vPos.y;
     pDesc.fPosZ = vPos.z;
-    uint32_t iNumBBQ = {};
-    while (CGameInstance::Get().Find_GameObject(ETOUI(m_iLevelIndex), TEXT("Layer_GameObject"), GO::DeadBox + to_wstring(iNumBBQ)))
+    uint32_t iNumDeadBox = {};
+    while (CGameInstance::Get().Find_GameObject(ETOUI(m_iLevelIndex), TEXT("Layer_GameObject"), GO::DeadBox + to_wstring(iNumDeadBox)))
     {
-        ++iNumBBQ;
+        ++iNumDeadBox;
     }
-
-    if (FAILED(CGameInstance::Get().Add_GameObject(ETOUI(m_iLevelIndex), Proto::Obj_DeadBox,
-        ETOUI(m_iLevelIndex), TEXT("Layer_GameObject"), GO::DeadBox + to_wstring(iNumBBQ), &pDesc)))
+    auto pDeadBox = dynamic_pointer_cast<CDeadBox>(CGameInstance::Get().Clone_Prototype(ETOUI(m_iLevelIndex), Proto::Obj_DeadBox, &pDesc));
+    if (nullptr == pDeadBox)
         return;
+    pDeadBox->Set_InteractiveUIActive(false);
+    CGameInstance::Get().Add_GameObject(m_iLevelIndex, TEXT("Layer_GameObject"), GO::DeadBox + to_wstring(iNumDeadBox), pDeadBox);
+
+    auto pDeadBox_Manager = CGameInstance::Get().Find_GameObject(m_iLevelIndex, TEXT("Layer_GameObject"), GO::DeadBox_Manager);
+    if (nullptr == pDeadBox_Manager)
+        return;
+    static_pointer_cast<CDeadBox_Manager>(pDeadBox_Manager)->Add_DeadBox(pDeadBox);
 }
 
 HRESULT CWolf::Ready_PartObjects()

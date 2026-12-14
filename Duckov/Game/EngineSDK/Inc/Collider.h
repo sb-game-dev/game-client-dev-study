@@ -12,7 +12,7 @@ public:
 public:
 	virtual HRESULT Initialize_Prototype() override;
 	virtual HRESULT Initialize(void* pArg) override;
-
+	virtual void	Update_Info() PURE;
 
 public:
 	virtual void			Set_IsTrigger(bool bTrigger)		{ m_bIsTrigger = bTrigger; }

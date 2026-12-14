@@ -43,15 +43,18 @@ HRESULT CLittle_Duck::Initialize(void* pArg)
 
 void CLittle_Duck::Priority_Update(f32_t fDeltaTime)
 {
-	Update_State(fDeltaTime);
-	m_fRollCoolTime = max(m_fRollCoolTime - fDeltaTime, 0.f);
 
 	__super::Priority_Update(fDeltaTime);
 }
 
 void CLittle_Duck::Update(f32_t fDeltaTime)
 {
+	Update_State(fDeltaTime);
+	m_fRollCoolTime = max(m_fRollCoolTime - fDeltaTime, 0.f);
+
 	__super::Update(fDeltaTime);
+
+	m_pCube_Collider->Update_Info();
 }
 
 void CLittle_Duck::Late_Update(f32_t fDeltaTime)

@@ -7,6 +7,7 @@
 #include "Engine_Defines.h"
 #include "GameInstance.h"
 #include "Client_Tags.h"
+#include "ItemIconTable.h"
 #include "GameObject.h"
 namespace Client
 {
@@ -87,6 +88,7 @@ namespace Client
 			iLevelIndex, strLayerTag, Proto::Obj_LootBox + to_wstring(iNumObject), pArg);
 		return false;
 	}
+	
 
 };
 

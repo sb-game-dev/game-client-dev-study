@@ -44,7 +44,6 @@ private:
 	bool_t			m_bTouched = { false };
 	bool_t			m_bCheckActiveNavCell = { false };
 	vector<int32_t>	m_DeactiveCellIndices;
-
 private:
 	HRESULT			Ready_Components();
 	HRESULT			Ready_ConstantBuffer();

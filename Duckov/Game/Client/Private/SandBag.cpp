@@ -45,6 +45,7 @@ void CSandBag::Priority_Update(f32_t fDeltaTime)
     __super::Priority_Update(fDeltaTime);
     if (false == m_bCheckActiveNavCell)
     {
+        m_pCube_Collider->Update_Info();
         m_bCheckActiveNavCell = true;
         m_pNavigationCom->Get_CollisionCellIndices(m_pCube_Collider->Get_Info(), m_DeactiveCellIndices);
 
@@ -90,6 +91,11 @@ HRESULT CSandBag::Render()
         CGameInstance::Get().Bind_RasterizerState(g_strRS_Default);
         m_bTouched = false;
     }
+
+#ifdef _DEBUG
+    m_pCube_Collider->Render_Collider(float4_t(0.f, 1.f, 0.f, 1.f));
+#endif // _DEBUG
+
     return Render_Mesh(m_pTransformCom->Get_World(), m_pVSCom, m_pPSCom);
 }
 
@@ -143,6 +149,7 @@ HRESULT CSandBag::Ready_Components()
     m_pCube_Collider->Set_OBBSize(AABB);
     m_pCube_Collider->Set_Offset({ 0.f, AABB.Center.y, 0.f });
     m_pCube_Collider->Set_IsTrigger(false);
+    m_pCube_Collider->Update_Info();
 
     if (FAILED(__super::Add_Component(ETOUI(LEVEL::STATIC), Proto::VS_ANIM_MODEL,
         TEXT("Com_VS"), m_pVSCom)))
@@ -229,10 +236,6 @@ HRESULT CSandBag::Render_Mesh(const XMMATRIX& matWorld, shared_ptr<CVertexShader
         if (FAILED(m_pModelCom->Render(i)))
             return E_FAIL;
     }
-
-#ifdef _DEBUG
-    m_pCube_Collider->Render_Collider(float4_t(0.f, 1.f, 0.f, 1.f));
-#endif // _DEBUG
 
 
     return S_OK;

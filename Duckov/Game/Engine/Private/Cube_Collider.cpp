@@ -21,10 +21,10 @@ HRESULT CCube_Collider::Initialize(void* pArg)
 	return S_OK;
 }
 
-BoundingOrientedBox& CCube_Collider::Get_Info()
+void CCube_Collider::Update_Info()
 {
 	auto pOwner = m_pOwner.lock();
-	if (nullptr != pOwner){
+	if (nullptr != pOwner) {
 		matrix_t matWorld = pOwner->Get_ColliderMatrix();
 		vector_t vScale, vRotQuat, vTrans;
 		XMMatrixDecompose(&vScale, &vRotQuat, &vTrans, matWorld);
@@ -37,6 +37,10 @@ BoundingOrientedBox& CCube_Collider::Get_Info()
 
 		XMStoreFloat4(&m_BoundingBox.Orientation, vRotQuat);
 	}
+}
+
+BoundingOrientedBox& CCube_Collider::Get_Info()
+{
 	return m_BoundingBox;
 }
 

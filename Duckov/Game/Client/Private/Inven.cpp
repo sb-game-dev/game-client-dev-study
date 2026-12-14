@@ -1,4 +1,5 @@
 #include "Inven.h"
+#include "Client_Func.h"
 
 using namespace INVEN_UI;
 
@@ -154,6 +155,7 @@ void CInven::Late_Update(f32_t fDeltaTime)
 HRESULT CInven::Render()
 {
 	Build_Instances();
+
 	if (m_Instances.empty())
 		return S_OK;
 	uint32_t iCount = min((uint32_t)m_Instances.size(), m_iMaxInstance);
@@ -233,7 +235,7 @@ float4_t CInven::Get_SlotRect(const SLOT_POS& t)
 
 	if (t.eArea == INVEN_AREA::LOOT)
 		return { LOOT_SLOT_LEFT + (t.iIndex % LOOT_COLS) * LOOT_STEP,
-				 LOOT_SLOT_TOP,
+				 LOOT_SLOT_TOP - (t.iIndex / LOOT_COLS) * LOOT_STEP,
 				 LOOT_SIZE,
 				 LOOT_SIZE };
 

@@ -112,7 +112,7 @@ void CWeapon::Update(f32_t fDeltaTime)
     }
     __super::Update_CombinedWorldMatrix(ChildMatrix);
 
-    if(bMelee)
+    if (bMelee)
         Update_MeleeAttack();
 }
 
@@ -202,9 +202,10 @@ void CWeapon::Update_MeleeAttack()
         return;
     }
     f32_t fRatio = pBody->Get_CurrentTrackPosition(true) / pBody->Get_Duration(true);
-    if (fRatio > 0.2f && fRatio < 0.6f)
+    if (fRatio > 0.4f && fRatio < 0.8f)
     {
         m_pCube_Collider->Set_Active(true);
+        m_pCube_Collider->Update_Info();
     }
     else
     {

@@ -43,6 +43,11 @@ HRESULT CTargetDummy::Initialize(void* pArg)
 
 void CTargetDummy::Priority_Update(f32_t fDeltaTime)
 {
+    if (false == m_bUpdateColliderInfo)
+    {
+        m_bUpdateColliderInfo = true;
+        m_pCube_Collider->Update_Info();
+    }
     __super::Priority_Update(fDeltaTime);
 }
 

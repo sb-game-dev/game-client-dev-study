@@ -89,8 +89,9 @@ void CWeapon_TargetDummy::Update(f32_t fDeltaTime)
         ChildMatrix = Recoil * SocketMatrixOnlyPos;
     }
     __super::Update_CombinedWorldMatrix(ChildMatrix);
-    if(m_eWeaponType == ITEM_TYPE::MELEE)
+    if (m_eWeaponType == ITEM_TYPE::MELEE)
         Update_MeleeAttack();
+
 }
 
 
@@ -160,9 +161,10 @@ void CWeapon_TargetDummy::Update_MeleeAttack()
         return;
     }
     f32_t fRatio = pBody->Get_CurrentTrackPosition(false) / pBody->Get_Duration(false);
-    if (fRatio > 0.5f && fRatio < 0.8f)
+    if (fRatio > 0.4f && fRatio < 0.8f)
     {
         m_pCube_Collider->Set_Active(true);
+        m_pCube_Collider->Update_Info();
     }
     else
     {

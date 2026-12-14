@@ -100,6 +100,7 @@ void CPlayer::Update(f32_t fDeltaTime)
 //    cout << XMVectorGetX(vPos) << "\t" << XMVectorGetZ(vPos) << endl;
 //#endif // _DEBUG
     __super::Update(fDeltaTime);
+    m_pCube_Collider->Update_Info();
 }
 void CPlayer::Late_Update(f32_t fDeltaTime)
 {

@@ -158,13 +158,15 @@ void CNavigation::Set_CellActive(bool_t bActive, int32_t iCellIndex)
 void CNavigation::Get_CollisionCellIndices(BoundingOrientedBox& OBB, vector<int32_t>& OutIndices) const
 {
 	OutIndices.clear();
+	BoundingOrientedBox Box = OBB;
+	Box.Extents.y += 1.f;
 	for (const auto& pCell : m_Cells)
 	{
 		auto A = pCell->Get_Point(CCell::POINT::A);
 		auto B = pCell->Get_Point(CCell::POINT::B);
 		auto C = pCell->Get_Point(CCell::POINT::C);
 
-		if (OBB.Intersects(A, B, C))
+		if (Box.Intersects(A, B, C))
 			OutIndices.push_back(ETOUI(pCell->Get_Index()));
 	}
 }

@@ -18,6 +18,7 @@
 #include "LootBox.h"
 #include "DeadBox_Manager.h"
 #include "Inven.h"
+#include "Client_Func.h"
 
 CLevel_ZeroZone::CLevel_ZeroZone(ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11DeviceContext> pContext)
     :CLevel{ pDevice,pContext }
@@ -71,9 +72,15 @@ void CLevel_ZeroZone::Update(f32_t fDeltaTime)
     shared_ptr<CCollider> pCollider;
     vector<shared_ptr<CGameObject>> Objects;
 
+    const f32_t fCullRadius = 30.f;
+    const f32_t fCullRadiusSq = fCullRadius * fCullRadius;
+    vector_t vPlayerPos = Player->Get_Transform()->Get_State(STATE::POSITION);
+
     for (auto& [strName, GamePlayLevelObject] : *GamePlayLevelObjects)
     {
-        if (SUCCEEDED(GamePlayLevelObject->Get_Component(pCollider)))
+            vector_t vPos = GamePlayLevelObject->Get_Transform()->Get_State(STATE::POSITION);
+        if (XMVectorGetX(XMVector3LengthSq(vPos - vPlayerPos)) <= fCullRadiusSq 
+            && SUCCEEDED(GamePlayLevelObject->Get_Component(pCollider)))
             Objects.push_back(GamePlayLevelObject);
     }
     Objects.push_back(Player);
@@ -224,8 +231,8 @@ bool_t CLevel_ZeroZone::Spawn_Special(const MAPFILE_ENTRY& Entry, uint32_t iLeve
     else if (wstring_t::npos != strPath.find(Proto::Model_LootBox_Crate))
     {
         vector<shared_ptr<ITEM>> LootItems;        
-        LootItems.push_back(CInven::Make_Item(make_shared<GUN>(), ITEM_TYPE::GUN, Proto::Model_Weapon_PM, ITEM_ID::PST_PM_NORMAL, 1, 1, 1, 100, 45));
-        LootItems.push_back(CInven::Make_Item(make_shared<ITEM>(), ITEM_TYPE::BULLET, L"S-일반 탄환", ITEM_ID::BULLET_SMG_NORMAL, 2, 20, 320));
+        LootItems.push_back(Make_Item(make_shared<GUN>(), ITEM_TYPE::GUN, Proto::Model_Weapon_PM, ITEM_ID::PST_PM_NORMAL, 1, 1, 1, 100, 45));
+        LootItems.push_back(Make_Item(make_shared<ITEM>(), ITEM_TYPE::BULLET, L"S-일반 탄환", ITEM_ID::BULLET_SMG_NORMAL, 2, 20, 320));
 
         CLootBox::LOOTBOX_DESC Desc = {};
         Desc.strOptionTag = TEXT("상자");
@@ -240,12 +247,27 @@ bool_t CLevel_ZeroZone::Spawn_Special(const MAPFILE_ENTRY& Entry, uint32_t iLeve
 
     else if (wstring_t::npos != strPath.find(Proto::Model_LootBox_Toolbox))
     {
-        vector<shared_ptr<ITEM>> LootItems;        
-        LootItems.push_back(CInven::Make_Item(make_shared<ITEM>(), ITEM_TYPE::MISC, L"금속조각", ITEM_ID::METALSLICE, 1, 1, 99));
-        LootItems.push_back(CInven::Make_Item(make_shared<ITEM>(), ITEM_TYPE::MISC, L"볼트", ITEM_ID::BOLT, 1, 1, 99));
+        vector<shared_ptr<ITEM>> LootItems;
+        Make_Toolbox(LootItems);
 
         CLootBox::LOOTBOX_DESC Desc = {};
         Desc.strOptionTag = TEXT("공구함");
+        Desc.LootItems = LootItems;
+        Desc.pInven = pInven;
+        Desc.fPosX = Entry.vPosition.x;
+        Desc.fPosY = Entry.vPosition.y;
+        Desc.fPosZ = Entry.vPosition.z;
+
+        return Spawn_LootBox(Entry, iLevelIndex, strLayerTag, &Desc);
+    }
+
+    else if (wstring_t::npos != strPath.find(Proto::Model_LootBox_Food))
+    {
+        vector<shared_ptr<ITEM>> LootItems;
+        Make_Foodbox(LootItems);
+
+        CLootBox::LOOTBOX_DESC Desc = {};
+        Desc.strOptionTag = TEXT("음식 상자");
         Desc.LootItems = LootItems;
         Desc.pInven = pInven;
         Desc.fPosX = Entry.vPosition.x;

@@ -13,7 +13,7 @@ public:
 public:
 	HRESULT Initialize_Prototype() override;
 	HRESULT Initialize(void* pArg) override;
-
+	void	Update_Info()override;
 public:
 	BoundingOrientedBox&	Get_Info();
 	void					Render_Collider(float4_t vColor)override;

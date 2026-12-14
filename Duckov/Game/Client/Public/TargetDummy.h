@@ -45,6 +45,9 @@ private:
 	const wchar_t* m_pArmorTag = { nullptr };
 
 private:
+	bool_t m_bUpdateColliderInfo = { false };
+
+private:
 	HRESULT			Ready_Components();
 	HRESULT			Ready_PartObjects();
 

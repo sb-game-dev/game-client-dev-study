@@ -396,6 +396,9 @@
     <ClInclude Include="..\public\LootBox.h">
       <Filter>02. GameObjects\04. LootBox</Filter>
     </ClInclude>
+    <ClInclude Include="..\Public\Client_Func.h">
+      <Filter>99. Define</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Image Include="Client.ico">

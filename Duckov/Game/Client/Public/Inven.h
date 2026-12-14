@@ -198,27 +198,27 @@ public:
 		return m_pQuickSlots[ETOUI(eSlot)];
 	}
 
-	EQUIP_SLOT					Get_ActiveSlot() { return m_eActiveSlot; }
-	void						Set_ActiveSlot(EQUIP_SLOT eSlot);
-	const shared_ptr<ITEM>&		Get_ActiveItem() { return m_pEquipSlots[ETOUI(m_eActiveSlot)]; }
+	EQUIP_SLOT								Get_ActiveSlot() { return m_eActiveSlot; }
+	void									Set_ActiveSlot(EQUIP_SLOT eSlot);
+	const shared_ptr<ITEM>&					Get_ActiveItem() { return m_pEquipSlots[ETOUI(m_eActiveSlot)]; }
 
 private:	
-	ComPtr<ID3D11Buffer>		m_pVB = { nullptr };
-	ComPtr<ID3D11Buffer>		m_pIB = { nullptr };
-	uint32_t					m_iIndexCnt = {};
+	ComPtr<ID3D11Buffer>					m_pVB = { nullptr };
+	ComPtr<ID3D11Buffer>					m_pIB = { nullptr };
+	uint32_t								m_iIndexCnt = {};
 	
-	shared_ptr<CVertexShader>   m_pVSCom;
-	shared_ptr<CPixelShader>    m_pPSCom;
-	shared_ptr<CTexture>        m_pIconTexCom;
+	shared_ptr<CVertexShader>				m_pVSCom;
+	shared_ptr<CPixelShader>				m_pPSCom;
+	shared_ptr<CTexture>					m_pIconTexCom;
 
 	
-	ComPtr<ID3D11Buffer>        m_pInstanceVB;
-	static constexpr uint32_t   m_iMaxInstance = 1024;
-	vector<VTXUI_INSTANCE>      m_Instances;
+	ComPtr<ID3D11Buffer>					m_pInstanceVB;
+	static constexpr uint32_t				m_iMaxInstance = 1024;
+	vector<VTXUI_INSTANCE>					m_Instances;
 
-	bool_t						m_bOpen = { false };
-	bool_t						m_bLootOpen = { false };
-	bool_t						m_bStorageOpen = { false };
+	bool_t									m_bOpen = { false };
+	bool_t									m_bLootOpen = { false };
+	bool_t									m_bStorageOpen = { false };
 
 	shared_ptr<ITEM>						m_pEquipSlots[ETOUI(EQUIP_SLOT::END)];
 	shared_ptr<ITEM>						m_pQuickSlots[ETOUI(QUICK_SLOT::END)];
@@ -229,56 +229,37 @@ private:
 	wstring_t								m_strLootTag = {};
 
 
-	EQUIP_SLOT					m_eActiveSlot = EQUIP_SLOT::GUN_1;
+	EQUIP_SLOT						m_eActiveSlot = EQUIP_SLOT::GUN_1;
 
-	DRAG_STATE					m_eDragState = { DRAG_STATE::IDLE };
-	POINT						m_ptMouse = {};				// 마우스 위치 (직교 공간, 화면 중앙 원점, y 위쪽)
-	SLOT_POS					m_tHoveredSlot = {};		// 마우스 아래의 슬롯 칸 정보
-	SLOT_POS					m_tSelectedSlot = {};       // 클릭된 칸 (주황 테두리)
-	SLOT_POS					m_tDraggedItemSlot = {};    // 집어 든 칸
-	POINT						m_ptPress = {};             // 누른 위치 (4px 판정용)
+	DRAG_STATE						m_eDragState = { DRAG_STATE::IDLE };
+	POINT							m_ptMouse = {};				// 마우스 위치 (직교 공간, 화면 중앙 원점, y 위쪽)
+	SLOT_POS						m_tHoveredSlot = {};		// 마우스 아래의 슬롯 칸 정보
+	SLOT_POS						m_tSelectedSlot = {};       // 클릭된 칸 (주황 테두리)
+	SLOT_POS						m_tDraggedItemSlot = {};    // 집어 든 칸
+	POINT							m_ptPress = {};             // 누른 위치 (4px 판정용)
 
 private:
-	HRESULT						Ready_Components();
-	HRESULT						Ready_InstanceBuffer();
-	void						Build_Instances();
+	HRESULT							Ready_Components();
+	HRESULT							Ready_InstanceBuffer();
+	void							Build_Instances();
 
-	float4_t					Get_SlotRect(const SLOT_POS& t);
-	shared_ptr<ITEM>&			Get_SlotItem(const SLOT_POS& t);	// 슬롯 정보로 아이템의 주소를 받아오는 함수
+	float4_t						Get_SlotRect(const SLOT_POS& t);
+	shared_ptr<ITEM>&				Get_SlotItem(const SLOT_POS& t);	// 슬롯 정보로 아이템의 주소를 받아오는 함수
 
-	void						Push_Rect(f32_t fLeft, f32_t fTop, f32_t fWidth, f32_t fHeight, float4_t vColor, f32_t fRadius = 0.f, f32_t fBorder = 0.f);// fBorder : 외곽선 두께
-	void						Push_Bar(f32_t fLeft, f32_t fTop, f32_t fWidth, f32_t fHeight, f32_t fRatio, float4_t vBgColor, float4_t vFillColor, f32_t fRadius); 
-	void						Push_Icon(f32_t fLeft, f32_t fTop, f32_t fWidth, f32_t fHeight, int32_t iIcon, f32_t fAlpha = 1.f);
-	void						Push_ItemIcon(const float4_t& vRect, const shared_ptr<ITEM>& pItem, f32_t fAlpha);
-	void						Push_Slot(const SLOT_POS& t);
+	void							Push_Rect(f32_t fLeft, f32_t fTop, f32_t fWidth, f32_t fHeight, float4_t vColor, f32_t fRadius = 0.f, f32_t fBorder = 0.f);// fBorder : 외곽선 두께
+	void							Push_Bar(f32_t fLeft, f32_t fTop, f32_t fWidth, f32_t fHeight, f32_t fRatio, float4_t vBgColor, float4_t vFillColor, f32_t fRadius); 
+	void							Push_Icon(f32_t fLeft, f32_t fTop, f32_t fWidth, f32_t fHeight, int32_t iIcon, f32_t fAlpha = 1.f);
+	void							Push_ItemIcon(const float4_t& vRect, const shared_ptr<ITEM>& pItem, f32_t fAlpha);
+	void							Push_Slot(const SLOT_POS& t);
 
-	SLOT_POS					Find_CollidedSlot(POINT pt);
-	static bool_t				Is_InRect(POINT pt, const float4_t& vRect);
-	static bool_t				Is_Slot(const SLOT_POS& t);
+	SLOT_POS						Find_CollidedSlot(POINT pt);
+	static bool_t					Is_InRect(POINT pt, const float4_t& vRect);
+	static bool_t					Is_Slot(const SLOT_POS& t);
 
-	void						Update_DragState();												// 드래그 상태 머신 + 선택된 아이템 정보 + 위치 저장
-	void						Drop(const SLOT_POS& tSrcSlot, const SLOT_POS& tDstSlot);		// 놓기 
+	void							Update_DragState();												// 드래그 상태 머신 + 선택된 아이템 정보 + 위치 저장
+	void							Drop(const SLOT_POS& tSrcSlot, const SLOT_POS& tDstSlot);		// 놓기 
 
-	bool_t						CanPlace(const shared_ptr<ITEM>& pItem, const SLOT_POS& tDstSlot);
-
-public:
-	static shared_ptr<ITEM> Make_Item(shared_ptr<ITEM> pItem, ITEM_TYPE eType, const wchar_t* pName,
-		ITEM_ID eID, int32_t iQuality,
-		int32_t iCount = 1, int32_t iMaxStack = 1,
-		f32_t fMaxDurability = 0.f, f32_t fDurability = -1.f)
-	{
-		pItem->eItemType = eType;
-		pItem->strItemName = pName;
-		pItem->iTypeID = ETOI(eID);
-		pItem->iQuality = iQuality;
-		pItem->iCount = iCount;
-		pItem->iMaxStack = iMaxStack;
-		pItem->bStackable = iMaxStack > 1;
-
-		pItem->fMaxDurability = fMaxDurability;
-		pItem->fDurability = (fDurability < 0.f) ? fMaxDurability : fDurability;
-		return pItem;
-	}
+	bool_t							CanPlace(const shared_ptr<ITEM>& pItem, const SLOT_POS& tDstSlot);
 
 public:
 	static shared_ptr<CInven>		Create(ComPtr<ID3D11Device>pDevice, ComPtr<ID3D11DeviceContext>pContext);
