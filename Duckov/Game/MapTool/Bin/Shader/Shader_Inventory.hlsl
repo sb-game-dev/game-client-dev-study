@@ -11,7 +11,7 @@ cbuffer FrameData : register(b1)
 static const float PI = 3.14159265358979f;
 static const float TWO_PI = 6.28318530717958f;
 
-static const float2 g_vWinSize = float2(1280.f, 720.f); 
+static const float2 g_vWinSize = float2(1600.f, 900.f); 
 
 Texture2DArray g_IconArray : register(t0);
 Texture2DArray g_HUDIconArray : register(t1);

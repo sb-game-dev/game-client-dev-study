@@ -6,35 +6,35 @@ NS_BEGIN(INVEN_UI)
 // 위치 좌표 : 직교 공간 (화면 중앙 원점, x 오른쪽, y 위쪽, 1 = 1px). LEFT/TOP 은 사각형의 왼쪽 변 x, 위쪽 변 y
 // ==================== 인벤 ====================
 // 패널 : 왼쪽 장비와 가방을 감싸는 큰 판
-constexpr f32_t PANEL_LEFT = -598.f, PANEL_TOP = 243.f, PANEL_WIDTH = 320.f, PANEL_HEIGHT = 543.f;
+constexpr f32_t PANEL_LEFT = -747.5f, PANEL_TOP = 303.75f, PANEL_WIDTH = 400.f, PANEL_HEIGHT = 678.75f;
 
 // 장비 10칸 (2행 x 5열)
-constexpr f32_t EQUIP_LEFT = -575.f, EQUIP_TOP = 209.f;         
-constexpr f32_t EQUIP_WIDTH = 45.f, EQUIP_HEIGHT = 43.f;      
-constexpr f32_t EQUIP_STEP_X = 58.f, EQUIP_STEP_Y = 64.f;
+constexpr f32_t EQUIP_LEFT = -718.75f, EQUIP_TOP = 261.25f;         
+constexpr f32_t EQUIP_WIDTH = 56.25f, EQUIP_HEIGHT = 53.75f;      
+constexpr f32_t EQUIP_STEP_X = 72.5f, EQUIP_STEP_Y = 80.f;
 constexpr int32_t EQUIP_COLS = 5;
 
 // 가방 그리드
-constexpr f32_t BAG_LEFT = -588.f, BAG_TOP = 34.f;             
-constexpr f32_t BAG_SIZE = 56.f;
-constexpr f32_t BAG_STEP = 60.f;
+constexpr f32_t BAG_LEFT = -735.f, BAG_TOP = 42.5f;             
+constexpr f32_t BAG_SIZE = 70.f;
+constexpr f32_t BAG_STEP = 75.f;
 constexpr int32_t BAG_COLS = 5;
 
 // 장비 제목바 "장비" : 패널 안쪽 맨 위
-constexpr f32_t EQUIP_TITLE_LEFT = -593.5f, EQUIP_TITLE_TOP = 239.f;
-constexpr f32_t EQUIP_TITLE_WIDTH = 312.f, EQUIP_TITLE_HEIGHT = 22.4f;
+constexpr f32_t EQUIP_TITLE_LEFT = -741.875f, EQUIP_TITLE_TOP = 298.75f;
+constexpr f32_t EQUIP_TITLE_WIDTH = 390.f, EQUIP_TITLE_HEIGHT = 28.f;
 
 // 가방 헤더 "가방 (20/73)" : 장비 칸 아래, 가방 칸 바로 위
-constexpr f32_t BAG_HEADER_LEFT = -593.5f, BAG_HEADER_TOP = 77.6f;
-constexpr f32_t BAG_HEADER_WIDTH = 312.f, BAG_HEADER_HEIGHT = 40.f;
-constexpr f32_t BAG_HEADER_TEXT_GAP = 4.f;		// "가방" 과 "(20/73)" 사이
+constexpr f32_t BAG_HEADER_LEFT = -741.875f, BAG_HEADER_TOP = 97.f;
+constexpr f32_t BAG_HEADER_WIDTH = 390.f, BAG_HEADER_HEIGHT = 50.f;
+constexpr f32_t BAG_HEADER_TEXT_GAP = 5.f;		// "가방" 과 "(20/73)" 사이
 
 // 가방 헤더 버튼 : 정리 (항상), 전부 창고에 보관
-constexpr f32_t BAG_SORT_LEFT = -364.5f, BAG_STORE_ALL_LEFT = -443.5f, BAG_BUTTON_TOP = 69.6f;
-constexpr f32_t BAG_BUTTON_WIDTH = 75.f, BAG_BUTTON_HEIGHT = 24.f, BAG_BUTTON_RADIUS = 6.f;
+constexpr f32_t BAG_SORT_LEFT = -455.625f, BAG_STORE_ALL_LEFT = -554.375f, BAG_BUTTON_TOP = 87.f;
+constexpr f32_t BAG_BUTTON_WIDTH = 93.75f, BAG_BUTTON_HEIGHT = 30.f, BAG_BUTTON_RADIUS = 7.5f;
 
-constexpr f32_t ITEM_NAME_HEIGHT = 11.6f;
-constexpr f32_t ITEM_NAME_RADIUS = 2.f;
+constexpr f32_t ITEM_NAME_HEIGHT = 14.5f;
+constexpr f32_t ITEM_NAME_RADIUS = 2.5f;
 
 // 글자 크기
 constexpr f32_t FONT_TITLE = 12.f;			// "장비", "가방", "(20/73)"
@@ -42,7 +42,7 @@ constexpr f32_t FONT_EQUIP_LABEL = 10.f;	// "총기" (원작은 자동 크기 6 ~ 10)
 constexpr f32_t FONT_ITEM_NAME = 8.f;		// "콜라"
 
 // 모서리를 둥글게 깎는 반지름
-constexpr f32_t RADIUS = 8.f;
+constexpr f32_t RADIUS = 10.f;
 
 // 색상
 constexpr float4_t COLOR_PANEL = { 0.196f, 0.349f, 0.471f, 0.2f };			// 패널 판
@@ -70,80 +70,80 @@ constexpr f32_t ALPHA_DRAGGED = 0.9f;		// 커서를 따라오는 아이콘
 
 // ==================== 퀵슬롯 ====================
 // 퀵슬롯 패널
-constexpr f32_t QUICK_PANEL_LEFT = -189.f, QUICK_PANEL_TOP = -211.6f, QUICK_PANEL_WIDTH = 378.f, QUICK_PANEL_HEIGHT = 88.4f;
+constexpr f32_t QUICK_PANEL_LEFT = -236.25f, QUICK_PANEL_TOP = -264.5f, QUICK_PANEL_WIDTH = 472.5f, QUICK_PANEL_HEIGHT = 110.5f;
 
 // 퀵슬롯 6칸
-constexpr f32_t QUICK_LEFT = -185.f, QUICK_TOP = -232.f;
-constexpr f32_t QUICK_SIZE = 55.f;
-constexpr f32_t QUICK_STEP = 63.f;
+constexpr f32_t QUICK_LEFT = -231.25f, QUICK_TOP = -290.f;
+constexpr f32_t QUICK_SIZE = 68.75f;
+constexpr f32_t QUICK_STEP = 78.75f;
 constexpr int32_t QUICK_COLS = 6;
 
 // 번호 배지
-constexpr f32_t QUICK_BADGE_SIZE = 16.f;
+constexpr f32_t QUICK_BADGE_SIZE = 20.f;
 
 // ==================== 루팅 ====================
 // 패널 : 왼쪽 패널과 좌우 대칭
-constexpr f32_t LOOT_PANEL_LEFT = 277.5f, LOOT_PANEL_TOP = 243.f, LOOT_PANEL_WIDTH = 320.f;
-constexpr f32_t LOOT_PANEL_HEIGHT = 121.f;
+constexpr f32_t LOOT_PANEL_LEFT = 346.875f, LOOT_PANEL_TOP = 303.75f, LOOT_PANEL_WIDTH = 400.f;
+constexpr f32_t LOOT_PANEL_HEIGHT = 151.25f;
 
 // 큰 제목 "모금함"
-constexpr f32_t LOOT_TITLE_LEFT = 282.5f, LOOT_TITLE_CENTER_Y = 266.5f;
+constexpr f32_t LOOT_TITLE_LEFT = 353.125f, LOOT_TITLE_CENTER_Y = 333.125f;
 
 // 헤더 바
-constexpr f32_t LOOT_HEADER_LEFT = 281.5f, LOOT_HEADER_TOP = 234.f;
-constexpr f32_t LOOT_HEADER_WIDTH = 312.f, LOOT_HEADER_HEIGHT = 40.f;
+constexpr f32_t LOOT_HEADER_LEFT = 351.875f, LOOT_HEADER_TOP = 292.5f;
+constexpr f32_t LOOT_HEADER_WIDTH = 390.f, LOOT_HEADER_HEIGHT = 50.f;
 
 // 칸 : 5칸 1행 고정
-constexpr f32_t LOOT_SLOT_LEFT = 289.5f;
-constexpr f32_t LOOT_SLOT_TOP = 188.f;
-constexpr f32_t LOOT_SIZE = 56.f, LOOT_STEP = 60.f;
+constexpr f32_t LOOT_SLOT_LEFT = 361.875f;
+constexpr f32_t LOOT_SLOT_TOP = 235.f;
+constexpr f32_t LOOT_SIZE = 70.f, LOOT_STEP = 75.f;
 constexpr int32_t LOOT_COLS = 5;
 
 // ==================== 창고 ====================
 // 패널 : 루팅과 같은 위치, 같은 너비
-constexpr f32_t STORAGE_PANEL_LEFT = 277.5f, STORAGE_PANEL_TOP = 243.f;
-constexpr f32_t STORAGE_PANEL_WIDTH = 320.f, STORAGE_PANEL_HEIGHT = 517.f;   // 아래 끝 -274
+constexpr f32_t STORAGE_PANEL_LEFT = 346.875f, STORAGE_PANEL_TOP = 303.75f;
+constexpr f32_t STORAGE_PANEL_WIDTH = 400.f, STORAGE_PANEL_HEIGHT = 646.25f;   // 아래 끝 -274
 
 // 큰 제목 "창고 (410/910)"
-constexpr f32_t STORAGE_TITLE_LEFT = 282.5f, STORAGE_TITLE_CENTER_Y = 266.5f;
+constexpr f32_t STORAGE_TITLE_LEFT = 353.125f, STORAGE_TITLE_CENTER_Y = 333.125f;
 
 // 카테고리 탭 9개 : 너비 31.1, 간격 4
-constexpr f32_t STORAGE_TAB_LEFT = 281.5f, STORAGE_TAB_TOP = 239.f;
-constexpr f32_t STORAGE_TAB_WIDTH = 31.1f, STORAGE_TAB_HEIGHT = 32.f, STORAGE_TAB_STEP = 35.1f;
+constexpr f32_t STORAGE_TAB_LEFT = 351.875f, STORAGE_TAB_TOP = 298.75f;
+constexpr f32_t STORAGE_TAB_WIDTH = 38.875f, STORAGE_TAB_HEIGHT = 40.f, STORAGE_TAB_STEP = 43.875f;
 constexpr int32_t STORAGE_TAB_COUNT = 9;
 
 // 헤더 바와 정리 버튼
-constexpr f32_t STORAGE_HEADER_LEFT = 281.5f, STORAGE_HEADER_TOP = 198.f;
-constexpr f32_t STORAGE_HEADER_WIDTH = 312.f, STORAGE_HEADER_HEIGHT = 40.f;
-constexpr f32_t STORAGE_SORT_LEFT = 510.5f, STORAGE_SORT_TOP = 190.f;
-constexpr f32_t STORAGE_SORT_WIDTH = 75.f, STORAGE_SORT_HEIGHT = 24.f;
+constexpr f32_t STORAGE_HEADER_LEFT = 351.875f, STORAGE_HEADER_TOP = 247.5f;
+constexpr f32_t STORAGE_HEADER_WIDTH = 390.f, STORAGE_HEADER_HEIGHT = 50.f;
+constexpr f32_t STORAGE_SORT_LEFT = 638.125f, STORAGE_SORT_TOP = 237.5f;
+constexpr f32_t STORAGE_SORT_WIDTH = 93.75f, STORAGE_SORT_HEIGHT = 30.f;
 
 // 칸 : 5열 x 7행 = 한 페이지 35칸
-constexpr f32_t STORAGE_LEFT = 289.5f, STORAGE_TOP = 152.f;
-constexpr f32_t STORAGE_SIZE = 56.f, STORAGE_STEP = 60.f;
+constexpr f32_t STORAGE_LEFT = 361.875f, STORAGE_TOP = 190.f;
+constexpr f32_t STORAGE_SIZE = 70.f, STORAGE_STEP = 75.f;
 constexpr int32_t STORAGE_COLS = 5, STORAGE_ROWS = 7;
 
 // 페이지 버튼 : 오른쪽 열 0~15, 왼쪽 열 16~25 (좌표는 버튼 중심)
-constexpr f32_t STORAGE_PAGE_RIGHT_X = 263.5f, STORAGE_PAGE_LEFT_X = 235.5f;
-constexpr f32_t STORAGE_PAGE_TOP_Y = 191.f;     // 0번과 16번 버튼의 중심
-constexpr f32_t STORAGE_PAGE_SIZE = 24.f, STORAGE_PAGE_STEP = 28.f;
+constexpr f32_t STORAGE_PAGE_RIGHT_X = 329.375f, STORAGE_PAGE_LEFT_X = 294.375f;
+constexpr f32_t STORAGE_PAGE_TOP_Y = 238.75f;     // 0번과 16번 버튼의 중심
+constexpr f32_t STORAGE_PAGE_SIZE = 30.f, STORAGE_PAGE_STEP = 35.f;
 constexpr int32_t STORAGE_PAGE_PER_COL = 16;
 
 // W / S 키 안내 (중심)
-constexpr f32_t STORAGE_KEY_X = 209.f, STORAGE_KEY_W_Y = 174.f, STORAGE_KEY_S_Y = 151.5f;
+constexpr f32_t STORAGE_KEY_X = 261.25f, STORAGE_KEY_W_Y = 217.5f, STORAGE_KEY_S_Y = 189.375f;
 
 // ==================== 글자 위치 (윈도우 좌표 : 왼쪽 위 원점, y 아래로 +, Draw_Font 에 바로 사용) ====================
 // 왼쪽 위 기준. 세로 가운데 정렬인 헤더 글자는 글자 높이 12px 기준으로 계산
-constexpr f32_t TEXT_EQUIP_TITLE_X = 56.5f, TEXT_EQUIP_TITLE_Y = 126.5f;			// "장비"
-constexpr f32_t TEXT_BAG_HEADER_X = 54.5f, TEXT_BAG_HEADER_Y = 296.4f;			// "가방" ("(20/73)" 은 X + 글자 너비 + BAG_HEADER_TEXT_GAP)
-constexpr f32_t TEXT_LOOT_TITLE_X = 922.5f, TEXT_LOOT_TITLE_Y = 81.f;			// 큰 제목 "모금함" / "창고" (25px 기준, 세로 가운데 93.5)
-constexpr f32_t TEXT_LOOT_HEADER_X = 929.5f, TEXT_LOOT_HEADER_Y = 140.f;		// 루팅 헤더 바 "모금함 (2/4)"
-constexpr f32_t TEXT_STORAGE_HEADER_X = 929.5f, TEXT_STORAGE_HEADER_Y = 176.f;	// 창고 헤더 바 "창고 (410/910)"
+constexpr f32_t TEXT_EQUIP_TITLE_X = 70.625f, TEXT_EQUIP_TITLE_Y = 158.125f;			// "장비"
+constexpr f32_t TEXT_BAG_HEADER_X = 68.125f, TEXT_BAG_HEADER_Y = 370.5f;			// "가방" ("(20/73)" 은 X + 글자 너비 + BAG_HEADER_TEXT_GAP)
+constexpr f32_t TEXT_LOOT_TITLE_X = 1153.125f, TEXT_LOOT_TITLE_Y = 101.25f;			// 큰 제목 "모금함" / "창고" (25px 기준, 세로 가운데 93.5)
+constexpr f32_t TEXT_LOOT_HEADER_X = 1161.875f, TEXT_LOOT_HEADER_Y = 175.f;		// 루팅 헤더 바 "모금함 (2/4)"
+constexpr f32_t TEXT_STORAGE_HEADER_X = 1161.875f, TEXT_STORAGE_HEADER_Y = 220.f;	// 창고 헤더 바 "창고 (410/910)"
 
 // 가운데 기준 (그릴 때 X - 글자 너비 / 2, Y - 글자 높이 / 2)
-constexpr f32_t TEXT_EQUIP_LABEL_CX = 87.5f, TEXT_EQUIP_LABEL_Y = 195.25f;		// 장비 칸 이름 0행 0열 (Y 는 위 기준), 열마다 + EQUIP_STEP_X, 행마다 + EQUIP_STEP_Y
-constexpr f32_t TEXT_BAG_SORT_CX = 313.f, TEXT_BAG_STORE_ALL_CX = 234.f, TEXT_BAG_BUTTON_CY = 302.4f;	// 가방 "정리", "전부 창고에 보관"
-constexpr f32_t TEXT_STORAGE_SORT_CX = 1188.f, TEXT_STORAGE_SORT_CY = 182.f;	// 창고 "정리"
+constexpr f32_t TEXT_EQUIP_LABEL_CX = 109.375f, TEXT_EQUIP_LABEL_Y = 244.0625f;		// 장비 칸 이름 0행 0열 (Y 는 위 기준), 열마다 + EQUIP_STEP_X, 행마다 + EQUIP_STEP_Y
+constexpr f32_t TEXT_BAG_SORT_CX = 391.25f, TEXT_BAG_STORE_ALL_CX = 292.5f, TEXT_BAG_BUTTON_CY = 378.f;	// 가방 "정리", "전부 창고에 보관"
+constexpr f32_t TEXT_STORAGE_SORT_CX = 1485.f, TEXT_STORAGE_SORT_CY = 227.5f;	// 창고 "정리"
 
 NS_END
 

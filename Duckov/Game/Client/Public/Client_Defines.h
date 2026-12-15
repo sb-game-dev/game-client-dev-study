@@ -11,8 +11,8 @@
 #include "GameObject.h"
 namespace Client
 {
-	static constexpr uint32_t g_iWinSizeX = 1280;
-	static constexpr uint32_t g_iWinSizeY = 720;
+	static constexpr uint32_t g_iWinSizeX = 1600;
+	static constexpr uint32_t g_iWinSizeY = 900;
 
 	static constexpr f32_t g_fPlayerCloseUI = 1.5f;
 

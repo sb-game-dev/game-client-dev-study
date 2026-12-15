@@ -36,8 +36,8 @@ private:
 
 private:
 	f32_t   m_fTime = { 0.f };
-	f32_t   m_fMinRadius = { 8.f };
-	f32_t   m_fMaxRadius = { 12.f };
+	f32_t   m_fMinRadius = { 10.f };
+	f32_t   m_fMaxRadius = { 15.f };
 	f32_t   m_fScaleSpeed = { 6.f };
 
 private:

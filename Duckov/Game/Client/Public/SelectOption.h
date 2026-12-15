@@ -5,17 +5,17 @@
 NS_BEGIN(SelectOption_UI)
 // 위치 좌표 : 직교 공간 (화면 중앙 원점, x 오른쪽, y 위쪽, 1 = 1px). LEFT/TOP 은 사각형의 왼쪽 변 x, 위쪽 변 y
 // 무기 칸 
-constexpr f32_t OPTION_HEIGHT = 25.f, OPTION_STEP = 30.f;		// 옵션 높이, 옵션세로 간격(옵션 너비는 글자 길이에 맞춰 설정)
-constexpr f32_t OPTION_RADIUS = 12.5f;
+constexpr f32_t OPTION_HEIGHT = 31.25f, OPTION_STEP = 37.5f;		// 옵션 높이, 옵션세로 간격(옵션 너비는 글자 길이에 맞춰 설정)
+constexpr f32_t OPTION_RADIUS = 15.625f;
 
-constexpr f32_t FBOX_SIZE = 16.f;
-constexpr f32_t FBOX_RADIUS = 3.5f;
+constexpr f32_t FBOX_SIZE = 20.f;
+constexpr f32_t FBOX_RADIUS = 4.375f;
 
-constexpr f32_t CIRCLE_SIZE = 6.f;
+constexpr f32_t CIRCLE_SIZE = 7.5f;
 
-constexpr f32_t ARROW_SIZE = 16.f;
-constexpr f32_t ARROW_GAP = 12.5f;
-constexpr f32_t ARROW_BOB = 1.5f; 
+constexpr f32_t ARROW_SIZE = 20.f;
+constexpr f32_t ARROW_GAP = 15.625f;
+constexpr f32_t ARROW_BOB = 1.875f; 
 
 constexpr float4_t COLOR_SELECT = { 0.294f, 0.635f, 0.831f, 0.675f };
 constexpr float4_t COLOR_NONSELECT = { 0.f, 0.188f, 0.294f, 0.675f };

@@ -44,9 +44,14 @@ void CBody_TargetDummy::Update(f32_t fDeltaTime)
 void CBody_TargetDummy::Late_Update(f32_t fDeltaTime)
 {
     __super::Late_Update(fDeltaTime);
-    
+    vector_t vCam = CGameInstance::Get().Get_CamPosition();
+    vector_t vPos = XMVectorSet(m_CombinedWorldMatrix.m[3][0], m_CombinedWorldMatrix.m[3][1], m_CombinedWorldMatrix.m[3][2], 1.f);
+    if (XMVectorGetX(XMVector3LengthSq(vPos - vCam)) > 100.f * 100.f)
+        return;
+
     CGameInstance::Get().Add_RenderGroup(RENDERID::PLAYER, dynamic_pointer_cast<CGameObject>(shared_from_this()));
     CGameInstance::Get().Add_RenderGroup(RENDERID::SHADOW, dynamic_pointer_cast<CGameObject>(shared_from_this()));
+    
 }
 
 HRESULT CBody_TargetDummy::Render()

@@ -174,14 +174,14 @@ void CUI_HpBar::Build_Instances()
 		f32_t h = HP_SLIDER_HEIGHT* (1 + fRatio * 0.2f);
 
 		// x,y 흔들기 -> 애니메이션 남은 시간 비율만큼 흔들림
-		f32_t fDeltaX = (CGameInstance::Get().Random(-4, 4)) * fRatio;
-		f32_t fDeltaY = (CGameInstance::Get().Random(-4, 4)) * fRatio;
+		f32_t fDeltaX = (CGameInstance::Get().Random(-5, 5)) * fRatio;
+		f32_t fDeltaY = (CGameInstance::Get().Random(-5, 5)) * fRatio;
 
 		// 크기 + 흔들기에의해 새롭게 업데이트된 Left,Top 구하기
 		f32_t left = x - w * 0.5f + fDeltaX;
 		f32_t top = y + h * 0.5f + fDeltaY;
 
-		Push_Bar(left - 2.f, top + 2.f, w + 4.f, h + 4.f,
+		Push_Bar(left - 2.5f, top + 2.5f, w + 5.f, h + 5.f,
 			1, COLOR_HP_FILL_SIDE, h * 0.5f);
 
 		Push_Bar(left, top, w, h, 
@@ -194,7 +194,7 @@ void CUI_HpBar::Build_Instances()
 			f32_t fScreenY = (1 - XMVectorGetY(vNDC)) * 0.5f * g_iWinSizeY;
 
 			m_fNamePosX = fScreenX - vSize.x * 0.5f;
-			m_fNamePosY = fScreenY - HP_SLIDER_HEIGHT * 0.5f - vSize.y - 2.f;
+			m_fNamePosY = fScreenY - HP_SLIDER_HEIGHT * 0.5f - vSize.y - 2.5f;
 		}
 	}
 }

@@ -5,16 +5,16 @@
 NS_BEGIN(UI_StaminaRing)
 // 위치 좌표 : 직교 공간 (화면 중앙 원점, x 오른쪽, y 위쪽, 1 = 1px). LEFT/TOP 은 사각형의 왼쪽 변 x, 위쪽 변 y
 // HP 바
-constexpr f32_t HP_SLIDER_WIDTH = 54.5f, HP_SLIDER_HEIGHT = 6.f;
-const float2_t HP_OFFSET = { -28.f, 60.f };
+constexpr f32_t HP_SLIDER_WIDTH = 68.125f, HP_SLIDER_HEIGHT = 7.5f;
+const float2_t HP_OFFSET = { -35.f, 75.f };
 
 // 스테미너 
 constexpr float4_t COLOR_HUD_SLOT_BG_LIGHT = { 0.f, 0.f, 0.f, 0.3f };	// 1, 2, V (무기 칸)
 constexpr float4_t COLOR_HUD_SLOT_BG_DARK = { 0.f, 0.f, 0.f, 0.58f };	// 3 ~ 8 (퀵슬롯)
-const f32_t HUD_RING_STAMINA_BG_OUTER_SIZE = 11.25;
-const f32_t HUD_RING_STAMINA_BG_INNER_SIZE = 3.75;
-const f32_t HUD_RING_STAMINA_FILL_OUTER_SIZE = 8.75;
-const f32_t HUD_RING_STAMINA_FILL_INNER_SIZE = 6.25;
+const f32_t HUD_RING_STAMINA_BG_OUTER_SIZE = 14.0625f;
+const f32_t HUD_RING_STAMINA_BG_INNER_SIZE = 4.6875f;
+const f32_t HUD_RING_STAMINA_FILL_OUTER_SIZE = 10.9375f;
+const f32_t HUD_RING_STAMINA_FILL_INNER_SIZE = 7.8125f;
 const float2_t STAMINA_OFFSET = { -30.f,-90.f };
 
 // 색상

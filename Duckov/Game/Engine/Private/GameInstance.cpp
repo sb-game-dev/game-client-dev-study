@@ -445,6 +445,10 @@ float2_t CGameInstance::Measure_Font(const wstring_t& strFontTag, const tchar_t*
 {
 	return m_pFont_Manager->Measure_Font(strFontTag, pText);
 }
+float4_t CGameInstance::Measure_FontBounds(const wstring_t& strFontTag, const tchar_t* pText)
+{
+	return m_pFont_Manager->Measure_FontBounds(strFontTag, pText);
+}
 #pragma endregion
 
 

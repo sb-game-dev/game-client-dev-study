@@ -3,10 +3,10 @@
 #include "Inven.h"
 #include "Player.h"
 namespace {
-    const f32_t g_SizeX = 27.f;
-    const f32_t g_SizeY = 18.f;
-    const f32_t g_CusorSizeX = 36.f;
-    const f32_t g_CusorSizeY = 36.f;
+    const f32_t g_SizeX = 33.75f;
+    const f32_t g_SizeY = 22.5f;
+    const f32_t g_CusorSizeX = 45.f;
+    const f32_t g_CusorSizeY = 45.f;
     const f32_t g_RotZ[4] = { 0.f,90.f,180.f,270.f };
 }
 CClient_Mouse::CClient_Mouse(ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11DeviceContext> pContext)
@@ -123,7 +123,7 @@ void CClient_Mouse::Update(f32_t fDeltaTime)
 
         if (fLen > 1.f)   // 중앙 근처에서는 방향이 없으니 건너뜀
         {
-            const f32_t fRecoilSpeed = 80.f;   // 초당 밀려나는 픽셀
+            const f32_t fRecoilSpeed = 100.f;   // 초당 밀려나는 픽셀
             m_vRecoilRemain.x += fDirX / fLen * fRecoilSpeed * fDeltaTime;
             m_vRecoilRemain.y += fDirY / fLen * fRecoilSpeed * fDeltaTime;
 
@@ -166,10 +166,10 @@ void CClient_Mouse::Update(f32_t fDeltaTime)
     if (pPlayer->Is_Firing() && pInven->Get_ActiveSlot() != EQUIP_SLOT::MELEE)
         static_pointer_cast<CQuarterView_Cam>(CGameInstance::Get().Get_MainCamera())->AddShakeTime(fDeltaTime);
     
-    if (m_fAimSpreadRange > 26.f)
-        m_fAimSpreadRange -= 100 * fDeltaTime;
+    if (m_fAimSpreadRange > 32.5f)
+        m_fAimSpreadRange -= 125 * fDeltaTime;
     else
-        m_fAimSpreadRange = 25.f;
+        m_fAimSpreadRange = 31.25f;
 }
 
 void CClient_Mouse::Late_Update(f32_t fDeltaTime)

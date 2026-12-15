@@ -220,23 +220,23 @@ HRESULT CInven::Render_Font()
 
 	// 퀵슬롯 설명 
 	auto QuickSize = CGameInstance::Get().Measure_Font(TEXT("Font_12"), TEXT("아이템을 슬롯으로 드래그하여 퀵슬롯을 설정하세요"));
-	CGameInstance::Get().Draw_Font(TEXT("Font_12"), TEXT("아이템을 슬롯으로 드래그하여 퀵슬롯을 설정하세요"), XMVectorSet((g_iWinSizeX - QuickSize.x) * 0.5f, 578.f, 0.f, 0.f), XMVectorSet(1.f, 1.f, 1.f, 1.f));
+	CGameInstance::Get().Draw_Font(TEXT("Font_12"), TEXT("아이템을 슬롯으로 드래그하여 퀵슬롯을 설정하세요"), XMVectorSet((g_iWinSizeX - QuickSize.x) * 0.5f, 722.5f, 0.f, 0.f), XMVectorSet(1.f, 1.f, 1.f, 1.f));
 
 	// 퀵슬롯 번호
-	f32_t    fStartX = 478.f;
+	f32_t    fStartX = 597.5f;
 	for (int32_t i = 0; i < 6; ++i)
-		CGameInstance::Get().Draw_Font(TEXT("Font_12"), to_wstring(i + 3).c_str(), XMVectorSet(fStartX + QUICK_STEP * i, 650.f, 0.f, 0.f), XMVectorSet(0.f, 0.f, 0.f, 1.f));
+		CGameInstance::Get().Draw_Font(TEXT("Font_12"), to_wstring(i + 3).c_str(), XMVectorSet(fStartX + QUICK_STEP * i, 812.5f, 0.f, 0.f), XMVectorSet(0.f, 0.f, 0.f, 1.f));
 
 	// 슬롯 폰트(아이템 이름)
 	for(const auto& Font_Desc : m_ItemNameFontDesc )
-		CGameInstance::Get().Draw_Font(TEXT("Font_6"), Font_Desc.strNameItem.c_str(), XMLoadFloat4(&Font_Desc.FontPos), XMVectorSet(1.f, 1.f, 1.f, 1.f));
+		CGameInstance::Get().Draw_Font(TEXT("Font_8"), Font_Desc.strNameItem.c_str(), XMLoadFloat4(&Font_Desc.FontPos), XMVectorSet(1.f, 1.f, 1.f, 1.f));
 
 	// 슬롯 폰트(아이템 개수)
 	for(const auto& Font_Desc : m_ItemNumFontDesc )
 		CGameInstance::Get().Draw_Font(TEXT("Font_8"), to_wstring(Font_Desc.iNumItem).c_str(), XMLoadFloat4(&Font_Desc.FontPos), XMVectorSet(1.f, 1.f, 1.f, 1.f));
 
 	const tchar_t* szLabel[10] = { TEXT("총기"),TEXT("총기"),TEXT("근접 무기"),TEXT("머리"),TEXT("신체"),TEXT("얼굴") ,TEXT("헤드폰") ,TEXT("가방") ,TEXT("토템"), TEXT("토템") };
-	f32_t fStartY = 200.f;
+	f32_t fStartY = 250.f;
 	// 장비창 폰트(라벨)
 	for (uint32_t i = 0; i < 10; ++i)
 	{
@@ -258,7 +258,7 @@ HRESULT CInven::Render_Font()
 		auto LootTitleSize = CGameInstance::Get().Measure_Font(TEXT("Font_30"), m_strLootTag.c_str());
 		auto iNumLootItems = pLootItems->size();
 		wstring str = L"(" + to_wstring(iNumLootItems) + L"/" + to_wstring(((ETOI(iNumLootItems) - 1) / 5 + 1) * 5) + L")";
-		CGameInstance::Get().Draw_Font(TEXT("Font_12"), str.c_str(), XMVectorSet(TEXT_LOOT_TITLE_X + LootTitleSize.x, TEXT_LOOT_TITLE_Y + LootTitleSize.y * 0.5f - 6.f, 0.f, 0.f), XMVectorSet(1.f, 1.f, 1.f, 1.f));
+		CGameInstance::Get().Draw_Font(TEXT("Font_12"), str.c_str(), XMVectorSet(TEXT_LOOT_TITLE_X + LootTitleSize.x, TEXT_LOOT_TITLE_Y + LootTitleSize.y * 0.5f - 7.5f, 0.f, 0.f), XMVectorSet(1.f, 1.f, 1.f, 1.f));
 
 		// 루팅 헤더
 		CGameInstance::Get().Draw_Font(TEXT("Font_12"), m_strLootTag.c_str(), XMVectorSet(TEXT_LOOT_HEADER_X, TEXT_LOOT_HEADER_Y, 0.f, 0.f), XMVectorSet(1.f, 1.f, 1.f, 1.f));
@@ -370,17 +370,17 @@ void CInven::Build_Instances()
 		Push_Slot({ INVEN_AREA::QUICK, i });
 
 	// 퀵슬롯 번호칸 그리기
-	const f32_t    fStartX = -164.f;
+	const f32_t    fStartX = -205.f;
 	for (int32_t i = 0; i < 6; ++i)
-		Push_Rect(fStartX + i * QUICK_STEP, -288.f, 14.f, 14.f, float4_t{ 1.f,1.f,1.f,1.f }, 3.f);
+		Push_Rect(fStartX + i * QUICK_STEP, -360.f, 17.5f, 17.5f, float4_t{ 1.f,1.f,1.f,1.f }, 3.75f);
 
 	// 루팅
 	auto pLootItems = m_pLootItems.lock();
 	if (m_bLootOpen && nullptr != pLootItems && pLootItems->size() > 0)
 	{
 		// 루팅 패널 그리기
-		Push_Rect(LOOT_PANEL_LEFT, LOOT_PANEL_TOP, LOOT_PANEL_WIDTH, 61 + LOOT_STEP * ((ETOI(pLootItems->size()) - 1) / 5 + 1), COLOR_PANEL, RADIUS);
-		CGameInstance::Get().AddBlurField(LOOT_PANEL_LEFT + g_iWinSizeX * 0.5f, g_iWinSizeY * 0.5f - LOOT_PANEL_TOP, LOOT_PANEL_WIDTH, 61 + LOOT_STEP * ((ETOI(pLootItems->size()) - 1) / 5 + 1));
+		Push_Rect(LOOT_PANEL_LEFT, LOOT_PANEL_TOP, LOOT_PANEL_WIDTH, 76.25f + LOOT_STEP * ((ETOI(pLootItems->size()) - 1) / 5 + 1), COLOR_PANEL, RADIUS);
+		CGameInstance::Get().AddBlurField(LOOT_PANEL_LEFT + g_iWinSizeX * 0.5f, g_iWinSizeY * 0.5f - LOOT_PANEL_TOP, LOOT_PANEL_WIDTH, 76.25f + LOOT_STEP * ((ETOI(pLootItems->size()) - 1) / 5 + 1));
 		
 		// 루팅 제목 패널 그리기
 		Push_Rect(LOOT_HEADER_LEFT, LOOT_HEADER_TOP, LOOT_HEADER_WIDTH, LOOT_HEADER_HEIGHT, COLOR_TITLEBAR, RADIUS);
@@ -512,16 +512,16 @@ void CInven::Push_Slot(const SLOT_POS& t)
 	// 아이템 이름 그리기
 	if (pItem)
 	{
-		float2_t fFontSize = CGameInstance::Get().Measure_Font(TEXT("Font_6"), pItem->strItemName.c_str());
-		f32_t fRightMargin = 2.f;
-		f32_t fBarW = fFontSize.x + 0.5f;
-		f32_t fBarH = fFontSize.y + 0.5f;
+		float2_t fFontSize = CGameInstance::Get().Measure_Font(TEXT("Font_8"), pItem->strItemName.c_str());
+		f32_t fRightMargin = 2.5f;
+		f32_t fBarW = fFontSize.x + 0.625f;
+		f32_t fBarH = fFontSize.y + 0.625f;
 		f32_t fBarL = r.x + r.z - fBarW - fRightMargin;
 		f32_t fBarT = r.y - r.w + ITEM_NAME_HEIGHT;
 		Push_Rect(fBarL, fBarT, fBarW, fBarH, COLOR_DURABILITY_BG, fBarH * 0.5f);
 
 		ITEMNAMEFONTS_DESC Desc = {};
-		Desc.FontPos = float4_t(fBarL + g_iWinSizeX * 0.5f, g_iWinSizeY * 0.5f - fBarT + 2.f, 0.f, 1.f);
+		Desc.FontPos = float4_t(fBarL + g_iWinSizeX * 0.5f, g_iWinSizeY * 0.5f - fBarT + 2.5f, 0.f, 1.f);
 		Desc.strNameItem = pItem->strItemName.c_str();
 		m_ItemNameFontDesc.push_back(Desc);
 	}
@@ -531,7 +531,7 @@ void CInven::Push_Slot(const SLOT_POS& t)
 	{
 		f32_t fBarW = r.z / 3.f;
 		f32_t fBarH = r.w * 0.09f;
-		f32_t fRightMargin = 2.f;
+		f32_t fRightMargin = 2.5f;
 		f32_t fBarL = r.x + r.z - fBarW - fRightMargin;
 		f32_t fBarT = r.y - r.w + ITEM_NAME_HEIGHT + fBarH;
 		Push_Bar(fBarL, fBarT, fBarW, fBarH,
@@ -543,15 +543,15 @@ void CInven::Push_Slot(const SLOT_POS& t)
 	{
 		auto iNumItem = pItem->iCount;
 		float2_t fFontSize = CGameInstance::Get().Measure_Font(TEXT("Font_8"), to_wstring(iNumItem).c_str());
-		f32_t fRightMargin = 2.f;
-		f32_t fBarW = fFontSize.x + 2.f;
-		f32_t fBarH = fFontSize.y + 0.5f;
+		f32_t fRightMargin = 2.5f;
+		f32_t fBarW = fFontSize.x + 2.5f;
+		f32_t fBarH = fFontSize.y + 0.625f;
 		f32_t fBarL = r.x + r.z - fBarW - fRightMargin;
 		f32_t fBarT = r.y - r.w + ITEM_NAME_HEIGHT + fBarH;
 		Push_Rect(fBarL, fBarT, fBarW, fBarH, COLOR_DURABILITY_BG, fBarH * 0.5f);
 
 		ITEMNUMFONTS_DESC Desc = {};
-		Desc.FontPos = float4_t(fBarL + g_iWinSizeX * 0.5f, g_iWinSizeY * 0.5f - fBarT + 2.f, 0.f, 1.f);
+		Desc.FontPos = float4_t(fBarL + g_iWinSizeX * 0.5f, g_iWinSizeY * 0.5f - fBarT + 2.5f, 0.f, 1.f);
 		Desc.iNumItem = iNumItem;
 		m_ItemNumFontDesc.push_back(Desc);
 	}
@@ -633,7 +633,7 @@ void CInven::Update_DragState()
 			m_tDraggedItemSlot = {};
 			m_eDragState = DRAG_STATE::IDLE;
 		}
-		else if (labs(m_ptMouse.x - m_ptPress.x) + labs(m_ptMouse.y - m_ptPress.y) > 4)
+		else if (labs(m_ptMouse.x - m_ptPress.x) + labs(m_ptMouse.y - m_ptPress.y) > 5)
 		{
 			// 누른 채로 4픽셀 넘게 움직임 = 드래그 시작
 			m_eDragState = DRAG_STATE::DRAGGING;
@@ -716,7 +716,7 @@ void CInven::Push_ItemIcon(const float4_t& vRect, const shared_ptr<ITEM>& pItem,
 	if (nullptr == pItem)
 		return;
 
-	f32_t fIconSize = min(vRect.z, vRect.w) - 6.f;
+	f32_t fIconSize = min(vRect.z, vRect.w) - 7.5f;
 	f32_t fIconLeft = vRect.x + (vRect.z - fIconSize) * 0.5f;
 	f32_t fIconTop = vRect.y - (vRect.w - fIconSize) * 0.5f;
 	Push_Icon(fIconLeft, fIconTop, fIconSize, fIconSize, pItem->iTypeID, fAlpha);

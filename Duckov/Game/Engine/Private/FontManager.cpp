@@ -34,6 +34,14 @@ float2_t CFontManager::Measure_Font(const wstring_t& strFontTag, const tchar_t* 
     return pFont->Measure(pText);
 }
 
+float4_t CFontManager::Measure_FontBounds(const wstring_t& strFontTag, const tchar_t* pText)
+{
+    auto pFont = Find_Font(strFontTag);
+    if (nullptr == pFont)
+        return float4_t(0.f, 0.f, 0.f, 0.f);
+    return pFont->Measure_DrawBounds(pText);
+}
+
 shared_ptr<class CCustomFont> CFontManager::Find_Font(const wstring_t& strFontTag)
 {
     auto iter = m_Fonts.find(strFontTag);

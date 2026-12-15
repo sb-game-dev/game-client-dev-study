@@ -186,6 +186,7 @@ public:
 	HRESULT		Add_Font(const wstring_t& strFontTag, const tchar_t* pFontFilePath);
 	void		Draw_Font(const wstring_t& strFontTag, const tchar_t* pText, fvector_t vPosition, fvector_t vColor);
 	float2_t	Measure_Font(const wstring_t& strFontTag, const tchar_t* pText);
+	float4_t	Measure_FontBounds(const wstring_t& strFontTag, const tchar_t* pText);	// 실제 글자 픽셀 범위 (left, top, right, bottom)
 #pragma endregion
 
 

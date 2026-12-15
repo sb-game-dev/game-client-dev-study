@@ -5,8 +5,8 @@
 NS_BEGIN(UI_HpBar)
 // 위치 좌표 : 직교 공간 (화면 중앙 원점, x 오른쪽, y 위쪽, 1 = 1px). LEFT/TOP 은 사각형의 왼쪽 변 x, 위쪽 변 y
 // HP 바
-constexpr f32_t HP_SLIDER_WIDTH = 54.5f, HP_SLIDER_HEIGHT = 6.f;
-const float2_t HP_OFFSET = { -28.f, 60.f };
+constexpr f32_t HP_SLIDER_WIDTH = 68.125f, HP_SLIDER_HEIGHT = 7.5f;
+const float2_t HP_OFFSET = { -35.f, 75.f };
 
 // 색상
 constexpr float4_t COLOR_HUD_SLOT_BG_LIGHT = { 0.f, 0.f, 0.f, 0.3f };	// 1, 2, V (무기 칸)

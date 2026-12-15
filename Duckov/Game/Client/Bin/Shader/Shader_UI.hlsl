@@ -8,7 +8,7 @@ cbuffer FrameData : register(b1)
     float4 g_vEye;
 };
 
-static const float2 g_vWinSize = float2(1280.f, 720.f); 
+static const float2 g_vWinSize = float2(1600.f, 900.f); 
 
 Texture2DArray g_IconArray : register(t0);
 SamplerState g_Sampler : register(s0);

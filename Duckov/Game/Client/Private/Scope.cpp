@@ -127,7 +127,7 @@ HRESULT CScope::Update_ConstantBuffer()
     POINT		pt = CGameInstance::Get().Get_MousePos();
 
     m_tCBMouseData.vMousePos = { f32_t(pt.x) , f32_t(pt.y) };
-    m_tCBMouseData.fRange = 200.f;
+    m_tCBMouseData.fRange = 250.f;
     return S_OK;
 }
 HRESULT CScope::Bind_Shader(shared_ptr<CVertexShader> pVS, shared_ptr<CPixelShader> pPS)

@@ -302,7 +302,7 @@ void CWeapon::Update_GunAttack(const f32_t& fDeltaTime)
         m_fFireTimer += m_fFireinterval;
         ++m_iFireCnt;
         auto pClient_Mouse = m_pClient_Mouse.lock();
-        pClient_Mouse->Add_AimSpreadRange(fSpread + 7.4f);
+        pClient_Mouse->Add_AimSpreadRange(fSpread * 1.25f + 9.25f);
     }
     else
         m_iFireCnt = 0;

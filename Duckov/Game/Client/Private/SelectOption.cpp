@@ -217,14 +217,17 @@ void CSelectOption::Build_Instances()
 
 	for (uint32_t i = 0; i < ETOUI(m_Options.size()); ++i)
 	{
-		f32_t fStartX = x + 23.f;
+		f32_t fStartX = x + 28.75f;
 		f32_t fStartY = y + ETOUI(m_Options.size()) * OPTION_HEIGHT * 0.5f - i * OPTION_STEP;
 
 		float2_t vSize = CGameInstance::Get().Measure_Font(TEXT("Font_18"), m_Options[i].c_str());
 
 		if (m_Options.size() > 1)
 			fStartX += FBOX_SIZE;
-		m_Font_Position.push_back({ fStartX + FBOX_SIZE, fStartY - (OPTION_HEIGHT - vSize.y) * 2.f});
+		// 글자를 옵션 칸의 세로 가운데에 배치
+		// 실제 글자 픽셀의 세로 중심((top + bottom) / 2)이 칸 중심에 오도록 그리기 위치를 올림 (직교 공간은 y 위쪽)
+		float4_t vBounds = CGameInstance::Get().Measure_FontBounds(TEXT("Font_18"), m_Options[i].c_str());
+		m_Font_Position.push_back({ fStartX + FBOX_SIZE, fStartY - OPTION_HEIGHT * 0.5f + (vBounds.y + vBounds.w) * 0.5f });
 
 		if (m_iSelectedIndex == i)
 		{
@@ -250,10 +253,15 @@ void CSelectOption::Build_Instances()
 				Push_Icon(fDotCX - ARROW_SIZE * 0.5f, fDotCY - fGap + ARROW_SIZE * 0.5f, ARROW_SIZE, ARROW_SIZE, 1);  // 아래
 			}
 			
-			// F_BOX
-			Push_Rect(fStartX += FBOX_SIZE + vSize.x, fStartY - (OPTION_HEIGHT - vSize.y) * 2.f,
+			// F_BOX : 옵션 칸의 세로 가운데
+			f32_t fFBoxTop = fStartY - (OPTION_HEIGHT - FBOX_SIZE) * 0.5f;
+			Push_Rect(fStartX += FBOX_SIZE + vSize.x, fFBoxTop,
 				FBOX_SIZE, FBOX_SIZE, COLOR_WHITE, FBOX_RADIUS);
-			m_fFBox_Position = { fStartX += 3.f , fStartY - (OPTION_HEIGHT - vSize.y) * 3.f };
+
+			// "F" 글자 : F_BOX 정가운데
+			float4_t vFBounds = CGameInstance::Get().Measure_FontBounds(TEXT("Font_12"), TEXT("F"));
+			m_fFBox_Position = { fStartX + FBOX_SIZE * 0.5f - (vFBounds.x + vFBounds.z) * 0.5f,
+								 fFBoxTop - FBOX_SIZE * 0.5f + (vFBounds.y + vFBounds.w) * 0.5f };
 
 		}
 		else

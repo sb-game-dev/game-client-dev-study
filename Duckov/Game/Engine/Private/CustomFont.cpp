@@ -27,6 +27,13 @@ float2_t CCustomFont::Measure(const wchar_t* pText)
     return vSize;
 }
 
+float4_t CCustomFont::Measure_DrawBounds(const wchar_t* pText)
+{
+    // MeasureString 높이는 줄 간격이라 글자 아래 여백까지 포함됨 -> 실제 글자 픽셀 범위가 필요할 때 사용
+    RECT rc = m_pFont->MeasureDrawBounds(pText, XMFLOAT2(0.f, 0.f));
+    return float4_t((f32_t)rc.left, (f32_t)rc.top, (f32_t)rc.right, (f32_t)rc.bottom);
+}
+
 shared_ptr<CCustomFont> CCustomFont::Create(ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11DeviceContext> pContext, const tchar_t* pFontFilePath)
 {
     auto pInstance = shared_ptr<CCustomFont>(new CCustomFont(pDevice, pContext));

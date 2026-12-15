@@ -5,51 +5,51 @@
 NS_BEGIN(HUD_UI)
 // 위치 좌표 : 직교 공간 (화면 중앙 원점, x 오른쪽, y 위쪽, 1 = 1px). LEFT/TOP 은 사각형의 왼쪽 변 x, 위쪽 변 y
 // 무기 칸 
-constexpr f32_t WEAPON_LEFT = -159.5f, WEAPON_TOP = -271.f;
-constexpr f32_t WEAPON_SIZE = 64.f, WEAPON_STEP = 74.f;          // 무기1 -159.5, 무기2 -85.5
+constexpr f32_t WEAPON_LEFT = -199.375f, WEAPON_TOP = -338.75f;
+constexpr f32_t WEAPON_SIZE = 80.f, WEAPON_STEP = 92.5f;          // 무기1 -159.5, 무기2 -85.5
 
-constexpr f32_t MELEE_LEFT = -11.5f, MELEE_TOP = -295.f, MELEE_SIZE = 40.f;
+constexpr f32_t MELEE_LEFT = -14.375f, MELEE_TOP = -368.75f, MELEE_SIZE = 50.f;
 
-constexpr f32_t WEAPON_RADIUS = 16.f;
+constexpr f32_t WEAPON_RADIUS = 20.f;
 constexpr f32_t BORDER_FRAME = 1.f;			// 칸 테두리 
 constexpr f32_t BORDER_SELECTED = 2.f;		// 선택 테두리   
 
 // 퀵슬롯 3~8 
-constexpr f32_t QUICK_LEFT = 37.5f, QUICK_TOP = -285.f;
-constexpr f32_t QUICK_SIZE = 50.f, QUICK_STEP = 60.f;
+constexpr f32_t QUICK_LEFT = 46.875f, QUICK_TOP = -356.25f;
+constexpr f32_t QUICK_SIZE = 62.5f, QUICK_STEP = 75.f;
 
 // 키 배지 
-constexpr f32_t BADGE_GAP = 2.5f, BADGE_HEIGHT = 20.f, BADGE_PAD_X = 6.f, BADGE_RADIUS = 4.f;
+constexpr f32_t BADGE_GAP = 3.125f, BADGE_HEIGHT = 25.f, BADGE_PAD_X = 7.5f, BADGE_RADIUS = 5.f;
 
 // HP 바
-constexpr f32_t HP_LEFT = -427.f, HP_TOP = -308.2f, HP_WIDTH = 130.f, HP_HEIGHT = 25.f;
-constexpr f32_t HP_SLIDER_LEFT = -403.2f, HP_SLIDER_TOP = -312.2f, HP_SLIDER_WIDTH = 102.7f, HP_SLIDER_HEIGHT = 17.f;
+constexpr f32_t HP_LEFT = -533.75f, HP_TOP = -385.25f, HP_WIDTH = 162.5f, HP_HEIGHT = 31.25f;
+constexpr f32_t HP_SLIDER_LEFT = -504.f, HP_SLIDER_TOP = -390.25f, HP_SLIDER_WIDTH = 128.375f, HP_SLIDER_HEIGHT = 21.25f;
 
 // HP바 아이콘 
-constexpr f32_t HEART_LEFT = -423.1f, HEART_TOP = -311.9f, HEART_SIZE = 17.5f;
+constexpr f32_t HEART_LEFT = -528.875f, HEART_TOP = -389.875f, HEART_SIZE = 21.875f;
 
 // 물방울, 번개 아이콘 크기
-constexpr f32_t HUD_ICON_SIZE = 20.f;
+constexpr f32_t HUD_ICON_SIZE = 25.f;
 
 // 물방울, 번개 아이콘 위치
-const float2_t HUD_ENERGY_CENTER = { -209.5f, -308.2f };
-const float2_t HUD_WATER_CENTER  = { -266.8f, -308.2f };
+const float2_t HUD_ENERGY_CENTER = { -261.875f, -385.25f };
+const float2_t HUD_WATER_CENTER  = { -333.5f, -385.25f };
 
 // 불방울 번개 아이콘 반지름
-const f32_t HUD_RING_OUTER_SIZE = 25.f;			// 바깥 링 반지름
-const f32_t HUD_RING_BORDER = 8.f;				// 바깥 링 두께
-const f32_t HUD_RING_INNER_SIZE = 14.5f;		// 안쪽 원 반지름
-const f32_t HUD_RING_FILL_SIZE = 22.5f;			// 채움 링 반지름
+const f32_t HUD_RING_OUTER_SIZE = 31.25f;			// 바깥 링 반지름
+const f32_t HUD_RING_BORDER = 10.f;				// 바깥 링 두께
+const f32_t HUD_RING_INNER_SIZE = 18.125f;		// 안쪽 원 반지름
+const f32_t HUD_RING_FILL_SIZE = 28.125f;			// 채움 링 반지름
 const f32_t HUD_RING_FILL_BORDER = 0.5f;		// 채움 링 두께
-const f32_t HUD_RING_FILL_INNER_SIZE = 18.5f;	// 채움 링 안쪽 반지름
-const f32_t HUD_RING_ICON_SIZE = 10.f;			// 아이콘 크기
+const f32_t HUD_RING_FILL_INNER_SIZE = 23.125f;	// 채움 링 안쪽 반지름
+const f32_t HUD_RING_ICON_SIZE = 12.5f;			// 아이콘 크기
 
 // 스테미너 
-const f32_t HUD_RING_STAMINA_BG_OUTER_SIZE = 11.25;
-const f32_t HUD_RING_STAMINA_BG_INNER_SIZE = 3.75;
-const f32_t HUD_RING_STAMINA_FILL_OUTER_SIZE = 8.75;
-const f32_t HUD_RING_STAMINA_FILL_INNER_SIZE = 6.25;
-const float2_t STAMINA_OFFSET = { -30.f,-15.f };
+const f32_t HUD_RING_STAMINA_BG_OUTER_SIZE = 14.0625f;
+const f32_t HUD_RING_STAMINA_BG_INNER_SIZE = 4.6875f;
+const f32_t HUD_RING_STAMINA_FILL_OUTER_SIZE = 10.9375f;
+const f32_t HUD_RING_STAMINA_FILL_INNER_SIZE = 7.8125f;
+const float2_t STAMINA_OFFSET = { -37.5f,-18.75f };
 
 
 // 색상

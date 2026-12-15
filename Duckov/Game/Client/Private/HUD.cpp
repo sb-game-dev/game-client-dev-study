@@ -168,10 +168,10 @@ HRESULT CHUD::Render()
 
 	//---------------- 폰트 ----------------//
 	const tchar_t* szLabels[] = { TEXT("1"), TEXT("2"), TEXT("V"), TEXT("3"), TEXT("4"), TEXT("5"), TEXT("6"), TEXT("7"), TEXT("8") };
-	const f32_t    fLabelX[] = { 509.f, 582.f, 643.f, 698.f, 758.f, 818.f, 878.f, 938.f, 998.f };
+	const f32_t    fLabelX[] = { 636.25f, 727.5f, 803.75f, 872.5f, 947.5f, 1022.5f, 1097.5f, 1172.5f, 1247.5f };
 
 	for (int32_t i = 0; i < 9; ++i)
-		CGameInstance::Get().Draw_Font(TEXT("Font_12"), szLabels[i], XMVectorSet(fLabelX[i], 701.f, 0.f, 0.f), XMVectorSet(0.f, 0.f, 0.f, 1.f));
+		CGameInstance::Get().Draw_Font(TEXT("Font_12"), szLabels[i], XMVectorSet(fLabelX[i], 876.25f, 0.f, 0.f), XMVectorSet(0.f, 0.f, 0.f, 1.f));
 	
 	return S_OK;
 }
@@ -216,11 +216,11 @@ void CHUD::Build_Instances()
 		Push_Slot({ HUD_AREA::SLOT, i });
 	
 	// 라벨 배경 박스 (1, 2, V, 3 ~ 8)
-	Push_Rect(-134.5f, -339.f, 14.f, 14.f, float4_t{ 1.f,1.f,1.f,1.f }, 3.f);   // 1
-	Push_Rect(-60.5f, -339.f, 14.f, 14.f, float4_t{ 1.f,1.f,1.f,1.f }, 3.f);	// 2
-	Push_Rect(1.5f, -339.f, 14.f, 14.f, float4_t{ 1.f,1.f,1.f,1.f }, 3.f);		// V
+	Push_Rect(-168.125f, -423.75f, 17.5f, 17.5f, float4_t{ 1.f,1.f,1.f,1.f }, 3.75f);   // 1
+	Push_Rect(-75.625f, -423.75f, 17.5f, 17.5f, float4_t{ 1.f,1.f,1.f,1.f }, 3.75f);	// 2
+	Push_Rect(1.875f, -423.75f, 17.5f, 17.5f, float4_t{ 1.f,1.f,1.f,1.f }, 3.75f);		// V
 	for (int32_t i = 0; i < 6; ++i)
-		Push_Rect(55.5f + i * 60.f, -339.f, 14.f, 14.f, float4_t{ 1.f,1.f,1.f,1.f }, 3.f);
+		Push_Rect(69.375f + i * 75.f, -423.75f, 17.5f, 17.5f, float4_t{ 1.f,1.f,1.f,1.f }, 3.75f);
 
 	// 플레이어 상태 띄우기
 	auto pPlayer = m_pPlayer.lock();
@@ -427,7 +427,7 @@ void CHUD::Push_ItemIcon(const float4_t& vRect, const shared_ptr<ITEM>& pItem, f
 	if (nullptr == pItem)
 		return;
 
-	f32_t fIconSize = min(vRect.z, vRect.w) - 6.f;
+	f32_t fIconSize = min(vRect.z, vRect.w) - 7.5f;
 	f32_t fIconLeft = vRect.x + (vRect.z - fIconSize) * 0.5f;
 	f32_t fIconTop = vRect.y - (vRect.w - fIconSize) * 0.5f;
 	Push_Icon(fIconLeft, fIconTop, fIconSize, fIconSize, pItem->iTypeID, fAlpha);
