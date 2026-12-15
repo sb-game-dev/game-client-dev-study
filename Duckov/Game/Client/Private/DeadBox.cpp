@@ -70,6 +70,7 @@ void CDeadBox::Late_Update(f32_t fDeltaTime)
             pInven->Set_LootOpen(m_pLootItems, TEXT("전리품"));
         break;
     case 1: //  들기
+
         break;
     default:
         break;

@@ -76,12 +76,19 @@ void CTransform::Follow_Route(int32_t iGoalIndex, fvector_t vTargetPos, f32_t fD
 	if (nullptr == pNavigation)
 		return ;
 
-	// 목표지점이 바뀌었을 때 + 플레이어가 0.5 이동했을 때 Route 다시 만들기
-	if (iGoalIndex != pNavigation->Get_RoutGoalIndex() ||
-		XMVectorGetX(XMVector3LengthSq(vTargetPos - XMLoadFloat3(&m_vLastRouteTarget))) > 0.5f * 0.5f)
+	m_fRoutTimer -= fDeltaTime;
+
+	bool_t bGoalChanged = iGoalIndex != pNavigation->Get_RoutGoalIndex();
+	bool_t bTargetMoved = XMVectorGetX(XMVector3LengthSq(vTargetPos - XMLoadFloat3(&m_vLastRouteTarget))) > 1.f * 1.f;
+	bool_t bNoRoute = pNavigation->Get_Route().empty();
+
+
+	// 0.3초에 한번만 + 목표지점이 바뀌었을 때 + 플레이어가 1.f 이동했을 때 Route 다시 만들기
+	if (m_fRoutTimer <0.f && (bGoalChanged || bTargetMoved))
 	{
 		pNavigation->Make_Route(iGoalIndex, Get_State(STATE::POSITION), vTargetPos);
 		XMStoreFloat3(&m_vLastRouteTarget, vTargetPos);
+		m_fRoutTimer = 0.3f;
 	}
 
 	list<float3_t>& Route = pNavigation->Get_Route();
@@ -274,13 +281,17 @@ void CTransform::LookAtSmooth(fvector_t vAt, f32_t fDeltaTime)
 
 	vector_t	vTargetLook = vAt - Get_State(STATE::POSITION);
 	
-	vector_t	vAxis = XMVector3Cross(vLook, vTargetLook);
 	f32_t		vAngle = acosf(XMVectorGetX(XMVector3Dot(vLook, XMVector3Normalize(vTargetLook))));
 
 	if (XMConvertToDegrees(vAngle) < 0.0001f)
 		return;
 
-	matrix_t	RotationMatrix = XMMatrixRotationAxis(vAxis, m_fRotationPerSec * fDeltaTime);
+	vector_t	vAxis = XMVector3Cross(vLook, vTargetLook);
+	if (XMVectorGetX(XMVector3LengthSq(vAxis)) < 1e-8f)
+		vAxis = vUp;
+
+	f32_t fStep = min(vAngle, m_fRotationPerSec * fDeltaTime);
+	matrix_t	RotationMatrix = XMMatrixRotationAxis(vAxis, fStep);
 
 	Set_State(STATE::RIGHT, XMVector3TransformNormal(vRight, RotationMatrix));
 	Set_State(STATE::UP, XMVector3TransformNormal(vUp, RotationMatrix));

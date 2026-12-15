@@ -15,6 +15,8 @@ static const float2 g_vWinSize = float2(1600.f, 900.f);
 
 Texture2DArray g_IconArray : register(t0);
 Texture2DArray g_HUDIconArray : register(t1);
+Texture2DArray g_EquipSlotIconArray : register(t2);
+Texture2DArray g_MoneyIconArray : register(t3);
 
 SamplerState g_PointSampler : register(s0);
 SamplerState g_LinearSampler : register(s1);
@@ -155,6 +157,12 @@ bool InRing(float2 PixelPos, float fDegree, float R, float r)
 float4 PS_MAIN(VS_OUT In) : SV_TARGET
 {
     // 아이콘인 경우
+    if (In.vShape.z > 3.5f)
+        return g_MoneyIconArray.Sample(g_LinearSampler, float3(In.vTexCoord, In.vShape.w)) * In.vColor;
+    
+    if (In.vShape.z > 2.5f)
+        return g_EquipSlotIconArray.Sample(g_LinearSampler, float3(In.vTexCoord, In.vShape.w)) * In.vColor;
+    
     if (In.vShape.z > 1.5f)
         return g_HUDIconArray.Sample(g_LinearSampler, float3(In.vTexCoord, In.vShape.w)) * In.vColor;
     

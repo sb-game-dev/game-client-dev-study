@@ -121,19 +121,6 @@ void CSelectOption::Update(f32_t fDeltaTime)
 
 	m_fArrowTime += fDeltaTime;
 	m_fArrow_OffsetY = ARROW_BOB * sinf(m_fArrowTime * 15.f);
-
-	//if (m_bChangeOption == true && m_fOptionPopUpTime < XM_PI)
-	//{
-	//	m_fOptionPopUpTime += fDeltaTime * 50.f;
-	//	m_fOptionPopUpScale = 0.2f * sinf(m_fOptionPopUpTime) + 1.f;
-	//}
-	//else
-	//{
-	//	m_fOptionPopUpTime = 0.f;
-	//	m_fOptionPopUpScale = 1.f;
-	//	m_bChangeOption = false;
-	//}
-
 }
 
 void CSelectOption::Late_Update(f32_t fDeltaTime)

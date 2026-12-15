@@ -5,8 +5,8 @@
 namespace {
     const f32_t g_SizeX = 33.75f;
     const f32_t g_SizeY = 22.5f;
-    const f32_t g_CusorSizeX = 45.f;
-    const f32_t g_CusorSizeY = 45.f;
+    const f32_t g_CusorSizeX = 30.f;
+    const f32_t g_CusorSizeY = 30.f;
     const f32_t g_RotZ[4] = { 0.f,90.f,180.f,270.f };
 }
 CClient_Mouse::CClient_Mouse(ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11DeviceContext> pContext)

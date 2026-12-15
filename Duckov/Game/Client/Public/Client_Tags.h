@@ -14,6 +14,8 @@ namespace Client
 		inline constexpr const wchar_t* Texture_Mouse = L"Prototype_Component_Texture_Mouse";
 		inline constexpr const wchar_t* Texture_ItemIcons = L"Prototype_Component_Texture_ItemIcons";
 		inline constexpr const wchar_t* Texture_SelectOptionArrow = L"Prototype_Component_Texture_SelectOptionArrow";
+		inline constexpr const wchar_t* Texture_EquipIcon = L"Prototype_Component_Texture_EquipIcon";
+		inline constexpr const wchar_t* Texture_MoneyIcon = L"Prototype_Component_Texture_MoneyIcon";
 		inline constexpr const wchar_t* Texture_HUDIcons = L"Prototype_Component_Texture_HUDIcons";
 		inline constexpr const wchar_t* Texture_Cube = L"Prototype_Component_Texture_Cube";
 		inline constexpr const wchar_t* Texture_Hill = L"Prototype_Component_Texture_Hill";
@@ -89,7 +91,9 @@ namespace Client
 		inline constexpr const wchar_t* Model_Weapon_AK47 = L"mesh/weapons/guns/ig_gun_ak47.bin";
 		inline constexpr const wchar_t* Model_Weapon_M700 = L"mesh/weapons/guns/ig_gun_m700.bin";
 		inline constexpr const wchar_t* Model_Weapon_PM = L"mesh/weapons/guns/ig_gun_pm.bin";
+
 		inline constexpr const wchar_t* Model_Weapon_Axe = L"mesh/weapons/melee_handheld/meleeweaponagent_axe.bin";
+		inline constexpr const wchar_t* Model_Weapon_ButcherKnige = L"mesh/weapons/melee_handheld/meleeweaponagent_butcherknife.bin";
 
 		inline constexpr const wchar_t* Model_Helmet_LV1 = L"mesh/equipment/helmet/ig_helmat_lv1.bin";
 		inline constexpr const wchar_t* Model_Helmet_LV2 = L"mesh/equipment/helmet/ig_helmat_lv2.bin";

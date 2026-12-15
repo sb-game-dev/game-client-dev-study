@@ -81,13 +81,14 @@ HRESULT CBody_Player::Render_Reflection(const matrix_t& matReflect)
 
 HRESULT CBody_Player::Render_Shadow()
 {
-    XMVECTOR vPlane = XMLoadFloat4(m_pGroundPlane);
-    XMVECTOR vToLight = XMVectorSet(-0.5f, 0.5f, -0.5f, 0.f);  // SunLight Direction의 반대, w=0(평행광)
-
-    matrix_t matShadow = XMMatrixShadow(vPlane, vToLight);
-    matrix_t matOffset = XMMatrixTranslation(0.f, 0.01f, 0.f);  // 지형과 z-fighting 방지
-
-    return Render_Mesh(XMLoadFloat4x4(&m_CombinedWorldMatrix) * matShadow * matOffset, m_pPS_Shadow);
+    //XMVECTOR vPlane = XMLoadFloat4(m_pGroundPlane);
+    //XMVECTOR vToLight = XMVectorSet(-0.5f, 0.5f, -0.5f, 0.f);  // SunLight Direction의 반대, w=0(평행광)
+    //
+    //matrix_t matShadow = XMMatrixShadow(vPlane, vToLight);
+    //matrix_t matOffset = XMMatrixTranslation(0.f, 0.01f, 0.f);  // 지형과 z-fighting 방지
+    //
+    //return Render_Mesh(XMLoadFloat4x4(&m_CombinedWorldMatrix) * matShadow * matOffset, m_pPS_Shadow);
+    return S_OK;
 }
 
 HRESULT CBody_Player::Render_Occluded()

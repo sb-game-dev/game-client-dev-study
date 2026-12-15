@@ -140,9 +140,11 @@ BOOL InitInstance(HINSTANCE hInstance, int nCmdShow)
 
    RECT rc{ 0, 0, g_iWinSizeX, g_iWinSizeY };
    AdjustWindowRect(&rc, WS_OVERLAPPEDWINDOW, FALSE);
-
+   
+   // GetSystemMetrics(SM_CXSCREEN) -> 주 모니터의 가로(SM_CXSCREEN) 또는 세로(SM_CYSCREEN)의 해상도를 돌려준다.
    HWND hWnd = CreateWindowW(szWindowClass, szTitle, WS_OVERLAPPEDWINDOW,
-       CW_USEDEFAULT, 0,
+       (GetSystemMetrics(SM_CXSCREEN) - (rc.right - rc.left)) / 2,   
+       (GetSystemMetrics(SM_CYSCREEN) - (rc.bottom - rc.top)) / 2,
        rc.right - rc.left,
        rc.bottom - rc.top, nullptr, nullptr, hInstance, nullptr);
 

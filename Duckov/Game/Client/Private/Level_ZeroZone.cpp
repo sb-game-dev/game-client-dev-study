@@ -19,7 +19,7 @@
 #include "DeadBox_Manager.h"
 #include "Inven.h"
 #include "Client_Func.h"
-
+#include "LevelTrigger.h"
 CLevel_ZeroZone::CLevel_ZeroZone(ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11DeviceContext> pContext)
     :CLevel{ pDevice,pContext }
 {
@@ -195,7 +195,7 @@ bool_t CLevel_ZeroZone::Spawn_Special(const MAPFILE_ENTRY& Entry, uint32_t iLeve
     {
         CLittle_Duck::LITTLEDUCK_DESC Desc{};
         Desc.pBodyTag = Proto::Model_ScavRage;
-        Desc.pWeaponTag = Proto::Model_Weapon_Axe;
+        Desc.pWeaponTag = Proto::Model_Weapon_ButcherKnige;
         Desc.eWeaponType = ITEM_TYPE::MELEE;
         Desc.pHandBone = "CF_wingR_Wings.L_1";
         Desc.vWeaponOffset = { -0.0107f, 0.3619f, -0.2599f };
@@ -321,6 +321,20 @@ HRESULT CLevel_ZeroZone::Ready_Layer_GameObject(const tchar_t* pLayerTag)
     //
     //auto pMirror = CGameInstance::Get().Find_GameObject(ETOUI(LEVEL::ZEROZONE), pLayerTag, GO::Mirror);
     //CGameInstance::Get().Set_Mirror(pMirror);    
+
+    CLevelTrigger::LEVELTRIGGER_DESC LevelTrigger_Desc = {};
+
+    LevelTrigger_Desc.eNextLevel = LEVEL::BASE;
+    LevelTrigger_Desc.vNextPlayerPos = { -4.89f,0.f,-53.221f };
+    LevelTrigger_Desc.fPosX = { 57.363f };
+    LevelTrigger_Desc.fPosY = { -1.508f };
+    LevelTrigger_Desc.fPosZ = { -215.232f };
+    LevelTrigger_Desc.strOptionName = TEXT("벙커 들어가기");
+
+    if (FAILED(CGameInstance::Get().Add_GameObject(ETOUI(LEVEL::ZEROZONE), Proto::Obj_LevelTrigger,
+        ETOUI(LEVEL::ZEROZONE), pLayerTag, GO::LevelTrigger, &LevelTrigger_Desc)))
+        return E_FAIL;
+
 
     auto pPlayer_PointLight = CPlayer_PointLight::Create(m_pDevice, m_pContext);
     pPlayer_PointLight->SetPlayer(pPlayer);

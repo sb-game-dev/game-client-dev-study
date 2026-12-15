@@ -88,7 +88,7 @@ HRESULT CInven::Initialize(void* pArg)
 	m_vecBackPack[7] = Make_Item(make_shared<GUN>(), ITEM_TYPE::GUN, TEXT("PM"), ITEM_ID::PST_PM_NORMAL, 1, 1, 1, 100, 100);
 	m_vecBackPack[7]->strModelPath = Proto::Model_Weapon_PM;
 
-	m_vecBackPack[8] = Make_Item(make_shared<ITEM>(), ITEM_TYPE::TOTEM, L"토템: 갑옷 Ⅰ", ITEM_ID::TOTEM_ARMOR, 1, 1, 1);
+	m_vecBackPack[8] = Make_Item(make_shared<ITEM>(), ITEM_TYPE::TOTEM, L"토템: 갑옷 I", ITEM_ID::TOTEM_ARMOR, 1, 1, 1);
 
 	m_vecBackPack[9] = Make_Item(make_shared<GUN>(), ITEM_TYPE::GUN, TEXT("M700"), ITEM_ID::SNIPER_M700_NORMAL, 1, 1, 1, 100, 45);
 	m_vecBackPack[9]->strModelPath = Proto::Model_Weapon_M700;
@@ -202,6 +202,10 @@ HRESULT CInven::Render()
 
 	if (FAILED(m_pIconTexCom->Set_TexturePS(0, 0)))
 		return E_FAIL;
+	if (FAILED(m_pEquipIconTexCom->Set_TexturePS(0, 2)))
+		return E_FAIL;
+	if (FAILED(m_pMoneyIconTexCom->Set_TexturePS(0, 3)))
+		return E_FAIL;
 
 	m_pContext->DrawIndexedInstanced(m_iIndexCnt, iCount, 0, 0, 0);
 
@@ -212,11 +216,17 @@ HRESULT CInven::Render()
 
 HRESULT CInven::Render_Font()
 {
+	// 현금
+	auto vSize = CGameInstance::Get().Measure_Font(TEXT("Font_30"), to_wstring(m_iCash).c_str());
+	float x = CASH_RIGHT - vSize.x;
+	float y = MONEY_TOP;
+	CGameInstance::Get().Draw_Font(TEXT("Font_30"), to_wstring(m_iCash).c_str(), XMVectorSet(g_iWinSizeX * 0.5f + x - 5.f, g_iWinSizeY * 0.5f - y + 5.f, 0.f, 0.f), XMVectorSet(1.f, 1.f, 1.f, 1.f));
+
 	// 장비
 	CGameInstance::Get().Draw_Font(TEXT("Font_12"), TEXT("장비"), XMVectorSet(TEXT_EQUIP_TITLE_X, TEXT_EQUIP_TITLE_Y, 0.f, 0.f), XMVectorSet(1.f, 1.f, 1.f, 1.f));
 
 	// 가방( 20 / 73 )
-	CGameInstance::Get().Draw_Font(TEXT("Font_12"), TEXT("가방"), XMVectorSet(TEXT_BAG_HEADER_X, TEXT_BAG_HEADER_Y, 0.f, 0.f), XMVectorSet(1.f, 1.f, 1.f, 1.f));
+	CGameInstance::Get().Draw_Font(TEXT("Font_18"), TEXT("가방"), XMVectorSet(TEXT_BAG_HEADER_X, TEXT_BAG_HEADER_Y, 0.f, 0.f), XMVectorSet(1.f, 1.f, 1.f, 1.f));
 
 	// 퀵슬롯 설명 
 	auto QuickSize = CGameInstance::Get().Measure_Font(TEXT("Font_12"), TEXT("아이템을 슬롯으로 드래그하여 퀵슬롯을 설정하세요"));
@@ -246,8 +256,6 @@ HRESULT CInven::Render_Font()
 			fStartY + EQUIP_STEP_Y * (i / 5), 0.f, 1.f), XMVectorSet(1.f, 1.f, 1.f, 1.f));
 	}
 	
-
-
 	auto pLootItems = m_pLootItems.lock();
 	if (nullptr != pLootItems)
 	{
@@ -342,7 +350,31 @@ void CInven::Build_Instances()
 	m_ItemNumFontDesc.clear();
 	m_ItemNameFontDesc.clear();
 
-	//// 패널 그리기
+
+	// 은행 돈
+	// 아이콘
+
+
+	// 현금
+	m_iCash = { 0 };
+	for (const auto& pBagSlot : m_vecBackPack)
+	{
+		if (nullptr == pBagSlot)
+			continue;
+		if (pBagSlot->iTypeID == ETOI(ITEM_ID::CASH))
+			m_iCash += pBagSlot->iCount;
+	}
+	// 패널
+	auto vSize = CGameInstance::Get().Measure_Font(TEXT("Font_30"), to_wstring(m_iCash).c_str());
+	Push_Rect(CASH_RIGHT - (CASH_BASE_WIDTH + vSize.x), MONEY_TOP,
+		vSize.x + CASH_BASE_WIDTH, MONEY_HEIGHT, COLOR_MONEY_BG, MONEY_RADIUS);
+
+	// 아이콘
+	Push_MoneyIcon(CASH_RIGHT - (CASH_BASE_WIDTH + vSize.x) + MONEY_ICON_OFFSET_X, MONEY_TOP,
+		MONEY_ICON_SIZE, MONEY_HEIGHT, 1, 1);
+
+
+	// 패널 그리기
 	Push_Rect(PANEL_LEFT, PANEL_TOP, PANEL_WIDTH, PANEL_HEIGHT, COLOR_PANEL, RADIUS);
 	// 블러 셰이더는 픽셀 좌표(좌상단 원점)로 판정하므로 다시 변환해서 넘김
 	CGameInstance::Get().AddBlurField(PANEL_LEFT + g_iWinSizeX * 0.5f, g_iWinSizeY * 0.5f - PANEL_TOP, PANEL_WIDTH, PANEL_HEIGHT);
@@ -446,8 +478,17 @@ HRESULT CInven::Ready_Components()
 		return E_FAIL; 
 
 	if (FAILED(__super::Add_Component(ETOUI(LEVEL::STATIC), Proto::Texture_ItemIcons,
-			TEXT("Com_IconTex"), m_pIconTexCom)))
+			TEXT("Com_ItemIconTex"), m_pIconTexCom)))
 		return E_FAIL;	
+
+	if (FAILED(__super::Add_Component(ETOUI(LEVEL::STATIC), Proto::Texture_EquipIcon,
+			TEXT("Com_EquipIconTex"), m_pEquipIconTexCom)))
+		return E_FAIL;	
+
+	if (FAILED(__super::Add_Component(ETOUI(LEVEL::STATIC), Proto::Texture_MoneyIcon,
+			TEXT("Com_MoneyIconTex"), m_pMoneyIconTexCom)))
+		return E_FAIL;	
+
 	return S_OK;
 }
 
@@ -493,6 +534,27 @@ void CInven::Push_Icon(f32_t fLeft, f32_t fTop, f32_t fWidth, f32_t fHeight, int
 	m_Instances.push_back({ { fSnapLeft, fSnapTop, fSnapRight - fSnapLeft, fSnapTop - fSnapBottom },
 							{ 1.f, 1.f, 1.f, fAlpha }, { 0.f, 0.f, 1.f, (f32_t)iIconIndex }, { 0.f, 0.f, 1.f, 1.f } });
 }
+void CInven::Push_EquipIcon(f32_t fLeft, f32_t fTop, f32_t fWidth, f32_t fHeight, int32_t iIconIndex, f32_t fAlpha)
+{
+	f32_t fSnapLeft = floorf(fLeft + 0.5f);
+	f32_t fSnapTop = floorf(fTop + 0.5f);
+	f32_t fSnapRight = floorf(fLeft + fWidth + 0.5f);
+	f32_t fSnapBottom = floorf(fTop - fHeight + 0.5f);
+
+	m_Instances.push_back({ { fSnapLeft, fSnapTop, fSnapRight - fSnapLeft, fSnapTop - fSnapBottom },
+							{ 1.f, 1.f, 1.f, fAlpha }, { 0.f, 0.f, 3.f, (f32_t)iIconIndex }, { 0.f, 0.f, 1.f, 1.f } });
+}
+
+void CInven::Push_MoneyIcon(f32_t fLeft, f32_t fTop, f32_t fWidth, f32_t fHeight, int32_t iIconIndex, f32_t fAlpha)
+{
+	f32_t fSnapLeft = floorf(fLeft + 0.5f);
+	f32_t fSnapTop = floorf(fTop + 0.5f);
+	f32_t fSnapRight = floorf(fLeft + fWidth + 0.5f);
+	f32_t fSnapBottom = floorf(fTop - fHeight + 0.5f);	
+
+	m_Instances.push_back({ { fSnapLeft, fSnapTop, fSnapRight - fSnapLeft, fSnapTop - fSnapBottom },
+							{ 1.f, 1.f, 1.f, fAlpha }, { 0.f, 0.f, 4.f, (f32_t)iIconIndex }, { 0.f, 0.f, 1.f, 1.f } });
+}
 void CInven::Push_Slot(const SLOT_POS& t)
 {
 	// 매개변수 t를 통째로 그리는 함수
@@ -505,10 +567,17 @@ void CInven::Push_Slot(const SLOT_POS& t)
 	// 아이템 아이콘 그리기
 	// 드래그를 한 상태이고 현재 위치가 드래그를 시작한 위치라면 알파값을 0.3으로 설정하여 살짝 투명하게 그림
 	// 드래그를 한 상태가 아니라면 현재 위치에 있는 아이템을 알파값 1로 설정하여 그린다.
-	bool_t bDragSource = (m_eDragState == DRAG_STATE::DRAGGING && t == m_tDraggedItemSlot);
 	auto pItem = Get_SlotItem(t);
-	Push_ItemIcon(r, pItem, bDragSource ? ALPHA_DRAG_SOURCE : 1.f);
-
+	if (pItem != nullptr)
+	{
+		bool_t bDragSource = (m_eDragState == DRAG_STATE::DRAGGING && t == m_tDraggedItemSlot);
+		Push_ItemIcon(r, pItem, bDragSource ? ALPHA_DRAG_SOURCE : 1.f);
+	}
+	else if(t.eArea == INVEN_AREA::EQUIP)
+	{
+		Push_EquipIcon(r.x + EQUIP_EMPTY_ICON_OFFSET_X, r.y - EQUIP_EMPTY_ICON_OFFSET_Y,
+			EQUIP_EMPTY_ICON_SIZE, EQUIP_EMPTY_ICON_SIZE, t.iIndex, ALPHA_EQUIP_EMPTY_ICON);
+	}
 	// 아이템 이름 그리기
 	if (pItem)
 	{

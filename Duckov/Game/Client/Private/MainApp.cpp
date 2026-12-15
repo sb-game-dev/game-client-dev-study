@@ -160,6 +160,31 @@ HRESULT CMainApp::Ready_Prototype_For_StaticLV()
         CTexture::Create(m_pDevice, m_pContext, TEXT("../../../Resource/UI/Interact/interact_arrows.dds"), 1))))
         return E_FAIL;
 
+    // 마우스 조준선
+    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(LEVEL::STATIC), Proto::Texture_Mouse,
+        CTexture::Create(m_pDevice, m_pContext, TEXT("../../../Resource/UI/Mouse/cursor%d.png"), 4))))
+        return E_FAIL;
+
+    // 아이템 아이콘
+    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(LEVEL::STATIC), Proto::Texture_ItemIcons,
+        CTexture::Create(m_pDevice, m_pContext, TEXT("../../../Resource/Inventory/IconArray/icons_128.dds"), 1))))
+        return E_FAIL;
+
+    // HUD 아이콘
+    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(LEVEL::STATIC), Proto::Texture_HUDIcons,
+        CTexture::Create(m_pDevice, m_pContext, TEXT("../../../Resource/Inventory/IconArray/hud_icons.dds"), 1))))
+        return E_FAIL;
+
+    // 장비창 아이콘
+    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(LEVEL::STATIC), Proto::Texture_EquipIcon,
+        CTexture::Create(m_pDevice, m_pContext, TEXT("../../../Resource/Inventory/IconArray/equip_slot_icons.dds"), 1))))
+        return E_FAIL;
+
+    // 돈 아이콘
+    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(LEVEL::STATIC), Proto::Texture_MoneyIcon,
+        CTexture::Create(m_pDevice, m_pContext, TEXT("../../../Resource/Inventory/IconArray/money_icons.dds"), 1))))
+        return E_FAIL;
+
     //================== 셰이더 ==================
     if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(LEVEL::STATIC), Proto::VS_UI,
         CVertexShader::Create(m_pDevice, m_pContext, L"../Bin/Shader/Shader_Inventory.hlsl",
@@ -372,6 +397,12 @@ HRESULT CMainApp::Ready_Prototype_For_StaticLV()
             "../../../Resource/prefabs/weapons/melee_handheld/MeleeWeaponAgent_Axe.bin"))))
         return E_FAIL;
 
+    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(LEVEL::STATIC),
+        Proto::Model_Weapon_ButcherKnige,
+        CModel::Create(m_pDevice, m_pContext, MODEL::NONANIM,
+            "../../../Resource/prefabs/weapons/melee_handheld/meleeweaponagent_butcherknife.bin"))))
+        return E_FAIL;
+
     // 방어구(헬멧)
     if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(LEVEL::STATIC),
         Proto::Model_Helmet_LV1,
@@ -483,21 +514,6 @@ HRESULT CMainApp::Ready_Prototype_For_StaticLV()
         CVIBuffer_Rect::Create(m_pDevice, m_pContext))))
         return E_FAIL;
 
-    //================== 텍스처 ==================
-    // 마우스 조준선
-    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(LEVEL::STATIC), Proto::Texture_Mouse,
-        CTexture::Create(m_pDevice, m_pContext, TEXT("../../../Resource/UI/Mouse/cursor%d.png"), 4))))
-        return E_FAIL;
-
-    // 아이템 아이콘
-    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(LEVEL::STATIC), Proto::Texture_ItemIcons,
-        CTexture::Create(m_pDevice, m_pContext, TEXT("../../../Resource/Inventory/IconArray/icons_128.dds"), 1))))
-        return E_FAIL;
-
-    // 아이템 아이콘
-    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(LEVEL::STATIC), Proto::Texture_HUDIcons,
-        CTexture::Create(m_pDevice, m_pContext, TEXT("../../../Resource/Inventory/IconArray/hud_icons.dds"), 1))))
-        return E_FAIL;
     //================== Collider ==================
     if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(LEVEL::STATIC), Proto::Cube_Collider,
         CCube_Collider::Create(m_pDevice, m_pContext))))

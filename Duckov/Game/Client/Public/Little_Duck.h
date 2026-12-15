@@ -44,7 +44,7 @@ private:
 	shared_ptr<class CWeapon_TargetDummy>	m_pWeapon_LittleDuck;
 
 	f32_t				m_fDetectRange = { 10.f };
-	f32_t				m_fLostRange = { 15.f };
+	f32_t				m_fLostRange = { 25.f };
 	f32_t				m_fAttackRange = { 8.f };
 	f32_t				m_fCloseRage = { 3.f };
 	f32_t				m_fRollCoolTime = { 0.f };

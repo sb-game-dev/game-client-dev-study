@@ -14,6 +14,13 @@ constexpr f32_t EQUIP_WIDTH = 56.25f, EQUIP_HEIGHT = 53.75f;
 constexpr f32_t EQUIP_STEP_X = 72.5f, EQUIP_STEP_Y = 80.f;
 constexpr int32_t EQUIP_COLS = 5;
 
+// 빈 장비칸 아이콘 (equip_slot_icons.dds, 슬라이스 번호 = EQUIP_SLOT 순서) : 원작 SlotIcon 60x60, #FFFFFF33
+// 텍스처가 비율 유지로 정사각형 안에 들어가 있으므로 정사각형 그대로 칸 가운데에 그리면 됨
+constexpr f32_t EQUIP_EMPTY_ICON_SIZE = 37.5f;
+constexpr f32_t EQUIP_EMPTY_ICON_OFFSET_X = (EQUIP_WIDTH - EQUIP_EMPTY_ICON_SIZE) * 0.5f;		// 칸 왼쪽 변 + 9.375
+constexpr f32_t EQUIP_EMPTY_ICON_OFFSET_Y = (EQUIP_HEIGHT - EQUIP_EMPTY_ICON_SIZE) * 0.5f;		// 칸 위쪽 변 - 8.125
+constexpr f32_t ALPHA_EQUIP_EMPTY_ICON = 0.2f;
+
 // 가방 그리드
 constexpr f32_t BAG_LEFT = -735.f, BAG_TOP = 42.5f;             
 constexpr f32_t BAG_SIZE = 70.f;
@@ -67,6 +74,30 @@ constexpr f32_t BORDER_PLACEABLE = 1.5f;    // 놓을 수 있는 칸
 // 아이콘 알파
 constexpr f32_t ALPHA_DRAG_SOURCE = 0.3f;   // 끌고 있는 아이템의 원래 칸
 constexpr f32_t ALPHA_DRAGGED = 0.9f;		// 커서를 따라오는 아이콘
+
+// ==================== 은행 / 현금 ====================
+// 원작 LootView/EquipmentAndInventory/Title/MoneyAndCash. 두 칸이 오른쪽 끝에 붙고 글자 폭에 따라 칸 너비가 바뀜
+// Tb = 은행 숫자 폭, Tc = 현금 숫자 폭 (Measure_Font)
+//   현금 칸 : 오른쪽 변 CASH_RIGHT, 너비 CASH_BASE_WIDTH + Tc -> 왼쪽 변 = CASH_RIGHT - (CASH_BASE_WIDTH + Tc)
+//   은행 칸 : 오른쪽 변 = 현금 칸 왼쪽 변 - BANK_CASH_GAP, 너비 BANK_BASE_WIDTH + Tb
+// 아이콘 텍스처 money_icons.dds : 0 = 은행 (Cash), 1 = 현금 (Banknote, 정사각형 안에 37.5x25.4 로 들어가 있음)
+constexpr f32_t MONEY_TOP = 347.5f, MONEY_HEIGHT = 37.5f;			// 두 칸 공통 (아래 변 310)
+constexpr f32_t CASH_RIGHT = -353.75f;
+constexpr f32_t CASH_BASE_WIDTH = 60.f, BANK_BASE_WIDTH = 57.5f;
+constexpr f32_t BANK_CASH_GAP = 2.5f;
+constexpr f32_t MONEY_RADIUS = 6.5f;
+
+constexpr int32_t ICON_BANK = 0, ICON_CASH = 1;
+constexpr f32_t MONEY_ICON_SIZE = 37.5f;
+constexpr f32_t MONEY_ICON_OFFSET_X = 10.f;			// 칸 왼쪽 변 + 10
+constexpr f32_t MONEY_ICON_CENTER_Y = 328.75f;		// 아이콘, 숫자 모두 세로 가운데
+
+constexpr f32_t BANK_TEXT_OFFSET_X = 47.5f;		// 은행 숫자 : 칸 왼쪽 변 + 47.5 (아이콘 바로 오른쪽)
+constexpr f32_t CASH_TEXT_OFFSET_X = 50.f;			// 현금 숫자 : 칸 왼쪽 변 + 50 (아이콘 오른쪽 + 2.5)
+
+constexpr f32_t FONT_MONEY = 17.f;					// 원작 36 -> 22.5px (원작은 자동 크기라 실제로는 조금 작을 수 있음)
+
+constexpr float4_t COLOR_MONEY_BG = { 0.329f, 0.569f, 0.718f, 0.6f };	// #5491B7, 알파 0.6 (원작은 블러 + #5491B7)
 
 // ==================== 퀵슬롯 ====================
 // 퀵슬롯 패널
@@ -144,6 +175,7 @@ constexpr f32_t TEXT_STORAGE_HEADER_X = 1161.875f, TEXT_STORAGE_HEADER_Y = 220.f
 constexpr f32_t TEXT_EQUIP_LABEL_CX = 109.375f, TEXT_EQUIP_LABEL_Y = 244.0625f;		// 장비 칸 이름 0행 0열 (Y 는 위 기준), 열마다 + EQUIP_STEP_X, 행마다 + EQUIP_STEP_Y
 constexpr f32_t TEXT_BAG_SORT_CX = 391.25f, TEXT_BAG_STORE_ALL_CX = 292.5f, TEXT_BAG_BUTTON_CY = 378.f;	// 가방 "정리", "전부 창고에 보관"
 constexpr f32_t TEXT_STORAGE_SORT_CX = 1485.f, TEXT_STORAGE_SORT_CY = 227.5f;	// 창고 "정리"
+constexpr f32_t TEXT_MONEY_CY = 121.25f;					// 은행 / 현금 숫자 세로 가운데 (X 는 직교 X + 800)
 
 NS_END
 
@@ -205,6 +237,8 @@ private:
 	shared_ptr<CVertexShader>				m_pVSCom;
 	shared_ptr<CPixelShader>				m_pPSCom;
 	shared_ptr<CTexture>					m_pIconTexCom;
+	shared_ptr<CTexture>					m_pEquipIconTexCom;
+	shared_ptr<CTexture>					m_pMoneyIconTexCom;
 
 	
 	ComPtr<ID3D11Buffer>					m_pInstanceVB;
@@ -220,6 +254,9 @@ private:
 	vector<shared_ptr<ITEM>>				m_vecBackPack;
 	vector<shared_ptr<ITEM>>				m_vecStorage;
 	weak_ptr<vector<shared_ptr<ITEM>>>		m_pLootItems;
+
+	uint32_t								m_iBank = {};
+	uint32_t								m_iCash = {};
 
 	wstring_t								m_strLootTag = {};
 
@@ -255,6 +292,8 @@ private:
 	void							Push_Rect(f32_t fLeft, f32_t fTop, f32_t fWidth, f32_t fHeight, float4_t vColor, f32_t fRadius = 0.f, f32_t fBorder = 0.f);// fBorder : 외곽선 두께
 	void							Push_Bar(f32_t fLeft, f32_t fTop, f32_t fWidth, f32_t fHeight, f32_t fRatio, float4_t vBgColor, float4_t vFillColor, f32_t fRadius); 
 	void							Push_Icon(f32_t fLeft, f32_t fTop, f32_t fWidth, f32_t fHeight, int32_t iIcon, f32_t fAlpha = 1.f);
+	void							Push_EquipIcon(f32_t fLeft, f32_t fTop, f32_t fWidth, f32_t fHeight, int32_t iIconIndex, f32_t fAlpha);
+	void							Push_MoneyIcon(f32_t fLeft, f32_t fTop, f32_t fWidth, f32_t fHeight, int32_t iIconIndex, f32_t fAlpha);
 	void							Push_ItemIcon(const float4_t& vRect, const shared_ptr<ITEM>& pItem, f32_t fAlpha);
 	void							Push_Slot(const SLOT_POS& t);
 

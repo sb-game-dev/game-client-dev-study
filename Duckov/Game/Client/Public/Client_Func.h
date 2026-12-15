@@ -61,12 +61,79 @@ namespace Client
 
 		auto pArmor2 = make_shared<ARMOR>();
 		pArmor2->eSlot = ARMOR_SLOT::HEAD;
-		Make_Item(pArmor2, ITEM_TYPE::ARMOR, Proto::Model_Helmet_LV3, ITEM_ID::HELMATLV3, 2, 100, 50);
+		Make_Item(pArmor2, ITEM_TYPE::ARMOR, TEXT("Æ¯°ø´ë Çï¸ä"), ITEM_ID::HELMATLV3, 2, 1, 1);
+		pArmor2->strModelPath = Proto::Model_Helmet_LV3;
 		Items.push_back(pArmor2);
 
 		if (rand() % 2 == 0) Items.push_back(Make_Item(make_shared<ITEM>(), ITEM_TYPE::MISC, L"·¹µå ÄÚ¾î Á¶°¢", ITEM_ID::FLAMINGCORE, 1, rand() % 2 + 1, 99));
 		if (rand() % 2 == 0) Items.push_back(Make_Item(make_shared<ITEM>(), ITEM_TYPE::MEDICAL, L"ÁöÇ÷ ºØ´ë", ITEM_ID::BANDAGE, 1, 2, 3));
 		if (rand() % 2 == 0) Items.push_back(Make_Item(make_shared<ITEM>(), ITEM_TYPE::MISC, L"Çö±Ý", ITEM_ID::CASH, 1, rand() % 200 + 500, INT_MAX));
+	}
+
+	inline void Make_DeadBox_ScavRage(vector<shared_ptr<ITEM>>& Items, LEVEL eLevel = LEVEL::ZEROZONE)
+	{
+		Items.clear();
+		
+		switch (eLevel)
+		{
+		case Client::LEVEL::ZEROZONE:
+			Items.push_back(Make_Item(make_shared<MELEE>(), ITEM_TYPE::MELEE, TEXT("Á¤À°Ä®"), ITEM_ID::BUTCHERKNIFE, 1, 1, 1, 100, 100));
+			Items.back()->strModelPath = Proto::Model_Weapon_ButcherKnige;
+
+			if (rand() % 2 == 0) Items.push_back(Make_Item(make_shared<ITEM>(), ITEM_TYPE::MISC, L"ÄÝµå ÄÚ¾î Á¶°¢", ITEM_ID::COLDCORE, 1, 1, 99));
+			if (rand() % 2 == 0) Items.push_back(Make_Item(make_shared<ITEM>(), ITEM_TYPE::MISC, L"±êÅÐ", ITEM_ID::FEATHER, 1, 1, 99));
+			if (rand() % 2 == 0) Items.push_back(Make_Item(make_shared<ITEM>(), ITEM_TYPE::MISC, L"³ÊÆ®", ITEM_ID::NUT, 1, 1, 99));
+			if (rand() % 2 == 0) Items.push_back(Make_Item(make_shared<ITEM>(), ITEM_TYPE::MISC, L"¹èÅÍ¸®", ITEM_ID::BATTERYR6, 1, 1, 99));
+			if (rand() % 2 == 0) Items.push_back(Make_Item(make_shared<ITEM>(), ITEM_TYPE::MEDICAL, L"ÁöÇ÷ ºØ´ë", ITEM_ID::BANDAGE, 1, 2, 3));
+			if (rand() % 2 == 0) Items.push_back(Make_Item(make_shared<ITEM>(), ITEM_TYPE::MISC, L"Çö±Ý", ITEM_ID::CASH, 1, rand() % 200 + 100, INT_MAX));
+			break;
+		case Client::LEVEL::LAB_1:
+			break;
+		case Client::LEVEL::LAB_2:
+			break;
+		default:
+			break;
+		}
+	}
+	inline void Make_DeadBox_LightMan(vector<shared_ptr<ITEM>>& Items, LEVEL eLevel = LEVEL::ZEROZONE)
+	{
+		Items.clear();
+
+		Items.push_back(Make_Item(make_shared<MELEE>(), ITEM_TYPE::MELEE, TEXT("ÀüÅõ µµ³¢"), ITEM_ID::AXE, 1, 1, 1, 100, 100));
+		Items.back()->strModelPath = Proto::Model_Weapon_Axe;
+
+		if (rand() % 2 == 0) Items.push_back(Make_Item(make_shared<ITEM>(), ITEM_TYPE::MISC, L"ÄÝµå ÄÚ¾î Á¶°¢", ITEM_ID::COLDCORE, 1, 1, 99));
+		if (rand() % 2 == 0) Items.push_back(Make_Item(make_shared<ITEM>(), ITEM_TYPE::MISC, L"±êÅÐ", ITEM_ID::FEATHER, 1, 1, 99));
+		if (rand() % 2 == 0) Items.push_back(Make_Item(make_shared<ITEM>(), ITEM_TYPE::MISC, L"³ÊÆ®", ITEM_ID::NUT, 1, 1, 99));
+		if (rand() % 2 == 0) Items.push_back(Make_Item(make_shared<ITEM>(), ITEM_TYPE::MISC, L"¹èÅÍ¸®", ITEM_ID::BATTERYR6, 1, 1, 99));
+		if (rand() % 2 == 0) Items.push_back(Make_Item(make_shared<ITEM>(), ITEM_TYPE::MEDICAL, L"ÁöÇ÷ ºØ´ë", ITEM_ID::BANDAGE, 1, 2, 3));
+		if (rand() % 2 == 0) Items.push_back(Make_Item(make_shared<ITEM>(), ITEM_TYPE::MISC, L"Çö±Ý", ITEM_ID::CASH, 1, rand() % 200 + 100, INT_MAX));
+
+	}
+	inline void Make_DeadBox_Usec(vector<shared_ptr<ITEM>>& Items, LEVEL eLevel = LEVEL::ZEROZONE)
+	{
+		Items.clear();
+
+		switch (eLevel)
+		{
+		case Client::LEVEL::ZEROZONE:
+			Items.push_back(Make_Item(make_shared<GUN>(), ITEM_TYPE::GUN, TEXT("AK-74U"), ITEM_ID::S_AK74_LV_2, 2, 1, 1, 100, 45));
+			Items.back()->strModelPath = Proto::Model_Weapon_AK47;
+
+			if (rand() % 2 == 0) Items.push_back(Make_Item(make_shared<ITEM>(), ITEM_TYPE::MISC, L"ÄÝµå ÄÚ¾î Á¶°¢", ITEM_ID::COLDCORE, 1, 1, 99));
+			if (rand() % 2 == 0) Items.push_back(Make_Item(make_shared<ITEM>(), ITEM_TYPE::MISC, L"±êÅÐ", ITEM_ID::FEATHER, 1, 1, 99));
+			if (rand() % 2 == 0) Items.push_back(Make_Item(make_shared<ITEM>(), ITEM_TYPE::MISC, L"³ÊÆ®", ITEM_ID::NUT, 1, 1, 99));
+			if (rand() % 2 == 0) Items.push_back(Make_Item(make_shared<ITEM>(), ITEM_TYPE::MISC, L"¹èÅÍ¸®", ITEM_ID::BATTERYR6, 1, 1, 99));
+			if (rand() % 2 == 0) Items.push_back(Make_Item(make_shared<ITEM>(), ITEM_TYPE::MEDICAL, L"ÁöÇ÷ ºØ´ë", ITEM_ID::BANDAGE, 1, 2, 3));
+			if (rand() % 2 == 0) Items.push_back(Make_Item(make_shared<ITEM>(), ITEM_TYPE::MISC, L"Çö±Ý", ITEM_ID::CASH, 1, rand() % 200 + 100, INT_MAX));
+			break;
+		case Client::LEVEL::LAB_1:
+			break;
+		case Client::LEVEL::LAB_2:
+			break;
+		default:
+			break;
+		}
 	}
 
 	inline void Make_DeadBox_Wolf(vector<shared_ptr<ITEM>>& Items, LEVEL eLevel = LEVEL::ZEROZONE)

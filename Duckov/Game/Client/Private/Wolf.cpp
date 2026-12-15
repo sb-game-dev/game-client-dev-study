@@ -67,7 +67,7 @@ void CWolf::Update(f32_t fDeltaTime)
     vector_t vPlayerPos = pTargetTransform->Get_State(STATE::POSITION);
 
     // 사거리 안: 경로 갱신 없이 플레이어를 바라보고 공격
-    if (XMVectorGetX(XMVector3LengthSq(vPlayerPos - vPos)) <= 0.4f * 0.4f)
+    if (XMVectorGetX(XMVector3LengthSq(vPlayerPos - vPos)) <= 1.f * 1.f)
     {
         m_eMonster_State = Monster_State::ATTACK;
         m_pTransformCom->LookAtSmooth(XMVectorSetY(vPlayerPos, XMVectorGetY(vPos)),fDeltaTime);

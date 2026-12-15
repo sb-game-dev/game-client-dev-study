@@ -137,7 +137,7 @@ HRESULT CUI_HpBar::Render()
 	//---------------- ÆùÆ® ----------------//
 
 	if(nullptr != m_pName)
-		CGameInstance::Get().Draw_Font(TEXT("Font_12"), m_pName, XMVectorSet(m_fNamePosX, m_fNamePosY, 0.f, 0.f), XMVectorSet(1.f, 1.f, 1.f, 1.f));
+		CGameInstance::Get().Draw_Font(TEXT("Font_18"), m_pName, XMVectorSet(m_fNamePosX, m_fNamePosY, 0.f, 0.f), XMVectorSet(1.f, 1.f, 1.f, 1.f));
 
 
 	return S_OK;
@@ -189,7 +189,7 @@ void CUI_HpBar::Build_Instances()
 
 		if (nullptr != m_pName)
 		{
-			float2_t vSize = CGameInstance::Get().Measure_Font(TEXT("Font_12"), m_pName);
+			float2_t vSize = CGameInstance::Get().Measure_Font(TEXT("Font_18"), m_pName);
 			f32_t fScreenX = (XMVectorGetX(vNDC) + 1) * 0.5f * g_iWinSizeX;
 			f32_t fScreenY = (1 - XMVectorGetY(vNDC)) * 0.5f * g_iWinSizeY;
 

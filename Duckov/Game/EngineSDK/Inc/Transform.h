@@ -76,6 +76,7 @@ private:
 	f32_t			m_fSpeedPerSec = {};
 	f32_t			m_fRotationPerSec = {};
 	float3_t		m_vLastRouteTarget = {};
+	f32_t			m_fRoutTimer = {};
 
 public:
 	static shared_ptr<CTransform> Create(ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11DeviceContext> pContext);

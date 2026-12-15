@@ -289,23 +289,22 @@ void CLittle_Duck::Update_State_GunAttack(f32_t fDeltaTime)
 	{
 		Initialize_State(MONSTER_STATE::MOVE);	return;
 	}
-	if (m_eWeaponType == ITEM_TYPE::GUN)
+
+	if (false == m_pTransformCom->Rotate_Around(vPlayerPos, m_fOrbitDir, fDeltaTime, m_pNavigationCom))
 	{
+		m_fOrbitDir *= -1.f;
 		if (false == m_pTransformCom->Rotate_Around(vPlayerPos, m_fOrbitDir, fDeltaTime, m_pNavigationCom))
 		{
-			m_fOrbitDir *= -1.f;
-			if (false == m_pTransformCom->Rotate_Around(vPlayerPos, m_fOrbitDir, fDeltaTime, m_pNavigationCom))
-			{
-				Initialize_State(MONSTER_STATE::MOVE);	return;
-			}
+			Initialize_State(MONSTER_STATE::MOVE);	return;
 		}
 	}
+
 	f32_t	fDistance = XMVectorGetX(XMVector3Length(vPlayerPos - vPos));
 	m_pTransformCom->LookAt(XMVectorSetY(vPlayerPos, XMVectorGetY(vPos)));
 
 	if (fDistance > m_fCloseRage)
 	{
-		m_pTransformCom->Go_Straight(fDeltaTime, m_pNavigationCom);
+		m_pTransformCom->Follow_Route(pTargetNavigation->Get_CurrentCellIndex(), vPlayerPos, fDeltaTime, m_pNavigationCom);
 		Change_Animation(PLAYER_ANIM::WALK_LEFT_RH_OUT);
 	}
 }
@@ -321,13 +320,20 @@ void CLittle_Duck::Update_State_MeleeAttack(f32_t fDeltaTime)
 	vector_t vRight = m_pTransformCom->Get_State(STATE::RIGHT);
 	vector_t vPlayerPos = pTargetTransform->Get_State(STATE::POSITION);
 
-	m_pTransformCom->LookAt(XMVectorSetY(vPlayerPos, XMVectorGetY(vPos)));
 
+	int32_t iCellIndex = m_pNavigationCom->Get_CurrentCellIndex();
+	int32_t iPlayerCellIndex = pTargetNavigation->Get_CurrentCellIndex();
+	if (false == m_pNavigationCom->Raycast(vPos, vPlayerPos, iCellIndex, iPlayerCellIndex))
+	{
+		Initialize_State(MONSTER_STATE::MOVE);	return;
+	}
+
+	m_pTransformCom->LookAt(XMVectorSetY(vPlayerPos, XMVectorGetY(vPos)));
 	f32_t	fDistance = XMVectorGetX(XMVector3Length(vPlayerPos - vPos));
 	if (fDistance > 1.f)
 	{
 		Change_Animation(PLAYER_ANIM::WALK_FORWARD_RH);
-		m_pTransformCom->Go_Straight(fDeltaTime, m_pNavigationCom);
+		m_pTransformCom->Follow_Route(pTargetNavigation->Get_CurrentCellIndex(), vPlayerPos, fDeltaTime, m_pNavigationCom);
 	}
 	else
 	{
