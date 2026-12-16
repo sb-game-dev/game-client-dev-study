@@ -83,7 +83,7 @@ void CTransform::Follow_Route(int32_t iGoalIndex, fvector_t vTargetPos, f32_t fD
 	bool_t bNoRoute = pNavigation->Get_Route().empty();
 
 
-	// 0.3ÃÊ¿¡ ÇÑ¹ø¸¸ + ¸ñÇ¥ÁöÁ¡ÀÌ ¹Ù²î¾úÀ» ¶§ + ÇÃ·¹ÀÌ¾î°¡ 1.f ÀÌµ¿ÇßÀ» ¶§ Route ´Ù½Ã ¸¸µé±â
+	// 0.3ï¿½Ê¿ï¿½ ï¿½Ñ¹ï¿½ï¿½ï¿½ + ï¿½ï¿½Ç¥ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ù²ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ + ï¿½Ã·ï¿½ï¿½Ì¾î°¡ 1.f ï¿½Ìµï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ Route ï¿½Ù½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½
 	if (m_fRoutTimer <0.f && (bGoalChanged || bTargetMoved))
 	{
 		pNavigation->Make_Route(iGoalIndex, Get_State(STATE::POSITION), vTargetPos);
@@ -92,7 +92,7 @@ void CTransform::Follow_Route(int32_t iGoalIndex, fvector_t vTargetPos, f32_t fD
 	}
 
 	list<float3_t>& Route = pNavigation->Get_Route();
-	// Route°¡ ºñ¾îÀÖ´Ù¸é µµÂøÇß°Å³ª °¥ ¼ö ¾ø´Â °æ¿ìÀÌ°í ÀÌ °æ¿ì¿¡´Â ·çÆ®·Î ÀÌµ¿ÇÏÁö ¾Ê°í -> Á÷Á¢ ÇÃ·¹ÀÌ¾î¸¦ µû¶ó°£´Ù.
+	// Routeï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½Ö´Ù¸ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ß°Å³ï¿½ ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½Ì°ï¿½ ï¿½ï¿½ ï¿½ï¿½ì¿¡ï¿½ï¿½ ï¿½ï¿½Æ®ï¿½ï¿½ ï¿½Ìµï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ê°ï¿½ -> ï¿½ï¿½ï¿½ï¿½ ï¿½Ã·ï¿½ï¿½Ì¾î¸¦ ï¿½ï¿½ï¿½ó°£´ï¿½.
 	if (true == Route.empty())
 	{
 		vector_t vGoal = XMVectorSetY(vTargetPos, XMVectorGetY(Get_State(STATE::POSITION)));
@@ -102,19 +102,19 @@ void CTransform::Follow_Route(int32_t iGoalIndex, fvector_t vTargetPos, f32_t fD
 		return;
 	}
 
-	// ´ÙÀ½ °æÀ¯Áö¸¦ ²¨³»°í Y°ªÀ» ¼³Á¤ÇÑ´Ù.
+	// ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ Yï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ñ´ï¿½.
 	vector_t vGoal = XMLoadFloat3(&Route.front());
 	vector_t vPos = Get_State(STATE::POSITION);
 	vGoal = XMVectorSetY(XMVectorSetW(vGoal, 1.f), XMVectorGetY(vPos));
 
-	// °æÀ¯Áö ±ÙÃ³(±âº»°ª 0.3f)¿¡ ¿Ô´Ù¸é Route¿¡¼­ ´ÙÀ½ ¼¿·Î ³Ñ¾î°£´Ù.
+	// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½Ã³(ï¿½âº»ï¿½ï¿½ 0.3f)ï¿½ï¿½ ï¿½Ô´Ù¸ï¿½ Routeï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Ñ¾î°£ï¿½ï¿½.
 	if (XMVectorGetX(XMVector3Length(vGoal - vPos)) <= fArriveDistance)
 	{
 		Route.pop_front();
 		return;
 	}
 
-	// °æÀ¯Áö¸¦ ¹Ù¶óº¸¸é¼­ ÀÌµ¿ÇÑ´Ù
+	// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ù¶óº¸¸é¼­ ï¿½Ìµï¿½ï¿½Ñ´ï¿½
 	LookAtSmooth(vGoal, fDeltaTime);
 	Move_To(vGoal, fDeltaTime, fArriveDistance, pNavigation);
 
@@ -280,9 +280,10 @@ void CTransform::LookAtSmooth(fvector_t vAt, f32_t fDeltaTime)
 	vector_t	vLook = Get_State(STATE::LOOK);
 
 	vector_t	vTargetLook = vAt - Get_State(STATE::POSITION);
+	if (XMVectorGetX(XMVector3LengthSq(vTargetLook)) < 0.00001f)
+		return;
 	
 	f32_t		vAngle = acosf(XMVectorGetX(XMVector3Dot(vLook, XMVector3Normalize(vTargetLook))));
-
 	if (XMConvertToDegrees(vAngle) < 0.0001f)
 		return;
 
@@ -290,7 +291,7 @@ void CTransform::LookAtSmooth(fvector_t vAt, f32_t fDeltaTime)
 	if (XMVectorGetX(XMVector3LengthSq(vAxis)) < 1e-8f)
 		vAxis = vUp;
 
-	f32_t fStep = min(vAngle, m_fRotationPerSec * fDeltaTime);
+	f32_t 		fStep = min(vAngle, m_fRotationPerSec * fDeltaTime);
 	matrix_t	RotationMatrix = XMMatrixRotationAxis(vAxis, fStep);
 
 	Set_State(STATE::RIGHT, XMVector3TransformNormal(vRight, RotationMatrix));
