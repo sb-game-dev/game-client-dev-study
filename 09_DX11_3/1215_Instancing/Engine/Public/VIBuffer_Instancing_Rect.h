@@ -1,0 +1,32 @@
+#pragma once
+
+#include "VIBuffer_Instancing.h"
+
+NS_BEGIN(Engine)
+
+class ENGINE_DLL CVIBuffer_Instancing_Rect final : public CVIBuffer_Instancing
+{
+public:
+	typedef struct tagInstancingParticleDesc : public CVIBuffer_Instancing::INSTANCING_DESC
+	{
+		float2_t			vSpeed;
+		float2_t			vLifeTime;
+	}INSTANCING_PARTICLE_DESC;
+private:
+	CVIBuffer_Instancing_Rect(ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11DeviceContext> pContext);
+public:
+	virtual ~CVIBuffer_Instancing_Rect() = default;
+
+public:
+	virtual HRESULT Initialize_Prototype(const INSTANCING_DESC* pArg);
+	virtual HRESULT Initialize(void* pArg) override; 
+
+private:
+	shared_ptr<VTXINSTANCE[]>			m_pInstanceVertices = { nullptr };
+
+public:
+	static shared_ptr<CVIBuffer_Instancing_Rect> Create(ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11DeviceContext> pContext, const INSTANCING_DESC* pArg);
+	virtual shared_ptr<CPrototype> Clone(void* pArg);
+};
+
+NS_END
