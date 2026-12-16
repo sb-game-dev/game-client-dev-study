@@ -85,15 +85,6 @@
     <Filter Include="02. GameObjects\97. Fog">
       <UniqueIdentifier>{68a9e740-f4a5-40d5-8f40-e3dca27baea9}</UniqueIdentifier>
     </Filter>
-    <Filter Include="02. GameObjects\07. Client_Mouse">
-      <UniqueIdentifier>{68c60908-b3db-4738-827d-a84f277c4667}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="02. GameObjects\08. Scope">
-      <UniqueIdentifier>{4d64e3f2-2c3c-4663-88bf-2d6648a7c34f}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="02. GameObjects\09. LevelTrigger">
-      <UniqueIdentifier>{31e2037b-4991-435f-afb3-5599b8ffcae6}</UniqueIdentifier>
-    </Filter>
     <Filter Include="NoUse">
       <UniqueIdentifier>{f42415e4-e2fa-435e-9969-d409f9bd6efe}</UniqueIdentifier>
     </Filter>
@@ -205,14 +196,35 @@
     <Filter Include="02. GameObjects\05. Terrains\00. Base_Terrain">
       <UniqueIdentifier>{a8aebaee-d0f5-4cba-8fb0-364f808b2fc2}</UniqueIdentifier>
     </Filter>
-    <Filter Include="02. GameObjects\05. Terrains\02. Lab1_Terrain">
+    <Filter Include="01. Levels\04. Lab1">
+      <UniqueIdentifier>{80df4bdb-7dfe-4aa9-b11a-29cf78537552}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02. GameObjects\05. Terrains\02. Lab_Terrain1">
       <UniqueIdentifier>{b312c363-b50c-428e-b376-58ad5aace2a3}</UniqueIdentifier>
     </Filter>
-    <Filter Include="02. GameObjects\05. Terrains\03. Lab2_Terrain">
+    <Filter Include="02. GameObjects\05. Terrains\03. Lab_Terrain2">
       <UniqueIdentifier>{8f7ffcce-5ede-49bb-82a1-e720dd04c42c}</UniqueIdentifier>
     </Filter>
-    <Filter Include="02. GameObjects\06. SkyBox">
+    <Filter Include="01. Levels\05. Lab2">
+      <UniqueIdentifier>{3a77ef45-8eb4-4a25-8a61-ef1bb4ccbcde}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02. GameObjects\07. SkyBox">
       <UniqueIdentifier>{79520db3-dd7f-4e7e-b02d-01177eb9b79d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02. GameObjects\08. Client_Mouse">
+      <UniqueIdentifier>{68c60908-b3db-4738-827d-a84f277c4667}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02. GameObjects\09. Scope">
+      <UniqueIdentifier>{4d64e3f2-2c3c-4663-88bf-2d6648a7c34f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02. GameObjects\10. LevelTrigger">
+      <UniqueIdentifier>{31e2037b-4991-435f-afb3-5599b8ffcae6}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02. GameObjects\06. Door">
+      <UniqueIdentifier>{a03c3405-3859-4a67-a583-a7f6fe76edd4}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02. GameObjects\06. Door\00.">
+      <UniqueIdentifier>{4447811e-28bd-444d-9e81-4e6b9b2fb14b}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -280,16 +292,16 @@
       <Filter>NoUse\Object\Mirror</Filter>
     </ClInclude>
     <ClInclude Include="..\public\SkyBox.h">
-      <Filter>02. GameObjects\06. SkyBox</Filter>
+      <Filter>02. GameObjects\07. SkyBox</Filter>
     </ClInclude>
     <ClInclude Include="..\public\Cube_Instance.h">
       <Filter>NoUse\Object\Cube\Cube_Instanced</Filter>
     </ClInclude>
     <ClInclude Include="..\public\Client_Mouse.h">
-      <Filter>02. GameObjects\07. Client_Mouse</Filter>
+      <Filter>02. GameObjects\08. Client_Mouse</Filter>
     </ClInclude>
     <ClInclude Include="..\public\Scope.h">
-      <Filter>02. GameObjects\08. Scope</Filter>
+      <Filter>02. GameObjects\09. Scope</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\Client_Tags.h">
       <Filter>99. Define</Filter>
@@ -361,7 +373,7 @@
       <Filter>02. GameObjects\98. PartObjects\02. EnemyPart\02. Armor_TargetDummy</Filter>
     </ClInclude>
     <ClInclude Include="..\public\LevelTrigger.h">
-      <Filter>02. GameObjects\09. LevelTrigger</Filter>
+      <Filter>02. GameObjects\10. LevelTrigger</Filter>
     </ClInclude>
     <ClInclude Include="..\public\SandBag.h">
       <Filter>02. GameObjects\02. Enemy\02. SandBag</Filter>
@@ -398,6 +410,12 @@
     </ClInclude>
     <ClInclude Include="..\Public\Client_Func.h">
       <Filter>99. Define</Filter>
+    </ClInclude>
+    <ClInclude Include="..\public\Level_Lab1.h">
+      <Filter>01. Levels\04. Lab1</Filter>
+    </ClInclude>
+    <ClInclude Include="..\public\Lab_Terrain1.h">
+      <Filter>02. GameObjects\05. Terrains\02. Lab_Terrain1</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -460,16 +478,16 @@
       <Filter>NoUse\Object\Mirror</Filter>
     </ClCompile>
     <ClCompile Include="..\private\SkyBox.cpp">
-      <Filter>02. GameObjects\06. SkyBox</Filter>
+      <Filter>02. GameObjects\07. SkyBox</Filter>
     </ClCompile>
     <ClCompile Include="..\private\Cube_Instance.cpp">
       <Filter>NoUse\Object\Cube\Cube_Instanced</Filter>
     </ClCompile>
     <ClCompile Include="..\private\Client_Mouse.cpp">
-      <Filter>02. GameObjects\07. Client_Mouse</Filter>
+      <Filter>02. GameObjects\08. Client_Mouse</Filter>
     </ClCompile>
     <ClCompile Include="..\private\Scope.cpp">
-      <Filter>02. GameObjects\08. Scope</Filter>
+      <Filter>02. GameObjects\09. Scope</Filter>
     </ClCompile>
     <ClCompile Include="..\private\Free_Cam.cpp">
       <Filter>03. Camera\01. Free_Cam</Filter>
@@ -538,7 +556,7 @@
       <Filter>02. GameObjects\98. PartObjects\02. EnemyPart\02. Armor_TargetDummy</Filter>
     </ClCompile>
     <ClCompile Include="..\private\LevelTrigger.cpp">
-      <Filter>02. GameObjects\09. LevelTrigger</Filter>
+      <Filter>02. GameObjects\10. LevelTrigger</Filter>
     </ClCompile>
     <ClCompile Include="..\private\SandBag.cpp">
       <Filter>02. GameObjects\02. Enemy\02. SandBag</Filter>
@@ -572,6 +590,12 @@
     </ClCompile>
     <ClCompile Include="..\private\LootBox.cpp">
       <Filter>02. GameObjects\04. LootBox</Filter>
+    </ClCompile>
+    <ClCompile Include="..\private\Level_Lab1.cpp">
+      <Filter>01. Levels\04. Lab1</Filter>
+    </ClCompile>
+    <ClCompile Include="..\private\Lab_Terrain1.cpp">
+      <Filter>02. GameObjects\05. Terrains\02. Lab_Terrain1</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

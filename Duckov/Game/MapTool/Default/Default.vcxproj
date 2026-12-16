@@ -206,8 +206,10 @@
     <ClCompile Include="..\..\Client\Private\InteractBigCircle.cpp" />
     <ClCompile Include="..\..\Client\Private\InteractSmallCircle.cpp" />
     <ClCompile Include="..\..\Client\Private\Inven.cpp" />
+    <ClCompile Include="..\..\Client\Private\Lab_Terrain1.cpp" />
     <ClCompile Include="..\..\Client\Private\LevelTrigger.cpp" />
     <ClCompile Include="..\..\Client\Private\Level_Base.cpp" />
+    <ClCompile Include="..\..\Client\Private\Level_Lab1.cpp" />
     <ClCompile Include="..\..\Client\Private\Level_Loading.cpp" />
     <ClCompile Include="..\..\Client\Private\Level_Logo.cpp" />
     <ClCompile Include="..\..\Client\Private\Level_ZeroZone.cpp" />

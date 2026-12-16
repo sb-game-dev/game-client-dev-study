@@ -4,6 +4,7 @@
 #include "Hill.h"
 #include "MapTool_Cam.h"
 #include "Base_Terrain1.h"
+#include "Lab_Terrain1.h"
 
 void CPanel_Hierarchy::Render(const PANEL_RECT& tRect)
 {
@@ -82,8 +83,8 @@ void CPanel_Hierarchy::Create_Object(const wstring_t& pPrototypeTag)
         Create_Terrain();
     else if (pPrototypeTag == Proto::Obj_BaseTerrain1)
         Create_BaseTerrain();
-    else
-        Create_StaticProp(pPrototypeTag);
+    else if (pPrototypeTag == Proto::Obj_LabTerrain1)
+        Create_Lab1_Terrain();
 }
 
 void CPanel_Hierarchy::Create_Terrain()
@@ -143,6 +144,34 @@ void CPanel_Hierarchy::Create_BaseTerrain()
     }
     auto pBaseTerrain = static_pointer_cast<CBase_Terrain1>(CGameInstance::Get().Find_GameObject(ETOUI(LEVEL::MAPTOOL), TEXT("Layer_Terrain"), strTag));
     m_Context.m_pNavigation = static_pointer_cast<CNavigation>(pBaseTerrain->Find_Component(TEXT("Com_Navigation")));
+    m_Context.m_Cells = m_Context.m_pNavigation.lock()->Get_Cells();
+    m_Context.m_Points.clear();
+    for (const auto& pCell : m_Context.m_Cells)
+        for (uint32_t i = 0; i < 3; ++i)
+        {
+            float3_t vPoint{};
+            XMStoreFloat3(&vPoint, pCell->Get_Point(CCell::POINT(i)));
+            m_Context.m_Points.push_back(vPoint);
+        }
+}
+void CPanel_Hierarchy::Create_Lab1_Terrain()
+{
+    const wstring_t strTag = L"Terrain";
+
+    if (nullptr != CGameInstance::Get().Find_GameObject(ETOUI(LEVEL::MAPTOOL), TEXT("Layer_Terrain"), strTag))
+    {
+        MSG_BOX("Terrain already exists");
+        return;
+    }
+
+    if (FAILED(CGameInstance::Get().Add_GameObject(ETOUI(LEVEL::MAPTOOL), Proto::Obj_LabTerrain1,
+        ETOUI(LEVEL::MAPTOOL), TEXT("Layer_Terrain"), strTag)))
+    {
+        MSG_BOX("Create Failed : CLab1 Terrain");
+        return;
+    }
+    auto pTerrain = static_pointer_cast<CLab_Terrain1>(CGameInstance::Get().Find_GameObject(ETOUI(LEVEL::MAPTOOL), TEXT("Layer_Terrain"), strTag));
+    m_Context.m_pNavigation = static_pointer_cast<CNavigation>(pTerrain->Find_Component(TEXT("Com_Navigation")));
     m_Context.m_Cells = m_Context.m_pNavigation.lock()->Get_Cells();
     m_Context.m_Points.clear();
     for (const auto& pCell : m_Context.m_Cells)

@@ -327,6 +327,9 @@ bool_t CNavigation::Make_Route(int32_t iGoalIndex, fvector_t vStartPos, fvector_
 	priority_queue<NODE, vector<NODE>, greater<NODE>> OpenList;
 
 
+	vector<float3_t> EntryPos(m_Cells.size());
+	XMStoreFloat3(&EntryPos[iStartIndex], vStartPos);
+
 	m_Costs_G[iStartIndex] = 0.f;
 	OpenList.push({ Compute_Distance(iStartIndex,iGoalIndex),iStartIndex });
 
@@ -356,7 +359,13 @@ bool_t CNavigation::Make_Route(int32_t iGoalIndex, fvector_t vStartPos, fvector_
 				continue;
 
 			// 시작점에서 현재 셀까지 걸어온 거리 + 현재 셀과 이웃 셀 한 칸의 거리
-			f32_t fCost_NewG = m_Costs_G[iCurIndex] + Compute_Distance(iCurIndex, iNeighborIndex);
+			// 이웃 방문 루프 안 (i = 지나는 변 번호)
+			vector_t vA = m_Cells[iCurIndex]->Get_Point(CCell::POINT(i));
+			vector_t vB = m_Cells[iCurIndex]->Get_Point(CCell::POINT((i + 1) % 3));
+			vector_t vMid = (vA + vB) * 0.5f;
+
+			f32_t fCost_NewG = m_Costs_G[iCurIndex]
+				+ XMVectorGetX(XMVector3Length(vMid - XMLoadFloat3(&EntryPos[iCurIndex])));
 
 			// 현재 탐색중인 셀의 G값이 기존 이웃의 G값이 보다 작은 경우만 OpenList에 등록한다. 
 			// 등록과 동시에 정렬하기 때문에 같은 셀이 여러 번 OpenList에 들어가더라도 가장 적게 이동한 셀이 선택된다.
@@ -368,8 +377,9 @@ bool_t CNavigation::Make_Route(int32_t iGoalIndex, fvector_t vStartPos, fvector_
 				// 부모 인덱스 갱신
 				m_ParentIndices[iNeighborIndex] = iCurIndex;
 
-				f32_t fCost_H = Compute_Distance(iNeighborIndex, iGoalIndex);
-				OpenList.push({ fCost_NewG + fCost_H , iNeighborIndex });
+				XMStoreFloat3(&EntryPos[iNeighborIndex], vMid);
+				f32_t fCost_H = XMVectorGetX(XMVector3Length(vGoalPos - vMid));
+				OpenList.push({ fCost_NewG + fCost_H, iNeighborIndex });
 			}
 		}
 	}
@@ -404,7 +414,8 @@ bool_t CNavigation::Make_Route(int32_t iGoalIndex, fvector_t vStartPos, fvector_
 
 			vector_t vA = pCell->Get_Point(CCell::POINT(j));
 			vector_t vB = pCell->Get_Point(CCell::POINT((j + 1) % 3));
-			vector_t vOffset = XMVector3Normalize(vB - vA) * 0.4f;
+			vector_t vEdge = vB - vA;
+			vector_t vOffset = XMVector3Normalize(vEdge) * min(0.4f, XMVectorGetX(XMVector3Length(vEdge)) * 0.45f);
 
 			float3_t vLeft, vRight;
 			XMStoreFloat3(&vLeft, vA + vOffset);

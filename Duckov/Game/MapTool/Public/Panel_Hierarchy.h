@@ -19,6 +19,7 @@ private:
 	void		Create_Object(const wstring_t& pPrototypeTag);
 	void		Create_Terrain();
 	void		Create_BaseTerrain();
+	void		Create_Lab1_Terrain();
 	void		Create_StaticProp(const wstring_t& pPrototypeTag);
 	void		Delete_Selected();
 

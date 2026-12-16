@@ -179,8 +179,10 @@
     </ClInclude>
     <ClInclude Include="..\public\InteractBigCircle.h" />
     <ClInclude Include="..\public\InteractSmallCircle.h" />
+    <ClInclude Include="..\public\Lab_Terrain1.h" />
     <ClInclude Include="..\public\LevelTrigger.h" />
     <ClInclude Include="..\public\Level_Base.h" />
+    <ClInclude Include="..\public\Level_Lab1.h" />
     <ClInclude Include="..\Public\Level_ZeroZone.h" />
     <ClInclude Include="..\public\Little_Duck.h" />
     <ClInclude Include="..\public\LootBox.h" />
@@ -244,8 +246,10 @@
     </ClCompile>
     <ClCompile Include="..\private\InteractBigCircle.cpp" />
     <ClCompile Include="..\private\InteractSmallCircle.cpp" />
+    <ClCompile Include="..\private\Lab_Terrain1.cpp" />
     <ClCompile Include="..\private\LevelTrigger.cpp" />
     <ClCompile Include="..\private\Level_Base.cpp" />
+    <ClCompile Include="..\private\Level_Lab1.cpp" />
     <ClCompile Include="..\Private\Level_ZeroZone.cpp" />
     <ClCompile Include="..\private\Little_Duck.cpp" />
     <ClCompile Include="..\private\LootBox.cpp" />

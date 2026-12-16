@@ -278,11 +278,12 @@ HRESULT CLoader::Loading_For_ZeroZoneLV()
     lstrcpy(m_szLoadingText, TEXT("셰이더를 준비중입니다."));
 
 
-    lstrcpy(m_szLoadingText, TEXT("객체원형 준비중입니다."));
 
+    lstrcpy(m_szLoadingText, TEXT("네비게이션 준비중입니다."));
     if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(m_eNextLevelID), Proto::ZeroZone_Navigation,
         CNavigation::Create(m_pDevice, m_pContext, L"../../../Resource/SceneData/ZeroZone_NavMesh.data"))))
         return E_FAIL;
+    lstrcpy(m_szLoadingText, TEXT("객체원형 준비중입니다."));
 
     if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(m_eNextLevelID), Proto::Obj_SandBag,
         CSandBag::Create(m_pDevice, m_pContext))))
@@ -298,10 +299,6 @@ HRESULT CLoader::Loading_For_ZeroZoneLV()
 
     if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(m_eNextLevelID), Proto::Obj_SkyBox,
         CSkyBox::Create(m_pDevice, m_pContext))))
-        return E_FAIL;
-
-    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(m_eNextLevelID), Proto::Obj_Hill,
-        CHill::Create(m_pDevice, m_pContext))))
         return E_FAIL;
 
     if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(m_eNextLevelID), Proto::Obj_Fog,
@@ -366,6 +363,123 @@ HRESULT CLoader::Loading_For_ZeroZoneLV()
 
     lstrcpy(m_szLoadingText, TEXT("로딩이 완료되었습니다."));
 
+    return S_OK;
+}
+
+HRESULT CLoader::Loading_For_Lab1LV()
+{
+    lstrcpy(m_szLoadingText, TEXT("텍스쳐를 준비중입니다."));
+
+
+    lstrcpy(m_szLoadingText, TEXT("모델을 준비중입니다."));
+    
+
+    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(LEVEL::MAPTOOL), Proto::Model_LabTerrain1,
+        CModel::Create(m_pDevice, m_pContext, MODEL::NONANIM,
+            "../../../Resource/Levels/31_Level_jLab_1/31_Level_jLab_1_Map.bin"))))
+        return E_FAIL;
+
+    matrix_t PreTransformMatrix = XMMatrixRotationY(180.f);
+
+    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(m_eNextLevelID),
+        Proto::Model_BBQ,
+        CModel::Create(m_pDevice, m_pContext, MODEL::NONANIM,
+            "../../../Resource/prefabs/lootboxes/lootbox_enemydie_template.bin"))))
+        return E_FAIL;
+
+    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(m_eNextLevelID),
+        Proto::Model_DeadBox,
+        CModel::Create(m_pDevice, m_pContext, MODEL::NONANIM,
+            "../../../Resource/prefabs/lootboxes/lootbox_enemydie_box.bin"))))
+        return E_FAIL;
+
+    lstrcpy(m_szLoadingText, TEXT("셰이더를 준비중입니다."));
+
+
+    lstrcpy(m_szLoadingText, TEXT("네비게이션 준비중입니다."));
+
+    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(m_eNextLevelID), Proto::Lab1_Navigation,
+        CNavigation::Create(m_pDevice, m_pContext, L"../../../Resource/SceneData/Lab1_NavMesh.data"))))
+        return E_FAIL;
+    lstrcpy(m_szLoadingText, TEXT("객체원형 준비중입니다."));
+
+    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(m_eNextLevelID), Proto::Obj_SandBag,
+        CSandBag::Create(m_pDevice, m_pContext))))
+        return E_FAIL;
+
+    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(m_eNextLevelID), Proto::Obj_Wolf,
+        CWolf::Create(m_pDevice, m_pContext))))
+        return E_FAIL;
+
+    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(m_eNextLevelID), Proto::Obj_QuaterViewCam,
+        CQuarterView_Cam::Create(m_pDevice, m_pContext))))
+        return E_FAIL;
+
+    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(m_eNextLevelID), Proto::Obj_SkyBox,
+        CSkyBox::Create(m_pDevice, m_pContext))))
+        return E_FAIL;
+
+    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(m_eNextLevelID), Proto::Obj_Fog,
+        CFog::Create(m_pDevice, m_pContext))))
+        return E_FAIL;
+
+    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(m_eNextLevelID), Proto::Obj_Mirror,
+        CMirror::Create(m_pDevice, m_pContext))))
+        return E_FAIL;
+
+    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(m_eNextLevelID), Proto::Obj_StaticProp,
+        CStaticProp::Create(m_pDevice, m_pContext))))
+        return E_FAIL;
+
+    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(m_eNextLevelID), Proto::Obj_LittleDuck,
+        CLittle_Duck::Create(m_pDevice, m_pContext))))
+        return E_FAIL;
+
+    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(m_eNextLevelID), Proto::Obj_Body_TargetDummy,
+        CBody_TargetDummy::Create(m_pDevice, m_pContext))))
+        return E_FAIL;
+
+    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(m_eNextLevelID), Proto::Obj_Helmet_TargetDummy,
+        CHelmet_TargetDummy::Create(m_pDevice, m_pContext))))
+        return E_FAIL;
+
+    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(m_eNextLevelID), Proto::Obj_Armor_TargetDummy,
+        CArmor_TargetDummy::Create(m_pDevice, m_pContext))))
+        return E_FAIL;
+
+    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(m_eNextLevelID), Proto::Obj_Weapon_TargetDummy,
+        CWeapon_TargetDummy::Create(m_pDevice, m_pContext))))
+        return E_FAIL;
+
+    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(m_eNextLevelID), Proto::Obj_DeadBox,
+        CDeadBox::Create(m_pDevice, m_pContext))))
+        return E_FAIL;
+
+    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(m_eNextLevelID), Proto::Obj_InteractBigCircle,
+        CInteractBigCircle::Create(m_pDevice, m_pContext))))
+        return E_FAIL;
+
+    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(m_eNextLevelID), Proto::Obj_InteractSmallCircle,
+        CInteractSmallCircle::Create(m_pDevice, m_pContext))))
+        return E_FAIL;
+
+    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(m_eNextLevelID), Proto::Obj_SelectOption,
+        CSelectOption::Create(m_pDevice, m_pContext))))
+        return E_FAIL;
+
+    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(m_eNextLevelID), Proto::Obj_DeadBox_Manager,
+        CDeadBox_Manager::Create(m_pDevice, m_pContext))))
+        return E_FAIL;
+
+    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(m_eNextLevelID), Proto::Obj_LootBox,
+        CLootBox::Create(m_pDevice, m_pContext))))
+        return E_FAIL;
+
+    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(m_eNextLevelID), Proto::Obj_LevelTrigger,
+        CLevelTrigger::Create(m_pDevice, m_pContext))))
+        return E_FAIL;
+
+    lstrcpy(m_szLoadingText, TEXT("로딩이 완료되었습니다."));
     return S_OK;
 }
 

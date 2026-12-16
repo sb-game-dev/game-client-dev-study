@@ -6,6 +6,7 @@
 #include "Fog.h"
 #include "MapFile.h"
 #include "Base_Terrain1.h"
+#include "Lab_Terrain1.h"
 #include <filesystem>
 namespace fs = std::filesystem;
 
@@ -32,7 +33,7 @@ namespace
         { L"../../../Resource/MapProps/ZeroZone",    false },
 
         // 연구실1 (31_Level_JLab_1)
-        // { L"../../../Resource/MapProps/Lab/Lab1",    false },
+        //{ L"../../../Resource/MapProps/Lab/Lab1",    false },
 
         // 연구실2 (32_Level_JLab_2)
         // { L"../../../Resource/MapProps/Lab/Lab2",    false },
@@ -149,6 +150,16 @@ HRESULT CLoader_MapTool::Loading_For_MapToolLV()
             "../../../Resource/Levels/05_Base_SceneV2/05_Base_SceneV2_Map.bin"))))
         return E_FAIL;
 
+    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(LEVEL::MAPTOOL), Proto::Model_LabTerrain1,
+        CModel::Create(m_pDevice, m_pContext, MODEL::NONANIM,
+            "../../../Resource/Levels/31_Level_jLab_1/31_Level_jLab_1_Map.bin"))))
+        return E_FAIL;
+
+    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(LEVEL::MAPTOOL), Proto::Model_LabTerrain2,
+        CModel::Create(m_pDevice, m_pContext, MODEL::NONANIM,
+            "../../../Resource/Levels/32_Level_jLab_2/32_Level_jLab_2_Map.bin"))))
+        return E_FAIL;
+
     if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(LEVEL::MAPTOOL), Proto::VIBuffer_Cube,
         CVIBuffer_Cube::Create(m_pDevice, m_pContext))))
         return E_FAIL;
@@ -191,6 +202,10 @@ HRESULT CLoader_MapTool::Loading_For_MapToolLV()
     lstrcpy(m_szLoadingText, TEXT("객체원형 준비중입니다."));
 
     // Navigation
+    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(LEVEL::MAPTOOL), Proto::Lab1_Navigation,
+        CNavigation::Create(m_pDevice, m_pContext, L"../../../Resource/SceneData/Lab1_NavMesh.data"))))
+        return E_FAIL;
+
     if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(LEVEL::MAPTOOL), Proto::ZeroZone_Navigation,
         CNavigation::Create(m_pDevice, m_pContext, L"../../../Resource/SceneData/ZeroZone_NavMesh.data"))))
         return E_FAIL;
@@ -201,6 +216,10 @@ HRESULT CLoader_MapTool::Loading_For_MapToolLV()
 
     if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(LEVEL::MAPTOOL), Proto::Obj_BaseTerrain1,
         CBase_Terrain1::Create(m_pDevice, m_pContext))))
+        return E_FAIL;
+
+    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(LEVEL::MAPTOOL), Proto::Obj_LabTerrain1,
+        CLab_Terrain1::Create(m_pDevice, m_pContext))))
         return E_FAIL;
 
     if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(LEVEL::MAPTOOL), Proto::Obj_SkyBox,

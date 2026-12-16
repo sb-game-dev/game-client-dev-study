@@ -77,6 +77,7 @@ static constexpr PLACEABLE s_Placeables[] = {
 	{ "Add Static_Prop", Proto::Obj_StaticProp },
 	{ "Add Base_Terrain",  Proto::Obj_BaseTerrain1 },
 	{ "Add ZeroZone_Terrain", Proto::Obj_Hill },
+	{ "Add Lab_Terrain1", Proto::Obj_LabTerrain1 },
 };
 
 // { 표시 이름, 경로 } 목록 (Inspector 콤보, Hierarchy 생성 기본값)

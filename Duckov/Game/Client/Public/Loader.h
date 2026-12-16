@@ -31,8 +31,9 @@ private:
 
 private:
 	HRESULT Loading_For_LogoLV();
-	HRESULT Loading_For_ZeroZoneLV();
 	HRESULT Loading_For_BaseLV();
+	HRESULT Loading_For_ZeroZoneLV();
+	HRESULT Loading_For_Lab1LV();
 
 	HRESULT Loading_MapModelPrototypes();
 

@@ -120,6 +120,9 @@ namespace Client
 		inline constexpr const wchar_t* Model_BaseTerrain1 = L"levels/05_base_scenev2/05_base_scenev2_map.bin";
 		inline constexpr const wchar_t* Model_BaseTerrain2 = L"levels/05_base_scenev2/05_base_scenev2_map.bin";
 
+		inline constexpr const wchar_t* Model_LabTerrain1 = L"levels/31_level_jlab_1/31_level_jlab_1_map.bin";
+		inline constexpr const wchar_t* Model_LabTerrain2 = L"levels/32_level_jlab_2/32_level_jlab_2_map.bin";
+
 		inline constexpr const wchar_t* Model_Wolf = L"mapprops/zerozone/0_charactermodel_beast_template.bin";
 		inline constexpr const wchar_t* Model_LittleDuck = L"mapprops/zerozone/charactermodel_duck_boss_1.bin";
 		inline constexpr const wchar_t* Model_LightMan = L"mapprops/zerozone/charactermodel_duck_lightman.bin";
@@ -203,6 +206,8 @@ namespace Client
 		inline constexpr const wchar_t* Obj_Tree_Instance = L"Prototype_GameObject_Tree_Instance";
 
 		inline constexpr const wchar_t* Obj_BaseTerrain1 = L"Prototype_GameObject_BaseTerrain1";
+		inline constexpr const wchar_t* Obj_LabTerrain1 = L"Prototype_GameObject_LabTerrain1";
+		inline constexpr const wchar_t* Obj_LabTerrain2 = L"Prototype_GameObject_LabTerrain2";
 
 	}
 
