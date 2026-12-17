@@ -10,6 +10,8 @@ public:
 	{
 		const wchar_t* pModelTag = { nullptr };
 	}PLAYER_DESC;
+public:
+	enum class PLAYER_STATE { IDLE, WALK, SPRINT, ROLL, ATTACK, CARRY, END };
 private:
 	CPlayer(ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11DeviceContext> pContext);
 public:
@@ -48,9 +50,15 @@ public:
 	HRESULT Change_Navigation(LEVEL eLevel, const wstring_t& strNavigationTag);
 	void	Set_Collider(bool_t bActive) { m_pCube_Collider->Set_Active(bActive); }
 
+	PLAYER_STATE Get_State()						{ return m_eState; }
+
 public:
 	virtual void	TriggerEnter(shared_ptr<class CCollider> pOtherCollider)override;
 	virtual void	Take_Damage(const DAMAGE_DESC& Desc)override;
+
+public:
+	void		CarryDeadBox() { Initialize_State(PLAYER_STATE::CARRY); }
+
 private:
 	float4_t						m_vGroundPlane = { 0.f, 1.f, 0.f, 0.f };	// ¹ß¹Ø Æò¸é (a,b,c,d)
 
@@ -87,7 +95,6 @@ private:
 	PLAYER_INPUT    m_tInput = {};
 
 private:
-	enum class PLAYER_STATE { IDLE, WALK, SPRINT, ROLL, ATTACK, END };
 	PLAYER_STATE    m_eState = { PLAYER_STATE::IDLE };
 
 	f32_t							m_fSwapWeaponTime = { 0.f };
@@ -128,12 +135,13 @@ private:
 	void			Update_State_Sprint(f32_t fDeltaTime);
 	void			Update_State_Roll(f32_t fDeltaTime);
 	void			Update_State_Attack(f32_t fDeltaTime);
+	void			Update_State_Carry(f32_t fDeltaTime);
 
 	void			Play_Swap_Weapon_Anim_WeaponToWeapon(f32_t fDeltaTime);
 	void			Play_Swap_Weapon_Anim_EdleToWeapon(f32_t fDeltaTime);
 	void			Handle_SlotInput(f32_t fDeltaTime);
 
-	bool_t			Can_Roll() const { return !m_bStaminaLock && m_fStamina > m_fRollStamina; }
+	bool_t			Can_Roll() const { return !m_bStaminaLock && m_fStamina > m_fRollStamina && PLAYER_STATE::CARRY != m_eState; }
 	bool_t			Can_Sprint() const { return !m_bStaminaLock && m_fStamina > 0.f; }
 	bool_t			Has_MoveInput() const { return 0.f != m_tInput.fMoveX || 0.f != m_tInput.fMoveZ; }
 	bool_t			Has_Weapon();	

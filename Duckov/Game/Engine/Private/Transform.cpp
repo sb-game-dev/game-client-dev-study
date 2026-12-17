@@ -85,9 +85,9 @@ void CTransform::Follow_Route(int32_t iGoalIndex, fvector_t vTargetPos, f32_t fD
 
 	if (m_fRoutTimer <0.f && (bGoalChanged || bTargetMoved))
 	{
-		pNavigation->Make_Route(iGoalIndex, Get_State(STATE::POSITION), vTargetPos);
+		bool_t bFound = pNavigation->Make_Route(iGoalIndex, Get_State(STATE::POSITION), vTargetPos);
 		XMStoreFloat3(&m_vLastRouteTarget, vTargetPos);
-		m_fRoutTimer = 0.3f;
+		m_fRoutTimer = bFound ? 0.3f : 2.f; //못찾았다면 쿨타임 2초로 설정
 	}
 
 	list<float3_t>& Route = pNavigation->Get_Route();

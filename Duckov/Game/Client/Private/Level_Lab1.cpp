@@ -20,6 +20,9 @@
 #include "Inven.h"
 #include "Client_Func.h"
 #include "LevelTrigger.h"
+#include "Door_Swing.h"
+#include "Roof_Cutaway.h"
+
 CLevel_Lab1::CLevel_Lab1(ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11DeviceContext> pContext)
     :CLevel{ pDevice,pContext }
 {
@@ -33,7 +36,7 @@ HRESULT CLevel_Lab1::Initialize(void* pArg)
     CGameInstance::Get().Set_LayerActive(ETOUI(LEVEL::STATIC), L"Layer_Static", true);
     if (nullptr != pArg)
     {
-        auto pDesc = static_cast<LEVELLab1_DESC*>(pArg);
+        auto pDesc = static_cast<LEVELLAB1_DESC*>(pArg);
         auto pPlayer = static_pointer_cast<CPlayer>(CGameInstance::Get().Find_GameObject(ETOUI(LEVEL::STATIC), L"Layer_Static", GO::Player));
         pPlayer->Get_Transform()->Set_State(STATE::POSITION, XMVectorSet(pDesc->vPlayerStartPos.x, 0.f, pDesc->vPlayerStartPos.z, 1.f));
         pPlayer->Change_Navigation(LEVEL::LAB_1, Proto::Lab1_Navigation);
@@ -47,7 +50,7 @@ HRESULT CLevel_Lab1::Initialize(void* pArg)
         return E_FAIL;
     if (FAILED(Ready_Layer_Camera(TEXT("Layer_Camera"))))
         return E_FAIL;
-    if (FAILED(Load_Scene_Instanced(TEXT("../../../Resource/SceneData/NewLab1.map"), ETOUI(LEVEL::LAB_1), TEXT("Layer_GameObject"))))
+    if (FAILED(Load_Scene_Instanced(TEXT("../../../Resource/SceneData/Lab1.map"), ETOUI(LEVEL::LAB_1), TEXT("Layer_GameObject"))))
         return E_FAIL;
 
     return S_OK;
@@ -80,7 +83,8 @@ void CLevel_Lab1::Update(f32_t fDeltaTime)
     {
         vector_t vPos = GamePlayLevelObject->Get_Transform()->Get_State(STATE::POSITION);
         if (XMVectorGetX(XMVector3LengthSq(vPos - vPlayerPos)) <= fCullRadiusSq
-            && SUCCEEDED(GamePlayLevelObject->Get_Component(pCollider)))
+            && SUCCEEDED(GamePlayLevelObject->Get_Component(pCollider))
+            && true == pCollider->Get_Active())
             Objects.push_back(GamePlayLevelObject);
     }
     Objects.push_back(Player);
@@ -126,6 +130,43 @@ bool_t CLevel_Lab1::Spawn_Special(const MAPFILE_ENTRY& Entry, uint32_t iLevelInd
     {
         return Spawn_Monster(Entry, iLevelIndex, strLayerTag, Proto::Model_SandBag, Proto::Obj_SandBag);
     }
+
+    else if (wstring_t::npos != strPath.find(Proto::Model_Door_Lab_A)
+        || wstring_t::npos != strPath.find(Proto::Model_Door_Lab_B)
+        || wstring_t::npos != strPath.find(Proto::Model_Door_Lab_C)
+        || wstring_t::npos != strPath.find(Proto::Model_Door_Lab_D)
+        || wstring_t::npos != strPath.find(Proto::Model_Door_Lab_E)
+        || wstring_t::npos != strPath.find(Proto::Model_Door_Lab_Toilet_A)
+        || wstring_t::npos != strPath.find(Proto::Model_Door_Lab_Toilet_B)
+        )
+    {
+        CDoor_Swing::DOOR_SWING_DESC Desc{};
+
+        Desc.fDegreeRotPerSec = 180.f;
+        Desc.strOptionTag = TEXT("상호작용");
+        Desc.pInven = pInven;
+        Desc.strModelPath = strPath;
+        Desc.fSwingSign = -1; // -1 => 시계방향, 1 => 반시계 방향
+        return Spawn_Monster(Entry, iLevelIndex, strLayerTag, strPath, Proto::Obj_Door_Swing, &Desc);
+    }
+
+    else if (wstring_t::npos != strPath.find(Proto::Model_Tent_Lab_A)
+        || wstring_t::npos != strPath.find(Proto::Model_Tent_Lab_B)
+        || wstring_t::npos != strPath.find(Proto::Model_Tent_Lab_C)
+        || wstring_t::npos != strPath.find(Proto::Model_Tent_Lab_D))
+    {
+        auto pMouse = CGameInstance::Get().Find_GameObject(ETOUI(LEVEL::STATIC), TEXT("Layer_Static"), GO::Client_Mouse);
+        CRoof_Cutaway::ROOFCUTAWAY_DESC Desc{};
+
+        Desc.fDegreeRotPerSec = 180.f;
+        Desc.strModelPath = strPath;
+        Desc.pPlayerTransform = pPlayerTransform;
+        Desc.pMouseTransform = pMouse->Get_Transform();
+        Desc.fRoofCutHeight = 2.77f;
+
+        return Spawn_Monster(Entry, iLevelIndex, strLayerTag, strPath, Proto::Obj_Roof_Cutaway, &Desc);
+    }
+
     else if (wstring_t::npos != strPath.find(Proto::Model_Wolf))
     {
         CWolf::WOLF_DESC Desc{};
@@ -279,24 +320,15 @@ bool_t CLevel_Lab1::Spawn_Special(const MAPFILE_ENTRY& Entry, uint32_t iLevelInd
 
 HRESULT CLevel_Lab1::Ready_Layer_BackGround(const tchar_t* pLayerTag)
 {
-    //if (FAILED(CGameInstance::Get().Add_GameObject(ETOUI(LEVEL::LAB_1), Proto::Obj_SkyBox,
-    //    ETOUI(LEVEL::LAB_1), pLayerTag, GO::SkyBox)))
-    //    return E_FAIL;
+    if (FAILED(CGameInstance::Get().Add_GameObject(ETOUI(LEVEL::LAB_1), Proto::Obj_LabTerrain1,
+        ETOUI(LEVEL::LAB_1), pLayerTag, GO::LabTerrain1)))
+        return E_FAIL;
     return S_OK;
 }
 
 HRESULT CLevel_Lab1::Ready_Layer_GameObject(const tchar_t* pLayerTag)
 {
     auto pPlayer = static_pointer_cast<CPlayer>(CGameInstance::Get().Find_GameObject(ETOUI(LEVEL::STATIC), TEXT("Layer_Static"), GO::Player));
-
-    CHill::HILL_DESC Hill_Desc{};
-    Hill_Desc.iLevelIndex = ETOUI(LEVEL::LAB_1);
-    Hill_Desc.strModelPath = TEXT("Duckov_Extract/Terrain/Terrain_GroundZero_Crop/height_321x321_16bit.raw");  // 지형 버퍼 + 높이맵
-    Hill_Desc.strTexturePath = TEXT("Duckov_Extract/Terrain/Terrain_GroundZero_Crop/splat_0.png");            // 혼합맵
-    Hill_Desc.strLayerPath = TEXT("Duckov_Extract/Terrain/Terrain_GroundZero_Crop/Layer%d.png");              // 레이어
-    if (FAILED(CGameInstance::Get().Add_GameObject(ETOUI(LEVEL::LAB_1), Proto::Obj_Hill,
-        ETOUI(LEVEL::LAB_1), pLayerTag, GO::Hill, &Hill_Desc)))
-        return E_FAIL;
 
     if (FAILED(CGameInstance::Get().Add_GameObject(ETOUI(LEVEL::LAB_1), Proto::Obj_Fog,
         ETOUI(LEVEL::LAB_1), pLayerTag, GO::Fog)))

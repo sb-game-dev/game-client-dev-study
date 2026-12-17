@@ -20,6 +20,8 @@
 #include "Inven.h"
 #include "Client_Func.h"
 #include "LevelTrigger.h"
+#include "Door_Swing.h"
+
 CLevel_ZeroZone::CLevel_ZeroZone(ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11DeviceContext> pContext)
     :CLevel{ pDevice,pContext }
 {
@@ -47,7 +49,7 @@ HRESULT CLevel_ZeroZone::Initialize(void* pArg)
         return E_FAIL;
     if (FAILED(Ready_Layer_Camera(TEXT("Layer_Camera"))))
         return E_FAIL;
-    if(FAILED(Load_Scene_Instanced(TEXT("../../../Resource/SceneData/NewZeroZone.map"),ETOUI(LEVEL::ZEROZONE),TEXT("Layer_GameObject"))))
+    if(FAILED(Load_Scene_Instanced(TEXT("../../../Resource/SceneData/ZeroZone.map"),ETOUI(LEVEL::ZEROZONE),TEXT("Layer_GameObject"))))
         return E_FAIL;
 
     return S_OK;
@@ -78,9 +80,10 @@ void CLevel_ZeroZone::Update(f32_t fDeltaTime)
 
     for (auto& [strName, GamePlayLevelObject] : *GamePlayLevelObjects)
     {
-            vector_t vPos = GamePlayLevelObject->Get_Transform()->Get_State(STATE::POSITION);
+        vector_t vPos = GamePlayLevelObject->Get_Transform()->Get_State(STATE::POSITION);
         if (XMVectorGetX(XMVector3LengthSq(vPos - vPlayerPos)) <= fCullRadiusSq 
-            && SUCCEEDED(GamePlayLevelObject->Get_Component(pCollider)))
+            && SUCCEEDED(GamePlayLevelObject->Get_Component(pCollider))
+            && true == pCollider->Get_Active())
             Objects.push_back(GamePlayLevelObject);
     }
     Objects.push_back(Player);
@@ -128,6 +131,18 @@ bool_t CLevel_ZeroZone::Spawn_Special(const MAPFILE_ENTRY& Entry, uint32_t iLeve
     {
         return Spawn_Monster(Entry, iLevelIndex, strLayerTag, Proto::Model_SandBag, Proto::Obj_SandBag);
     }
+
+    else if (wstring_t::npos != strPath.find(Proto::Model_Gate_Fabric) || wstring_t::npos != strPath.find(Proto::Model_Gate_LabGate))
+    {
+        CDoor_Swing::DOOR_SWING_DESC Desc{};
+        
+        Desc.fDegreeRotPerSec = 180.f;
+        Desc.strOptionTag = TEXT("상호작용");
+        Desc.pInven = pInven;
+        Desc.strModelPath = strPath;
+        return Spawn_Monster(Entry, iLevelIndex, strLayerTag, strPath, Proto::Obj_Door_Swing, &Desc);
+    }
+
     else if (wstring_t::npos != strPath.find(Proto::Model_Wolf))
     {
         CWolf::WOLF_DESC Desc{};
@@ -333,6 +348,19 @@ HRESULT CLevel_ZeroZone::Ready_Layer_GameObject(const tchar_t* pLayerTag)
 
     if (FAILED(CGameInstance::Get().Add_GameObject(ETOUI(LEVEL::ZEROZONE), Proto::Obj_LevelTrigger,
         ETOUI(LEVEL::ZEROZONE), pLayerTag, GO::LevelTrigger, &LevelTrigger_Desc)))
+        return E_FAIL;
+
+    LevelTrigger_Desc = {};
+
+    LevelTrigger_Desc.eNextLevel = LEVEL::LAB_1;
+    LevelTrigger_Desc.vNextPlayerPos = { -4.89f,0.f, -53.221f };
+    LevelTrigger_Desc.fPosX = { -125.184f };
+    LevelTrigger_Desc.fPosY = { -0.007f };
+    LevelTrigger_Desc.fPosZ = { -265.199f };
+    LevelTrigger_Desc.strOptionName = TEXT("연구실 들어가기");
+
+    if (FAILED(CGameInstance::Get().Add_GameObject(ETOUI(LEVEL::ZEROZONE), Proto::Obj_LevelTrigger,
+        ETOUI(LEVEL::ZEROZONE), pLayerTag, GO::LevelTrigger + to_wstring(1), &LevelTrigger_Desc)))
         return E_FAIL;
 
 

@@ -3,6 +3,7 @@
 #include "InteractSmallCircle.h"
 #include "SelectOption.h"
 #include "Inven.h"
+#include "Player.h"
 
 CDeadBox::CDeadBox(ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11DeviceContext> pContext)
     :CContainerObject(pDevice, pContext)
@@ -51,7 +52,7 @@ void CDeadBox::Priority_Update(f32_t fDeltaTime)
 void CDeadBox::Update(f32_t fDeltaTime)
 {
     __super::Update(fDeltaTime);
-
+    Carried(fDeltaTime);
 }
 void CDeadBox::Late_Update(f32_t fDeltaTime)
 {
@@ -61,7 +62,8 @@ void CDeadBox::Late_Update(f32_t fDeltaTime)
 
     auto pSelectOption = m_pSelecOption.lock();
     auto pInven = m_pInven.lock();
-    if (nullptr == pSelectOption || nullptr == pInven)
+    auto pPlayer = m_pPlayer.lock();
+    if (nullptr == pSelectOption || nullptr == pInven || nullptr == pPlayer)
         return;
     switch (pSelectOption->Get_ConfirmedIndex())
     {
@@ -70,7 +72,10 @@ void CDeadBox::Late_Update(f32_t fDeltaTime)
             pInven->Set_LootOpen(m_pLootItems, TEXT("전리품"));
         break;
     case 1: //  들기
-
+        pPlayer->CarryDeadBox();
+        m_bCarried = true;
+        for (const auto& [strTag, pPartUI] : m_PartObjects)
+            pPartUI->Set_Active(false);
         break;
     default:
         break;
@@ -112,6 +117,22 @@ void CDeadBox::Set_InteractiveUIActive(bool_t bFlag)
         pSelecOption->Set_Active(bFlag);
 }
 
+void CDeadBox::Carried(f32_t fDeltaTime)
+{
+    if (false == m_bCarried)
+        return;
+    auto pPlayerPos = m_pPlayer.lock()->Get_Transform()->Get_State(STATE::POSITION);
+    auto pPlayerLook = m_pPlayer.lock()->Get_Transform()->Get_State(STATE::LOOK);
+    m_pTransformCom->Set_State(STATE::POSITION, pPlayerPos + XMVector3Normalize(pPlayerLook) * 0.5f);
+    m_pTransformCom->LookAt(pPlayerPos + XMVector3Normalize(pPlayerLook));
+    if (CGameInstance::Get().Key_Down(DIK_F))
+    {
+        m_bCarried = false;
+        for(const auto&[strTag, pPartUI] : m_PartObjects )
+            pPartUI->Set_Active(true);
+    }
+}
+
 
 
 HRESULT CDeadBox::Ready_Components()
@@ -144,7 +165,12 @@ HRESULT CDeadBox::Ready_Components()
 
 HRESULT CDeadBox::Ready_PartObjects()
 {
-    auto pPlayerTransform = CGameInstance::Get().Find_GameObject(ETOUI(LEVEL::STATIC), TEXT("Layer_Static"), GO::Player)->Get_Transform();
+    auto pPlayer = static_pointer_cast<CPlayer>(CGameInstance::Get().Find_GameObject(ETOUI(LEVEL::STATIC), TEXT("Layer_Static"), GO::Player));
+    auto pPlayerTransform = pPlayer->Get_Transform();
+    if (nullptr != pPlayer)
+    {
+        m_pPlayer = pPlayer;
+    }
 
     CInteractBigCircle::INTERATCBIGCIRCLE_DESC     BCDesc{};
     BCDesc.pParentTransformCom = m_pTransformCom;

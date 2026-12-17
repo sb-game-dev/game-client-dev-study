@@ -33,7 +33,7 @@ namespace
         { L"../../../Resource/MapProps/ZeroZone",    false },
 
         // 연구실1 (31_Level_JLab_1)
-        //{ L"../../../Resource/MapProps/Lab/Lab1",    false },
+        { L"../../../Resource/MapProps/Lab/Lab1",    false },
 
         // 연구실2 (32_Level_JLab_2)
         // { L"../../../Resource/MapProps/Lab/Lab2",    false },

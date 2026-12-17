@@ -36,7 +36,7 @@ void CLab_Terrain1::Update(f32_t fDeltaTime)
 void CLab_Terrain1::Late_Update(f32_t fDeltaTime)
 {
     __super::Late_Update(fDeltaTime);
-    CGameInstance::Get().Add_RenderGroup(RENDERID::PRIORITY, static_pointer_cast<CGameObject>(shared_from_this()));
+    CGameInstance::Get().Add_RenderGroup(RENDERID::NONALPHA, static_pointer_cast<CGameObject>(shared_from_this()));
 }
 
 HRESULT CLab_Terrain1::Render()

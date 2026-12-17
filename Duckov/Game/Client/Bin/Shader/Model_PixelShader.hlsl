@@ -44,6 +44,11 @@ cbuffer cbHitRaito : register(b7)
     float4 g_vHitRatio;
 }
 
+cbuffer cbCutHeight : register(b8)
+{
+    float4 g_fCutHeight;
+}
+
 struct PS_IN
 {
     float4 vPosition : SV_POSITION; // 클립 공간 위치 (월드,뷰,투영변환 완료된 위치)
@@ -72,7 +77,7 @@ struct PS_IN_MODEL
 };
 
 float4 PS_MAIN(PS_IN In) : SV_TARGET //몇 번째 렌더타겟에 색을 쓸지
-{
+{    
     float3 vNormal = normalize(In.vNormalW);
     float3 vToEye = normalize(g_vEye.xyz - In.vPosW);
     
@@ -115,6 +120,9 @@ float4 PS_MAIN(PS_IN In) : SV_TARGET //몇 번째 렌더타겟에 색을 쓸지
 
 float4 PS_MAIN_MODEL(PS_IN_MODEL In) : SV_TARGET //몇 번째 렌더타겟에 색을 쓸지
 {
+    if (In.vPosW.y > g_fCutHeight.x)
+        discard;
+    
     float3 vNormal = normalize(In.vNormalW);
     float3 vToEye = normalize(g_vEye.xyz - In.vPosW);
     

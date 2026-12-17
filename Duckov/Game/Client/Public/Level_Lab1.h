@@ -9,7 +9,7 @@ public:
 	typedef struct tagLevelLab1_Desc
 	{
 		float3_t vPlayerStartPos = {};
-	}LEVELLab1_DESC;
+	}LEVELLAB1_DESC;
 
 private:
 	CLevel_Lab1(ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11DeviceContext> pContext);

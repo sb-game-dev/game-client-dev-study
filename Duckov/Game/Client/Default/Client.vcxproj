@@ -166,6 +166,7 @@
     <ClInclude Include="..\public\Cube_Instance.h" />
     <ClInclude Include="..\public\DeadBox.h" />
     <ClInclude Include="..\public\DeadBox_Manager.h" />
+    <ClInclude Include="..\Public\Door_Swing.h" />
     <ClInclude Include="..\public\Enemy.h" />
     <ClInclude Include="..\public\FaceMask.h" />
     <ClInclude Include="..\Public\Fog.h" />
@@ -192,6 +193,7 @@
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">false</ExcludedFromBuild>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">false</ExcludedFromBuild>
     </ClInclude>
+    <ClInclude Include="..\public\Roof_Cutaway.h" />
     <ClInclude Include="..\public\SandBag.h" />
     <ClInclude Include="..\public\Scope.h" />
     <ClInclude Include="..\public\SelectOption.h" />
@@ -233,6 +235,7 @@
     <ClCompile Include="..\private\Cube_Instance.cpp" />
     <ClCompile Include="..\private\DeadBox.cpp" />
     <ClCompile Include="..\private\DeadBox_Manager.cpp" />
+    <ClCompile Include="..\Private\Door_Swing.cpp" />
     <ClCompile Include="..\private\Enemy.cpp" />
     <ClCompile Include="..\private\FaceMask.cpp" />
     <ClCompile Include="..\private\Fog.cpp" />
@@ -259,6 +262,7 @@
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">false</ExcludedFromBuild>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">false</ExcludedFromBuild>
     </ClCompile>
+    <ClCompile Include="..\private\Roof_Cutaway.cpp" />
     <ClCompile Include="..\private\SandBag.cpp" />
     <ClCompile Include="..\private\Scope.cpp" />
     <ClCompile Include="..\private\SelectOption.cpp" />

@@ -23,6 +23,7 @@ HRESULT CGameObject::Initialize(void* pArg)
 		return E_FAIL;
 
 	m_Components.emplace(g_strTransformComTag, m_pTransformCom);
+	m_pTransformCom->Set_Owner(static_pointer_cast<CGameObject>(shared_from_this()));
 
 	if (nullptr == pArg)
 		return S_OK;

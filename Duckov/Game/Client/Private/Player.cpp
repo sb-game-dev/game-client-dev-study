@@ -95,10 +95,10 @@ void CPlayer::Priority_Update(f32_t fDeltaTime)
 
 void CPlayer::Update(f32_t fDeltaTime)
 {
-//#ifdef _DEBUG
-//    auto vPos = m_pTransformCom->Get_State(STATE::POSITION);
-//    cout << XMVectorGetX(vPos) << "\t" << XMVectorGetZ(vPos) << endl;
-//#endif // _DEBUG
+#ifdef _DEBUG
+    auto vPos = m_pTransformCom->Get_State(STATE::POSITION);
+    cout << XMVectorGetX(vPos) << "\t" << XMVectorGetZ(vPos) << endl;
+#endif // _DEBUG
     __super::Update(fDeltaTime);
     m_pCube_Collider->Update_Info();
 }
@@ -262,6 +262,7 @@ void CPlayer::Update_State(f32_t fDeltaTime)
     case Client::CPlayer::PLAYER_STATE::SPRINT:         Update_State_Sprint(fDeltaTime);        break;
     case Client::CPlayer::PLAYER_STATE::ROLL:           Update_State_Roll(fDeltaTime);          break;
     case Client::CPlayer::PLAYER_STATE::ATTACK:         Update_State_Attack(fDeltaTime);        break;
+    case Client::CPlayer::PLAYER_STATE::CARRY:          Update_State_Carry(fDeltaTime);         break;
     }
 }
 
@@ -298,6 +299,10 @@ void CPlayer::Initialize_State(PLAYER_STATE eNext)
     case Client::CPlayer::PLAYER_STATE::ATTACK:
         m_pWeapon->Clear_Hit_Targets();
         Change_Animation(PLAYER_ANIM::ATTACK_L2R, true, 1.5f, 0.01f);
+        break;
+    case Client::CPlayer::PLAYER_STATE::CARRY:
+        Change_Animation(PLAYER_ANIM::CARRY, true, 1.5f, 0.01f);
+        m_pTransformCom->Set_Speed(4.f);
         break;
     default: 
         m_pTransformCom->Set_Speed(8.f);
@@ -405,6 +410,38 @@ void CPlayer::Update_State_Attack(f32_t fDeltaTime)
         if (Has_Weapon())
             Change_Animation(PLAYER_ANIM::IDLE_RH, true);
     }
+}
+
+void CPlayer::Update_State_Carry(f32_t fDeltaTime)
+{
+    if (CGameInstance::Get().Key_Down(DIK_F))
+    {
+        Initialize_State(PLAYER_STATE::IDLE);
+        m_pWeapon->Set_Active(true);
+        return;
+    }
+
+    m_pWeapon->Set_Active(false);
+
+    auto pMouse = m_pClientMouse.lock();
+    if (nullptr == pMouse)
+        return;
+    vector_t vTargetDir = pMouse->Get_Transform()->Get_State(STATE::POSITION) - m_pTransformCom->Get_State(STATE::POSITION);
+    vector_t vMoveDir = Calc_MoveDir();
+    f32_t fDot = XMVectorGetX(XMVector3Dot(XMVector4Normalize(vMoveDir), XMVector4Normalize(vTargetDir)));
+
+    if (Has_MoveInput())
+    {
+        if (fDot > cosf(XM_PI / 4)) { Change_Animation(PLAYER_ANIM::WALK_FORWARD); }
+        else if (fDot < -cosf(XM_PI / 4)) { Change_Animation(PLAYER_ANIM::WALK_BACKWARD); }
+        else { Change_Animation(PLAYER_ANIM::WALK_LEFT); }
+    }
+    else
+    {
+        Change_Animation(PLAYER_ANIM::IDLE);
+    }
+    LookAtMouse(fDeltaTime);
+    m_pTransformCom->Move_Position(Calc_MoveDir(), fDeltaTime, m_pNavigationCom);
 }
 
 void CPlayer::Play_Swap_Weapon_Anim_WeaponToWeapon(f32_t fDeltaTime)

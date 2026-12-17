@@ -1,5 +1,7 @@
 #include "DeadBox_Manager.h"
 #include "Inven.h"
+#include "Player.h"
+
 CDeadBox_Manager::CDeadBox_Manager(ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11DeviceContext> pContext)
 	:CGameObject{pDevice,pContext}
 {
@@ -42,8 +44,12 @@ void CDeadBox_Manager::Late_Update(f32_t fDeltaTime)
     auto pPlayerTransform = m_pPlayerTransform.lock();
     if (nullptr == pPlayerTransform)
         return;
+    auto pPlayer = static_pointer_cast<CPlayer>(pPlayerTransform->Get_Owner().lock());
 
+    if (CPlayer::PLAYER_STATE::CARRY == pPlayer->Get_State())
+        return;
     vector_t vPlayerPos = pPlayerTransform->Get_State(STATE::POSITION);
+
 
     constexpr f32_t fInteractDistSq = 3.f * 3.f;
     f32_t fMinDistSq = fInteractDistSq;

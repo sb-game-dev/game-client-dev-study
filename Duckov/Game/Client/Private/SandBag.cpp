@@ -135,6 +135,12 @@ HRESULT CSandBag::Ready_Components()
         if (FAILED(__super::Add_Component(m_iLevelIndex, Proto::ZeroZone_Navigation, TEXT("Com_Navigation"), m_pNavigationCom)))
             return E_FAIL;
     }
+    else if (m_iLevelIndex == ETOUI(LEVEL::LAB_1))
+    {
+
+        if (FAILED(__super::Add_Component(m_iLevelIndex, Proto::Lab1_Navigation, TEXT("Com_Navigation"), m_pNavigationCom)))
+            return E_FAIL;
+    }
 
     if (FAILED(__super::Add_Component(ETOUI(m_iLevelIndex), Proto::Model_SandBag,
         TEXT("Com_Model"), m_pModelCom)))
@@ -236,7 +242,6 @@ HRESULT CSandBag::Render_Mesh(const XMMATRIX& matWorld, shared_ptr<CVertexShader
         if (FAILED(m_pModelCom->Render(i)))
             return E_FAIL;
     }
-
 
     return S_OK;
 }

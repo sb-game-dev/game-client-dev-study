@@ -196,11 +196,12 @@ bool_t CNavigation::Can_Move(fvector_t vResultPos)
 		// 나간 쪽에 이웃이 있어서 iNeighborIndex가 -1이 아니게 되었다면 m_iCurrentIndex 갱신
 		if (-1 != iNeighborIndex)
 		{
+			int32_t iGuard = 0;
 			// 나간쪽에 이웃이 있긴한데 정확한 이웃이 아니라면 계속 탐색
 			while (false == m_Cells[iNeighborIndex]->isIn(vResultPos, &iNeighborIndex))
 			{
-				// 탐색결과 못가는 경우였다면 이동못하게 설정
-				if (-1 == iNeighborIndex)
+				// 탐색결과 못가는 경우였다면 이동못하게 설정 + 64번 이동해도 못찾으면 순회로 판정
+				if (-1 == iNeighborIndex || ++iGuard > 64)
 					return false;
 			}
 			m_iCurrentCellIndex = iNeighborIndex;
@@ -333,6 +334,7 @@ bool_t CNavigation::Make_Route(int32_t iGoalIndex, fvector_t vStartPos, fvector_
 	m_Costs_G[iStartIndex] = 0.f;
 	OpenList.push({ Compute_Distance(iStartIndex,iGoalIndex),iStartIndex });
 
+	int32_t iExpanded = 0;
 	while (false == OpenList.empty())
 	{
 		// priority_queue를 사용하여 가장 작은 셀을 꺼낸다.
@@ -344,6 +346,10 @@ bool_t CNavigation::Make_Route(int32_t iGoalIndex, fvector_t vStartPos, fvector_
 		if (true == m_Visited[iCurIndex])
 			continue;
 		m_Visited[iCurIndex] = true;
+
+		// 탐색에서 실제로 펼친 셀 수가 500개 이상이면 너무 먼 것으로 판단하여 바로 포기
+		if (++iExpanded > 500)
+			return false;
 
 		// 목표지점을 꺼낼 때 종료한다.
 		if (iCurIndex == iGoalIndex)

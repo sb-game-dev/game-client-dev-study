@@ -30,7 +30,7 @@ public:
 
 public:
 	void	Set_InteractiveUIActive(bool_t bFlag);
-
+	void	Carried(f32_t fDeltaTime);
 private:
 	DEADBOX_TYPE m_eDeadBox_Type = { DEADBOX_TYPE::BBQ };
 
@@ -41,9 +41,10 @@ private:
 	shared_ptr<CPixelShader>				m_pPSCom = { nullptr };
 	shared_ptr<CModel>						m_pModelCom = { nullptr };
 
-
-	weak_ptr<class CSelectOption>	m_pSelecOption;
-	weak_ptr<class CInven>			m_pInven;
+	weak_ptr<class CPlayer>					m_pPlayer;
+	weak_ptr<class CSelectOption>			m_pSelecOption;
+	weak_ptr<class CInven>					m_pInven;
+	bool_t									m_bCarried = { false };
 
 private:
 	HRESULT			Ready_Components();

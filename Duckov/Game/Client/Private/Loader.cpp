@@ -26,7 +26,9 @@
 #include "InteractSmallCircle.h"
 #include "SelectOption.h"
 #include "LootBox.h"
-
+#include "Door_Swing.h"
+#include "Lab_Terrain1.h"
+#include "Roof_Cutaway.h"
 
 CLoader::CLoader(ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11DeviceContext> pContext)
     : m_pDevice{pDevice}
@@ -79,6 +81,7 @@ HRESULT CLoader::Loading()
     case Client::LEVEL::MAIN_MENU:  hr = Loading_For_LogoLV();      break;
     case Client::LEVEL::BASE:       hr = Loading_For_BaseLV();      break;
     case Client::LEVEL::ZEROZONE:   hr = Loading_For_ZeroZoneLV();  break;
+    case Client::LEVEL::LAB_1:      hr = Loading_For_Lab1LV();      break;
     }
     if (SUCCEEDED(hr))
         hr = Loading_MapModelPrototypes();
@@ -284,6 +287,10 @@ HRESULT CLoader::Loading_For_ZeroZoneLV()
         CNavigation::Create(m_pDevice, m_pContext, L"../../../Resource/SceneData/ZeroZone_NavMesh.data"))))
         return E_FAIL;
     lstrcpy(m_szLoadingText, TEXT("객체원형 준비중입니다."));
+    
+    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(m_eNextLevelID), Proto::Obj_Hill,
+        CHill::Create(m_pDevice, m_pContext))))
+        return E_FAIL;
 
     if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(m_eNextLevelID), Proto::Obj_SandBag,
         CSandBag::Create(m_pDevice, m_pContext))))
@@ -361,6 +368,14 @@ HRESULT CLoader::Loading_For_ZeroZoneLV()
         CLevelTrigger::Create(m_pDevice, m_pContext))))
         return E_FAIL;
 
+    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(m_eNextLevelID), Proto::Obj_Door_Swing,
+        CDoor_Swing::Create(m_pDevice, m_pContext))))
+        return E_FAIL;
+
+    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(m_eNextLevelID), Proto::Obj_Roof_Cutaway,
+        CRoof_Cutaway::Create(m_pDevice, m_pContext))))
+        return E_FAIL;
+
     lstrcpy(m_szLoadingText, TEXT("로딩이 완료되었습니다."));
 
     return S_OK;
@@ -374,7 +389,7 @@ HRESULT CLoader::Loading_For_Lab1LV()
     lstrcpy(m_szLoadingText, TEXT("모델을 준비중입니다."));
     
 
-    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(LEVEL::MAPTOOL), Proto::Model_LabTerrain1,
+    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(m_eNextLevelID), Proto::Model_LabTerrain1,
         CModel::Create(m_pDevice, m_pContext, MODEL::NONANIM,
             "../../../Resource/Levels/31_Level_jLab_1/31_Level_jLab_1_Map.bin"))))
         return E_FAIL;
@@ -401,7 +416,12 @@ HRESULT CLoader::Loading_For_Lab1LV()
     if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(m_eNextLevelID), Proto::Lab1_Navigation,
         CNavigation::Create(m_pDevice, m_pContext, L"../../../Resource/SceneData/Lab1_NavMesh.data"))))
         return E_FAIL;
+
     lstrcpy(m_szLoadingText, TEXT("객체원형 준비중입니다."));
+
+    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(m_eNextLevelID), Proto::Obj_LabTerrain1,
+        CLab_Terrain1::Create(m_pDevice, m_pContext))))
+        return E_FAIL;
 
     if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(m_eNextLevelID), Proto::Obj_SandBag,
         CSandBag::Create(m_pDevice, m_pContext))))
@@ -415,16 +435,8 @@ HRESULT CLoader::Loading_For_Lab1LV()
         CQuarterView_Cam::Create(m_pDevice, m_pContext))))
         return E_FAIL;
 
-    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(m_eNextLevelID), Proto::Obj_SkyBox,
-        CSkyBox::Create(m_pDevice, m_pContext))))
-        return E_FAIL;
-
     if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(m_eNextLevelID), Proto::Obj_Fog,
         CFog::Create(m_pDevice, m_pContext))))
-        return E_FAIL;
-
-    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(m_eNextLevelID), Proto::Obj_Mirror,
-        CMirror::Create(m_pDevice, m_pContext))))
         return E_FAIL;
 
     if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(m_eNextLevelID), Proto::Obj_StaticProp,
@@ -433,10 +445,6 @@ HRESULT CLoader::Loading_For_Lab1LV()
 
     if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(m_eNextLevelID), Proto::Obj_LittleDuck,
         CLittle_Duck::Create(m_pDevice, m_pContext))))
-        return E_FAIL;
-
-    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(m_eNextLevelID), Proto::Obj_Body_TargetDummy,
-        CBody_TargetDummy::Create(m_pDevice, m_pContext))))
         return E_FAIL;
 
     if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(m_eNextLevelID), Proto::Obj_Helmet_TargetDummy,
@@ -477,6 +485,13 @@ HRESULT CLoader::Loading_For_Lab1LV()
 
     if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(m_eNextLevelID), Proto::Obj_LevelTrigger,
         CLevelTrigger::Create(m_pDevice, m_pContext))))
+        return E_FAIL;
+    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(m_eNextLevelID), Proto::Obj_Door_Swing,
+        CDoor_Swing::Create(m_pDevice, m_pContext))))
+        return E_FAIL;
+
+    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(m_eNextLevelID), Proto::Obj_Roof_Cutaway,
+        CRoof_Cutaway::Create(m_pDevice, m_pContext))))
         return E_FAIL;
 
     lstrcpy(m_szLoadingText, TEXT("로딩이 완료되었습니다."));

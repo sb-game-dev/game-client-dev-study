@@ -134,7 +134,25 @@ namespace Client
 		inline constexpr const wchar_t* Model_BBQ = L"prefabs/lootboxes/lootbox_enemydie_template.bin";
 		inline constexpr const wchar_t* Model_DeadBox = L"prefabs/lootboxes/lootbox_enemydie_box.bin";
 
-		// ---------- LootBox 모델 (ZeroZone 맵 로딩 때 자동 등록됨) ----------
+		inline constexpr const wchar_t* Model_Gate_LabGate = L"mapprops/zerozone/fence_barbedwire_d_labgate.bin";
+		inline constexpr const wchar_t* Model_Gate_Fabric = L"mapprops/zerozone/fence_barbedwire_h_fabric.bin";
+
+		// ---------- 회전문 모델 (Lab1) ----------
+		inline constexpr const wchar_t* Model_Door_Lab_A = L"mapprops/lab/lab1/door_a.bin";						// 철문 (door_d와 양문 한 쌍)
+		inline constexpr const wchar_t* Model_Door_Lab_B = L"mapprops/lab/lab1/door_b.bin";						// 철문 (A와 같은 형태, 색만 다름)
+		inline constexpr const wchar_t* Model_Door_Lab_C = L"mapprops/lab/lab1/door_c.bin";						// 큰 철문 (높이 2.56)
+		inline constexpr const wchar_t* Model_Door_Lab_D = L"mapprops/lab/lab1/door_d.bin";						// 철문 (A의 거울상)
+		inline constexpr const wchar_t* Model_Door_Lab_E = L"mapprops/lab/lab1/door_e.bin";						// 일반 문 (문틀은 door_f, 정적)
+		inline constexpr const wchar_t* Model_Door_Lab_Toilet_A = L"mapprops/lab/lab1/door_toiletdoor_a.bin";	// 화장실 칸막이 문 (문짝이 -Z쪽)
+		inline constexpr const wchar_t* Model_Door_Lab_Toilet_B = L"mapprops/lab/lab1/door_toiletdoor_b.bin";	// 화장실 칸막이 문 (색만 다름)
+
+		// ---------- 텐트 모델 (Lab1) ----------
+		inline constexpr const wchar_t* Model_Tent_Lab_A = L"mapprops/lab/lab1/building_tent_a.bin";
+		inline constexpr const wchar_t* Model_Tent_Lab_B = L"mapprops/lab/lab1/building_tent_b.bin";
+		inline constexpr const wchar_t* Model_Tent_Lab_C = L"mapprops/lab/lab1/building_tent_c.bin";
+		inline constexpr const wchar_t* Model_Tent_Lab_D = L"mapprops/lab/lab1/building_tent_d.bin";
+
+		// ---------- LootBox 모델 (ZeroZone) ----------
 		inline constexpr const wchar_t* Model_LootBox_Food = L"mapprops/zerozone/box_bulletbox_c.bin";          // 음식 상자
 		inline constexpr const wchar_t* Model_LootBox_Ammo = L"mapprops/zerozone/box_bulletbox_b.bin";          // 탄약 상자
 		inline constexpr const wchar_t* Model_LootBox_Weapon = L"mapprops/zerozone/box_lootbox_b.bin";          // 무기 상자
@@ -209,6 +227,11 @@ namespace Client
 		inline constexpr const wchar_t* Obj_LabTerrain1 = L"Prototype_GameObject_LabTerrain1";
 		inline constexpr const wchar_t* Obj_LabTerrain2 = L"Prototype_GameObject_LabTerrain2";
 
+
+		inline constexpr const wchar_t* Obj_Door_Swing = L"Prototype_GameObject_Door_Swing";
+		inline constexpr const wchar_t* Obj_Door_Double = L"Prototype_GameObject_Door_Double";
+
+		inline constexpr const wchar_t* Obj_Roof_Cutaway = L"Prototype_GameObject_Roof_Cutaway";
 	}
 
 	/* =========================================================
@@ -241,6 +264,7 @@ namespace Client
 		inline constexpr const wchar_t* Tree_Instance = L"GameObject_Tree_Instance";
 		inline constexpr const wchar_t* Weapon = L"GameObject_Weapon";
 		inline constexpr const wchar_t* BaseTerrain1 = L"GameObject_BaseTerrain1";
+		inline constexpr const wchar_t* LabTerrain1 = L"GameObject_LabTerrain1";
 		inline constexpr const wchar_t* SandBag = L"GameObject_SandBag";
 		inline constexpr const wchar_t* Wolf = L"GameObject_Wolf";
 		inline constexpr const wchar_t* DeadBox = L"GameObject_DeadBox";

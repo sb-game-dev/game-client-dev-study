@@ -194,6 +194,7 @@
     <ClCompile Include="..\..\Client\Private\Cube_Instance.cpp" />
     <ClCompile Include="..\..\Client\Private\DeadBox.cpp" />
     <ClCompile Include="..\..\Client\Private\DeadBox_Manager.cpp" />
+    <ClCompile Include="..\..\Client\Private\Door_Swing.cpp" />
     <ClCompile Include="..\..\Client\Private\Enemy.cpp" />
     <ClCompile Include="..\..\Client\Private\FaceMask.cpp" />
     <ClCompile Include="..\..\Client\Private\Fog.cpp" />

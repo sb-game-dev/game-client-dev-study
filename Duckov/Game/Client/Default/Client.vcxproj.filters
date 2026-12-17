@@ -223,8 +223,17 @@
     <Filter Include="02. GameObjects\06. Door">
       <UniqueIdentifier>{a03c3405-3859-4a67-a583-a7f6fe76edd4}</UniqueIdentifier>
     </Filter>
-    <Filter Include="02. GameObjects\06. Door\00.">
+    <Filter Include="02. GameObjects\06. Door\00. Door_Swing">
       <UniqueIdentifier>{4447811e-28bd-444d-9e81-4e6b9b2fb14b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02. GameObjects\06. Door\01. Door_Pair__L">
+      <UniqueIdentifier>{fead9f35-1109-44ca-aa2d-5625640d61b7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02. GameObjects\06. Door\02. Door_Pair_R">
+      <UniqueIdentifier>{6e457a02-664f-40c1-8a0e-167e93f31c3c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02. GameObjects\11. Roof_Cutaway">
+      <UniqueIdentifier>{0c4948a7-5238-48b9-96f4-b1cce0fd5213}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -417,6 +426,12 @@
     <ClInclude Include="..\public\Lab_Terrain1.h">
       <Filter>02. GameObjects\05. Terrains\02. Lab_Terrain1</Filter>
     </ClInclude>
+    <ClInclude Include="..\Public\Door_Swing.h">
+      <Filter>02. GameObjects\06. Door\00. Door_Swing</Filter>
+    </ClInclude>
+    <ClInclude Include="..\public\Roof_Cutaway.h">
+      <Filter>02. GameObjects\11. Roof_Cutaway</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Image Include="Client.ico">
@@ -596,6 +611,12 @@
     </ClCompile>
     <ClCompile Include="..\private\Lab_Terrain1.cpp">
       <Filter>02. GameObjects\05. Terrains\02. Lab_Terrain1</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Door_Swing.cpp">
+      <Filter>02. GameObjects\06. Door\00. Door_Swing</Filter>
+    </ClCompile>
+    <ClCompile Include="..\private\Roof_Cutaway.cpp">
+      <Filter>02. GameObjects\11. Roof_Cutaway</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

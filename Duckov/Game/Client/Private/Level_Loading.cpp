@@ -3,6 +3,7 @@
 #include "Level_Logo.h"
 #include "Level_Base.h"
 #include "Level_ZeroZone.h"
+#include "Level_Lab1.h"
 #include "BackGround.h"
 #include "Texture.h"
 
@@ -63,6 +64,12 @@ void CLevel_Loading::Update(f32_t fDeltaTime)
             CLevel_ZeroZone::LEVELZEROZONE_DESC pDesc = {};
             pDesc.vPlayerStartPos = m_vStartPlayerPos;
             pNewLevel = CLevel_ZeroZone::Create(m_pDevice, m_pContext, &pDesc);
+        }
+        else if (LEVEL::LAB_1 == m_eNextLevelID)
+        {
+            CLevel_Lab1::LEVELLAB1_DESC pDesc = {};
+            pDesc.vPlayerStartPos = m_vStartPlayerPos;
+            pNewLevel = CLevel_Lab1::Create(m_pDevice, m_pContext, &pDesc);
         }
 
         if (FAILED(CGameInstance::Get().Change_Level(ETOI(m_eNextLevelID), pNewLevel)))

@@ -19,7 +19,11 @@ public:
 
 private:
 	ComPtr<ID3D11Device>				m_pDevice = { nullptr };
-	ComPtr<ID3D11DeviceContext>			m_pContext = { nullptr };	
+	ComPtr<ID3D11DeviceContext>			m_pContext = { nullptr };
+
+private:
+	shared_ptr<CConstantBuffer>		m_pCB_RoofCutHeight = { nullptr };
+	float4_t						m_vRoofCutHeight = { 1e6f ,1e6f,1e6f,1e6f };
 
 #ifdef _DEBUG
 private:
