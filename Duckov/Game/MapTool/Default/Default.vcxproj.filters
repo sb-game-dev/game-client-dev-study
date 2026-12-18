@@ -343,9 +343,6 @@
     <ClCompile Include="..\..\Client\Private\LootBox.cpp">
       <Filter>97. Client_Shared</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\Client\Private\DeadBox_Manager.cpp">
-      <Filter>97. Client_Shared</Filter>
-    </ClCompile>
     <ClCompile Include="..\..\Client\Private\Level_Lab1.cpp">
       <Filter>97. Client_Shared</Filter>
     </ClCompile>
@@ -353,6 +350,15 @@
       <Filter>97. Client_Shared</Filter>
     </ClCompile>
     <ClCompile Include="..\..\Client\Private\Door_Swing.cpp">
+      <Filter>97. Client_Shared</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Client\Private\ItemBox.cpp">
+      <Filter>97. Client_Shared</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Client\Private\Roof_Cutaway.cpp">
+      <Filter>97. Client_Shared</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\Client\Private\ItemBox_Manager.cpp">
       <Filter>97. Client_Shared</Filter>
     </ClCompile>
   </ItemGroup>

@@ -165,7 +165,6 @@
     <ClInclude Include="..\Public\Cube.h" />
     <ClInclude Include="..\public\Cube_Instance.h" />
     <ClInclude Include="..\public\DeadBox.h" />
-    <ClInclude Include="..\public\DeadBox_Manager.h" />
     <ClInclude Include="..\Public\Door_Swing.h" />
     <ClInclude Include="..\public\Enemy.h" />
     <ClInclude Include="..\public\FaceMask.h" />
@@ -180,6 +179,8 @@
     </ClInclude>
     <ClInclude Include="..\public\InteractBigCircle.h" />
     <ClInclude Include="..\public\InteractSmallCircle.h" />
+    <ClInclude Include="..\public\ItemBox.h" />
+    <ClInclude Include="..\Public\ItemBox_Manager.h" />
     <ClInclude Include="..\public\Lab_Terrain1.h" />
     <ClInclude Include="..\public\LevelTrigger.h" />
     <ClInclude Include="..\public\Level_Base.h" />
@@ -234,7 +235,6 @@
     <ClCompile Include="..\private\Bullet_Manager.cpp" />
     <ClCompile Include="..\private\Cube_Instance.cpp" />
     <ClCompile Include="..\private\DeadBox.cpp" />
-    <ClCompile Include="..\private\DeadBox_Manager.cpp" />
     <ClCompile Include="..\Private\Door_Swing.cpp" />
     <ClCompile Include="..\private\Enemy.cpp" />
     <ClCompile Include="..\private\FaceMask.cpp" />
@@ -249,6 +249,8 @@
     </ClCompile>
     <ClCompile Include="..\private\InteractBigCircle.cpp" />
     <ClCompile Include="..\private\InteractSmallCircle.cpp" />
+    <ClCompile Include="..\private\ItemBox.cpp" />
+    <ClCompile Include="..\Private\ItemBox_Manager.cpp" />
     <ClCompile Include="..\private\Lab_Terrain1.cpp" />
     <ClCompile Include="..\private\LevelTrigger.cpp" />
     <ClCompile Include="..\private\Level_Base.cpp" />

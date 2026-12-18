@@ -1,16 +1,13 @@
 #pragma once
-#include "Client_Defines.h"
-#include "ContainerObject.h"
+#include "ItemBox.h"
 
 NS_BEGIN(Client)
-class CLootBox : public CContainerObject
+class CLootBox : public CItemBox
 {
 public:
-	typedef struct tagLootBoxDesc : public CContainerObject::CONTAINEROBJECT_DESC
+	typedef struct tagLootBoxDesc : public CItemBox::ITEMBOX_DESC
 	{
 		wstring_t strOptionTag;
-		vector<shared_ptr<ITEM>> LootItems;
-		shared_ptr<class CInven> pInven = { nullptr };
 	}LOOTBOX_DESC;
 private:
 	CLootBox(ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11DeviceContext> pContext);
@@ -25,16 +22,7 @@ public:
 	virtual	void	Late_Update(f32_t fDeltaTime) override;
 	virtual HRESULT	Render() override;
 
-public:
-	void	Set_InteractiveUIActive(bool_t bFlag);
-
 private:
-	shared_ptr<vector<shared_ptr<ITEM>>>		m_pLootItems;
-
-private:
-	weak_ptr<class CSelectOption>	m_pSelecOption;
-	weak_ptr<class CInven>			m_pInven;
-
 	wstring_t						m_strOptionTag;
 
 private:

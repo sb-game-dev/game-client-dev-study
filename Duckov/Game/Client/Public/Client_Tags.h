@@ -182,8 +182,8 @@ namespace Client
 		inline constexpr const wchar_t* Obj_TargetDummy = L"Prototype_GameObject_TargetDummy";
 		inline constexpr const wchar_t* Obj_LittleDuck = L"Prototype_GameObject_LittleDuck";
 		inline constexpr const wchar_t* Obj_DeadBox = L"Prototype_GameObject_DeadBox";
-		inline constexpr const wchar_t* Obj_DeadBox_Manager = L"Prototype_GameObject_DeadBox_Manager";
-		inline constexpr const wchar_t* Obj_LootBox = L"Prototype_GameObject_LootBox";
+		inline constexpr const wchar_t* Obj_ItemBox_Manager = L"Prototype_GameObject_ItemBox_Manager";
+		inline constexpr const wchar_t* Obj_LootBox = L"Prototype_GameObject_ItemBox";
 		inline constexpr const wchar_t* Obj_Body_Player = L"Prototype_GameObject_Player_Body";
 		inline constexpr const wchar_t* Obj_Body_TargetDummy = L"Prototype_GameObject_Body_TargetDummy";
 		inline constexpr const wchar_t* Obj_LevelTrigger = L"Prototype_GameObject_LevelTrigger";
@@ -268,7 +268,7 @@ namespace Client
 		inline constexpr const wchar_t* SandBag = L"GameObject_SandBag";
 		inline constexpr const wchar_t* Wolf = L"GameObject_Wolf";
 		inline constexpr const wchar_t* DeadBox = L"GameObject_DeadBox";
-		inline constexpr const wchar_t* DeadBox_Manager = L"GameObject_DeadBox_Manager";
+		inline constexpr const wchar_t* ItemBox_Manager = L"GameObject_ItemBox_Manager";
 	}
 
 	/* =========================================================

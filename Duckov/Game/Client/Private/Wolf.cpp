@@ -6,7 +6,7 @@
 #include "Hill.h"
 #include "UI_HpBar.h"
 #include "DeadBox.h"
-#include "DeadBox_Manager.h"
+#include "ItemBox_Manager.h"
 #include "Client_Func.h"
 
 CWolf::CWolf(ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11DeviceContext> pContext)
@@ -210,7 +210,7 @@ void CWolf::Create_DeadBox()
     pDesc.fPosX = vPos.x;
     pDesc.fPosY = vPos.y;
     pDesc.fPosZ = vPos.z;
-    pDesc.LootItmes = LootItems;
+    pDesc.LootItems = LootItems;
 
     uint32_t iNumDeadBox = {};
     while (CGameInstance::Get().Find_GameObject(ETOUI(m_iLevelIndex), TEXT("Layer_GameObject"), GO::DeadBox + to_wstring(iNumDeadBox)))
@@ -223,10 +223,10 @@ void CWolf::Create_DeadBox()
     pDeadBox->Set_InteractiveUIActive(false);
     CGameInstance::Get().Add_GameObject(m_iLevelIndex, TEXT("Layer_GameObject"), GO::DeadBox + to_wstring(iNumDeadBox), pDeadBox);
 
-    auto pDeadBox_Manager = CGameInstance::Get().Find_GameObject(m_iLevelIndex, TEXT("Layer_GameObject"), GO::DeadBox_Manager);
-    if (nullptr == pDeadBox_Manager)
+    auto pItemBox_Manager = CGameInstance::Get().Find_GameObject(m_iLevelIndex, TEXT("Layer_GameObject"), GO::ItemBox_Manager);
+    if (nullptr == pItemBox_Manager)
         return;
-    static_pointer_cast<CDeadBox_Manager>(pDeadBox_Manager)->Add_DeadBox(pDeadBox);
+    static_pointer_cast<CItemBox_Manager>(pItemBox_Manager)->Add_DeadBox(pDeadBox);
 }
 
 HRESULT CWolf::Ready_PartObjects()

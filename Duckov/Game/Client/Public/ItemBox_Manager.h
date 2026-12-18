@@ -1,20 +1,20 @@
 #pragma once
 #include "Client_Defines.h"
 #include "GameObject.h"
-#include "DeadBox.h"
+#include "ItemBox.h"
 
 NS_BEGIN(Client)
-class CDeadBox_Manager : public CGameObject
+class CItemBox_Manager : public CGameObject
 {
 public:
-	typedef struct tagDeadBox_Manager_Desc : public CGameObject::GAMEOBJECT_DESC
+	typedef struct tagItemBox_Manager_Desc : public CGameObject::GAMEOBJECT_DESC
 	{
 		shared_ptr<class CTransform>	pPlayerTransform;
-	}DEADBOXMANAGER_DESC;
+	}ITEMBOXMANAGER_DESC;
 private:
-	CDeadBox_Manager(ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11DeviceContext> pContext);
+	CItemBox_Manager(ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11DeviceContext> pContext);
 public:
-	~CDeadBox_Manager() = default;
+	~CItemBox_Manager() = default;
 public:
 	virtual HRESULT Initialize_Prototype() override;
 	virtual HRESULT Initialize(void* pArg) override;
@@ -24,16 +24,16 @@ public:
 	virtual HRESULT	Render() override;
 
 public:
-	void	Add_DeadBox(shared_ptr<class CDeadBox> pDeadBox) { m_DeadBoxes.push_back(pDeadBox); }
+	void	Add_DeadBox(shared_ptr<class CItemBox> pItemBox) { m_ItemBoxes.push_back(pItemBox); }
 	
 private:
-	vector<shared_ptr<class CDeadBox>>	m_DeadBoxes;
-	weak_ptr<CDeadBox>					m_pFocusedDeadBox;
+	vector<shared_ptr<class CItemBox>>	m_ItemBoxes;
+	weak_ptr<CItemBox>					m_pFocusedItemBox;
 
 	weak_ptr<class CTransform>			m_pPlayerTransform;
 
 public:
-	static shared_ptr<CDeadBox_Manager> Create(ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11DeviceContext> pContext);
+	static shared_ptr<CItemBox_Manager> Create(ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11DeviceContext> pContext);
 	shared_ptr<CPrototype> Clone(void* pArg) override;
 
 };

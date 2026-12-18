@@ -21,7 +21,7 @@
 #include "Wolf.h"
 #include "Little_Duck.h"
 #include "DeadBox.h"
-#include "DeadBox_Manager.h"
+#include "ItemBox_Manager.h"
 #include "InteractBigCircle.h"
 #include "InteractSmallCircle.h"
 #include "SelectOption.h"
@@ -356,8 +356,8 @@ HRESULT CLoader::Loading_For_ZeroZoneLV()
         CSelectOption::Create(m_pDevice, m_pContext))))
         return E_FAIL;
 
-    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(m_eNextLevelID), Proto::Obj_DeadBox_Manager,
-        CDeadBox_Manager::Create(m_pDevice, m_pContext))))
+    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(m_eNextLevelID), Proto::Obj_ItemBox_Manager,
+        CItemBox_Manager::Create(m_pDevice, m_pContext))))
         return E_FAIL;
 
     if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(m_eNextLevelID), Proto::Obj_LootBox,
@@ -475,8 +475,8 @@ HRESULT CLoader::Loading_For_Lab1LV()
         CSelectOption::Create(m_pDevice, m_pContext))))
         return E_FAIL;
 
-    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(m_eNextLevelID), Proto::Obj_DeadBox_Manager,
-        CDeadBox_Manager::Create(m_pDevice, m_pContext))))
+    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(m_eNextLevelID), Proto::Obj_ItemBox_Manager,
+        CItemBox_Manager::Create(m_pDevice, m_pContext))))
         return E_FAIL;
 
     if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(m_eNextLevelID), Proto::Obj_LootBox,

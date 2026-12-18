@@ -193,7 +193,6 @@
     <ClCompile Include="..\..\Client\Private\Cube.cpp" />
     <ClCompile Include="..\..\Client\Private\Cube_Instance.cpp" />
     <ClCompile Include="..\..\Client\Private\DeadBox.cpp" />
-    <ClCompile Include="..\..\Client\Private\DeadBox_Manager.cpp" />
     <ClCompile Include="..\..\Client\Private\Door_Swing.cpp" />
     <ClCompile Include="..\..\Client\Private\Enemy.cpp" />
     <ClCompile Include="..\..\Client\Private\FaceMask.cpp" />
@@ -207,6 +206,8 @@
     <ClCompile Include="..\..\Client\Private\InteractBigCircle.cpp" />
     <ClCompile Include="..\..\Client\Private\InteractSmallCircle.cpp" />
     <ClCompile Include="..\..\Client\Private\Inven.cpp" />
+    <ClCompile Include="..\..\Client\Private\ItemBox.cpp" />
+    <ClCompile Include="..\..\Client\Private\ItemBox_Manager.cpp" />
     <ClCompile Include="..\..\Client\Private\Lab_Terrain1.cpp" />
     <ClCompile Include="..\..\Client\Private\LevelTrigger.cpp" />
     <ClCompile Include="..\..\Client\Private\Level_Base.cpp" />
@@ -223,6 +224,7 @@
     <ClCompile Include="..\..\Client\Private\Player_PointLight.cpp" />
     <ClCompile Include="..\..\Client\Private\Player_SpotLight.cpp" />
     <ClCompile Include="..\..\Client\Private\QuarterView_Cam.cpp" />
+    <ClCompile Include="..\..\Client\Private\Roof_Cutaway.cpp" />
     <ClCompile Include="..\..\Client\Private\SandBag.cpp" />
     <ClCompile Include="..\..\Client\Private\Scope.cpp" />
     <ClCompile Include="..\..\Client\Private\SelectOption.cpp" />

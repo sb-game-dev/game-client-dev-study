@@ -16,7 +16,7 @@
 #include "Wolf.h"
 #include "DeadBox.h"
 #include "LootBox.h"
-#include "DeadBox_Manager.h"
+#include "ItemBox_Manager.h"
 #include "Inven.h"
 #include "Client_Func.h"
 #include "LevelTrigger.h"
@@ -124,6 +124,7 @@ bool_t CLevel_ZeroZone::Spawn_Special(const MAPFILE_ENTRY& Entry, uint32_t iLeve
     auto pPlayerTransform = pPlayer->Get_Transform();
 
     auto pInven = dynamic_pointer_cast<CInven>(CGameInstance::Get().Find_GameObject(ETOUI(LEVEL::STATIC), TEXT("Layer_Static"), GO::Inven));
+    auto pItemBox_Manager = dynamic_pointer_cast<CItemBox_Manager>(CGameInstance::Get().Find_GameObject(ETOUI(LEVEL::ZEROZONE), TEXT("Layer_GameObject"), GO::ItemBox_Manager));
 
     const wstring_t strPath = Entry.strModelPath;
 
@@ -256,7 +257,9 @@ bool_t CLevel_ZeroZone::Spawn_Special(const MAPFILE_ENTRY& Entry, uint32_t iLeve
         Desc.fPosY = Entry.vPosition.y;
         Desc.fPosZ = Entry.vPosition.z;
 
-        return Spawn_LootBox(Entry, iLevelIndex, strLayerTag, &Desc);
+        auto pItemBox = static_pointer_cast<CItemBox>(Spawn_LootBox(Entry, iLevelIndex, strLayerTag, &Desc));
+        pItemBox_Manager->Add_DeadBox(pItemBox);
+        return false;
     }
 
     else if (wstring_t::npos != strPath.find(Proto::Model_LootBox_Toolbox))
@@ -272,7 +275,9 @@ bool_t CLevel_ZeroZone::Spawn_Special(const MAPFILE_ENTRY& Entry, uint32_t iLeve
         Desc.fPosY = Entry.vPosition.y;
         Desc.fPosZ = Entry.vPosition.z;
 
-        return Spawn_LootBox(Entry, iLevelIndex, strLayerTag, &Desc);
+        auto pItemBox = static_pointer_cast<CItemBox>(Spawn_LootBox(Entry, iLevelIndex, strLayerTag, &Desc));
+        pItemBox_Manager->Add_DeadBox(pItemBox);
+        return false;
     }
 
     else if (wstring_t::npos != strPath.find(Proto::Model_LootBox_Food))
@@ -288,7 +293,9 @@ bool_t CLevel_ZeroZone::Spawn_Special(const MAPFILE_ENTRY& Entry, uint32_t iLeve
         Desc.fPosY = Entry.vPosition.y;
         Desc.fPosZ = Entry.vPosition.z;
 
-        return Spawn_LootBox(Entry, iLevelIndex, strLayerTag, &Desc);
+        auto pItemBox = static_pointer_cast<CItemBox>(Spawn_LootBox(Entry, iLevelIndex, strLayerTag, &Desc));
+        pItemBox_Manager->Add_DeadBox(pItemBox);
+        return false;
     }
     return false;
 }
@@ -319,10 +326,10 @@ HRESULT CLevel_ZeroZone::Ready_Layer_GameObject(const tchar_t* pLayerTag)
         ETOUI(LEVEL::ZEROZONE), pLayerTag, GO::Fog)))
         return E_FAIL;
 
-    CDeadBox_Manager::DEADBOXMANAGER_DESC pDeadBoxManagerDESC = {};
+    CItemBox_Manager::ITEMBOXMANAGER_DESC pDeadBoxManagerDESC = {};
     pDeadBoxManagerDESC.pPlayerTransform = pPlayer->Get_Transform();
-    if (FAILED(CGameInstance::Get().Add_GameObject(ETOUI(LEVEL::ZEROZONE), Proto::Obj_DeadBox_Manager,
-        ETOUI(LEVEL::ZEROZONE), pLayerTag, GO::DeadBox_Manager,&pDeadBoxManagerDESC)))
+    if (FAILED(CGameInstance::Get().Add_GameObject(ETOUI(LEVEL::ZEROZONE), Proto::Obj_ItemBox_Manager,
+        ETOUI(LEVEL::ZEROZONE), pLayerTag, GO::ItemBox_Manager,&pDeadBoxManagerDESC)))
         return E_FAIL;
 
     //CMirror::MIRROR_DESC Mirror_Desc{};

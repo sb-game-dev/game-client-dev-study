@@ -67,9 +67,6 @@
     <Filter Include="97. ShaderFiles\Helper">
       <UniqueIdentifier>{ab8bb955-4cb8-46f8-bedc-5de170a5471e}</UniqueIdentifier>
     </Filter>
-    <Filter Include="02. GameObjects\03. DeadBox">
-      <UniqueIdentifier>{c6c70148-803e-4567-8dfc-bb17732ac857}</UniqueIdentifier>
-    </Filter>
     <Filter Include="02. GameObjects\02. Enemy\01. TargetDummy">
       <UniqueIdentifier>{710c4a56-ca53-48db-a990-a6d5782ffd6f}</UniqueIdentifier>
     </Filter>
@@ -181,12 +178,6 @@
     <Filter Include="02. GameObjects\98. PartObjects\03. UI\04. SelectOption">
       <UniqueIdentifier>{a7ce13e1-838f-4118-a887-662bfd82f5f1}</UniqueIdentifier>
     </Filter>
-    <Filter Include="02. GameObjects\03. DeadBox\Manager">
-      <UniqueIdentifier>{87a714cf-14d4-43f5-a6f3-6be16c965ae7}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="02. GameObjects\04. LootBox">
-      <UniqueIdentifier>{c158ddf0-3448-4df4-a189-8ea215cdcd3e}</UniqueIdentifier>
-    </Filter>
     <Filter Include="02. GameObjects\05. Terrains">
       <UniqueIdentifier>{29483659-84d2-404d-bc4d-d423d797ac6c}</UniqueIdentifier>
     </Filter>
@@ -234,6 +225,18 @@
     </Filter>
     <Filter Include="02. GameObjects\11. Roof_Cutaway">
       <UniqueIdentifier>{0c4948a7-5238-48b9-96f4-b1cce0fd5213}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02. GameObjects\03. ItemBox">
+      <UniqueIdentifier>{3a6956e9-9f8e-4d15-8f14-84dfea1a80e5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02. GameObjects\03. ItemBox\01. DeadBox">
+      <UniqueIdentifier>{c6c70148-803e-4567-8dfc-bb17732ac857}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02. GameObjects\03. ItemBox\02. LootBox">
+      <UniqueIdentifier>{c158ddf0-3448-4df4-a189-8ea215cdcd3e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02. GameObjects\03. ItemBox\00. Manager">
+      <UniqueIdentifier>{87a714cf-14d4-43f5-a6f3-6be16c965ae7}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -400,7 +403,7 @@
       <Filter>02. GameObjects\98. PartObjects\02. EnemyPart\03. Weapon_TargetDummy</Filter>
     </ClInclude>
     <ClInclude Include="..\public\DeadBox.h">
-      <Filter>02. GameObjects\03. DeadBox</Filter>
+      <Filter>02. GameObjects\03. ItemBox\01. DeadBox</Filter>
     </ClInclude>
     <ClInclude Include="..\public\InteractBigCircle.h">
       <Filter>02. GameObjects\98. PartObjects\03. UI\02. InteractBigCircle</Filter>
@@ -411,11 +414,8 @@
     <ClInclude Include="..\public\SelectOption.h">
       <Filter>02. GameObjects\98. PartObjects\03. UI\04. SelectOption</Filter>
     </ClInclude>
-    <ClInclude Include="..\public\DeadBox_Manager.h">
-      <Filter>02. GameObjects\03. DeadBox\Manager</Filter>
-    </ClInclude>
     <ClInclude Include="..\public\LootBox.h">
-      <Filter>02. GameObjects\04. LootBox</Filter>
+      <Filter>02. GameObjects\03. ItemBox\02. LootBox</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\Client_Func.h">
       <Filter>99. Define</Filter>
@@ -431,6 +431,12 @@
     </ClInclude>
     <ClInclude Include="..\public\Roof_Cutaway.h">
       <Filter>02. GameObjects\11. Roof_Cutaway</Filter>
+    </ClInclude>
+    <ClInclude Include="..\public\ItemBox.h">
+      <Filter>02. GameObjects\03. ItemBox</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\ItemBox_Manager.h">
+      <Filter>02. GameObjects\03. ItemBox\00. Manager</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -589,7 +595,7 @@
       <Filter>02. GameObjects\98. PartObjects\02. EnemyPart\03. Weapon_TargetDummy</Filter>
     </ClCompile>
     <ClCompile Include="..\private\DeadBox.cpp">
-      <Filter>02. GameObjects\03. DeadBox</Filter>
+      <Filter>02. GameObjects\03. ItemBox\01. DeadBox</Filter>
     </ClCompile>
     <ClCompile Include="..\private\InteractBigCircle.cpp">
       <Filter>02. GameObjects\98. PartObjects\03. UI\02. InteractBigCircle</Filter>
@@ -600,11 +606,8 @@
     <ClCompile Include="..\private\SelectOption.cpp">
       <Filter>02. GameObjects\98. PartObjects\03. UI\04. SelectOption</Filter>
     </ClCompile>
-    <ClCompile Include="..\private\DeadBox_Manager.cpp">
-      <Filter>02. GameObjects\03. DeadBox\Manager</Filter>
-    </ClCompile>
     <ClCompile Include="..\private\LootBox.cpp">
-      <Filter>02. GameObjects\04. LootBox</Filter>
+      <Filter>02. GameObjects\03. ItemBox\02. LootBox</Filter>
     </ClCompile>
     <ClCompile Include="..\private\Level_Lab1.cpp">
       <Filter>01. Levels\04. Lab1</Filter>
@@ -617,6 +620,12 @@
     </ClCompile>
     <ClCompile Include="..\private\Roof_Cutaway.cpp">
       <Filter>02. GameObjects\11. Roof_Cutaway</Filter>
+    </ClCompile>
+    <ClCompile Include="..\private\ItemBox.cpp">
+      <Filter>02. GameObjects\03. ItemBox</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\ItemBox_Manager.cpp">
+      <Filter>02. GameObjects\03. ItemBox\00. Manager</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

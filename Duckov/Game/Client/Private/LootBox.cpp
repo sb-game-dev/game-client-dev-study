@@ -5,7 +5,7 @@
 #include "Inven.h"
 
 CLootBox::CLootBox(ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11DeviceContext> pContext)
-    :CContainerObject(pDevice, pContext)
+    :CItemBox(pDevice, pContext)
 {
 }
 
@@ -20,20 +20,11 @@ HRESULT CLootBox::Initialize(void* pArg)
 {
     if (FAILED(__super::Initialize(pArg)))
         return E_FAIL;
-
-    m_pLootItems = make_shared<vector<shared_ptr<ITEM>>>();
-
     if (nullptr != pArg)
     {
         auto        pDesc = static_cast<CLootBox::LOOTBOX_DESC*>(pArg);
-
-        m_pInven = pDesc->pInven;
         m_strOptionTag = pDesc->strOptionTag;
-
-        for (const auto& pItem : pDesc->LootItems)
-            m_pLootItems->push_back(pItem);
     }
-
     if (FAILED(Ready_PartObjects()))
         return E_FAIL;
     return S_OK;

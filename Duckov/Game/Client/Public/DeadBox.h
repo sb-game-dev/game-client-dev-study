@@ -1,19 +1,16 @@
 #pragma once
-#include "Client_Defines.h"
-#include "ContainerObject.h"
+#include "ItemBox.h"
 
 NS_BEGIN(Client)
-class CDeadBox : public CContainerObject
+class CDeadBox : public CItemBox
 {
 public:
 	enum class DEADBOX_TYPE { BBQ, BOX, END };
 
 public:
-	typedef struct tagDeadBoxDesc : public CContainerObject::CONTAINEROBJECT_DESC
+	typedef struct tagDeadBoxDesc : public CItemBox::ITEMBOX_DESC
 	{
 		DEADBOX_TYPE eDeadBox_Type = { DEADBOX_TYPE::BBQ };
-		vector<shared_ptr<ITEM>> LootItmes;
-		shared_ptr<class CInven> pInven = { nullptr };
 	}DEADBOX_DESC;
 private:
 	CDeadBox(ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11DeviceContext> pContext);
@@ -29,12 +26,10 @@ public:
 	virtual HRESULT	Render() override;
 
 public:
-	void	Set_InteractiveUIActive(bool_t bFlag);
 	void	Carried(f32_t fDeltaTime);
+
 private:
 	DEADBOX_TYPE m_eDeadBox_Type = { DEADBOX_TYPE::BBQ };
-
-	shared_ptr<vector<shared_ptr<ITEM>>>		m_pLootItems;
 
 private:
 	shared_ptr<CVertexShader>				m_pVSCom = { nullptr };
@@ -42,8 +37,6 @@ private:
 	shared_ptr<CModel>						m_pModelCom = { nullptr };
 
 	weak_ptr<class CPlayer>					m_pPlayer;
-	weak_ptr<class CSelectOption>			m_pSelecOption;
-	weak_ptr<class CInven>					m_pInven;
 	bool_t									m_bCarried = { false };
 
 private:

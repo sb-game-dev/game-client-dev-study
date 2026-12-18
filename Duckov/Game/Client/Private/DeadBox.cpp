@@ -6,7 +6,7 @@
 #include "Player.h"
 
 CDeadBox::CDeadBox(ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11DeviceContext> pContext)
-    :CContainerObject(pDevice, pContext)
+    :CItemBox(pDevice, pContext)
 {
 }
 
@@ -21,18 +21,11 @@ HRESULT CDeadBox::Initialize(void* pArg)
 {
     if (FAILED(__super::Initialize(pArg)))
         return E_FAIL;
-
-    m_pLootItems = make_shared<vector<shared_ptr<ITEM>>>();
-
     if (nullptr != pArg)
     {
         auto        pDesc = static_cast<CDeadBox::DEADBOX_DESC*>(pArg);
         m_eDeadBox_Type = pDesc->eDeadBox_Type;
-        m_pInven = pDesc->pInven;
-        for (const auto& pItem : pDesc->LootItmes)
-            m_pLootItems->push_back(pItem);
     }
-
     if (FAILED(Ready_PartObjects()))
         return E_FAIL;
 
@@ -108,13 +101,6 @@ HRESULT CDeadBox::Render()
     }
 
     return S_OK;
-}
-
-void CDeadBox::Set_InteractiveUIActive(bool_t bFlag)
-{
-    auto pSelecOption = m_pSelecOption.lock();
-    if(nullptr != pSelecOption)
-        pSelecOption->Set_Active(bFlag);
 }
 
 void CDeadBox::Carried(f32_t fDeltaTime)
