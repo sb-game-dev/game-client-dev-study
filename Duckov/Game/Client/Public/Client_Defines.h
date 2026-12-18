@@ -83,10 +83,11 @@ namespace Client
 
 		while (CGameInstance::Get().Find_GameObject(iLevelIndex, strLayerTag, Proto::Obj_LootBox + to_wstring(iNumObject)))
 			++iNumObject;
-		return CGameInstance::Get().Clone_Prototype(iLevelIndex, Proto::Obj_LootBox, pArg);
+		auto pCloneItemBox = CGameInstance::Get().Clone_Prototype(iLevelIndex, Proto::Obj_LootBox, pArg);
+		CGameInstance::Get().Add_GameObject(iLevelIndex, strLayerTag, Proto::Obj_LootBox + to_wstring(iNumObject), dynamic_pointer_cast<CGameObject>(pCloneItemBox));
+		
+		return pCloneItemBox;
 	}
-	
-
 };
 
 using namespace std;

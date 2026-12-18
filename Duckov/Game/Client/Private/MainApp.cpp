@@ -189,6 +189,21 @@ HRESULT CMainApp::Ready_Prototype_For_StaticLV()
         CTexture::Create(m_pDevice, m_pContext, TEXT("../../../Resource/Inventory/IconArray/money_icons.dds"), 1))))
         return E_FAIL;
 
+    // MenuTab 아이콘
+    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(LEVEL::STATIC), Proto::Texture_MenuTabIcon,
+        CTexture::Create(m_pDevice, m_pContext, TEXT("../../../Resource/Inventory/IconArray/menutab_icons.dds"), 1))))
+        return E_FAIL;
+
+    // MiniMap 배경
+    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(LEVEL::STATIC), Proto::Texture_MiniMapIcon,
+        CTexture::Create(m_pDevice, m_pContext, TEXT("../../../Resource/UI/MiniMap/MiniMap_Array.dds"), 1))))
+        return E_FAIL;
+
+    // MiniMapPlayer 아이콘
+    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(LEVEL::STATIC), Proto::Texture_MiniMapPlayerIcon,
+        CTexture::Create(m_pDevice, m_pContext, TEXT("../../../Resource/UI/MiniMap/Marker_Player.dds"), 1))))
+        return E_FAIL;
+
     //================== 셰이더 ==================
     if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(LEVEL::STATIC), Proto::VS_UI,
         CVertexShader::Create(m_pDevice, m_pContext, L"../Bin/Shader/Shader_Inventory.hlsl",

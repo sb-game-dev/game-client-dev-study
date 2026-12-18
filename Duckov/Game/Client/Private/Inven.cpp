@@ -143,7 +143,20 @@ void CInven::Update(f32_t fDeltaTime)
 	if (CGameInstance::Get().Key_Down(DIK_TAB) || CGameInstance::Get().Key_Down(DIK_ESCAPE))
 	{
 		m_bOpen = !m_bOpen;
-		if (false  == m_bOpen)
+		m_eCurrentMenu = CInven::MENUTAB::INVEN;
+		if (false == m_bOpen)
+		{
+			m_bLootOpen = false;
+			m_bStorageOpen = false;
+			m_pLootItems.reset();
+		}
+		m_eDragState = DRAG_STATE::IDLE;
+	}
+	else if(CGameInstance::Get().Key_Down(DIK_M))
+	{
+		m_bOpen = !m_bOpen;
+		m_eCurrentMenu = CInven::MENUTAB::MAP;
+		if (false == m_bOpen)
 		{
 			m_bLootOpen = false;
 			m_bStorageOpen = false;
@@ -162,8 +175,21 @@ void CInven::Update(f32_t fDeltaTime)
 	// 마우스는 뷰포트 좌표(좌상단 원점, y 아래) -> UI와 같은 직교 공간(화면 중앙 원점, y 위)으로 변환
 	POINT ptMouse = CGameInstance::Get().Get_MousePos();
 	m_ptMouse = { ptMouse.x - (LONG)(g_iWinSizeX / 2), (LONG)(g_iWinSizeY / 2) - ptMouse.y };
-	m_tHoveredSlot = Find_CollidedSlot(m_ptMouse);
-	Update_DragState();
+	
+	Find_Collided_TabBarSlot(m_ptMouse);
+	switch (m_eCurrentMenu)
+	{
+	case Client::CInven::MENUTAB::INVEN:
+		m_tHoveredSlot = Find_Collided_InventorySlot(m_ptMouse);
+		Update_DragState();
+		break;
+	case Client::CInven::MENUTAB::QUEST:
+		break;
+	case Client::CInven::MENUTAB::MAP:
+		break;
+	default:
+		break;
+	}
 }
 
 void CInven::Late_Update(f32_t fDeltaTime)
@@ -206,6 +232,12 @@ HRESULT CInven::Render()
 		return E_FAIL;
 	if (FAILED(m_pMoneyIconTexCom->Set_TexturePS(0, 3)))
 		return E_FAIL;
+	if (FAILED(m_pMenuTabIconTexCom->Set_TexturePS(0, 4)))
+		return E_FAIL;
+	if (FAILED(m_pMiniMapIconTexCom->Set_TexturePS(0, 5)))
+		return E_FAIL;
+	if (FAILED(m_pMiniMapPlayerIconTexCom->Set_TexturePS(0, 6)))
+		return E_FAIL;
 
 	m_pContext->DrawIndexedInstanced(m_iIndexCnt, iCount, 0, 0, 0);
 
@@ -216,67 +248,17 @@ HRESULT CInven::Render()
 
 HRESULT CInven::Render_Font()
 {
-	// 현금
-	auto vSize = CGameInstance::Get().Measure_Font(TEXT("Font_30"), to_wstring(m_iCash).c_str());
-	float x = CASH_RIGHT - vSize.x;
-	float y = MONEY_TOP;
-	CGameInstance::Get().Draw_Font(TEXT("Font_30"), to_wstring(m_iCash).c_str(), XMVectorSet(g_iWinSizeX * 0.5f + x - 5.f, g_iWinSizeY * 0.5f - y + 5.f, 0.f, 0.f), XMVectorSet(1.f, 1.f, 1.f, 1.f));
-
-	// 장비
-	CGameInstance::Get().Draw_Font(TEXT("Font_12"), TEXT("장비"), XMVectorSet(TEXT_EQUIP_TITLE_X, TEXT_EQUIP_TITLE_Y, 0.f, 0.f), XMVectorSet(1.f, 1.f, 1.f, 1.f));
-
-	// 가방( 20 / 73 )
-	CGameInstance::Get().Draw_Font(TEXT("Font_18"), TEXT("가방"), XMVectorSet(TEXT_BAG_HEADER_X, TEXT_BAG_HEADER_Y, 0.f, 0.f), XMVectorSet(1.f, 1.f, 1.f, 1.f));
-
-	// 퀵슬롯 설명 
-	auto QuickSize = CGameInstance::Get().Measure_Font(TEXT("Font_12"), TEXT("아이템을 슬롯으로 드래그하여 퀵슬롯을 설정하세요"));
-	CGameInstance::Get().Draw_Font(TEXT("Font_12"), TEXT("아이템을 슬롯으로 드래그하여 퀵슬롯을 설정하세요"), XMVectorSet((g_iWinSizeX - QuickSize.x) * 0.5f, 722.5f, 0.f, 0.f), XMVectorSet(1.f, 1.f, 1.f, 1.f));
-
-	// 퀵슬롯 번호
-	f32_t    fStartX = 597.5f;
-	for (int32_t i = 0; i < 6; ++i)
-		CGameInstance::Get().Draw_Font(TEXT("Font_12"), to_wstring(i + 3).c_str(), XMVectorSet(fStartX + QUICK_STEP * i, 812.5f, 0.f, 0.f), XMVectorSet(0.f, 0.f, 0.f, 1.f));
-
-	// 슬롯 폰트(아이템 이름)
-	for(const auto& Font_Desc : m_ItemNameFontDesc )
-		CGameInstance::Get().Draw_Font(TEXT("Font_8"), Font_Desc.strNameItem.c_str(), XMLoadFloat4(&Font_Desc.FontPos), XMVectorSet(1.f, 1.f, 1.f, 1.f));
-
-	// 슬롯 폰트(아이템 개수)
-	for(const auto& Font_Desc : m_ItemNumFontDesc )
-		CGameInstance::Get().Draw_Font(TEXT("Font_8"), to_wstring(Font_Desc.iNumItem).c_str(), XMLoadFloat4(&Font_Desc.FontPos), XMVectorSet(1.f, 1.f, 1.f, 1.f));
-
-	const tchar_t* szLabel[10] = { TEXT("총기"),TEXT("총기"),TEXT("근접 무기"),TEXT("머리"),TEXT("신체"),TEXT("얼굴") ,TEXT("헤드폰") ,TEXT("가방") ,TEXT("토템"), TEXT("토템") };
-	f32_t fStartY = 250.f;
-	// 장비창 폰트(라벨)
-	for (uint32_t i = 0; i < 10; ++i)
+	switch (m_eCurrentMenu)
 	{
-		auto fSize = CGameInstance::Get().Measure_Font(TEXT("Font_12"), szLabel[i]);
-		
-		CGameInstance::Get().Draw_Font(TEXT("Font_12"), szLabel[i], XMVectorSet(g_iWinSizeX * 0.5f + EQUIP_LEFT + EQUIP_WIDTH * 0.5f + EQUIP_STEP_X * (i % 5) - fSize.x * 0.5f,
-			fStartY + EQUIP_STEP_Y * (i / 5), 0.f, 1.f), XMVectorSet(1.f, 1.f, 1.f, 1.f));
+	case Client::CInven::MENUTAB::INVEN:
+		return Render_InvenFont();
+	case Client::CInven::MENUTAB::QUEST:
+		break;
+	case Client::CInven::MENUTAB::MAP:
+		break;
+	default:
+		break;
 	}
-	
-	auto pLootItems = m_pLootItems.lock();
-	if (nullptr != pLootItems)
-	{
-		// 루팅 큰 제목
-		CGameInstance::Get().Draw_Font(TEXT("Font_30"), m_strLootTag.c_str(), XMVectorSet(TEXT_LOOT_TITLE_X, TEXT_LOOT_TITLE_Y, 0.f, 0.f), XMVectorSet(1.f, 1.f, 1.f, 1.f));
-
-		// 루팅 개수
-		auto LootTitleSize = CGameInstance::Get().Measure_Font(TEXT("Font_30"), m_strLootTag.c_str());
-		auto iNumLootItems = pLootItems->size();
-		wstring str = L"(" + to_wstring(iNumLootItems) + L"/" + to_wstring(((ETOI(iNumLootItems) - 1) / 5 + 1) * 5) + L")";
-		CGameInstance::Get().Draw_Font(TEXT("Font_12"), str.c_str(), XMVectorSet(TEXT_LOOT_TITLE_X + LootTitleSize.x, TEXT_LOOT_TITLE_Y + LootTitleSize.y * 0.5f - 7.5f, 0.f, 0.f), XMVectorSet(1.f, 1.f, 1.f, 1.f));
-
-		// 루팅 헤더
-		CGameInstance::Get().Draw_Font(TEXT("Font_12"), m_strLootTag.c_str(), XMVectorSet(TEXT_LOOT_HEADER_X, TEXT_LOOT_HEADER_Y, 0.f, 0.f), XMVectorSet(1.f, 1.f, 1.f, 1.f));
-
-		// 루팅 개수
-		LootTitleSize = CGameInstance::Get().Measure_Font(TEXT("Font_12"), m_strLootTag.c_str());
-		str = L"(" + to_wstring(iNumLootItems) + L"/" + to_wstring(((ETOI(iNumLootItems) - 1) / 5 + 1) * 5) + L")";
-		CGameInstance::Get().Draw_Font(TEXT("Font_12"), str.c_str(), XMVectorSet(TEXT_LOOT_HEADER_X + LootTitleSize.x, TEXT_LOOT_HEADER_Y, 0.f, 0.f), XMVectorSet(1.f, 1.f, 1.f, 1.f));
-	}
-
 	return S_OK;
 }
 
@@ -322,6 +304,12 @@ float4_t CInven::Get_SlotRect(const SLOT_POS& t)
 				 LOOT_SIZE,
 				 LOOT_SIZE };
 
+	if (t.eArea == INVEN_AREA::MENUTAB)
+		return { TAB_LEFT + t.iIndex * TAB_STEP,
+				 TAB_TOP,
+				 TAB_SIZE,
+				 TAB_SIZE };
+
 	return float4_t();
 }
 
@@ -350,7 +338,37 @@ void CInven::Build_Instances()
 	m_ItemNumFontDesc.clear();
 	m_ItemNameFontDesc.clear();
 
+	Build_MenuTabInstances();
+	switch (m_eCurrentMenu)
+	{
+	case Client::CInven::MENUTAB::INVEN:
+		Build_InventoryInstances();
+		break;
+	case Client::CInven::MENUTAB::QUEST:
+		Build_QuestInstances();
+		break;
+	case Client::CInven::MENUTAB::MAP:
+		Build_MiniMapInstances();
+		break;
+	default:
+		break;
+	}
+}
 
+void CInven::Build_MenuTabInstances()
+{
+	// 선택된 아이콘 배경(원)
+	Push_Rect(TAB_LEFT + TAB_STEP * ETOUI(m_eCurrentMenu), TAB_TOP, TAB_SIZE, TAB_SIZE, COLOR_TAB_SELECTED, TAB_SIZE * 0.5f);
+
+	// 아이콘
+	for (uint32_t i = 0; i < 3; i++)
+		Push_MenuTabIcon(TAB_LEFT + TAB_STEP * i, TAB_TOP, TAB_SIZE, TAB_SIZE, i, 1);
+	// 밑줄
+	Push_Rect(TAB_LINE_LEFT, TAB_LINE_TOP, TAB_LINE_WIDTH, TAB_LINE_HEIGHT, COLOR_TAB_LINE, TAB_LINE_HEIGHT * 0.5f);
+}
+
+void CInven::Build_InventoryInstances()
+{
 	// 은행 돈
 	// 아이콘
 
@@ -378,19 +396,19 @@ void CInven::Build_Instances()
 	Push_Rect(PANEL_LEFT, PANEL_TOP, PANEL_WIDTH, PANEL_HEIGHT, COLOR_PANEL, RADIUS);
 	// 블러 셰이더는 픽셀 좌표(좌상단 원점)로 판정하므로 다시 변환해서 넘김
 	CGameInstance::Get().AddBlurField(PANEL_LEFT + g_iWinSizeX * 0.5f, g_iWinSizeY * 0.5f - PANEL_TOP, PANEL_WIDTH, PANEL_HEIGHT);
-	
+
 	// 장비칸 제목 패널 그리기
 	Push_Rect(EQUIP_TITLE_LEFT, EQUIP_TITLE_TOP, EQUIP_TITLE_WIDTH, EQUIP_TITLE_HEIGHT, COLOR_TITLEBAR, RADIUS);
 
 	// 장비칸 그리기
-	for (int32_t i = 0; i < ETOI(EQUIP_SLOT::END); ++i)        
+	for (int32_t i = 0; i < ETOI(EQUIP_SLOT::END); ++i)
 		Push_Slot({ INVEN_AREA::EQUIP, i });
 
 	// 가방칸 제목 패널 그리기
 	Push_Rect(BAG_HEADER_LEFT, BAG_HEADER_TOP, BAG_HEADER_WIDTH, BAG_HEADER_HEIGHT, COLOR_TITLEBAR, RADIUS);
 
 	// 가방칸 그리기
-	for (int32_t i = 0; i < (int32_t)m_vecBackPack.size(); ++i) 
+	for (int32_t i = 0; i < (int32_t)m_vecBackPack.size(); ++i)
 		Push_Slot({ INVEN_AREA::BAG, i });
 
 	// 퀵슬롯 패널 그리기
@@ -413,7 +431,7 @@ void CInven::Build_Instances()
 		// 루팅 패널 그리기
 		Push_Rect(LOOT_PANEL_LEFT, LOOT_PANEL_TOP, LOOT_PANEL_WIDTH, 76.25f + LOOT_STEP * ((ETOI(pLootItems->size()) - 1) / 5 + 1), COLOR_PANEL, RADIUS);
 		CGameInstance::Get().AddBlurField(LOOT_PANEL_LEFT + g_iWinSizeX * 0.5f, g_iWinSizeY * 0.5f - LOOT_PANEL_TOP, LOOT_PANEL_WIDTH, 76.25f + LOOT_STEP * ((ETOI(pLootItems->size()) - 1) / 5 + 1));
-		
+
 		// 루팅 제목 패널 그리기
 		Push_Rect(LOOT_HEADER_LEFT, LOOT_HEADER_TOP, LOOT_HEADER_WIDTH, LOOT_HEADER_HEIGHT, COLOR_TITLEBAR, RADIUS);
 
@@ -445,10 +463,10 @@ void CInven::Build_Instances()
 	if (m_eDragState == DRAG_STATE::DRAGGING)
 	{
 		// 마우스가 잡고 있는 아이템 아이콘
-		float4_t rFromSlot = Get_SlotRect(m_tDraggedItemSlot);		
-		float4_t rDraggedIcon = { m_ptMouse.x - rFromSlot.z * 0.5f,     
+		float4_t rFromSlot = Get_SlotRect(m_tDraggedItemSlot);
+		float4_t rDraggedIcon = { m_ptMouse.x - rFromSlot.z * 0.5f,
 								  m_ptMouse.y + rFromSlot.w * 0.5f,		// y 위쪽이라 위 변 = 커서 + 높이/2
-								  rFromSlot.z, rFromSlot.w };			
+								  rFromSlot.z, rFromSlot.w };
 		Push_ItemIcon(rDraggedIcon, Get_SlotItem(m_tDraggedItemSlot), ALPHA_DRAGGED);
 
 		// 이 아이템이 들어갈 수 있는 장비 칸을 초록 테두리로 표현
@@ -464,7 +482,50 @@ void CInven::Build_Instances()
 			Push_Rect(r.x, r.y, r.z, r.w, COLOR_PLACEABLE_LINE, RADIUS, BORDER_PLACEABLE);
 		}
 	}
+}
 
+void CInven::Build_MiniMapInstances()
+{
+	CGameInstance::Get().AddBlurField(0, 0, g_iWinSizeX, g_iWinSizeY);
+	
+	int32_t iLevel = (int32_t)CGameInstance::Get().Get_CurrentLevelIndex();
+	int32_t iSlice = iLevel - ETOI(LEVEL::BASE);
+	if (iSlice < 0 || iSlice > 3)
+		return;
+
+	Push_MiniMap(MINIMAP_LEFT, MINIMAP_TOP, MINIMAP_SIZE, MINIMAP_SIZE, iSlice, 1.f);
+
+	// 2. 플레이어 월드 좌표 → UV
+	auto pPlayer = CGameInstance::Get().Find_GameObject(ETOUI(LEVEL::STATIC), TEXT("Layer_Static"), GO::Player);
+	if (nullptr == pPlayer)
+		return;
+	float3_t vPos;
+	XMStoreFloat3(&vPos, pPlayer->Get_Transform()->Get_State(STATE::POSITION));
+
+	// px = ux*x + uz*z + uc,   py = vx*x + vz*z + vc   (2048 픽셀 기준)
+	// u = px / 2048,  v = py / 2048
+	static const f32_t MINIMAP_XFORM[4][6] = {
+		//  ux       uz       uc          vx       vz        vc
+		{ 19.6702f, 11.3280f, 2045.0369f, 11.3280f, -19.6702f, -195.8963f }, // 0 BASE
+		{  3.1691f,  1.8250f, 1396.6824f,  1.8250f,  -3.1691f,  759.7086f }, // 1 ZEROZONE
+		{  3.5495f,  2.0441f, 1148.4207f,  2.0441f,  -3.5495f, 1062.8835f }, // 2 LAB_1
+		{  3.5495f,  2.0441f, -370.4513f,  2.0441f,  -3.5495f,  233.9225f }, // 3 LAB_2
+	};
+	const f32_t* m = MINIMAP_XFORM[iSlice];
+	f32_t u = (m[0] * vPos.x + m[1] * vPos.z + m[2]) / 2048.f;
+	f32_t v = (m[3] * vPos.x + m[4] * vPos.z + m[5]) / 2048.f;
+
+	f32_t fX = MINIMAP_LEFT + u * MINIMAP_SIZE;
+	f32_t fY = MINIMAP_TOP - v * MINIMAP_SIZE;
+
+	// 4. 마커: 아이콘 원의 중심(위에서 1/3)이 (fX, fY)에 오도록
+	Push_MiniMapPlayerIcon(fX - MINIMAP_PLAYER_W * 0.5f,
+		fY + MINIMAP_PLAYER_H / 3.f,
+		MINIMAP_PLAYER_W, MINIMAP_PLAYER_H, 0, 1.f);
+}
+
+void CInven::Build_QuestInstances()
+{
 }
 
 HRESULT CInven::Ready_Components()
@@ -487,6 +548,18 @@ HRESULT CInven::Ready_Components()
 
 	if (FAILED(__super::Add_Component(ETOUI(LEVEL::STATIC), Proto::Texture_MoneyIcon,
 			TEXT("Com_MoneyIconTex"), m_pMoneyIconTexCom)))
+		return E_FAIL;	
+
+	if (FAILED(__super::Add_Component(ETOUI(LEVEL::STATIC), Proto::Texture_MenuTabIcon,
+			TEXT("Com_MenuTabIconTex"), m_pMenuTabIconTexCom)))
+		return E_FAIL;	
+
+	if (FAILED(__super::Add_Component(ETOUI(LEVEL::STATIC), Proto::Texture_MiniMapIcon,
+			TEXT("Com_MiniMapIconTex"), m_pMiniMapIconTexCom)))
+		return E_FAIL;	
+
+	if (FAILED(__super::Add_Component(ETOUI(LEVEL::STATIC), Proto::Texture_MiniMapPlayerIcon,
+			TEXT("Com_MiniMapPlayerIconTex"), m_pMiniMapPlayerIconTexCom)))
 		return E_FAIL;	
 
 	return S_OK;
@@ -554,6 +627,36 @@ void CInven::Push_MoneyIcon(f32_t fLeft, f32_t fTop, f32_t fWidth, f32_t fHeight
 
 	m_Instances.push_back({ { fSnapLeft, fSnapTop, fSnapRight - fSnapLeft, fSnapTop - fSnapBottom },
 							{ 1.f, 1.f, 1.f, fAlpha }, { 0.f, 0.f, 4.f, (f32_t)iIconIndex }, { 0.f, 0.f, 1.f, 1.f } });
+}
+void CInven::Push_MenuTabIcon(f32_t fLeft, f32_t fTop, f32_t fWidth, f32_t fHeight, int32_t iIconIndex, f32_t fAlpha)
+{
+	f32_t fSnapLeft = floorf(fLeft + 0.5f);
+	f32_t fSnapTop = floorf(fTop + 0.5f);
+	f32_t fSnapRight = floorf(fLeft + fWidth + 0.5f);
+	f32_t fSnapBottom = floorf(fTop - fHeight + 0.5f);
+
+	m_Instances.push_back({ { fSnapLeft, fSnapTop, fSnapRight - fSnapLeft, fSnapTop - fSnapBottom },
+							{ 1.f, 1.f, 1.f, fAlpha }, { 0.f, 0.f, 5.f, (f32_t)iIconIndex }, { 0.f, 0.f, 1.f, 1.f } });
+}
+void CInven::Push_MiniMap(f32_t fLeft, f32_t fTop, f32_t fWidth, f32_t fHeight, int32_t iIconIndex, f32_t fAlpha)
+{
+	f32_t fSnapLeft = floorf(fLeft + 0.5f);
+	f32_t fSnapTop = floorf(fTop + 0.5f);
+	f32_t fSnapRight = floorf(fLeft + fWidth + 0.5f);
+	f32_t fSnapBottom = floorf(fTop - fHeight + 0.5f);
+
+	m_Instances.push_back({ { fSnapLeft, fSnapTop, fSnapRight - fSnapLeft, fSnapTop - fSnapBottom },
+							{ 1.f, 1.f, 1.f, fAlpha }, { 0.f, 0.f, 6.f, (f32_t)iIconIndex }, { 0.f, 0.f, 1.f, 1.f } });
+}
+void CInven::Push_MiniMapPlayerIcon(f32_t fLeft, f32_t fTop, f32_t fWidth, f32_t fHeight, int32_t iIconIndex, f32_t fAlpha)
+{
+	f32_t fSnapLeft = floorf(fLeft + 0.5f);
+	f32_t fSnapTop = floorf(fTop + 0.5f);
+	f32_t fSnapRight = floorf(fLeft + fWidth + 0.5f);
+	f32_t fSnapBottom = floorf(fTop - fHeight + 0.5f);
+
+	m_Instances.push_back({ { fSnapLeft, fSnapTop, fSnapRight - fSnapLeft, fSnapTop - fSnapBottom },
+							{ 1.f, 1.f, 1.f, fAlpha }, { 0.f, 0.f, 7.f, (f32_t)iIconIndex }, { 0.f, 0.f, 1.f, 1.f } });
 }
 void CInven::Push_Slot(const SLOT_POS& t)
 {
@@ -626,7 +729,83 @@ void CInven::Push_Slot(const SLOT_POS& t)
 	}
 }
 
-CInven::SLOT_POS CInven::Find_CollidedSlot(POINT pt)
+HRESULT CInven::Render_InvenFont()
+{
+	// 현금
+	auto vSize = CGameInstance::Get().Measure_Font(TEXT("Font_30"), to_wstring(m_iCash).c_str());
+	float x = CASH_RIGHT - vSize.x;
+	float y = MONEY_TOP;
+	CGameInstance::Get().Draw_Font(TEXT("Font_30"), to_wstring(m_iCash).c_str(), XMVectorSet(g_iWinSizeX * 0.5f + x - 5.f, g_iWinSizeY * 0.5f - y + 5.f, 0.f, 0.f), XMVectorSet(1.f, 1.f, 1.f, 1.f));
+
+	// 장비
+	CGameInstance::Get().Draw_Font(TEXT("Font_12"), TEXT("장비"), XMVectorSet(TEXT_EQUIP_TITLE_X, TEXT_EQUIP_TITLE_Y, 0.f, 0.f), XMVectorSet(1.f, 1.f, 1.f, 1.f));
+
+	// 가방( 20 / 73 )
+	CGameInstance::Get().Draw_Font(TEXT("Font_18"), TEXT("가방"), XMVectorSet(TEXT_BAG_HEADER_X, TEXT_BAG_HEADER_Y, 0.f, 0.f), XMVectorSet(1.f, 1.f, 1.f, 1.f));
+
+	// 퀵슬롯 설명 
+	auto QuickSize = CGameInstance::Get().Measure_Font(TEXT("Font_12"), TEXT("아이템을 슬롯으로 드래그하여 퀵슬롯을 설정하세요"));
+	CGameInstance::Get().Draw_Font(TEXT("Font_12"), TEXT("아이템을 슬롯으로 드래그하여 퀵슬롯을 설정하세요"), XMVectorSet((g_iWinSizeX - QuickSize.x) * 0.5f, 722.5f, 0.f, 0.f), XMVectorSet(1.f, 1.f, 1.f, 1.f));
+
+	// 퀵슬롯 번호
+	f32_t    fStartX = 597.5f;
+	for (int32_t i = 0; i < 6; ++i)
+		CGameInstance::Get().Draw_Font(TEXT("Font_12"), to_wstring(i + 3).c_str(), XMVectorSet(fStartX + QUICK_STEP * i, 812.5f, 0.f, 0.f), XMVectorSet(0.f, 0.f, 0.f, 1.f));
+
+	// 슬롯 폰트(아이템 이름)
+	for (const auto& Font_Desc : m_ItemNameFontDesc)
+		CGameInstance::Get().Draw_Font(TEXT("Font_8"), Font_Desc.strNameItem.c_str(), XMLoadFloat4(&Font_Desc.FontPos), XMVectorSet(1.f, 1.f, 1.f, 1.f));
+
+	// 슬롯 폰트(아이템 개수)
+	for (const auto& Font_Desc : m_ItemNumFontDesc)
+		CGameInstance::Get().Draw_Font(TEXT("Font_8"), to_wstring(Font_Desc.iNumItem).c_str(), XMLoadFloat4(&Font_Desc.FontPos), XMVectorSet(1.f, 1.f, 1.f, 1.f));
+
+	const tchar_t* szLabel[10] = { TEXT("총기"),TEXT("총기"),TEXT("근접 무기"),TEXT("머리"),TEXT("신체"),TEXT("얼굴") ,TEXT("헤드폰") ,TEXT("가방") ,TEXT("토템"), TEXT("토템") };
+	f32_t fStartY = 250.f;
+	// 장비창 폰트(라벨)
+	for (uint32_t i = 0; i < 10; ++i)
+	{
+		auto fSize = CGameInstance::Get().Measure_Font(TEXT("Font_12"), szLabel[i]);
+
+		CGameInstance::Get().Draw_Font(TEXT("Font_12"), szLabel[i], XMVectorSet(g_iWinSizeX * 0.5f + EQUIP_LEFT + EQUIP_WIDTH * 0.5f + EQUIP_STEP_X * (i % 5) - fSize.x * 0.5f,
+			fStartY + EQUIP_STEP_Y * (i / 5), 0.f, 1.f), XMVectorSet(1.f, 1.f, 1.f, 1.f));
+	}
+
+	auto pLootItems = m_pLootItems.lock();
+	if (nullptr != pLootItems)
+	{
+		// 루팅 큰 제목
+		CGameInstance::Get().Draw_Font(TEXT("Font_30"), m_strLootTag.c_str(), XMVectorSet(TEXT_LOOT_TITLE_X, TEXT_LOOT_TITLE_Y, 0.f, 0.f), XMVectorSet(1.f, 1.f, 1.f, 1.f));
+
+		// 루팅 개수
+		auto LootTitleSize = CGameInstance::Get().Measure_Font(TEXT("Font_30"), m_strLootTag.c_str());
+		auto iNumLootItems = pLootItems->size();
+		wstring str = L"(" + to_wstring(iNumLootItems) + L"/" + to_wstring(((ETOI(iNumLootItems) - 1) / 5 + 1) * 5) + L")";
+		CGameInstance::Get().Draw_Font(TEXT("Font_12"), str.c_str(), XMVectorSet(TEXT_LOOT_TITLE_X + LootTitleSize.x, TEXT_LOOT_TITLE_Y + LootTitleSize.y * 0.5f - 7.5f, 0.f, 0.f), XMVectorSet(1.f, 1.f, 1.f, 1.f));
+
+		// 루팅 헤더
+		CGameInstance::Get().Draw_Font(TEXT("Font_12"), m_strLootTag.c_str(), XMVectorSet(TEXT_LOOT_HEADER_X, TEXT_LOOT_HEADER_Y, 0.f, 0.f), XMVectorSet(1.f, 1.f, 1.f, 1.f));
+
+		// 루팅 개수
+		LootTitleSize = CGameInstance::Get().Measure_Font(TEXT("Font_12"), m_strLootTag.c_str());
+		str = L"(" + to_wstring(iNumLootItems) + L"/" + to_wstring(((ETOI(iNumLootItems) - 1) / 5 + 1) * 5) + L")";
+		CGameInstance::Get().Draw_Font(TEXT("Font_12"), str.c_str(), XMVectorSet(TEXT_LOOT_HEADER_X + LootTitleSize.x, TEXT_LOOT_HEADER_Y, 0.f, 0.f), XMVectorSet(1.f, 1.f, 1.f, 1.f));
+	}
+	return S_OK;
+}
+
+
+void CInven::Find_Collided_TabBarSlot(POINT pt)
+{
+	for (int32_t i = 0; i < 3; ++i)
+	{
+		if (Is_InRect(pt, Get_SlotRect({ INVEN_AREA::MENUTAB, i }))
+			&& CGameInstance::Get().Mouse_Down(DIM::LB))
+			m_eCurrentMenu = CInven::MENUTAB(i);
+	}
+}
+
+CInven::SLOT_POS CInven::Find_Collided_InventorySlot(POINT pt)
 {
 	for (int32_t i = 0; i < ETOI(EQUIP_SLOT::END); ++i)
 	{

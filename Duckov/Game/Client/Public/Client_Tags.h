@@ -16,6 +16,9 @@ namespace Client
 		inline constexpr const wchar_t* Texture_SelectOptionArrow = L"Prototype_Component_Texture_SelectOptionArrow";
 		inline constexpr const wchar_t* Texture_EquipIcon = L"Prototype_Component_Texture_EquipIcon";
 		inline constexpr const wchar_t* Texture_MoneyIcon = L"Prototype_Component_Texture_MoneyIcon";
+		inline constexpr const wchar_t* Texture_MenuTabIcon = L"Prototype_Component_Texture_MenuTabIcon";
+		inline constexpr const wchar_t* Texture_MiniMapIcon = L"Prototype_Component_Texture_MiniMapIcon";
+		inline constexpr const wchar_t* Texture_MiniMapPlayerIcon = L"Prototype_Component_Texture_MiniMapPlayerIcon";
 		inline constexpr const wchar_t* Texture_HUDIcons = L"Prototype_Component_Texture_HUDIcons";
 		inline constexpr const wchar_t* Texture_Cube = L"Prototype_Component_Texture_Cube";
 		inline constexpr const wchar_t* Texture_Hill = L"Prototype_Component_Texture_Hill";

@@ -3,7 +3,21 @@
 #include "Client_Defines.h"
 #include "GameObject.h"
 NS_BEGIN(INVEN_UI)
-// 위치 좌표 : 직교 공간 (화면 중앙 원점, x 오른쪽, y 위쪽, 1 = 1px). LEFT/TOP 은 사각형의 왼쪽 변 x, 위쪽 변 y
+// ==================== MenuTab : 인벤토리 / 퀘스트 / 미니맵 ====================
+constexpr f32_t TAB_LEFT = -100.f, TAB_TOP = 436.25f;
+constexpr f32_t TAB_SIZE = 37.5f, TAB_STEP = 75.f;
+constexpr float4_t COLOR_TAB_SELECTED = { 0.376f, 0.792f, 0.976f, 1.f };	// 선택된 메뉴탭 원
+
+constexpr f32_t TAB_LINE_LEFT = -125.f, TAB_LINE_TOP = 387.5f;
+constexpr f32_t TAB_LINE_WIDTH = 250.f, TAB_LINE_HEIGHT = 1.67f;
+constexpr float4_t COLOR_TAB_LINE = { 1.f, 1.f, 1.f, 0.5f };
+
+// ==================== 미니맵 ====================
+constexpr f32_t MINIMAP_SIZE = 760.f;
+constexpr f32_t MINIMAP_LEFT = -MINIMAP_SIZE * 0.5f;   // -380
+constexpr f32_t MINIMAP_TOP = 375.f;
+constexpr f32_t MINIMAP_PLAYER_W = 40.f, MINIMAP_PLAYER_H = 60.f;
+
 // ==================== 인벤 ====================
 // 패널 : 왼쪽 장비와 가방을 감싸는 큰 판
 constexpr f32_t PANEL_LEFT = -747.5f, PANEL_TOP = 303.75f, PANEL_WIDTH = 400.f, PANEL_HEIGHT = 678.75f;
@@ -14,11 +28,10 @@ constexpr f32_t EQUIP_WIDTH = 56.25f, EQUIP_HEIGHT = 53.75f;
 constexpr f32_t EQUIP_STEP_X = 72.5f, EQUIP_STEP_Y = 80.f;
 constexpr int32_t EQUIP_COLS = 5;
 
-// 빈 장비칸 아이콘 (equip_slot_icons.dds, 슬라이스 번호 = EQUIP_SLOT 순서) : 원작 SlotIcon 60x60, #FFFFFF33
-// 텍스처가 비율 유지로 정사각형 안에 들어가 있으므로 정사각형 그대로 칸 가운데에 그리면 됨
+// 빈 장비칸 아이콘
 constexpr f32_t EQUIP_EMPTY_ICON_SIZE = 37.5f;
-constexpr f32_t EQUIP_EMPTY_ICON_OFFSET_X = (EQUIP_WIDTH - EQUIP_EMPTY_ICON_SIZE) * 0.5f;		// 칸 왼쪽 변 + 9.375
-constexpr f32_t EQUIP_EMPTY_ICON_OFFSET_Y = (EQUIP_HEIGHT - EQUIP_EMPTY_ICON_SIZE) * 0.5f;		// 칸 위쪽 변 - 8.125
+constexpr f32_t EQUIP_EMPTY_ICON_OFFSET_X = (EQUIP_WIDTH - EQUIP_EMPTY_ICON_SIZE) * 0.5f;
+constexpr f32_t EQUIP_EMPTY_ICON_OFFSET_Y = (EQUIP_HEIGHT - EQUIP_EMPTY_ICON_SIZE) * 0.5f;
 constexpr f32_t ALPHA_EQUIP_EMPTY_ICON = 0.2f;
 
 // 가방 그리드
@@ -27,14 +40,14 @@ constexpr f32_t BAG_SIZE = 70.f;
 constexpr f32_t BAG_STEP = 75.f;
 constexpr int32_t BAG_COLS = 5;
 
-// 장비 제목바 "장비" : 패널 안쪽 맨 위
+// 장비 제목바 "장비" 
 constexpr f32_t EQUIP_TITLE_LEFT = -741.875f, EQUIP_TITLE_TOP = 298.75f;
 constexpr f32_t EQUIP_TITLE_WIDTH = 390.f, EQUIP_TITLE_HEIGHT = 28.f;
 
-// 가방 헤더 "가방 (20/73)" : 장비 칸 아래, 가방 칸 바로 위
+// 가방 헤더 "가방 (20/73)" 
 constexpr f32_t BAG_HEADER_LEFT = -741.875f, BAG_HEADER_TOP = 97.f;
 constexpr f32_t BAG_HEADER_WIDTH = 390.f, BAG_HEADER_HEIGHT = 50.f;
-constexpr f32_t BAG_HEADER_TEXT_GAP = 5.f;		// "가방" 과 "(20/73)" 사이
+constexpr f32_t BAG_HEADER_TEXT_GAP = 5.f;	
 
 // 가방 헤더 버튼 : 정리 (항상), 전부 창고에 보관
 constexpr f32_t BAG_SORT_LEFT = -455.625f, BAG_STORE_ALL_LEFT = -554.375f, BAG_BUTTON_TOP = 87.f;
@@ -44,27 +57,27 @@ constexpr f32_t ITEM_NAME_HEIGHT = 14.5f;
 constexpr f32_t ITEM_NAME_RADIUS = 2.5f;
 
 // 글자 크기
-constexpr f32_t FONT_TITLE = 12.f;			// "장비", "가방", "(20/73)"
-constexpr f32_t FONT_EQUIP_LABEL = 10.f;	// "총기" (원작은 자동 크기 6 ~ 10)
-constexpr f32_t FONT_ITEM_NAME = 8.f;		// "콜라"
+constexpr f32_t FONT_TITLE = 12.f;			
+constexpr f32_t FONT_EQUIP_LABEL = 10.f;	
+constexpr f32_t FONT_ITEM_NAME = 8.f;		
 
 // 모서리를 둥글게 깎는 반지름
 constexpr f32_t RADIUS = 10.f;
 
 // 색상
-constexpr float4_t COLOR_PANEL = { 0.196f, 0.349f, 0.471f, 0.2f };			// 패널 판
-constexpr float4_t COLOR_SLOT_BG = { 0.f, 0.f, 0.f, 0.2f };					// 칸 바탕      
-constexpr float4_t COLOR_SLOT_FRAME = { 1.f, 1.f, 1.f, 0.3f };				// 칸 테두리 
-constexpr float4_t COLOR_SELECTED = { 1.f, 0.62f, 0.23f, 1.f };				// 선택 테두리  
-constexpr float4_t COLOR_HOVER = { 1.f, 1.f, 1.f, 0.08f };					// 호버   
-constexpr float4_t COLOR_PLACEABLE_GLOW = { 0.47f, 1.f, 0.62f, 0.35f };		// 놓을 수 있는 칸 안쪽 배경
-constexpr float4_t COLOR_PLACEABLE_LINE = { 1.f, 1.f, 1.f, 0.9f };			// 놓을 수 있는 칸 테두리
+constexpr float4_t COLOR_PANEL = { 0.196f, 0.349f, 0.471f, 0.2f };			
+constexpr float4_t COLOR_SLOT_BG = { 0.f, 0.f, 0.f, 0.2f };					
+constexpr float4_t COLOR_SLOT_FRAME = { 1.f, 1.f, 1.f, 0.3f };				
+constexpr float4_t COLOR_SELECTED = { 1.f, 0.62f, 0.23f, 1.f };				
+constexpr float4_t COLOR_HOVER = { 1.f, 1.f, 1.f, 0.08f };					
+constexpr float4_t COLOR_PLACEABLE_GLOW = { 0.47f, 1.f, 0.62f, 0.35f };		
+constexpr float4_t COLOR_PLACEABLE_LINE = { 1.f, 1.f, 1.f, 0.9f };			
 
-constexpr float4_t COLOR_DURABILITY_BG = { 0.251f, 0.251f, 0.251f, 1.f };			// 내구도 배경
-constexpr float4_t COLOR_DURABILITY_FILL = { 0.310f, 0.596f, 0.725f, 1.f };			// 내구도 채움
-constexpr float4_t COLOR_TITLEBAR = { 0.f, 0.f, 0.f, 0.3f };				// 제목바, 헤더
-constexpr float4_t COLOR_BUTTON = { 0.882f, 0.959f, 1.f, 1.f };				// 정리 / 전부 보관 버튼
-constexpr float4_t COLOR_ITEM_NAME_BG = { 0.f, 0.f, 0.f, 0.75f };			// 아이템 이름표 바탕
+constexpr float4_t COLOR_DURABILITY_BG = { 0.251f, 0.251f, 0.251f, 1.f };	
+constexpr float4_t COLOR_DURABILITY_FILL = { 0.310f, 0.596f, 0.725f, 1.f };	
+constexpr float4_t COLOR_TITLEBAR = { 0.f, 0.f, 0.f, 0.3f };				
+constexpr float4_t COLOR_BUTTON = { 0.882f, 0.959f, 1.f, 1.f };				
+constexpr float4_t COLOR_ITEM_NAME_BG = { 0.f, 0.f, 0.f, 0.75f };			
 
 // 테두리 두께 
 constexpr f32_t BORDER_FRAME = 1.f;			// 칸 테두리     
@@ -76,12 +89,7 @@ constexpr f32_t ALPHA_DRAG_SOURCE = 0.3f;   // 끌고 있는 아이템의 원래 칸
 constexpr f32_t ALPHA_DRAGGED = 0.9f;		// 커서를 따라오는 아이콘
 
 // ==================== 은행 / 현금 ====================
-// 원작 LootView/EquipmentAndInventory/Title/MoneyAndCash. 두 칸이 오른쪽 끝에 붙고 글자 폭에 따라 칸 너비가 바뀜
-// Tb = 은행 숫자 폭, Tc = 현금 숫자 폭 (Measure_Font)
-//   현금 칸 : 오른쪽 변 CASH_RIGHT, 너비 CASH_BASE_WIDTH + Tc -> 왼쪽 변 = CASH_RIGHT - (CASH_BASE_WIDTH + Tc)
-//   은행 칸 : 오른쪽 변 = 현금 칸 왼쪽 변 - BANK_CASH_GAP, 너비 BANK_BASE_WIDTH + Tb
-// 아이콘 텍스처 money_icons.dds : 0 = 은행 (Cash), 1 = 현금 (Banknote, 정사각형 안에 37.5x25.4 로 들어가 있음)
-constexpr f32_t MONEY_TOP = 347.5f, MONEY_HEIGHT = 37.5f;			// 두 칸 공통 (아래 변 310)
+constexpr f32_t MONEY_TOP = 347.5f, MONEY_HEIGHT = 37.5f;			
 constexpr f32_t CASH_RIGHT = -353.75f;
 constexpr f32_t CASH_BASE_WIDTH = 60.f, BANK_BASE_WIDTH = 57.5f;
 constexpr f32_t BANK_CASH_GAP = 2.5f;
@@ -89,15 +97,15 @@ constexpr f32_t MONEY_RADIUS = 6.5f;
 
 constexpr int32_t ICON_BANK = 0, ICON_CASH = 1;
 constexpr f32_t MONEY_ICON_SIZE = 37.5f;
-constexpr f32_t MONEY_ICON_OFFSET_X = 10.f;			// 칸 왼쪽 변 + 10
-constexpr f32_t MONEY_ICON_CENTER_Y = 328.75f;		// 아이콘, 숫자 모두 세로 가운데
+constexpr f32_t MONEY_ICON_OFFSET_X = 10.f;			
+constexpr f32_t MONEY_ICON_CENTER_Y = 328.75f;		
 
-constexpr f32_t BANK_TEXT_OFFSET_X = 47.5f;		// 은행 숫자 : 칸 왼쪽 변 + 47.5 (아이콘 바로 오른쪽)
-constexpr f32_t CASH_TEXT_OFFSET_X = 50.f;			// 현금 숫자 : 칸 왼쪽 변 + 50 (아이콘 오른쪽 + 2.5)
+constexpr f32_t BANK_TEXT_OFFSET_X = 47.5f;			
+constexpr f32_t CASH_TEXT_OFFSET_X = 50.f;			
 
-constexpr f32_t FONT_MONEY = 17.f;					// 원작 36 -> 22.5px (원작은 자동 크기라 실제로는 조금 작을 수 있음)
+constexpr f32_t FONT_MONEY = 17.f;					
 
-constexpr float4_t COLOR_MONEY_BG = { 0.329f, 0.569f, 0.718f, 0.6f };	// #5491B7, 알파 0.6 (원작은 블러 + #5491B7)
+constexpr float4_t COLOR_MONEY_BG = { 0.329f, 0.569f, 0.718f, 0.6f };
 
 // ==================== 퀵슬롯 ====================
 // 퀵슬롯 패널
@@ -133,7 +141,7 @@ constexpr int32_t LOOT_COLS = 5;
 // ==================== 창고 ====================
 // 패널 : 루팅과 같은 위치, 같은 너비
 constexpr f32_t STORAGE_PANEL_LEFT = 346.875f, STORAGE_PANEL_TOP = 303.75f;
-constexpr f32_t STORAGE_PANEL_WIDTH = 400.f, STORAGE_PANEL_HEIGHT = 646.25f;   // 아래 끝 -274
+constexpr f32_t STORAGE_PANEL_WIDTH = 400.f, STORAGE_PANEL_HEIGHT = 646.25f;  
 
 // 큰 제목 "창고 (410/910)"
 constexpr f32_t STORAGE_TITLE_LEFT = 353.125f, STORAGE_TITLE_CENTER_Y = 333.125f;
@@ -163,19 +171,18 @@ constexpr int32_t STORAGE_PAGE_PER_COL = 16;
 // W / S 키 안내 (중심)
 constexpr f32_t STORAGE_KEY_X = 261.25f, STORAGE_KEY_W_Y = 217.5f, STORAGE_KEY_S_Y = 189.375f;
 
-// ==================== 글자 위치 (윈도우 좌표 : 왼쪽 위 원점, y 아래로 +, Draw_Font 에 바로 사용) ====================
-// 왼쪽 위 기준. 세로 가운데 정렬인 헤더 글자는 글자 높이 12px 기준으로 계산
-constexpr f32_t TEXT_EQUIP_TITLE_X = 70.625f, TEXT_EQUIP_TITLE_Y = 158.125f;			// "장비"
-constexpr f32_t TEXT_BAG_HEADER_X = 68.125f, TEXT_BAG_HEADER_Y = 370.5f;			// "가방" ("(20/73)" 은 X + 글자 너비 + BAG_HEADER_TEXT_GAP)
-constexpr f32_t TEXT_LOOT_TITLE_X = 1153.125f, TEXT_LOOT_TITLE_Y = 101.25f;			// 큰 제목 "모금함" / "창고" (25px 기준, 세로 가운데 93.5)
-constexpr f32_t TEXT_LOOT_HEADER_X = 1161.875f, TEXT_LOOT_HEADER_Y = 175.f;		// 루팅 헤더 바 "모금함 (2/4)"
-constexpr f32_t TEXT_STORAGE_HEADER_X = 1161.875f, TEXT_STORAGE_HEADER_Y = 220.f;	// 창고 헤더 바 "창고 (410/910)"
+// ==================== 글자 위치 ====================
+constexpr f32_t TEXT_EQUIP_TITLE_X = 70.625f, TEXT_EQUIP_TITLE_Y = 158.125f;		
+constexpr f32_t TEXT_BAG_HEADER_X = 68.125f, TEXT_BAG_HEADER_Y = 370.5f;			
+constexpr f32_t TEXT_LOOT_TITLE_X = 1153.125f, TEXT_LOOT_TITLE_Y = 101.25f;			
+constexpr f32_t TEXT_LOOT_HEADER_X = 1161.875f, TEXT_LOOT_HEADER_Y = 175.f;			
+constexpr f32_t TEXT_STORAGE_HEADER_X = 1161.875f, TEXT_STORAGE_HEADER_Y = 220.f;	
 
 // 가운데 기준 (그릴 때 X - 글자 너비 / 2, Y - 글자 높이 / 2)
-constexpr f32_t TEXT_EQUIP_LABEL_CX = 109.375f, TEXT_EQUIP_LABEL_Y = 244.0625f;		// 장비 칸 이름 0행 0열 (Y 는 위 기준), 열마다 + EQUIP_STEP_X, 행마다 + EQUIP_STEP_Y
-constexpr f32_t TEXT_BAG_SORT_CX = 391.25f, TEXT_BAG_STORE_ALL_CX = 292.5f, TEXT_BAG_BUTTON_CY = 378.f;	// 가방 "정리", "전부 창고에 보관"
-constexpr f32_t TEXT_STORAGE_SORT_CX = 1485.f, TEXT_STORAGE_SORT_CY = 227.5f;	// 창고 "정리"
-constexpr f32_t TEXT_MONEY_CY = 121.25f;					// 은행 / 현금 숫자 세로 가운데 (X 는 직교 X + 800)
+constexpr f32_t TEXT_EQUIP_LABEL_CX = 109.375f, TEXT_EQUIP_LABEL_Y = 244.0625f;		
+constexpr f32_t TEXT_BAG_SORT_CX = 391.25f, TEXT_BAG_STORE_ALL_CX = 292.5f, TEXT_BAG_BUTTON_CY = 378.f;
+constexpr f32_t TEXT_STORAGE_SORT_CX = 1485.f, TEXT_STORAGE_SORT_CY = 227.5f;	
+constexpr f32_t TEXT_MONEY_CY = 121.25f;				
 
 NS_END
 
@@ -184,7 +191,7 @@ NS_BEGIN(Client)
 class CInven : public CGameObject
 {
 public:
-	enum class INVEN_AREA { EQUIP, BAG, QUICK, LOOT, OUTSIDE, END };
+	enum class INVEN_AREA { EQUIP, BAG, QUICK, LOOT, MENUTAB, OUTSIDE, END };
 	enum class DRAG_STATE { IDLE, PRESSED, DRAGGING, END };
 	struct SLOT_POS // 칸 하나를 {영역, 번호} 쌍으로 설정. ex) {EQUIP, 2} -> 장비 3번째 칸 == 근접무기
 	{
@@ -239,6 +246,9 @@ private:
 	shared_ptr<CTexture>					m_pIconTexCom;
 	shared_ptr<CTexture>					m_pEquipIconTexCom;
 	shared_ptr<CTexture>					m_pMoneyIconTexCom;
+	shared_ptr<CTexture>					m_pMenuTabIconTexCom;
+	shared_ptr<CTexture>					m_pMiniMapIconTexCom;
+	shared_ptr<CTexture>					m_pMiniMapPlayerIconTexCom;
 
 	
 	ComPtr<ID3D11Buffer>					m_pInstanceVB;
@@ -279,12 +289,21 @@ private:
 	SLOT_POS						m_tHoveredSlot = {};		// 마우스 아래의 슬롯 칸 정보
 	SLOT_POS						m_tSelectedSlot = {};       // 클릭된 칸 (주황 테두리)
 	SLOT_POS						m_tDraggedItemSlot = {};    // 집어 든 칸
-	POINT							m_ptPress = {};             // 누른 위치 (4px 판정용)
+	POINT							m_ptPress = {};             // 누른 위치
+
+private:
+	enum class MENUTAB { INVEN, QUEST, MAP };
+	MENUTAB			m_eCurrentMenu = { MENUTAB::INVEN };
 
 private:
 	HRESULT							Ready_Components();
 	HRESULT							Ready_InstanceBuffer();
+
 	void							Build_Instances();
+	void							Build_MenuTabInstances();
+	void							Build_InventoryInstances();
+	void							Build_MiniMapInstances();
+	void							Build_QuestInstances();
 
 	float4_t						Get_SlotRect(const SLOT_POS& t);
 	shared_ptr<ITEM>&				Get_SlotItem(const SLOT_POS& t);	// 슬롯 정보로 아이템의 주소를 받아오는 함수
@@ -294,10 +313,16 @@ private:
 	void							Push_Icon(f32_t fLeft, f32_t fTop, f32_t fWidth, f32_t fHeight, int32_t iIcon, f32_t fAlpha = 1.f);
 	void							Push_EquipIcon(f32_t fLeft, f32_t fTop, f32_t fWidth, f32_t fHeight, int32_t iIconIndex, f32_t fAlpha);
 	void							Push_MoneyIcon(f32_t fLeft, f32_t fTop, f32_t fWidth, f32_t fHeight, int32_t iIconIndex, f32_t fAlpha);
+	void							Push_MenuTabIcon(f32_t fLeft, f32_t fTop, f32_t fWidth, f32_t fHeight, int32_t iIconIndex, f32_t fAlpha);
+	void							Push_MiniMap(f32_t fLeft, f32_t fTop, f32_t fWidth, f32_t fHeight, int32_t iIconIndex, f32_t fAlpha);
+	void							Push_MiniMapPlayerIcon(f32_t fLeft, f32_t fTop, f32_t fWidth, f32_t fHeight, int32_t iIconIndex, f32_t fAlpha);
 	void							Push_ItemIcon(const float4_t& vRect, const shared_ptr<ITEM>& pItem, f32_t fAlpha);
 	void							Push_Slot(const SLOT_POS& t);
 
-	SLOT_POS						Find_CollidedSlot(POINT pt);
+	HRESULT							Render_InvenFont();
+
+	void							Find_Collided_TabBarSlot(POINT pt);
+	SLOT_POS						Find_Collided_InventorySlot(POINT pt);
 	static bool_t					Is_InRect(POINT pt, const float4_t& vRect);
 	static bool_t					Is_Slot(const SLOT_POS& t);
 
