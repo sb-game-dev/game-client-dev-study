@@ -93,7 +93,10 @@ void CWeapon::Update(f32_t fDeltaTime)
     const bool_t bMelee = (EQUIP_SLOT::MELEE == pInven->Get_ActiveSlot());
 
     if (false == bMelee)
+    {
         Update_GunAttack(fDeltaTime);
+        Update_Reload(fDeltaTime);
+    }
 
     Play_FireAnim(fDeltaTime);
 
@@ -279,7 +282,7 @@ HRESULT CWeapon::Bind_ShaderResources(const matrix_t& matWorld)
 
 
 
-void CWeapon::Update_GunAttack(const f32_t& fDeltaTime)
+void CWeapon::Update_GunAttack(f32_t fDeltaTime)
 {
     auto pPlayer = static_pointer_cast<CPlayer>(m_pParent.lock());
     if (nullptr == pPlayer)
@@ -301,6 +304,19 @@ void CWeapon::Update_GunAttack(const f32_t& fDeltaTime)
         Fire(vPos, vDir, fSpeed);   //총알 발사
         m_fFireTimer += m_fFireinterval;
         ++m_iFireCnt;
+        
+        auto pGun = static_pointer_cast<GUN>(m_pInven.lock()->Get_ActiveItem());
+        if (pGun->iCurBullet > 0)
+            --pGun->iCurBullet;
+        else if (false == m_isReloading)
+        {
+            m_fReloadTimer = 0.f;
+            m_isReloading = true;
+            m_fFireTimer += pGun->fReloadTime;
+            // 마우스 재장전 UI 설정
+
+        }
+
         auto pClient_Mouse = m_pClient_Mouse.lock();
         pClient_Mouse->Add_AimSpreadRange(fSpread * 1.25f + 9.25f);
     }
@@ -314,6 +330,20 @@ void CWeapon::Fire(const float3_t vPos, const float3_t& vDir, f32_t fSpeed)
     if (nullptr == pBullet_Manager)
         return;
     pBullet_Manager->Bullet_Active(vPos, vDir, fSpeed, static_pointer_cast<CGameObject>(m_pParent.lock()), 20.f);
+}
+
+void CWeapon::Update_Reload(f32_t fDeltaTime)
+{
+    if (false == m_isReloading)
+        return;
+    m_fReloadTimer += fDeltaTime;
+    auto pGun = static_pointer_cast<GUN>(m_pInven.lock()->Get_ActiveItem());
+    if (m_fReloadTimer >= pGun->fReloadTime)
+    {
+        m_isReloading = false;
+        pGun->iCurBullet = pGun->iMagazineSize;
+        m_fReloadTimer = 0.f;
+    }
 }
 
 shared_ptr<CWeapon> CWeapon::Create(ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11DeviceContext> pContext)

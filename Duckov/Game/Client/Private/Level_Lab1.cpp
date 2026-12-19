@@ -129,7 +129,7 @@ bool_t CLevel_Lab1::Spawn_Special(const MAPFILE_ENTRY& Entry, uint32_t iLevelInd
 
     if (wstring_t::npos != strPath.find(Proto::Model_SandBag))
     {
-        return Spawn_Monster(Entry, iLevelIndex, strLayerTag, Proto::Model_SandBag, Proto::Obj_SandBag);
+        return Spawn_SpecialObject(Entry, iLevelIndex, strLayerTag, Proto::Model_SandBag, Proto::Obj_SandBag);
     }
 
     else if (wstring_t::npos != strPath.find(Proto::Model_Door_Lab_A)
@@ -148,7 +148,7 @@ bool_t CLevel_Lab1::Spawn_Special(const MAPFILE_ENTRY& Entry, uint32_t iLevelInd
         Desc.pInven = pInven;
         Desc.strModelPath = strPath;
         Desc.fSwingSign = -1; // -1 => ½Ã°è¹æÇâ, 1 => ¹Ý½Ã°è ¹æÇâ
-        return Spawn_Monster(Entry, iLevelIndex, strLayerTag, strPath, Proto::Obj_Door_Swing, &Desc);
+        return Spawn_SpecialObject(Entry, iLevelIndex, strLayerTag, strPath, Proto::Obj_Door_Swing, &Desc);
     }
 
     else if (wstring_t::npos != strPath.find(Proto::Model_Tent_Lab_A)
@@ -165,7 +165,7 @@ bool_t CLevel_Lab1::Spawn_Special(const MAPFILE_ENTRY& Entry, uint32_t iLevelInd
         Desc.pMouseTransform = pMouse->Get_Transform();
         Desc.fRoofCutHeight = 2.77f;
 
-        return Spawn_Monster(Entry, iLevelIndex, strLayerTag, strPath, Proto::Obj_Roof_Cutaway, &Desc);
+        return Spawn_SpecialObject(Entry, iLevelIndex, strLayerTag, strPath, Proto::Obj_Roof_Cutaway, &Desc);
     }
 
     else if (wstring_t::npos != strPath.find(Proto::Model_Wolf))
@@ -177,7 +177,7 @@ bool_t CLevel_Lab1::Spawn_Special(const MAPFILE_ENTRY& Entry, uint32_t iLevelInd
         Desc.pTargetTransform = pPlayerTransform;
         Desc.pInven = pInven;
 
-        return Spawn_Monster(Entry, iLevelIndex, strLayerTag, Proto::Model_Wolf, Proto::Obj_Wolf, &Desc);
+        return Spawn_SpecialObject(Entry, iLevelIndex, strLayerTag, Proto::Model_Wolf, Proto::Obj_Wolf, &Desc);
     }
     else if (wstring_t::npos != strPath.find(Proto::Model_LittleDuck))
     {
@@ -194,7 +194,7 @@ bool_t CLevel_Lab1::Spawn_Special(const MAPFILE_ENTRY& Entry, uint32_t iLevelInd
         Desc.eDeadBox_Type = CDeadBox::DEADBOX_TYPE::BOX;
         Desc.pInven = pInven;
 
-        return Spawn_Monster(Entry, iLevelIndex, strLayerTag, Proto::Model_LittleDuck, Proto::Obj_LittleDuck, &Desc);
+        return Spawn_SpecialObject(Entry, iLevelIndex, strLayerTag, Proto::Model_LittleDuck, Proto::Obj_LittleDuck, &Desc);
     }
     else if (wstring_t::npos != strPath.find(Proto::Model_Scav))
     {
@@ -210,7 +210,7 @@ bool_t CLevel_Lab1::Spawn_Special(const MAPFILE_ENTRY& Entry, uint32_t iLevelInd
         Desc.pName = TEXT("³Õ¸¶²Û");
         Desc.pInven = pInven;
 
-        return Spawn_Monster(Entry, iLevelIndex, strLayerTag, Proto::Model_Scav, Proto::Obj_LittleDuck, &Desc);
+        return Spawn_SpecialObject(Entry, iLevelIndex, strLayerTag, Proto::Model_Scav, Proto::Obj_LittleDuck, &Desc);
     }
     else if (wstring_t::npos != strPath.find(Proto::Model_LightMan))
     {
@@ -228,7 +228,7 @@ bool_t CLevel_Lab1::Spawn_Special(const MAPFILE_ENTRY& Entry, uint32_t iLevelInd
         Desc.eDeadBox_Type = CDeadBox::DEADBOX_TYPE::BOX;
         Desc.pInven = pInven;
 
-        return Spawn_Monster(Entry, iLevelIndex, strLayerTag, Proto::Model_LightMan, Proto::Obj_LittleDuck, &Desc);
+        return Spawn_SpecialObject(Entry, iLevelIndex, strLayerTag, Proto::Model_LightMan, Proto::Obj_LittleDuck, &Desc);
     }
 
     else if (wstring_t::npos != strPath.find(Proto::Model_ScavRage))
@@ -246,7 +246,7 @@ bool_t CLevel_Lab1::Spawn_Special(const MAPFILE_ENTRY& Entry, uint32_t iLevelInd
         Desc.pName = TEXT("ÆøÁÖ ³Õ¸¶²Û");
         Desc.pInven = pInven;
 
-        return Spawn_Monster(Entry, iLevelIndex, strLayerTag, Proto::Model_ScavRage, Proto::Obj_LittleDuck, &Desc);
+        return Spawn_SpecialObject(Entry, iLevelIndex, strLayerTag, Proto::Model_ScavRage, Proto::Obj_LittleDuck, &Desc);
     }
 
     else if (wstring_t::npos != strPath.find(Proto::Model_Usec))
@@ -265,7 +265,7 @@ bool_t CLevel_Lab1::Spawn_Special(const MAPFILE_ENTRY& Entry, uint32_t iLevelInd
         Desc.eDeadBox_Type = CDeadBox::DEADBOX_TYPE::BOX;
         Desc.pInven = pInven;
 
-        return Spawn_Monster(Entry, iLevelIndex, strLayerTag, Proto::Model_Usec, Proto::Obj_LittleDuck, &Desc);
+        return Spawn_SpecialObject(Entry, iLevelIndex, strLayerTag, Proto::Model_Usec, Proto::Obj_LittleDuck, &Desc);
     }
 
     else if (wstring_t::npos != strPath.find(Proto::Model_LootBox_Crate))

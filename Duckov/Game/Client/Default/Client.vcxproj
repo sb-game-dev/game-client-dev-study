@@ -214,6 +214,7 @@
     <ClInclude Include="..\public\QuarterView_Cam.h" />
     <ClInclude Include="..\public\TargetDummy.h" />
     <ClInclude Include="..\public\Tree_Instance.h" />
+    <ClInclude Include="..\public\UI_DialogueBubble.h" />
     <ClInclude Include="..\Public\UI_HpBar.h" />
     <ClInclude Include="..\Public\UI_StaminaRing.h" />
     <ClInclude Include="..\public\Weapon.h" />
@@ -283,6 +284,7 @@
     <ClCompile Include="..\Private\MainApp.cpp" />
     <ClCompile Include="..\private\TargetDummy.cpp" />
     <ClCompile Include="..\private\Tree_Instance.cpp" />
+    <ClCompile Include="..\private\UI_DialogueBubble.cpp" />
     <ClCompile Include="..\Private\UI_HpBar.cpp" />
     <ClCompile Include="..\Private\UI_StaminaRing.cpp" />
     <ClCompile Include="..\private\Weapon.cpp" />

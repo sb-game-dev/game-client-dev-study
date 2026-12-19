@@ -3,7 +3,7 @@
 #include "Client_Defines.h"
 #include "ItemIconTable.h"
 
-enum class ITEM_TYPE { GUN, MELEE, BULLET, ARMOR, ATTACH, BACKPACK, TOTEM, MEDICAL, FOOD, MISC, HEADSET, FACEMASK, END };
+enum class ITEM_TYPE { GUN, MELEE, BULLET, ARMOR, ATTACHMENT, BACKPACK, TOTEM, MEDICAL, FOOD, MISC, HEADSET, FACEMASK, END };
 
 typedef struct Item
 {
@@ -40,16 +40,17 @@ typedef struct Attachment : ITEM
 	f32_t   fZoom;                  // 조준경 배율
 }ATTACHMENT;
 
-enum class CALIBER { S, AR, L, END };
+enum class BULLET_TYPE { S, AR, L, SHT, SNP, END };
 typedef struct Gun : ITEM
 {
-	CALIBER		eCaliber;                       // 탄환 종류
+	BULLET_TYPE		eBulletType = {};              // 탄환 종류
 
-	f32_t		fDamage;                        // 공격력
+	f32_t		fDamage = {};                   // 공격력
 
-	f32_t		fFireRate;                      // 발사 속도
-	int32_t		iMagazineSize;                  // 탄창 용량
-	f32_t		fReloadTime;                    // 재장전 시간
+	f32_t		fFireRate = {};                 // 발사 속도
+	uint32_t	iMagazineSize = {};             // 탄창 용량
+	uint32_t	iCurBullet = {};				// 현재 들어있는 총알 개수
+	f32_t		fReloadTime = {};               // 재장전 시간
 
 	f32_t		fAimTime;                       // 조준 시간
 
@@ -61,6 +62,11 @@ typedef struct Gun : ITEM
 	uint32_t                   iAllowedSlots;							// 총이 지원하는 칸 (비트마스크)
 	shared_ptr<ATTACHMENT>     pAttachments[ETOUI(ATTACH_SLOT::END)];	// 끼운 부착물 (없으면 nullptr)
 }GUN;
+
+typedef struct Bullet : ITEM
+{
+	BULLET_TYPE		eBullet_Type;                       // 탄환 종류
+}BULLET;
 
 typedef struct Melee : ITEM
 {
@@ -80,3 +86,14 @@ typedef struct Backpack : ITEM
 	f32_t   fMaxWeightBonus;                // 최대 소지 중량
 	int     iSlotBonus;                     // 가방 공간     
 }BACKPACK;
+
+typedef struct Headset : ITEM
+{
+	f32_t fHearing_Ability;
+}HEADSET;
+
+typedef struct Facemask : ITEM
+{
+	f32_t	fView_Angle = { 1.f };
+	bool_t	bNight_Vision = { false };
+}FACEMASK;

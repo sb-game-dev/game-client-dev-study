@@ -17,6 +17,7 @@
 #include "Bullet_Manager.h"
 #include "UI_StaminaRing.h"
 #include "UI_HpBar.h"
+#include "UI_DialogueBubble.h"
 
 CMainApp::CMainApp()
 {
@@ -152,6 +153,10 @@ HRESULT CMainApp::Start_Level(LEVEL eStartLevelID)
 HRESULT CMainApp::Ready_Prototype_For_StaticLV()
 {
     //================== 텍스처 ==================
+    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(LEVEL::STATIC), Proto::Texture_DialogueBubble,
+        CTexture::Create(m_pDevice, m_pContext, TEXT("../../../Resource/UI/DialogueBubble/dialogue_bubble.dds"), 1))))
+        return E_FAIL;
+
     if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(LEVEL::STATIC), Proto::Texture_InteractBigCircle,
         CTexture::Create(m_pDevice, m_pContext, TEXT("../../../Resource/UI/Interact/Joysticks_Ring.png"), 1))))
         return E_FAIL;
@@ -374,6 +379,10 @@ HRESULT CMainApp::Ready_Prototype_For_StaticLV()
         CUI_HpBar::Create(m_pDevice, m_pContext))))
         return E_FAIL;
 
+    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(LEVEL::STATIC), Proto::Obj_UI_DialogeBubble,
+        CUI_DialogueBubble::Create(m_pDevice, m_pContext))))
+        return E_FAIL;
+
     if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(LEVEL::STATIC), Proto::Obj_UI_StaminaRing,
         CUI_StaminaRing::Create(m_pDevice, m_pContext))))
         return E_FAIL;
@@ -409,6 +418,18 @@ HRESULT CMainApp::Ready_Prototype_For_StaticLV()
         CModel::Create(m_pDevice, m_pContext, MODEL::NONANIM,
             "../../../Resource/prefabs/weapons/guns/ig_gun_pm.bin"))))
         return E_FAIL;
+
+    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(LEVEL::STATIC),
+        Proto::Model_Weapon_SKS,
+        CModel::Create(m_pDevice, m_pContext, MODEL::NONANIM,
+            "../../../Resource/prefabs/weapons/guns/ig_gun_sks.bin"))))
+        return E_FAIL;
+
+    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(LEVEL::STATIC),
+        Proto::Model_Weapon_MP155,
+        CModel::Create(m_pDevice, m_pContext, MODEL::NONANIM,
+            "../../../Resource/prefabs/weapons/guns/ig_gun_mp155.bin"))))
+        return E_FAIL;
     // 무기(근접무기)
     if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(LEVEL::STATIC),
         Proto::Model_Weapon_Axe,
@@ -420,6 +441,12 @@ HRESULT CMainApp::Ready_Prototype_For_StaticLV()
         Proto::Model_Weapon_ButcherKnige,
         CModel::Create(m_pDevice, m_pContext, MODEL::NONANIM,
             "../../../Resource/prefabs/weapons/melee_handheld/meleeweaponagent_butcherknife.bin"))))
+        return E_FAIL;
+
+    if (FAILED(CGameInstance::Get().Add_Prototype(ETOUI(LEVEL::STATIC),
+        Proto::Model_Weapon_PigKnife,
+        CModel::Create(m_pDevice, m_pContext, MODEL::NONANIM,
+            "../../../Resource/prefabs/weapons/melee_handheld/meleeweaponagent_pigknife.bin"))))
         return E_FAIL;
 
     // 방어구(헬멧)

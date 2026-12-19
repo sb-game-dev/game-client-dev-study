@@ -17,7 +17,7 @@ public:
 
 public:
 	HRESULT		Initialize();
-	void		Update(const f32_t& fDeltaTime);
+	void		Update(f32_t fDeltaTime);
 	bool_t		GetSceneCliked() { return m_Context.bSceneFocused; }
 	bool_t		GetSceneHovered() { return m_Context.bSceneHovered; }
 

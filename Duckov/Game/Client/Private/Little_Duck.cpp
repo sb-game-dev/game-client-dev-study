@@ -3,6 +3,7 @@
 #include "Helmet_TargetDummy.h"
 #include "Armor_TargetDummy.h"
 #include "Weapon_TargetDummy.h"
+#include "UI_DialogueBubble.h"
 
 CLittle_Duck::CLittle_Duck(ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11DeviceContext> pContext)
 	:CEnemy{ pDevice, pContext }
@@ -176,12 +177,19 @@ void CLittle_Duck::Initialize_State(MONSTER_STATE eNext)
 		break;
 	case MONSTER_STATE::MOVE:
 		m_pTransformCom->Set_Speed(2.5f);
-
 		m_pWeapon_LittleDuck->Set_Fire(false);
+		if (false == m_bEncountPlayer)
+		{
+			m_pDialogueBubble->Set_DialogeBubbleType(CUI_DialogueBubble::BUBBLE_TYPE::QUESTION);
+		}
 		break;
 	case MONSTER_STATE::ATTACK:
 		m_pTransformCom->Set_Speed(2.5f);
-
+		if (false == m_bEncountPlayer)
+		{
+			m_bEncountPlayer = true;
+			m_pDialogueBubble->Set_DialogeBubbleType(CUI_DialogueBubble::BUBBLE_TYPE::EXCLAMATION);
+		}
 		m_fOrbitDir = (0 == rand() % 2 ? 1.f : -1.f);
 		if(m_eWeaponType == ITEM_TYPE::GUN) m_pWeapon_LittleDuck->Set_Fire(true);
 		break;

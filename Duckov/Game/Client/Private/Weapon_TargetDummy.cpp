@@ -71,6 +71,7 @@ void CWeapon_TargetDummy::Update(f32_t fDeltaTime)
     if (m_eWeaponType == ITEM_TYPE::GUN)
     {
         Update_GunAttack(fDeltaTime);
+        Update_Reload(fDeltaTime);
         Play_FireAnim(fDeltaTime);
     }
 
@@ -251,11 +252,8 @@ HRESULT CWeapon_TargetDummy::Bind_ShaderResources(const matrix_t& matWorld)
     return __super::Bind_Vertex_ShaderResource(ETOUI(VSLOT::WORLD), matWorld);
 }
 
-
-
-void CWeapon_TargetDummy::Update_GunAttack(const f32_t& fDeltaTime)
+void CWeapon_TargetDummy::Update_GunAttack(f32_t fDeltaTime)
 {
-    
     if (m_fFireTimer > 0.f)
         m_fFireTimer -= fDeltaTime;
     else if (m_bFire)
@@ -272,6 +270,16 @@ void CWeapon_TargetDummy::Update_GunAttack(const f32_t& fDeltaTime)
         Fire(vPos, vDir, fSpeed);   //ÃÑ¾Ë ¹ß»ç
         m_fFireTimer += m_fFireinterval;
         ++m_iFireCnt;
+
+        if (m_iCurAmmo > 0)
+            --m_iCurAmmo;
+        else if(false == m_isReloading)
+        {
+            m_fReloadTimer = 0.f;
+            m_isReloading = true;
+            m_bFire = false;
+            static_pointer_cast<CLittle_Duck>(m_pParent.lock())->Set_DialogeBubbleType(CUI_DialogueBubble::BUBBLE_TYPE::RELOADING);
+        }
     }
     else
         m_iFireCnt = 0;
@@ -292,6 +300,20 @@ void CWeapon_TargetDummy::Fire(const float3_t vPos, const float3_t& vDir, f32_t 
         fBulletDamage += 5.f;
 
     pBullet_Manager->Bullet_Active(vPos, vDir, fSpeed, static_pointer_cast<CGameObject>(m_pParent.lock()), fBulletDamage);
+}
+
+void CWeapon_TargetDummy::Update_Reload(f32_t fDeltaTime)
+{
+    if (false == m_isReloading)
+        return;
+    m_fReloadTimer += fDeltaTime;
+    if (m_fReloadTimer >= m_fReloadTime)
+    {
+        m_isReloading = false;
+        m_bFire = true;
+        m_iCurAmmo = m_iMaxAmmo;
+        m_fReloadTimer = 0.f;
+    }
 }
 
 shared_ptr<CWeapon_TargetDummy> CWeapon_TargetDummy::Create(ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11DeviceContext> pContext)

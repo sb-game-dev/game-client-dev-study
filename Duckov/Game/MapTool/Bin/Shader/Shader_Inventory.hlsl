@@ -20,6 +20,7 @@ Texture2DArray g_MoneyIconArray : register(t3);
 Texture2DArray g_MenuTabArray : register(t4);
 Texture2DArray g_MiniMapArray : register(t5);
 Texture2DArray g_MiniMapPlayerArray : register(t6);
+Texture2DArray g_DialogueBubbleArray : register(t7);
 
 SamplerState g_PointSampler : register(s0);
 SamplerState g_LinearSampler : register(s1);
@@ -159,6 +160,9 @@ bool InRing(float2 PixelPos, float fDegree, float R, float r)
 
 float4 PS_MAIN(VS_OUT In) : SV_TARGET
 {
+    // 말풍선 텍스처
+    if (In.vShape.z > 7.5f)
+        return g_DialogueBubbleArray.Sample(g_LinearSampler, float3(In.vTexCoord, In.vShape.w)) * In.vColor;
     // 미니맵 플레이어아이콘
     if (In.vShape.z > 6.5f)
         return g_MiniMapPlayerArray.Sample(g_LinearSampler, float3(In.vTexCoord, In.vShape.w)) * In.vColor;

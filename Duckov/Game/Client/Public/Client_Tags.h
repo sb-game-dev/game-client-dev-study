@@ -9,6 +9,7 @@ namespace Client
 	{
 		// ---------- Texture ----------
 		inline constexpr const wchar_t* Texture_BackGround = L"Prototype_Component_Texture_BackGround";
+		inline constexpr const wchar_t* Texture_DialogueBubble = L"Prototype_Component_Texture_DialogueBubble";
 		inline constexpr const wchar_t* Texture_InteractBigCircle = L"Prototype_Component_Texture_InteractBigCircle";
 		inline constexpr const wchar_t* Texture_InteractSmallCircle = L"Prototype_Component_Texture_InteractSmallCircle";
 		inline constexpr const wchar_t* Texture_Mouse = L"Prototype_Component_Texture_Mouse";
@@ -94,9 +95,12 @@ namespace Client
 		inline constexpr const wchar_t* Model_Weapon_AK47 = L"mesh/weapons/guns/ig_gun_ak47.bin";
 		inline constexpr const wchar_t* Model_Weapon_M700 = L"mesh/weapons/guns/ig_gun_m700.bin";
 		inline constexpr const wchar_t* Model_Weapon_PM = L"mesh/weapons/guns/ig_gun_pm.bin";
+		inline constexpr const wchar_t* Model_Weapon_SKS = L"mesh/weapons/guns/ig_gun_sks.bin";
+		inline constexpr const wchar_t* Model_Weapon_MP155 = L"mesh/weapons/guns/ig_gun_mp155.bin";
 
 		inline constexpr const wchar_t* Model_Weapon_Axe = L"mesh/weapons/melee_handheld/meleeweaponagent_axe.bin";
 		inline constexpr const wchar_t* Model_Weapon_ButcherKnige = L"mesh/weapons/melee_handheld/meleeweaponagent_butcherknife.bin";
+		inline constexpr const wchar_t* Model_Weapon_PigKnife = L"mesh/weapons/melee_handheld/meleeweaponagent_pigknife.bin";
 
 		inline constexpr const wchar_t* Model_Helmet_LV1 = L"mesh/equipment/helmet/ig_helmat_lv1.bin";
 		inline constexpr const wchar_t* Model_Helmet_LV2 = L"mesh/equipment/helmet/ig_helmat_lv2.bin";
@@ -110,6 +114,7 @@ namespace Client
 		inline constexpr const wchar_t* Model_Armor_LV4 = L"mesh/equipment/armor/ig_armor_lv4.bin";
 		inline constexpr const wchar_t* Model_Armor_LV5 = L"mesh/equipment/armor/ig_armor_lv5.bin";
 
+		inline constexpr const wchar_t* Model_BackPack_LV1 = L"mesh/equipment/backpack/ig_backpack_lv1.bin";
 		inline constexpr const wchar_t* Model_BackPack_LV2 = L"mesh/equipment/backpack/ig_backpack_lv2.bin";
 		inline constexpr const wchar_t* Model_BackPack_LV3 = L"mesh/equipment/backpack/ig_backpack_lv3.bin";
 
@@ -215,6 +220,7 @@ namespace Client
 		inline constexpr const wchar_t* Obj_Inven = L"Prototype_GameObject_Inven";
 		inline constexpr const wchar_t* Obj_HUD = L"Prototype_GameObject_HUD";
 		inline constexpr const wchar_t* Obj_UI_HpBar = L"Prototype_GameObject_UI_HpBar";
+		inline constexpr const wchar_t* Obj_UI_DialogeBubble = L"Prototype_GameObject_UI_DialogeBubble";
 		inline constexpr const wchar_t* Obj_UI_StaminaRing = L"Prototype_GameObject_UI_StaminaRing";
 		inline constexpr const wchar_t* Obj_QuaterViewCam = L"Prototype_GameObject_QuaterViewCam";
 		inline constexpr const wchar_t* Obj_SandBag = L"Prototype_GameObject_SandBag";

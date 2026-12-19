@@ -51,9 +51,12 @@ private:
 	wstring_t m_strCurModelPath;
 
 private:
-	f32_t		m_fFireTimer = { 0.f };
-	f32_t		m_fFireinterval = { 0.1f };
-	uint32_t	m_iFireCnt = {};
+	f32_t				m_fFireTimer = { 0.f };
+	f32_t				m_fFireinterval = { 0.1f };
+	uint32_t			m_iFireCnt = {};
+
+	bool_t				m_isReloading = { false };
+	f32_t				m_fReloadTimer = { 0.f };
 private:
 	f32_t m_fRecoilOffset = { 0.f };
 	
@@ -70,8 +73,9 @@ private:
 	HRESULT Bind_ShaderResources(const matrix_t& matWorld);
 
 private:
-	void	Update_GunAttack(const f32_t& fDeltaTime);
+	void	Update_GunAttack(f32_t fDeltaTime);
 	void	Fire(const float3_t vPos, const float3_t& vDir, f32_t fSpeed);
+	void	Update_Reload(f32_t fDeltaTime);
 
 public:
 	static shared_ptr<CWeapon> Create(ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11DeviceContext> pContext);

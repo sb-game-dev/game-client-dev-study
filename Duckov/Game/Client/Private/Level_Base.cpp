@@ -16,6 +16,7 @@
 #include "SandBag.h"
 #include "Wolf.h"
 #include "Little_Duck.h"
+#include "Client_Func.h"
 
 CLevel_Base::CLevel_Base(ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11DeviceContext> pContext)
     :CLevel{ pDevice,pContext }
@@ -112,7 +113,7 @@ bool_t CLevel_Base::Spawn_Special(const MAPFILE_ENTRY& Entry, uint32_t iLevelInd
     const wstring_t strPath = Entry.strModelPath;
     if (wstring_t::npos != strPath.find(Proto::Model_SandBag))
     {        
-        return Spawn_Monster(Entry, iLevelIndex, strLayerTag, Proto::Model_SandBag, Proto::Obj_SandBag);
+        return Spawn_SpecialObject(Entry, iLevelIndex, strLayerTag, Proto::Model_SandBag, Proto::Obj_SandBag);
     }
     return false;
 }

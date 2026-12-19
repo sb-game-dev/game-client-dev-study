@@ -57,6 +57,15 @@ private:
 	uint32_t	m_iFireCnt = {};
 	bool_t		m_bFire = { false };
 	ITEM_TYPE	m_eWeaponType = {ITEM_TYPE::GUN};
+
+private:
+	uint32_t			m_iCurAmmo = { 15 };
+	uint32_t			m_iMaxAmmo = { 15 };
+
+	bool_t				m_isReloading = { false };
+	f32_t				m_fReloadTime = { 2.f };
+	f32_t				m_fReloadTimer = { 0.f };
+
 private:
 	f32_t m_fRecoilOffset = { 0.f };
 
@@ -73,8 +82,9 @@ private:
 	HRESULT Bind_ShaderResources(const matrix_t& matWorld);
 
 private:
-	void	Update_GunAttack(const f32_t& fDeltaTime);
+	void	Update_GunAttack(f32_t fDeltaTime);
 	void	Fire(const float3_t vPos, const float3_t& vDir, f32_t fSpeed);
+	void	Update_Reload(f32_t fDeltaTime);
 
 public:
 	static shared_ptr<CWeapon_TargetDummy> Create(ComPtr<ID3D11Device> pDevice, ComPtr<ID3D11DeviceContext> pContext);

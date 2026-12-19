@@ -18,13 +18,29 @@ constexpr f32_t MINIMAP_LEFT = -MINIMAP_SIZE * 0.5f;   // -380
 constexpr f32_t MINIMAP_TOP = 375.f;
 constexpr f32_t MINIMAP_PLAYER_W = 40.f, MINIMAP_PLAYER_H = 60.f;
 
+
+//==================== 미니맵 비율 ====================
+// 레벨별 { 배율 s, OX, OY } 
+static const f32_t MINIMAP_DESC[4][3] = {
+	{ 22.699f, 2045.0369f, -195.8963f }, // 0 BASE
+	{  3.657f, 1396.6824f,  759.7086f }, // 1 ZEROZONE
+	{  4.096f, 1148.4207f, 1062.8835f }, // 2 LAB_1
+	{  4.096f, -370.4513f,  233.9225f }, // 3 LAB_2
+};
+
+constexpr f32_t FX = -0.49905f, FZ = 0.86658f;
+
+// 미니맵 글자 위치
+constexpr f32_t MINIMAP_TITLE_TOP = 350.f;
+
+
 // ==================== 인벤 ====================
 // 패널 : 왼쪽 장비와 가방을 감싸는 큰 판
 constexpr f32_t PANEL_LEFT = -747.5f, PANEL_TOP = 303.75f, PANEL_WIDTH = 400.f, PANEL_HEIGHT = 678.75f;
 
 // 장비 10칸 (2행 x 5열)
-constexpr f32_t EQUIP_LEFT = -718.75f, EQUIP_TOP = 261.25f;         
-constexpr f32_t EQUIP_WIDTH = 56.25f, EQUIP_HEIGHT = 53.75f;      
+constexpr f32_t EQUIP_LEFT = -718.75f, EQUIP_TOP = 261.25f;
+constexpr f32_t EQUIP_WIDTH = 56.25f, EQUIP_HEIGHT = 53.75f;
 constexpr f32_t EQUIP_STEP_X = 72.5f, EQUIP_STEP_Y = 80.f;
 constexpr int32_t EQUIP_COLS = 5;
 
@@ -182,7 +198,9 @@ constexpr f32_t TEXT_STORAGE_HEADER_X = 1161.875f, TEXT_STORAGE_HEADER_Y = 220.f
 constexpr f32_t TEXT_EQUIP_LABEL_CX = 109.375f, TEXT_EQUIP_LABEL_Y = 244.0625f;		
 constexpr f32_t TEXT_BAG_SORT_CX = 391.25f, TEXT_BAG_STORE_ALL_CX = 292.5f, TEXT_BAG_BUTTON_CY = 378.f;
 constexpr f32_t TEXT_STORAGE_SORT_CX = 1485.f, TEXT_STORAGE_SORT_CY = 227.5f;	
-constexpr f32_t TEXT_MONEY_CY = 121.25f;				
+constexpr f32_t TEXT_MONEY_CY = 121.25f;	
+
+
 
 NS_END
 
@@ -235,6 +253,8 @@ public:
 	EQUIP_SLOT								Get_ActiveSlot() { return m_eActiveSlot; }
 	void									Set_ActiveSlot(EQUIP_SLOT eSlot);
 	const shared_ptr<ITEM>&					Get_ActiveItem() { return m_pEquipSlots[ETOUI(m_eActiveSlot)]; }
+
+	uint32_t								Get_BulletNum(BULLET_TYPE eType);
 
 private:	
 	ComPtr<ID3D11Buffer>					m_pVB = { nullptr };
@@ -320,6 +340,7 @@ private:
 	void							Push_Slot(const SLOT_POS& t);
 
 	HRESULT							Render_InvenFont();
+	HRESULT							Render_MiniMapFont();
 
 	void							Find_Collided_TabBarSlot(POINT pt);
 	SLOT_POS						Find_Collided_InventorySlot(POINT pt);

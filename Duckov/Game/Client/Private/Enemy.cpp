@@ -5,6 +5,7 @@
 #include "Armor.h"
 #include "Hill.h"
 #include "UI_HpBar.h"
+#include "UI_DialogueBubble.h"
 #include "DeadBox.h"
 #include "Inven.h"
 #include "ItemBox_Manager.h"
@@ -129,6 +130,11 @@ void CEnemy::Make_DeadBoxItem(vector<shared_ptr<ITEM>>& LootItems)
     }
 }
 
+void CEnemy::Set_DialogeBubbleType(CUI_DialogueBubble::BUBBLE_TYPE eType)
+{
+    m_pDialogueBubble->Set_DialogeBubbleType(eType);
+}
+
 HRESULT CEnemy::Ready_PartObjects(const wchar_t* pName)
 {
     CUI_HpBar::UIHPBAR_DESC    UI_HpBarDesc{};
@@ -138,6 +144,16 @@ HRESULT CEnemy::Ready_PartObjects(const wchar_t* pName)
         TEXT("Part_HpBar"), &UI_HpBarDesc)))
         return E_FAIL;
     m_pHpBar = dynamic_pointer_cast<CUI_HpBar>(m_PartObjects[TEXT("Part_HpBar")]);
+    
+
+    CUI_DialogueBubble::UIDIALOGUEBUBBLE_DESC    UI_DialogeBubble_Desc{};
+    UI_DialogeBubble_Desc.pParentTransformCom = m_pTransformCom;
+
+    if (FAILED(__super::Add_PartObject(ETOUI(LEVEL::STATIC), Proto::Obj_UI_DialogeBubble,
+        TEXT("Part_DialogueBubble"), &UI_DialogeBubble_Desc)))
+        return E_FAIL;
+    m_pDialogueBubble = dynamic_pointer_cast<CUI_DialogueBubble>(m_PartObjects[TEXT("Part_DialogueBubble")]);
+
     return S_OK;
 }
 

@@ -2,6 +2,7 @@
 #include "Client_Defines.h"
 #include "ContainerObject.h"
 #include "DeadBox.h"
+#include "UI_DialogueBubble.h"
 
 NS_BEGIN(Client)
 class CEnemy : public CContainerObject
@@ -35,6 +36,7 @@ public:
 	virtual void	Take_Damage(const DAMAGE_DESC& Desc)override;
 
 	void			Make_DeadBoxItem(vector<shared_ptr<ITEM>>& LootItems);
+	void			Set_DialogeBubbleType(CUI_DialogueBubble::BUBBLE_TYPE eType);
 protected:
 	shared_ptr<CCube_Collider>		m_pCube_Collider = { nullptr };
 	shared_ptr<CNavigation>			m_pNavigationCom = { nullptr };
@@ -50,6 +52,8 @@ protected:
 	vector<weak_ptr<CGameObject>>	m_Hit_Targets;
 	DAMAGE_DESC						m_tDamageDesc = {};
 
+protected:
+	shared_ptr<class CUI_DialogueBubble>		m_pDialogueBubble = { nullptr };
 
 protected:
 	float4_t m_vGroundPlane = { 0.f, 1.f, 0.f, 0.f };

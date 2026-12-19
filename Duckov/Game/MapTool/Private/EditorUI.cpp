@@ -26,7 +26,7 @@ HRESULT CEditorUI::Initialize()
 	return S_OK;
 }
 
-void CEditorUI::Update(const f32_t& fDeltaTime)
+void CEditorUI::Update(f32_t fDeltaTime)
 {
     Render_MenuBar();
     Calc_Layout();

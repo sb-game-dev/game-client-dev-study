@@ -56,6 +56,9 @@ private:
 	const char_t*		m_pHandBone = { nullptr };
 	ITEM_TYPE			m_eWeaponType = { ITEM_TYPE::GUN };
 
+	bool_t				m_bEncountPlayer = { false };
+
+
 private:
 	virtual HRESULT			Ready_PartObjects(const wchar_t* pName)override;
 	virtual	HRESULT			Ready_Components();

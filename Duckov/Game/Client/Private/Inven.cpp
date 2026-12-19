@@ -67,67 +67,43 @@ HRESULT CInven::Initialize(void* pArg)
 	
 	// 테스트용
 	// 가방
-	m_vecBackPack[0] = Make_Item(make_shared<ITEM>(), ITEM_TYPE::BULLET, L"S-일반 탄환", ITEM_ID::BULLET_SMG_NORMAL, 2, 20, 320);
+	m_vecBackPack[0] = Make_Bullet(make_shared<Bullet>(), ITEM_ID::BULLET_SMG_NORMAL, 20);
 	m_vecBackPack[1] = Make_Item(make_shared<ITEM>(), ITEM_TYPE::MEDICAL, L"소형 구급상자", ITEM_ID::FIRSTAIDKIT_S, 2,1,1,10,10);
 	m_vecBackPack[2] = Make_Item(make_shared<ITEM>(), ITEM_TYPE::FOOD, L"생수", ITEM_ID::WATER, 2);
-	m_vecBackPack[3] = Make_Item(make_shared<ITEM>(), ITEM_TYPE::BULLET, L"S-일반 탄환", ITEM_ID::BULLET_SMG_NORMAL, 2, 300, 320);
-	m_vecBackPack[3] = Make_Item(make_shared<ITEM>(), ITEM_TYPE::BULLET, L"S-일반 탄환", ITEM_ID::BULLET_SMG_NORMAL, 2, 300, 320);
+	m_vecBackPack[3] = Make_Bullet(make_shared<Bullet>(), ITEM_ID::BULLET_SMG_NORMAL, 310);
 	m_vecBackPack[4] = Make_Item(make_shared<ITEM>(), ITEM_TYPE::MEDICAL, L"지혈 붕대", ITEM_ID::BANDAGE, 1, 2, 3);
 
-	auto pHelmet = make_shared<ARMOR>();
-	pHelmet->eSlot = ARMOR_SLOT::HEAD;
-	m_vecBackPack[5] = Make_Item(pHelmet, ITEM_TYPE::ARMOR, TEXT("구식 철모"), ITEM_ID::HELMATLV2, 2, 1, 1, 100, 50);
-	m_vecBackPack[5]->strModelPath = Proto::Model_Helmet_LV2;
 
+	m_vecBackPack[5] = Make_Helmet(make_shared<ARMOR>(), ITEM_ID::HELMATLV2);
+	m_vecBackPack[6] = Make_BodyArmor(make_shared<ARMOR>(), ITEM_ID::ARMORLV2);
 
-	auto pVest = make_shared<ARMOR>();
-	pVest->eSlot = ARMOR_SLOT::BODY;
-	m_vecBackPack[6] = Make_Item(pVest, ITEM_TYPE::ARMOR, TEXT("Lv.2 방탄복"), ITEM_ID::ARMORLV2, 2, 1, 1, 100, 100);
-	m_vecBackPack[6]->strModelPath = Proto::Model_Armor_LV2;
-
-	m_vecBackPack[7] = Make_Item(make_shared<GUN>(), ITEM_TYPE::GUN, TEXT("PM"), ITEM_ID::PST_PM_NORMAL, 1, 1, 1, 100, 100);
-	m_vecBackPack[7]->strModelPath = Proto::Model_Weapon_PM;
+	m_vecBackPack[7] = Make_Gun(make_shared<GUN>(), ITEM_ID::PST_PM_NORMAL);
 
 	m_vecBackPack[8] = Make_Item(make_shared<ITEM>(), ITEM_TYPE::TOTEM, L"토템: 갑옷 I", ITEM_ID::TOTEM_ARMOR, 1, 1, 1);
+	m_vecBackPack[9] = Make_Gun(make_shared<GUN>(), ITEM_ID::SNIPER_M700_NORMAL);
 
-	m_vecBackPack[9] = Make_Item(make_shared<GUN>(), ITEM_TYPE::GUN, TEXT("M700"), ITEM_ID::SNIPER_M700_NORMAL, 1, 1, 1, 100, 45);
-	m_vecBackPack[9]->strModelPath = Proto::Model_Weapon_M700;
+	m_vecBackPack[10] = Make_Melee(make_shared<MELEE>(), ITEM_ID::AXE);
+	m_vecBackPack[11] = Make_Helmet(make_shared<ARMOR>(),ITEM_ID::HELMATLV3);
 
-	m_vecBackPack[10] = Make_Item(make_shared<ITEM>(), ITEM_TYPE::MELEE, TEXT("전투 도끼"), ITEM_ID::AXE, 1, 1, 1, 100, 45);
-	m_vecBackPack[10]->strModelPath = Proto::Model_Weapon_Axe;
+	m_vecBackPack[12] = Make_BodyArmor(make_shared<ARMOR>(),ITEM_ID::ARMORLV3);
 
-	auto pHelmet2 = make_shared<ARMOR>();
-	pHelmet2->eSlot = ARMOR_SLOT::HEAD;
-	m_vecBackPack[11] = Make_Item(pHelmet2, ITEM_TYPE::ARMOR, TEXT("특공대 헬멧"), ITEM_ID::HELMATLV3, 2, 1, 1, 100, 50);
-	m_vecBackPack[11]->strModelPath = Proto::Model_Helmet_LV3;
+	m_vecBackPack[13] = Make_HeadSet(make_shared<HEADSET>(), ITEM_ID::HEADSETLV1);
+	m_vecBackPack[14] = Make_HeadSet(make_shared<HEADSET>(), ITEM_ID::HEADSETLV2);
 
-	auto pVest2 = make_shared<ARMOR>();
-	pVest2->eSlot = ARMOR_SLOT::BODY;
-	m_vecBackPack[12] = Make_Item(pVest2, ITEM_TYPE::ARMOR, TEXT("Lv.3 방탄복"), ITEM_ID::ARMORLV3, 2, 1, 1, 100, 45);
-	m_vecBackPack[12]->strModelPath = Proto::Model_Armor_LV3;
+	m_vecBackPack[15] = Make_FaceMask(make_shared<FACEMASK>(), ITEM_ID::FACEMASK_FLY_EYE);
+	m_vecBackPack[16] = Make_FaceMask(make_shared<FACEMASK>(), ITEM_ID::GASMASK_01);
+	m_vecBackPack[17] = Make_FaceMask(make_shared<FACEMASK>(), ITEM_ID::THERMALVISIONGOGGLES);
 
-	m_vecBackPack[13] = Make_Item(make_shared<ITEM>(), ITEM_TYPE::HEADSET, TEXT("헤드셋 Lv1"), ITEM_ID::HEADSETLV1, 1);
-	m_vecBackPack[13]->strModelPath = Proto::Model_Headset_LV0;
+	m_vecBackPack[18]= Make_Gun(make_shared<GUN>(), ITEM_ID::BR_SKS_NORMAL);
+	m_vecBackPack[19]= Make_Gun(make_shared<GUN>(), ITEM_ID::SHOT_MP155_LV_2);
 
-	m_vecBackPack[14] = Make_Item(make_shared<ITEM>(), ITEM_TYPE::HEADSET, TEXT("헤드셋 Lv2"), ITEM_ID::HEADSETLV2, 1);
-	m_vecBackPack[14]->strModelPath = Proto::Model_Headset_LV1;
-
-	m_vecBackPack[15] = Make_Item(make_shared<ITEM>(), ITEM_TYPE::FACEMASK, TEXT("파리 안경"), ITEM_ID::FACEMASK_FLY_EYE, 1);
-	m_vecBackPack[15]->strModelPath = Proto::Model_FaceMask_FlyMask;
-
-	m_vecBackPack[16] = Make_Item(make_shared<ITEM>(), ITEM_TYPE::FACEMASK, TEXT("방독 마스크"), ITEM_ID::GASMASK_01, 1);
-	m_vecBackPack[16]->strModelPath = Proto::Model_FaceMask_GasMask;
-
-	m_vecBackPack[17] = Make_Item(make_shared<ITEM>(), ITEM_TYPE::FACEMASK, TEXT("T-7 열화상 조준경"), ITEM_ID::THERMALVISIONGOGGLES, 1);
-	m_vecBackPack[17]->strModelPath = Proto::Model_FaceMask_NightVision;
-
-
+	m_vecBackPack[20]= Make_Bullet(make_shared<BULLET>(), ITEM_ID::BULLET_AR_NORMAL,20);
+	m_vecBackPack[21]= Make_Bullet(make_shared<BULLET>(), ITEM_ID::BULLET_BR_NORMAL,20);
+	m_vecBackPack[22]= Make_Bullet(make_shared<BULLET>(), ITEM_ID::BULLET_SHT_NORMAL,20);
+	m_vecBackPack[23]= Make_Bullet(make_shared<BULLET>(), ITEM_ID::BULLET_SNP_NORMAL,20);
 	// 장비 칸
-	m_pEquipSlots[ETOI(EQUIP_SLOT::GUN_1)] = Make_Item(make_shared<GUN>(), ITEM_TYPE::GUN, TEXT("AK-74U"), ITEM_ID::S_AK74_LV_2, 2, 1, 1, 100, 45);
-	m_pEquipSlots[ETOI(EQUIP_SLOT::GUN_1)]->strModelPath = Proto::Model_Weapon_AK47;
-
-	m_pEquipSlots[ETOI(EQUIP_SLOT::BACKPACK)] = Make_Item(make_shared<BACKPACK>(), ITEM_TYPE::BACKPACK, TEXT("여행 가방"), ITEM_ID::BACKPACKLV3, 3);
-	m_pEquipSlots[ETOI(EQUIP_SLOT::BACKPACK)]->strModelPath = Proto::Model_BackPack_LV3;
+	m_pEquipSlots[ETOI(EQUIP_SLOT::GUN_1)] = Make_Gun(make_shared<GUN>(), ITEM_ID::L_AK47_LV_2);
+	m_pEquipSlots[ETOI(EQUIP_SLOT::BACKPACK)] = Make_Backpack(make_shared<BACKPACK>(), ITEM_ID::BACKPACKLV3);
 
 	return S_OK;
 }
@@ -255,7 +231,7 @@ HRESULT CInven::Render_Font()
 	case Client::CInven::MENUTAB::QUEST:
 		break;
 	case Client::CInven::MENUTAB::MAP:
-		break;
+		return Render_MiniMapFont();
 	default:
 		break;
 	}
@@ -276,6 +252,17 @@ void CInven::Set_ActiveSlot(EQUIP_SLOT eSlot)
 	{
 		m_eActiveSlot = eSlot;
 	}
+}
+
+uint32_t CInven::Get_BulletNum(BULLET_TYPE eType)
+{
+	uint32_t iBulletNum = {};
+	for (const auto& pItem : m_vecBackPack)
+	{
+		if (pItem->eItemType == ITEM_TYPE::BULLET && static_pointer_cast<BULLET>(pItem)->eBullet_Type == eType)
+			++iBulletNum;
+	}
+	return iBulletNum;
 }
 
 float4_t CInven::Get_SlotRect(const SLOT_POS& t)
@@ -495,33 +482,46 @@ void CInven::Build_MiniMapInstances()
 
 	Push_MiniMap(MINIMAP_LEFT, MINIMAP_TOP, MINIMAP_SIZE, MINIMAP_SIZE, iSlice, 1.f);
 
-	// 2. 플레이어 월드 좌표 → UV
+	// 플레이어 월드 좌표 -> UV
 	auto pPlayer = CGameInstance::Get().Find_GameObject(ETOUI(LEVEL::STATIC), TEXT("Layer_Static"), GO::Player);
 	if (nullptr == pPlayer)
 		return;
 	float3_t vPos;
 	XMStoreFloat3(&vPos, pPlayer->Get_Transform()->Get_State(STATE::POSITION));
 
-	// px = ux*x + uz*z + uc,   py = vx*x + vz*z + vc   (2048 픽셀 기준)
-	// u = px / 2048,  v = py / 2048
-	static const f32_t MINIMAP_XFORM[4][6] = {
-		//  ux       uz       uc          vx       vz        vc
-		{ 19.6702f, 11.3280f, 2045.0369f, 11.3280f, -19.6702f, -195.8963f }, // 0 BASE
-		{  3.1691f,  1.8250f, 1396.6824f,  1.8250f,  -3.1691f,  759.7086f }, // 1 ZEROZONE
-		{  3.5495f,  2.0441f, 1148.4207f,  2.0441f,  -3.5495f, 1062.8835f }, // 2 LAB_1
-		{  3.5495f,  2.0441f, -370.4513f,  2.0441f,  -3.5495f,  233.9225f }, // 3 LAB_2
-	};
-	const f32_t* m = MINIMAP_XFORM[iSlice];
-	f32_t u = (m[0] * vPos.x + m[1] * vPos.z + m[2]) / 2048.f;
-	f32_t v = (m[3] * vPos.x + m[4] * vPos.z + m[5]) / 2048.f;
+	f32_t fUp = vPos.x * FX + vPos.z * FZ;
+	f32_t fRight = vPos.x * FZ + vPos.z * -FX;
+
+	f32_t u = (MINIMAP_DESC[iSlice][0] * fRight + MINIMAP_DESC[iSlice][1]) / 2048.f;
+	f32_t v = (-MINIMAP_DESC[iSlice][0] * fUp + MINIMAP_DESC[iSlice][2]) / 2048.f;
 
 	f32_t fX = MINIMAP_LEFT + u * MINIMAP_SIZE;
 	f32_t fY = MINIMAP_TOP - v * MINIMAP_SIZE;
 
-	// 4. 마커: 아이콘 원의 중심(위에서 1/3)이 (fX, fY)에 오도록
+	// 플레이어 위치 설정
 	Push_MiniMapPlayerIcon(fX - MINIMAP_PLAYER_W * 0.5f,
 		fY + MINIMAP_PLAYER_H / 3.f,
 		MINIMAP_PLAYER_W, MINIMAP_PLAYER_H, 0, 1.f);
+	ITEMNAMEFONTS_DESC Desc{};
+	switch (iSlice)
+	{
+	case 0:
+		Desc.strNameItem = TEXT("벙커");
+		break;
+	case 1:
+		Desc.strNameItem = TEXT("제로존");
+		break;
+	case 2:
+	case 3:
+		Desc.strNameItem = TEXT("J-Lab 연구소");
+		break;
+	default:
+		break;
+	}
+	float2_t vScale = CGameInstance::Get().Measure_Font(TEXT("Font_44"), Desc.strNameItem.c_str());
+	Desc.FontPos = { (g_iWinSizeX - vScale.x) * 0.5f, g_iWinSizeY * 0.5f - MINIMAP_TITLE_TOP,0.f,1.f };
+
+	m_ItemNameFontDesc.push_back(Desc);
 }
 
 void CInven::Build_QuestInstances()
@@ -791,6 +791,14 @@ HRESULT CInven::Render_InvenFont()
 		str = L"(" + to_wstring(iNumLootItems) + L"/" + to_wstring(((ETOI(iNumLootItems) - 1) / 5 + 1) * 5) + L")";
 		CGameInstance::Get().Draw_Font(TEXT("Font_12"), str.c_str(), XMVectorSet(TEXT_LOOT_HEADER_X + LootTitleSize.x, TEXT_LOOT_HEADER_Y, 0.f, 0.f), XMVectorSet(1.f, 1.f, 1.f, 1.f));
 	}
+	return S_OK;
+}
+
+HRESULT CInven::Render_MiniMapFont()
+{
+	// 미니맵 타이틀
+	for (const auto& Font_Desc : m_ItemNameFontDesc)
+		CGameInstance::Get().Draw_Font(TEXT("Font_44"), Font_Desc.strNameItem.c_str(), XMLoadFloat4(&Font_Desc.FontPos), XMVectorSet(1.f, 1.f, 1.f, 1.f));
 	return S_OK;
 }
 

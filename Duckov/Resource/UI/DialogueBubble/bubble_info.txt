@@ -1,0 +1,7 @@
+dialogue_bubble.dds : Texture2DArray R8G8B8A8_UNORM(straight alpha), 276x220, slices 3, mips 5
+scale : 원작 캔버스(2520x1080 높이매칭) 1 단위 = 텍스처 2px
+pivot : (138, 147) px = 말풍선 배경 아래 가운데(원작 RectTransform pivot 0.5,0). 꼬리 끝은 pivot 아래 32px
+원작 위치 : 캐릭터 위치 + Y 2.0 m (DialogueBubble.defaultYOffset) 를 화면 투영, 표시 1.0초, 페이드 0.1초
+slice 0 : '?'  배경 87x107 px (캔버스 43.5x53.5)
+slice 1 : '!'  배경 80x107 px (캔버스 40.0x53.5)
+slice 2 : '재장전!'  배경 195x107 px (캔버스 97.5x53.5)

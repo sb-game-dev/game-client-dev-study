@@ -232,6 +232,7 @@
     <ClCompile Include="..\..\Client\Private\SunLight.cpp" />
     <ClCompile Include="..\..\Client\Private\TargetDummy.cpp" />
     <ClCompile Include="..\..\Client\Private\Tree_Instance.cpp" />
+    <ClCompile Include="..\..\Client\Private\UI_DialogueBubble.cpp" />
     <ClCompile Include="..\..\Client\Private\UI_HpBar.cpp" />
     <ClCompile Include="..\..\Client\Private\UI_StaminaRing.cpp" />
     <ClCompile Include="..\..\Client\Private\Weapon.cpp" />

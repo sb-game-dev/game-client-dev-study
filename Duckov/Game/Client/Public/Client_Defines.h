@@ -55,39 +55,6 @@ namespace Client
 		default:				return nullptr;
 		}
 	}
-
-	inline bool_t Spawn_Monster(const MAPFILE_ENTRY& Entry, uint32_t iLevelIndex, const wstring_t& strLayerTag, const wstring_t& strModelTag, const wstring_t& PrototypeTag, void* pArg = nullptr)
-	{
-		uint32_t iNumObject = {};
-
-		while (CGameInstance::Get().Find_GameObject(iLevelIndex, strLayerTag, PrototypeTag + to_wstring(iNumObject)))
-			++iNumObject;
-
-		auto pCloneObject = dynamic_pointer_cast<CGameObject>(CGameInstance::Get().Clone_Prototype(iLevelIndex, PrototypeTag, pArg));
-		pCloneObject->Get_Transform()->Set_WorldMatrix(CMapFile::Compute_WorldMatrix(Entry));
-
-		shared_ptr<CNavigation> pNavivation;
-		pCloneObject->Get_Component(pNavivation);
-		if (nullptr != pNavivation)
-			pNavivation->Reset_CurrentCell(pCloneObject->Get_Transform()->Get_State(STATE::POSITION));
-
-		if (FAILED(CGameInstance::Get().Add_GameObject(iLevelIndex, strLayerTag, PrototypeTag + to_wstring(iNumObject), pCloneObject)))
-			return false;
-		else
-			return true;
-	}
-
-	inline shared_ptr<CPrototype> Spawn_LootBox(const MAPFILE_ENTRY& Entry, uint32_t iLevelIndex, const wstring_t& strLayerTag, void* pArg = nullptr)
-	{
-		uint32_t iNumObject = {};
-
-		while (CGameInstance::Get().Find_GameObject(iLevelIndex, strLayerTag, Proto::Obj_LootBox + to_wstring(iNumObject)))
-			++iNumObject;
-		auto pCloneItemBox = CGameInstance::Get().Clone_Prototype(iLevelIndex, Proto::Obj_LootBox, pArg);
-		CGameInstance::Get().Add_GameObject(iLevelIndex, strLayerTag, Proto::Obj_LootBox + to_wstring(iNumObject), dynamic_pointer_cast<CGameObject>(pCloneItemBox));
-		
-		return pCloneItemBox;
-	}
 };
 
 using namespace std;
